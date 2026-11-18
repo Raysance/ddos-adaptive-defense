@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd -- "$(dirname -- "$0")" && pwd)"
+MP="$(command -v multipass)"
+VM=ubuntu
+REMOTE=/home/ubuntu/ddos-lab
+cmd="${1:-status}"
+if [[ $# -gt 0 ]]; then shift; fi
+case "$cmd" in
+  sync)
+    COPYFILE_DISABLE=1 tar --no-xattrs -C "$ROOT" --exclude=.venv --exclude=run --exclude=results --exclude=__pycache__ --exclude=.pytest_cache -cf - . |
+      "$MP" exec "$VM" -- bash -c 'mkdir -p /home/ubuntu/ddos-lab; tar xf - -C /home/ubuntu/ddos-lab'
+    ;;
+  shell) "$MP" shell "$VM" ;;
+  check) "$MP" exec "$VM" -- sudo "$REMOTE/.venv/bin/python" "$REMOTE/smoke.py" "$@" ;;
+  collect)
+    mkdir -p "$ROOT/results"
+    "$MP" transfer --recursive "$VM:$REMOTE/results" "$ROOT/"
+    ;;
+  up|down|status|profile|block|unblock)
+    "$MP" exec "$VM" -- sudo "$REMOTE/.venv/bin/python" "$REMOTE/labctl.py" "$cmd" "$@"
+    ;;
+  *) echo "用法: ./lab {sync|up|down|status|check|profile loose/medium/strict|block IP|unblock IP|collect|shell}" >&2; exit 2 ;;
+esac

@@ -1,0 +1,84 @@
+{
+  "utc": "20261111T173327Z",
+  "passed": true,
+  "checks": [
+    {
+      "check": "网络隔离",
+      "passed": true,
+      "detail": "四个节点只有内部接口；无 IPv4/IPv6 默认路由；公网地址路由查询失败"
+    },
+    {
+      "check": "内部连通性",
+      "passed": true,
+      "detail": "客户端可到达测试端、服务器和本地 DNS 反射节点"
+    },
+    {
+      "check": "HTTP GET/POST",
+      "passed": true,
+      "detail": {
+        "get": 200,
+        "post": 200,
+        "body": {
+          "ok": true,
+          "service": "d9-backend"
+        }
+      }
+    },
+    {
+      "check": "黑名单及恢复",
+      "passed": true,
+      "detail": "同一个正常客户端封禁后超时，解封后恢复；封禁计数增加"
+    },
+    {
+      "check": "协议过滤",
+      "passed": true,
+      "detail": "UDP 到 HTTP 80 端口的测试包被 nftables 丢弃"
+    },
+    {
+      "check": "SYN 与本地 UDP 反射",
+      "passed": true,
+      "detail": "发出了带伪造内网源地址的 SYN；服务器收到了本地 DNS 的放大响应"
+    },
+    {
+      "check": "三档切换与 HTTP 限速",
+      "passed": true,
+      "detail": {
+        "200": 14,
+        "429": 46
+      }
+    },
+    {
+      "check": "抓包与特征提取",
+      "passed": true,
+      "detail": {
+        "incoming_packets": 400,
+        "seconds": 12,
+        "fields": [
+          "PPS",
+          "protocol counts",
+          "source IP entropy",
+          "SYN/ACK ratio"
+        ]
+      }
+    },
+    {
+      "check": "Python 与 Q-learning 基础",
+      "passed": true,
+      "detail": {
+        "states": 81,
+        "actions": 3,
+        "numpy": "2.3.5",
+        "pandas": "2.3.3",
+        "sklearn": "1.7.2",
+        "scapy": "2.7.01",
+        "trained": false
+      }
+    },
+    {
+      "check": "VM 主网络未变",
+      "passed": true,
+      "detail": "默认命名空间的路由和 nftables 规则与检查前一致"
+    }
+  ],
+  "scope": "环境连通性和功能检查；不代表强化学习训练或防御性能对照实验完成"
+}

@@ -1,0 +1,21 @@
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Local document renders, course materials, and superseded proposals.
+/.proposal-work/
+/tmp/
+/第九题_自定义扩展功能Proposal_已填写.docx
+/第九题_自定义扩展功能Proposal_修订版.docx
+/第九题_自适应计算挑战_Proposal.docx
+
+# Generated experiment output; selected evidence is archived separately.
+/ddos-lab/run/
+/ddos-lab/results/
