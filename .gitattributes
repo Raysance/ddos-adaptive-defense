@@ -4,3 +4,6 @@
 *.csv text eol=lf
 *.docx binary
 *.pcap binary
+
+# Archived evidence keeps exact bytes across platform checkouts.
+artifacts/** -text
