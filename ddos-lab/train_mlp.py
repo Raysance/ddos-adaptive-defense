@@ -88,10 +88,13 @@ def fit_one(train, validation, features, seed):
 
 
 def bootstrap_interval(rows, probability, seed=47):
-    """Resample whole episodes, never pretend overlapping windows are independent."""
-    episodes = sorted({r['episode'] for r in rows})
+    """Resample paired scenario/repetition blocks; their normal plans repeat across levels."""
+    def block(row):
+        fields = row['episode'].split('-')
+        return fields[0] + '-' + fields[-1]
+    episodes = sorted({block(r) for r in rows})
     y = np.array([int(r['label']) for r in rows])
-    indices = {ep: np.array([i for i, r in enumerate(rows) if r['episode'] == ep]) for ep in episodes}
+    indices = {ep: np.array([i for i, r in enumerate(rows) if block(r) == ep]) for ep in episodes}
     rng = np.random.default_rng(seed)
     samples = []
     for _ in range(400):
@@ -170,7 +173,8 @@ def main():
                 values['attack_volume_units'] = 'IP_bytes' if protocol == 'udp' else 'raw_SYN_packets' if protocol == 'syn' else 'HTTP_requests'
                 values.update(protocol=protocol, training_regime=regime, test_difficulty=level)
                 if level == 'all':
-                    values['episode_bootstrap_95ci'] = bootstrap_interval(test, probability)
+                    values['paired_episode_bootstrap_95ci'] = bootstrap_interval(test, probability)
+                    values['independent_normal_scenario_blocks'] = len({r['episode'].split('-')[0] + '-' + r['episode'].split('-')[-1] for r in test})
                 evaluation.append(values)
             for r, prob in zip(test, probability):
                 predictions.append({k: r[k] for k in ('episode', 'protocol', 'difficulty', 'ip', 'window_end', 'label', 'tail_attack_units', 'tail_total_units')}
