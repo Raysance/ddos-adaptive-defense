@@ -1,13 +1,16 @@
 """Tests of split independence, byte budgets, wire formats, and feature semantics."""
 import math
+import random
+import io
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 import json
 from build_mlp_dataset import plans
-from mlp_common import dns_query, dns_response, reflected_query, syn_packet, checksum, events
-from extract_mlp_features import extract_episode, burst
+from mlp_common import dns_query, dns_response, reflected_query, syn_packet, checksum, events, payload_size, expired_event
+from traffic_profiles import mean_rate, PATTERNS
+from extract_mlp_features import extract_episode, burst, burst_excess
 
 
 class DatasetTests(unittest.TestCase):
@@ -16,7 +19,10 @@ class DatasetTests(unittest.TestCase):
         cls.schedule = plans()
 
     def test_split_is_episode_and_seed_disjoint(self):
-        self.assertEqual(len(self.schedule), 60)
+        self.assertEqual(len(self.schedule), 180)
+        for split in ('train', 'validation', 'test'):
+            for difficulty in (1, 2, 3):
+                self.assertEqual({p['pattern'] for p in self.schedule if p['split'] == split and p['difficulty'] == difficulty}, set(PATTERNS))
         seeds = {s: {p['normal_seed'] for p in self.schedule if p['split'] == s}
                  for s in ('train', 'validation', 'test')}
         self.assertFalse(seeds['train'] & seeds['test'])
@@ -24,7 +30,7 @@ class DatasetTests(unittest.TestCase):
         self.assertFalse(seeds['validation'] & seeds['test'])
 
     def test_paired_normal_clients_and_equal_attack_budgets(self):
-        group = sorted([p for p in self.schedule if p['profile'] == 'mixed' and p['episode'].endswith('r00')],
+        group = sorted([p for p in self.schedule if p['profile'] == 'mixed' and p['pattern'] == 'steady' and p['episode'].endswith('r00')],
                        key=lambda p: p['difficulty'])
         normals = [[a for a in p['actors'] if a['role'] == 'normal'] for p in group]
         self.assertEqual(normals[0], normals[1])
@@ -36,9 +42,9 @@ class DatasetTests(unittest.TestCase):
                 budget = 0
                 for a in actors:
                     self.assertLessEqual(max(a['rates']), 200)
-                    size = sum(28 + len(dns_response(dns_query(1, x))) for x in a['sizes']) / len(a['sizes']) if protocol == 'udp' else 1
-                    budget += sum(a['rates']) / len(a['rates']) * size
+                    budget += mean_rate(a)
                 budgets.append(budget)
+                self.assertAlmostEqual(budget, actors[0]['episode_target_mean'], places=4)
             self.assertAlmostEqual(budgets[0], budgets[1], places=4)
             self.assertAlmostEqual(budgets[1], budgets[2], places=4)
 
@@ -68,6 +74,44 @@ class DatasetTests(unittest.TestCase):
     def test_burst_uses_entire_observation_window(self):
         self.assertAlmostEqual(burst([.01, .02], 0), 50)
         self.assertAlmostEqual(burst([.01, 1.01], 0), 25)
+
+    def test_dispersion_does_not_treat_one_packet_as_a_flood(self):
+        self.assertEqual(burst_excess([], 0), 0)
+        self.assertEqual(burst_excess([.01], 0), 0)
+        self.assertAlmostEqual(burst_excess([.01, .02], 0), 1)
+        self.assertAlmostEqual(burst_excess([.01] * 100, 0), 99)
+        self.assertEqual(burst_excess([i * .1 + .01 for i in range(50)], 0), 0)
+
+    def test_continuous_payloads_preserve_local_wire_contract(self):
+        from scapy.all import IP, UDP, DNS
+        actor = {'payload_range': [64, 1200], 'payload_mode': 700}
+        rng = random.Random(99)
+        sizes = [payload_size(actor, rng) for _ in range(400)]
+        self.assertGreater(len(set(sizes)), 150)
+        for n in (64, 129, 333, 777, 1199, 1200):
+            reply = dns_response(dns_query(17, n))
+            self.assertEqual(DNS(reply).id, 17)
+            self.assertEqual(sum(len(x) for x in DNS(reply).an[0].rdata), n)
+            packet = IP(reflected_query('10.99.0.176', 17, n))
+            self.assertEqual(packet[UDP].dport, 53)
+            self.assertLess(28 + len(reply), 1500)
+        with self.assertRaises(ValueError):
+            dns_query(1, 1201)
+
+    def test_linear_rates_and_missed_deadlines(self):
+        actor = {'protocol': 'udp', 'ip': '10.99.0.60', 'seed': 7,
+                 'rates': [0, 100], 'rate_interpolation': 'linear'}
+        times = events(actor, 10)
+        self.assertEqual(times, events(actor, 10))
+        self.assertGreater(sum(t >= 5 for t in times), sum(t < 5 for t in times) * 2)
+        self.assertEqual(mean_rate(actor), 50)
+        log = io.StringIO()
+        plan = {'start': 100, 'duration': 10}
+        self.assertFalse(expired_event(actor, plan, 101, log, now=101.01))
+        self.assertTrue(expired_event(actor, plan, 101, log, now=103))
+        self.assertTrue(expired_event(actor, plan, 109.99, log, now=110.01))
+        records = [json.loads(x) for x in log.getvalue().splitlines()]
+        self.assertTrue(all(r['sent'] is False and r['error'] == 'generator_deadline_missed' for r in records))
 
     def test_handshake_features_do_not_look_ahead_and_cover_is_not_attack(self):
         def packet(t, src, dst, sp, dp, syn, ack, seq, ackseq):

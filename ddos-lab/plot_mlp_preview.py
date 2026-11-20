@@ -17,6 +17,7 @@ def main():
     p.add_argument('--font')
     p.add_argument('--profile', default='mixed', choices=['mixed'])
     p.add_argument('--repetition', type=int, default=0)
+    p.add_argument('--pattern', choices=['steady', 'pulse', 'switching'])
     a = p.parse_args()
     root, out = Path(a.dataset), Path(a.output)
     out.mkdir(parents=True, exist_ok=True)
@@ -28,6 +29,8 @@ def main():
                          'figure.facecolor': '#fafbfd', 'axes.facecolor': '#ffffff'})
     folders = sorted((root / 'episodes').iterdir(), key=lambda f: json.loads((f / 'plan.json').read_text())['difficulty'])
     folders = [f for f in folders if f.name.startswith(a.profile + '-') and f.name.endswith(f'r{a.repetition:02d}')]
+    if a.pattern:
+        folders = [f for f in folders if json.loads((f / 'plan.json').read_text()).get('pattern') == a.pattern]
     if len(folders) != 3:
         raise ValueError('Plotting needs one matched episode at each difficulty')
     rows = list(csv.DictReader((root / 'features.csv').open()))
@@ -66,7 +69,8 @@ def main():
             if col == 0:
                 ax.set_ylabel({'http': 'HTTP 请求 / 秒', 'syn': 'SYN 包 / 秒', 'udp': 'UDP 入站 KiB / 秒'}[protocol])
     axes[0, 0].legend(loc='upper right', fontsize=8)
-    fig.suptitle('三档攻击的实际流量脉冲', fontsize=20, x=.07, ha='left', y=.99)
+    title = {'steady': '持续型', 'pulse': '脉冲型', 'switching': '切换型'}.get(a.pattern, '混合')
+    fig.suptitle(f'{title}攻击的实际流量', fontsize=20, x=.07, ha='left', y=.99)
     fig.text(.07, .945, '相同正常访问计划 · 三类流量同时运行 · 每 0.25 秒统计一次 · 三列使用相同纵轴尺度', color='#525d6d')
     fig.tight_layout(rect=(0, 0, 1, .93), h_pad=2)
     fig.savefig(out / 'traffic-pulses.png', dpi=160)

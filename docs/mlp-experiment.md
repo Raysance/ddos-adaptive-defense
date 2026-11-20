@@ -2,6 +2,8 @@
 
 本阶段只验证分类质量，不训练 Q 表，也不把高分类准确率当作防御恢复业务的证据。
 
+**版本边界：**本文的数据参数和模型成绩对应 `mlp-baseline-v1`。当前生成代码已升级为 v2，详见 [v2 生成器说明](generator-v2.md)。v2 新候选特征尚未用于训练，不能把 v1 准确率当作 v2 的结果。
+
 ## 模块与文件
 
 - 场景与实验调度：`ddos-lab/build_mlp_dataset.py`。
@@ -14,7 +16,7 @@
 
 实验创建独立的 `d9m-*` 网络命名空间与内部网桥，没有默认路由，不接入公网。原有 `d9-*` 实验环境不受影响。所有目标写死为隔离地址，单轮 8–30 秒，每源计划速率最多 200 次/秒。
 
-## 数据生成
+## v1 数据生成
 
 三档均使用随机开关脉冲与分段泊松事件，不把恒定速率当作简单档。开关时长使用指数分布；正常流量也包含随机波动和高频访问。
 
@@ -36,7 +38,7 @@ UDP 正常业务是真实 DNS 查询：受害节点向正常 DNS 节点发查询
 
 SYN 完整建连部分是混合行为，不把这些包本身叫 SYN Flood。正式 SYN 窗口标签要求其中确实观测到攻击生成器记录的原始半连接攻击包。HTTP 攻击者产生的完整 TCP 建连不自动标成 SYN 攻击。原始 IP、角色、标签、端口、场景难度不作为模型输入。
 
-## 特征
+## v1 特征
 
 窗口长度 5 秒、样本步长 1 秒。采样步长不代表未来防御控制周期已经定为 1 秒。
 
@@ -70,13 +72,11 @@ SYN 完整建连部分是混合行为，不把这些包本身叫 SYN Flood。正
 
 ## 运行
 
-Mac 同步后，在现有 Ubuntu 内运行：
+重训已归档的 v1 数据可以直接使用当前训练器；它按数据特征版本选列，兼容旧峰均比。重新采集 v1 流量需使用 Git 标签 `mlp-baseline-v1` 中的生成代码，不能用当前 v2 代码写入 v1 目录。
 
 ```bash
-cd /home/ubuntu/ddos-lab
-sudo .venv/bin/python build_mlp_dataset.py --output results/mlp-v1-20261119 --duration 16 --repetitions 5 --seed 20261120
-sudo .venv/bin/python extract_mlp_features.py results/mlp-v1-20261119
-.venv/bin/python train_mlp.py results/mlp-v1-20261119 --output results/mlp-models-v1
+cd ddos-lab
+.venv/bin/python train_mlp.py ../artifacts/datasets/mlp-v1-20261119 --output results/mlp-v1-retrained
 ```
 
 正式输出由 root 创建；训练输出应选择有写入权限的新目录，或在专用 VM 中用 sudo 运行。已有结果目录不会被训练器覆盖。

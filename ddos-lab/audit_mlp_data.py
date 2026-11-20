@@ -23,7 +23,11 @@ def main():
         attack = [json.loads(line) for line in (folder / 'attack-sent.jsonl').read_text().splitlines()]
         latencies = defaultdict(list)
         statuses = Counter()
+        normal_generator_errors = Counter()
         for event in normal:
+            if (event.get('error') or '').startswith('generator_'):
+                normal_generator_errors[event['error']] += 1
+                continue
             statuses[(event['protocol'], event['success'])] += 1
             if event.get('latency') is not None:
                 latencies[event['protocol']].append(event['latency'])
@@ -37,7 +41,7 @@ def main():
         for protocol in plan['protocols']:
             actors = [a for a in plan['actors'] if a['role'] == 'attack' and a['protocol'] == protocol]
             observed = [r for r in timeline if r['protocol'] == protocol and r['label'] == '1']
-            key = 'byte_rate' if protocol == 'udp' else 'event_rate'
+            key = 'byte_rate' if actors[0]['budget_unit'] == 'victim_IP_bytes_per_second' else 'event_rate'
             actual = float(np.mean([float(r[key]) for r in observed]))
             target = actors[0]['episode_target_mean']
             budgets[protocol] = {'expected_mean': target, 'observed_mean': actual,
@@ -54,10 +58,15 @@ def main():
                                    'peak_rss_mib': max(v['rss_bytes'] for v in values) / 1024**2}
                             for role, values in resources.items()}
         lag = [max(0, r['schedule_lag']) for r in attack if 'schedule_lag' in r]
+        attempt_lag = [max(0, r['schedule_lag']) for r in attack if 'schedule_lag' in r
+                       and not (r.get('error') or '').startswith('generator_')]
         errors = Counter(r.get('error') for r in attack if r.get('error'))
         episodes.append({'episode': plan['episode'], 'split': plan['split'], 'difficulty': plan['difficulty'],
+                         'pattern': plan.get('pattern', 'legacy_pulse'),
                          'capture_drops': complete['capture_drops'], 'budgets': budgets, 'normal_clients': probe,
+                         'normal_generator_errors': dict(normal_generator_errors),
                          'attack_schedule_lag_p99_seconds': float(np.quantile(lag, .99)) if lag else None,
+                         'attack_attempt_schedule_lag_p99_seconds': float(np.quantile(attempt_lag, .99)) if attempt_lag else None,
                          'attack_generator_errors': dict(errors), 'process_resources': resource_summary,
                          'wall_seconds': complete['wall_seconds']})
     features = list(csv.DictReader((root / 'features.csv').open()))
@@ -69,7 +78,12 @@ def main():
                'syn_rows': len(syn), 'source_hashes': manifest['source_sha256'],
                'total_episode_wall_seconds': sum(e['wall_seconds'] for e in episodes),
                'max_attack_schedule_lag_p99_seconds': max(e['attack_schedule_lag_p99_seconds'] or 0 for e in episodes),
+               'max_attack_attempt_schedule_lag_p99_seconds': max(e['attack_attempt_schedule_lag_p99_seconds'] or 0 for e in episodes),
                'generator_queue_full_errors': sum(e['attack_generator_errors'].get('generator_queue_full', 0) for e in episodes),
+               'attack_deadline_misses': sum(e['attack_generator_errors'].get('generator_deadline_missed', 0) for e in episodes),
+               'normal_deadline_misses': sum(e['normal_generator_errors'].get('generator_deadline_missed', 0) for e in episodes),
+               'business_success_denominator': 'Actual client attempts; generator skips are reported separately',
+               'schedule_lag_note': 'All-event lag includes dropped deadlines; attempt lag excludes generator skips. HTTP lag is measured before connection setup.',
                'note': 'Process CPU excludes uncharged kernel and other namespace service overhead; 100% = one core.'}
     (root / 'audit.json').write_text(json.dumps({'summary': summary, 'episodes': episodes}, indent=2))
     print(json.dumps(summary, indent=2))

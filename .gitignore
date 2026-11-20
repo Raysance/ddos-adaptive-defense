@@ -8,6 +8,7 @@
 __pycache__/
 .pytest_cache/
 .venv/
+.venv-mlp-win/
 
 # Local document renders, course materials, and superseded proposals.
 /.proposal-work/

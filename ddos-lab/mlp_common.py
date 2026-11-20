@@ -27,10 +27,12 @@ POOLS = {
     'attack_udp': [f'10.99.0.{i}' for i in range(176, 192)],
 }
 FEATURES = {
-    'http': ['request_rate', 'burst_ratio', 'requests_per_connection'],
+    'http': ['request_rate', 'burst_excess', 'requests_per_connection'],
     'syn': ['syn_rate', 'handshake_completion', 'syn_retransmission_ratio'],
-    'udp': ['packet_rate', 'byte_rate', 'burst_ratio'],
+    'udp': ['packet_rate', 'byte_rate', 'burst_excess'],
 }
+FEATURE_VERSION = 'v2-fano-excess'
+MAX_SCHEDULE_LAG = .05
 
 
 def require_namespace(role):
@@ -52,20 +54,35 @@ def check_plan(plan):
             raise ValueError('Source outside fixed lab pool')
         if any(not 0 <= x <= 200 for x in a['rates']):
             raise ValueError('Rate outside bounded lab envelope')
+        if not a['rates'] or any(not math.isfinite(x) for x in a['rates']):
+            raise ValueError('Missing or nonfinite rates')
+        if a.get('rate_interpolation') == 'linear' and len(a['rates']) < 2:
+            raise ValueError('Linear interpolation requires at least two rate knots')
+        if 'payload_range' in a:
+            low, high = a['payload_range']
+            if not 64 <= low <= a['payload_mode'] <= high <= 1200:
+                raise ValueError('Payload outside bounded local DNS envelope')
 
 
 def events(actor, duration):
-    """Seeded piecewise-Poisson event schedule, not fabricated feature rows."""
+    """Seeded Poisson schedule; v2 uses thinning of a linearly interpolated intensity."""
     rng = random.Random(actor['seed'])
-    dt = duration / len(actor['rates'])
+    linear = actor.get('rate_interpolation') == 'linear'
+    count = len(actor['rates']) - int(linear)
+    dt = duration / count
     output = []
-    for i, rate in enumerate(actor['rates']):
+    for i in range(count):
+        left = actor['rates'][i]
+        right = actor['rates'][i + 1] if linear else left
+        rate = max(left, right)
         if rate <= 0:
             continue
         t = i * dt + rng.expovariate(rate)
         while t < (i + 1) * dt:
-            output.append(t)
-            if len(output) > 6000:
+            intensity = left + (right - left) * (t / dt - i)
+            if not linear or rng.random() * rate <= intensity:
+                output.append(t)
+            if len(output) > 10000:
                 raise ValueError('Per-source event bound exceeded')
             t += rng.expovariate(rate)
     return output
@@ -73,6 +90,46 @@ def events(actor, duration):
 
 async def until(epoch):
     await asyncio.sleep(max(0, epoch - time.time()))
+
+
+async def synchronize_start(plan, path, worker):
+    """Finish Python imports before the parent releases the common start time."""
+    if not plan.get('start_barrier'):
+        return
+    root = Path(path).parent
+    (root / ('ready-' + worker)).touch()
+    for _ in range(3000):
+        if (root / 'start.json').exists():
+            plan['start'] = json.loads((root / 'start.json').read_text())['start']
+            return
+        await asyncio.sleep(.01)
+    raise TimeoutError('Parent did not release the experiment start barrier')
+
+
+def payload_size(actor, rng):
+    if 'payload_range' not in actor:
+        return rng.choice(actor['sizes'])
+    low, high = actor['payload_range']
+    return max(low, min(high, round(rng.triangular(low, high, actor['payload_mode']))))
+
+
+def expired_event(actor, plan, scheduled, output, now=None):
+    now = time.time() if now is None else now
+    if now - scheduled <= MAX_SCHEDULE_LAG and now < plan['start'] + plan['duration']:
+        return False
+    log_json(output, {'time': now, 'protocol': actor['protocol'], 'ip': actor['ip'],
+                      'success': False, 'sent': False, 'latency': None,
+                      'error': 'generator_deadline_missed', 'scheduled_time': scheduled,
+                      'schedule_lag': max(0, now - scheduled)})
+    return True
+
+
+async def scheduled_events(actor, plan, output):
+    for offset in events(actor, plan['duration']):
+        scheduled = plan['start'] + offset
+        await until(scheduled)
+        if not expired_event(actor, plan, scheduled, output):
+            yield scheduled
 
 
 def log_json(file, record):
@@ -97,6 +154,8 @@ async def http_actor(actor, plan, output):
                 scheduled = await queue.get()
                 if scheduled is None:
                     break
+                if expired_event(actor, plan, scheduled, output):
+                    continue
                 started = time.time()
                 status = 0
                 error = None
@@ -107,8 +166,10 @@ async def http_actor(actor, plan, output):
                             SERVER, HTTP_PORT, local_addr=(actor['ip'], 0)), 1.0)
                         used = 0
                         remaining = rng.randint(*actor['reuse'])
+                    if expired_event(actor, plan, scheduled, output):
+                        continue
                     method = 'POST' if rng.random() < .2 else 'GET'
-                    body = b'x' * 64 if method == 'POST' else b''
+                    body = b'x' * payload_size(actor, rng) if method == 'POST' else b''
                     request = (f'{method} /work HTTP/1.1\r\nHost: lab.test\r\n'
                                f'Content-Length: {len(body)}\r\nConnection: keep-alive\r\n\r\n').encode() + body
                     writer.write(request)
@@ -131,9 +192,7 @@ async def http_actor(actor, plan, output):
         finally:
             await close()
     workers = [asyncio.create_task(worker(i)) for i in range(4)]
-    for offset in events(actor, plan['duration']):
-        scheduled = plan['start'] + offset
-        await until(scheduled)
+    async for scheduled in scheduled_events(actor, plan, output):
         if queue.full():
             log_json(output, {'time': time.time(), 'protocol': 'http', 'ip': actor['ip'],
                               'success': False, 'error': 'generator_queue_full', 'latency': None})
@@ -144,7 +203,7 @@ async def http_actor(actor, plan, output):
     await asyncio.gather(*workers)
 
 
-async def tcp_connect(ip, output):
+async def tcp_connect(ip, output, scheduled=None):
     started = time.time()
     ok = False
     error = None
@@ -158,7 +217,8 @@ async def tcp_connect(ip, output):
     except Exception as exc:
         error = type(exc).__name__
     log_json(output, {'time': started, 'protocol': 'syn', 'ip': ip,
-                      'success': ok, 'error': error, 'latency': time.time() - started})
+                      'success': ok, 'error': error, 'latency': time.time() - started,
+                      'schedule_lag': started - scheduled if scheduled is not None else 0})
 
 
 def checksum(data):
@@ -186,6 +246,8 @@ def syn_packet(src, port, seq):
 
 
 def dns_query(ident, size):
+    if not isinstance(size, int) or not 64 <= size <= 1200:
+        raise ValueError('DNS payload must be an integer in [64, 1200]')
     labels = [f's{size}'.encode(), b'lab', b'test']
     name = b''.join(bytes([len(s)]) + s for s in labels) + b'\0'
     return struct.pack('!HHHHHH', ident, 0x100, 1, 0, 0, 0) + name + struct.pack('!HH', 16, 1)
@@ -197,7 +259,7 @@ def dns_response(query):
     try:
         n = query[12]
         size = int(query[14:13 + n])
-        if size not in (128, 256, 512, 768, 1024):
+        if not 64 <= size <= 1200:
             return None
         if query[13 + n:] != b'\x03lab\x04test\0\0\x10\0\x01':
             return None

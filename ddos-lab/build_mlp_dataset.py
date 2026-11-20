@@ -14,6 +14,7 @@ import threading
 import time
 import psutil
 from mlp_common import BASE, PYTHON, PREFIX, SERVER, POOLS, check_plan, dns_query, dns_response
+from traffic_profiles import PATTERNS, normal_actors, attack_actors
 
 NAMES = [PREFIX + k for k in ('switch', 'normal', 'attack', 'server', 'reflector')]
 OWN = BASE / 'run' / 'mlp-network-owned.json'
@@ -86,109 +87,26 @@ def net_up():
 }\n''')
 
 
-def normal_actors(protocols, seed, duration):
-    rng = random.Random(seed)
-    actors = []
-    for protocol in protocols:
-        ips = rng.sample(POOLS['normal_' + protocol], 4)
-        for i, ip in enumerate(ips):
-            low, high = {'http': [(1, 3), (2, 6), (4, 10), (9, 22)],
-                         'syn': [(.5, 2), (1, 3), (2, 6), (6, 15)],
-                         'udp': [(1, 3), (2, 7), (5, 15), (12, 30)]}[protocol][i]
-            mean = rng.uniform(low, high)
-            rates = []
-            gain = 1.0
-            for j in range(int(duration * 4)):
-                if j % 4 == 0:
-                    gain = min(3, max(.15, rng.lognormvariate(-.12, .55)))
-                rates.append(min(100, mean * gain))
-            actors.append({'role': 'normal', 'protocol': protocol, 'ip': ip,
-                           'rates': rates, 'seed': rng.randrange(2**31),
-                           'reuse': [2, rng.randint(12, 40)],
-                           'sizes': [128, 256, 512, 768, 1024]})
-    return actors
-
-
-def attack_actors(protocols, seed, difficulty, duration):
-    rng = random.Random(seed)
-    actors = []
-    for protocol in protocols:
-        group_start = len(actors)
-        budget_rng = random.Random(seed - difficulty * 1000000 + {'http': 101, 'syn': 202, 'udp': 303}[protocol])
-        target_mean = budget_rng.uniform(*{'http': (90, 180), 'syn': (120, 240), 'udp': (100 * 1024, 180 * 1024)}[protocol])
-        n = {1: 2, 2: 4, 3: 12}[difficulty]
-        ips = rng.sample(POOLS['attack_' + protocol], n)
-        rates = [[] for _ in ips]
-        total = rng.uniform(*{'http': (90, 180), 'syn': (120, 240), 'udp': (120, 240)}[protocol])
-        active = list(range(n))
-        remaining = 0
-        on = False
-        for j in range(int(duration * 4)):
-            if remaining <= 0:
-                on = not on
-                mean_duration = (1.5 if on else .8) if difficulty < 3 else rng.uniform(.3, 1.5)
-                remaining = max(.25, rng.expovariate(1 / mean_duration))
-            remaining -= .25
-            if difficulty == 3 and j % 12 == 0:
-                active = rng.sample(range(n), 6)
-            if j % 4 == 0 or j == 0:
-                weights = [rng.gammavariate(2, 1) if difficulty > 1 else 1 for _ in active]
-                allocation = {k: v / sum(weights) for k, v in zip(active, weights)}
-            pressure = total * (1.6 if on else .15)
-            for k in range(n):
-                rates[k].append(min(180, pressure * allocation.get(k, 0)))
-        for i, ip in enumerate(ips):
-            actors.append({'role': 'attack', 'protocol': protocol, 'ip': ip,
-                           'rates': rates[i], 'seed': rng.randrange(2**31),
-                           'reuse': {1: [40, 100], 2: [3, 45], 3: [1, 25]}[difficulty],
-                           'sizes': [768] if difficulty == 1 else [256, 512, 768, 1024]
-                           if difficulty == 2 else [128, 256, 512, 768, 1024],
-                           'complete_fraction': rng.uniform(*{1: (0, .03), 2: (.05, .25), 3: (.3, .7)}[difficulty]),
-                           'repeat_fraction': rng.uniform(.01, .12)})
-        group = actors[group_start:]
-        # Equalize the offered episode-average budget across difficulty, while retaining pulse shape.
-        # HTTP/SYN use events/s. UDP uses expected victim IP bytes/s, not query bytes/s.
-        weights = [sum(20 + 8 + len(dns_response(dns_query(1, size))) for size in a['sizes']) / len(a['sizes'])
-                   if protocol == 'udp' else 1 for a in group]
-        def mean_at(scale):
-            return sum(sum(min(200, r * scale) for r in actor['rates']) * weight
-                       for actor, weight in zip(group, weights)) / (duration * 4)
-        lo, hi = 0, 1
-        while mean_at(hi) < target_mean:
-            hi *= 2
-            if hi > 1e6:
-                raise RuntimeError('Cannot match bounded traffic budget')
-        for _ in range(40):
-            mid = (lo + hi) / 2
-            if mean_at(mid) < target_mean:
-                lo = mid
-            else:
-                hi = mid
-        for actor in group:
-            actor['rates'] = [min(200, r * hi) for r in actor['rates']]
-            actor['episode_target_mean'] = target_mean
-            actor['budget_unit'] = 'victim_IP_bytes_per_second' if protocol == 'udp' else 'events_per_second'
-    return actors
-
-
-def plans(duration=16, repetitions=5, master=20261119):
+def plans(duration=16, repetitions=5, master=20261120, patterns=PATTERNS, selected_profiles=None):
     output = []
     profiles = {'http': ['http'], 'syn': ['syn'], 'udp': ['udp'], 'mixed': ['http', 'syn', 'udp']}
     for repetition in range(repetitions):
         split = 'train' if repetition < repetitions - 2 else 'validation' if repetition == repetitions - 2 else 'test'
         for profile_index, (profile, protocols) in enumerate(profiles.items()):
-            base_seed = master + 10000 * profile_index + repetition * 100
-            for difficulty in (1, 2, 3):
-                attack_seed = base_seed + difficulty * 1000000
-                plan = {'episode': f'{profile}-d{difficulty}-r{repetition:02d}',
-                        'split': split, 'profile': profile, 'protocols': protocols,
-                        'difficulty': difficulty, 'duration': duration,
-                        'normal_seed': base_seed, 'attack_seed': attack_seed,
-                        'actors': normal_actors(protocols, base_seed, duration)
-                        + attack_actors(protocols, attack_seed, difficulty, duration)}
-                check_plan(plan)
-                output.append(plan)
-    # Split assignment is fixed before execution; randomize collection order to avoid time/order confounding.
+            if selected_profiles is not None and profile not in selected_profiles:
+                continue
+            for pattern in patterns:
+                base_seed = master + PATTERNS.index(pattern) * 100000 + 10000 * profile_index + repetition * 100
+                for difficulty in (1, 2, 3):
+                    attack_seed = base_seed + difficulty * 1000000
+                    plan = {'episode': f'{profile}-{pattern}-d{difficulty}-r{repetition:02d}',
+                            'split': split, 'profile': profile, 'protocols': protocols,
+                            'difficulty': difficulty, 'duration': duration, 'pattern': pattern,
+                            'normal_seed': base_seed, 'attack_seed': attack_seed, 'start_barrier': True,
+                            'actors': normal_actors(protocols, base_seed, duration)
+                            + attack_actors(protocols, attack_seed, difficulty, duration, pattern)}
+                    check_plan(plan)
+                    output.append(plan)
     random.Random(master + 7).shuffle(output)
     return output
 
@@ -238,7 +156,7 @@ def run_episode(plan, root):
             time.sleep(.05)
         else:
             raise RuntimeError('Capture startup timed out')
-        plan['start'] = time.time() + 1.0
+        plan['start'] = 0.0  # Published after all generator processes report readiness.
         (folder / 'plan.json').write_text(json.dumps(plan, indent=2))
         workers = []
         for role, program, mode, file in [('normal', 'normal_client.py', ['users'], 'normal-access.jsonl'),
@@ -249,6 +167,17 @@ def run_episode(plan, root):
             children.append(proc)
             workers.append(proc)
             monitored[role + ('_dns' if mode == ['dns-user'] else '')] = psutil.Process(proc.pid)
+        ready = [folder / ('ready-' + name) for name in ('users', 'dns-user', 'attack')]
+        ready_deadline = time.monotonic() + 15
+        while not all(path.exists() for path in ready):
+            if any(proc.poll() is not None for proc in workers) or time.monotonic() >= ready_deadline:
+                raise RuntimeError(f'Generator readiness failed in {folder}')
+            time.sleep(.02)
+        plan['start'] = time.time() + .5
+        (folder / 'plan.json').write_text(json.dumps(plan, indent=2))
+        release = folder / 'start.tmp'
+        release.write_text(json.dumps({'start': plan['start']}))
+        release.replace(folder / 'start.json')
         def monitor():
             for process in monitored.values():
                 try:
@@ -294,28 +223,33 @@ def main():
     p.add_argument('--duration', type=int, default=16, choices=range(8, 31))
     p.add_argument('--repetitions', type=int, default=5, choices=range(3, 11))
     p.add_argument('--max-episodes', type=int)
-    p.add_argument('--preview', action='store_true', help='Paired three-difficulty mixed-traffic preview only')
-    p.add_argument('--seed', type=int, default=20261119)
+    p.add_argument('--preview', action='store_true', help='Mixed r00 at each selected pattern and difficulty; no train/test claim')
+    p.add_argument('--seed', type=int, default=20261120)
+    p.add_argument('--patterns', nargs='+', choices=PATTERNS, default=list(PATTERNS))
+    p.add_argument('--profiles', nargs='+', choices=['http', 'syn', 'udp', 'mixed'])
     a = p.parse_args()
     if os.geteuid() != 0:
         p.error('Run inside the Ubuntu VM with sudo')
     root = Path(a.output).resolve()
     root.mkdir(parents=True, exist_ok=True)
-    schedule = plans(a.duration, a.repetitions, a.seed)
+    schedule = plans(a.duration, a.repetitions, a.seed, a.patterns, a.profiles)
     if a.preview:
         schedule = sorted([p for p in schedule if p['profile'] == 'mixed' and p['episode'].endswith('r00')],
                           key=lambda p: p['difficulty'])
     if a.max_episodes:
         schedule = schedule[:a.max_episodes]
-    manifest = {'version': 2, 'generator_seed': a.seed, 'duration': a.duration,
+    manifest = {'version': 3, 'generator_version': 'v2-continuous-patterns', 'generator_seed': a.seed, 'duration': a.duration,
                 'episodes': schedule, 'features_from': 'HTTP ingress log + real server-interface PCAP',
                 'normal_traffic': 'independent client; paired normal seeds within each split across difficulty',
                 'defense': 'No adaptive limiting during classification data collection',
-                'matched_budgets': 'Expected mean HTTP requests/s, SYN events/s, and victim UDP IP bytes/s match across difficulty within paired episodes',
+                'matched_budgets': 'Expected mean events/s match across difficulty for each protocol and pattern; UDP uses the same payload distribution in each paired group',
+                'preview_only': a.preview,
+                'rate_interpolation': 'Linear between 0.1-second knots; Poisson thinning for arrival times',
+                'late_event_policy': 'Wait for all generators; skip and log events more than 50 ms late; never bulk catch up',
                 'network': 'Dedicated d9m-* namespaces, private /24, no default routes; original d9-* untouched'}
     manifest['source_sha256'] = {name: hashlib.sha256((BASE / name).read_bytes()).hexdigest()
                                  for name in ('build_mlp_dataset.py', 'mlp_common.py', 'mlp_services.py',
-                                              'attack_generator.py', 'normal_client.py')}
+                                              'attack_generator.py', 'normal_client.py', 'traffic_profiles.py')}
     manifest_path = root / 'manifest.json'
     if manifest_path.exists():
         if json.loads(manifest_path.read_text()) != manifest:

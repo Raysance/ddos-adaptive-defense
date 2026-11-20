@@ -7,13 +7,14 @@ import json
 import math
 from pathlib import Path
 import subprocess
-from mlp_common import SERVER, HTTP_PORT, UDP_PORT, FEATURES
+from mlp_common import SERVER, HTTP_PORT, UDP_PORT, FEATURES, FEATURE_VERSION
 
 WINDOW = 5.0
 BIN = .1
 
 
 def burst(times, left, window=WINDOW):
+    """Legacy peak/mean ratio, retained for comparisons with frozen v1 weights."""
     if not times:
         return 0.0
     bins = [0] * round(window / BIN)
@@ -21,6 +22,25 @@ def burst(times, left, window=WINDOW):
         index = min(len(bins) - 1, max(0, int((t - left) / BIN)))
         bins[index] += 1
     return max(bins) * len(bins) / len(times)
+
+
+def burst_excess(times, left, window=WINDOW):
+    """Excess sample dispersion over conditional uniform Poisson arrival counts.
+
+    A single event contains no evidence of clustering and scores zero; n events
+    in one bin score n-1. This describes timing, not whether traffic is malicious.
+    """
+    if len(times) < 2:
+        return 0.0
+    bins = [0] * round(window / BIN)
+    if len(bins) < 2:
+        raise ValueError('Window must span at least two bins')
+    for t in times:
+        index = min(len(bins) - 1, max(0, int((t - left) / BIN)))
+        bins[index] += 1
+    mean = len(times) / len(bins)
+    variance = sum((n - mean)**2 for n in bins) / (len(bins) - 1)
+    return max(0.0, variance / mean - 1)
 
 
 def packets(path):
@@ -145,6 +165,7 @@ def extract_episode(folder):
                     continue
                 row = {'episode': plan['episode'], 'split': plan['split'], 'protocol': protocol,
                        'difficulty': plan['difficulty'], 'ip': ip, 'window_end': end,
+                       'traffic_pattern': plan.get('pattern', 'legacy_pulse'),
                        'label': int(ip in attacks[protocol]), 'events': len(values),
                        'eligible_handshakes': '', 'handshake_missing': False}
                 tail = [v for v in values if end - 1 <= v[0] < end]
@@ -153,10 +174,12 @@ def extract_episode(folder):
                 if protocol == 'http':
                     row.update(request_rate=len(values) / WINDOW,
                                burst_ratio=burst([v[0] for v in values], left),
+                               burst_excess=burst_excess([v[0] for v in values], left),
                                requests_per_connection=len(values) / len({v[1] for v in values}))
                 elif protocol == 'udp':
                     row.update(packet_rate=len(values) / WINDOW,
                                byte_rate=sum(v[1] for v in values) / WINDOW,
+                               burst_excess=burst_excess([v[0] for v in values], left),
                                burst_ratio=burst([v[0] for v in values], left))
                 else:
                     # A completed cover connection alone is not a SYN-flood-positive window.
@@ -194,8 +217,8 @@ def main():
         values, stats = extract_episode(folder)
         rows.extend(values)
         quality.append(stats)
-    columns = ['episode', 'split', 'protocol', 'difficulty', 'ip', 'window_end', 'label',
-               'events', 'eligible_handshakes', 'handshake_missing', 'tail_total_units', 'tail_attack_units'] + list(dict.fromkeys(f for fs in FEATURES.values() for f in fs))
+    columns = ['episode', 'split', 'protocol', 'difficulty', 'traffic_pattern', 'ip', 'window_end', 'label',
+               'events', 'eligible_handshakes', 'handshake_missing', 'tail_total_units', 'tail_attack_units', 'burst_ratio'] + list(dict.fromkeys(f for fs in FEATURES.values() for f in fs))
     with (root / 'features.csv').open('w', newline='') as out:
         writer = csv.DictWriter(out, fieldnames=columns, lineterminator='\n')
         writer.writeheader()
@@ -204,6 +227,12 @@ def main():
     summary = {p: {s: {str(y): sum(r['protocol'] == p and r['split'] == s and r['label'] == y for r in rows)
                            for y in (0, 1)} for s in ('train', 'validation', 'test')} for p in FEATURES}
     (root / 'sample-counts.json').write_text(json.dumps(summary, indent=2))
+    (root / 'feature-schema.json').write_text(json.dumps({
+        'version': FEATURE_VERSION, 'features': FEATURES, 'window_seconds': WINDOW,
+        'stride_seconds': 1, 'bin_seconds': BIN,
+        'burst_excess': 'max(0, sample_variance(bin_counts) / mean(bin_counts) - 1); N<2 => 0',
+        'burst_ratio': 'Legacy diagnostic only; not a v2 model input',
+        'note': 'Timing dispersion is not a maliciousness label. v1 weights require v1 feature names.'}, indent=2))
     print(json.dumps({'rows': len(rows), 'counts': summary}, indent=2), flush=True)
 
 

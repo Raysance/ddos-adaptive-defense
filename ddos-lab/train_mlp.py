@@ -91,7 +91,7 @@ def bootstrap_interval(rows, probability, seed=47):
     """Resample paired scenario/repetition blocks; their normal plans repeat across levels."""
     def block(row):
         fields = row['episode'].split('-')
-        return fields[0] + '-' + fields[-1]
+        return '-'.join(fields[:-2] + fields[-1:])
     episodes = sorted({block(r) for r in rows})
     y = np.array([int(r['label']) for r in rows])
     indices = {ep: np.array([i for i, r in enumerate(rows) if block(r) == ep]) for ep in episodes}
@@ -114,17 +114,24 @@ def main():
     p.add_argument('--seed', type=int, default=2718)
     a = p.parse_args()
     root, output = Path(a.dataset), Path(a.output)
+    manifest = json.loads((root / 'manifest.json').read_text())
+    if manifest.get('preview_only'):
+        p.error('Preview traffic checks are not a train/validation/test dataset')
     output.mkdir(parents=True, exist_ok=False)
     rows = list(csv.DictReader((root / 'features.csv').open()))
+    schema_path = root / 'feature-schema.json'
+    schema = json.loads(schema_path.read_text()) if schema_path.exists() else {
+        'version': 'v1-peak-mean',
+        'features': {p: ['burst_ratio' if f == 'burst_excess' else f for f in fs]
+                     for p, fs in FEATURES.items()}}
     splits = {s: {r['episode'] for r in rows if r['split'] == s} for s in ('train', 'validation', 'test')}
     assert all(splits.values())
     assert not (splits['train'] & splits['test'] or splits['train'] & splits['validation'] or splits['validation'] & splits['test'])
-    manifest = json.loads((root / 'manifest.json').read_text())
     seeds = {s: {p['normal_seed'] for p in manifest['episodes'] if p['split'] == s} for s in splits}
     assert not (seeds['train'] & seeds['test'] or seeds['train'] & seeds['validation'] or seeds['test'] & seeds['validation'])
     evaluation, predictions, configs = [], [], []
     total_started = time.monotonic()
-    for protocol, features in FEATURES.items():
+    for protocol, features in schema['features'].items():
         data = [r for r in rows if r['protocol'] == protocol]
         train = [r for r in data if r['split'] == 'train']
         test = [r for r in data if r['split'] == 'test']
@@ -152,6 +159,7 @@ def main():
                                 impute=pre.named_steps['impute'].statistics_,
                                 mean=pre.named_steps['scale'].mean_, scale=pre.named_steps['scale'].scale_)
             config = {'protocol': protocol, 'training_regime': regime, 'features': features,
+                      'feature_version': schema['version'],
                       'architecture': [3, 32, 16, 1], 'activation': 'ReLU / sigmoid', 'threshold': .5,
                       'preprocessing': 'training-only median imputation -> log1p -> StandardScaler',
                       'training_samples': len(selected), 'samples_per_class': per_class if regime != 'mixed_full' else None,
@@ -174,7 +182,7 @@ def main():
                 values.update(protocol=protocol, training_regime=regime, test_difficulty=level)
                 if level == 'all':
                     values['paired_episode_bootstrap_95ci'] = bootstrap_interval(test, probability)
-                    values['independent_normal_scenario_blocks'] = len({r['episode'].split('-')[0] + '-' + r['episode'].split('-')[-1] for r in test})
+                    values['independent_normal_scenario_blocks'] = len({'-'.join(r['episode'].split('-')[:-2] + r['episode'].split('-')[-1:]) for r in test})
                 evaluation.append(values)
             for r, prob in zip(test, probability):
                 predictions.append({k: r[k] for k in ('episode', 'protocol', 'difficulty', 'ip', 'window_end', 'label', 'tail_attack_units', 'tail_total_units')}
