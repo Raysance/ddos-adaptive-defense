@@ -1,0 +1,10 @@
+{
+  "original_run_files_unchanged": 22,
+  "training_performed": false,
+  "original_mlp_and_q_test_replays_match_exactly": true,
+  "normal_success_plus_limit_failure_plus_capacity_failure_equal_attempts": true,
+  "shared_quota_test_episodes": 18,
+  "independent_prefix_sum_admission_check_episodes": 18,
+  "frozen_generator_data_model_files_verified": 27,
+  "unit_tests_passed": 13
+}

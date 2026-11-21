@@ -1,0 +1,47 @@
+{
+  "version": "global-quota-v1",
+  "scope": "queue replay only; no live network deployment",
+  "training": false,
+  "baseline": "one shared 1s admitted-units window per protocol",
+  "quota_rule": "floor(original server capacity); no validation/test tuning",
+  "MLP_in_baseline": false,
+  "per_IP_quota_in_baseline": false,
+  "overflow": "reject the next event if it exceeds remaining shared quota; all IPs compete equally",
+  "source_run": "q-replay-v1-20261121",
+  "source_cache_sha256": "4aa71057650a28ad4dbec343817ad7f21bfa4f900a5aebc847e42b29d2a18e26",
+  "source_weights_sha256": {
+    "http": "cbad28f5e98f4ada27dd4401e6096c4d096782ead70ccea717f428d162869adf",
+    "syn": "cff7abf2140970098f8f526fe1ee97615c1f368b712e30d915f73b4424fb23c9",
+    "udp": "92cfd4c72ae521e8dd13bd6d8407b7d9f1862e2ea9cfc10dede2604395951d6f"
+  },
+  "capacities_and_quotas": {
+    "http": {
+      "server_capacity": 98.75,
+      "shared_quota": 98,
+      "unit": "events/s"
+    },
+    "syn": {
+      "server_capacity": 60.0,
+      "shared_quota": 60,
+      "unit": "events/s"
+    },
+    "udp": {
+      "server_capacity": 22715.0,
+      "shared_quota": 22715,
+      "unit": "IP bytes/s"
+    }
+  },
+  "comparison": [
+    "global_quota",
+    "mlp_static",
+    "q"
+  ],
+  "interpretation": "Global vs Q changes both allocation granularity and controller. Keep MLP fixed per-IP response to isolate the value of Q learning.",
+  "data_use": "Post-hoc baseline added after viewing v1 results; existing test set reused, not fresh validation.",
+  "code_sha256": {
+    "global_quota.py": "d6ac84d61ee50e48677216b94c05f5b14fe4bd91ab071f93fa4cac1aecbd9dbb",
+    "compare_global_quota.py": "1c34364ffd64d46a7efa8d57a0a82498f72951acb983f9cef6c78e7167177723",
+    "q_replay.py": "32c78e47f6d766e9b6ba1b406c0143b132e9af2fd4adf87515bef3ee4d6aa3c6",
+    "train_q_replay.py": "1c5ec74dbeb77f1585e3d20f138ab234b1cf12d2509fce0f8ce89cbf2aac9fc9"
+  }
+}

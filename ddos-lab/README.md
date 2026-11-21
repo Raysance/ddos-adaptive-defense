@@ -12,6 +12,8 @@
 
 Windows 可运行 `./train-q-windows.ps1`，复用归档回放缓存和冻结 MLP，不需要发网络流量或使用 GPU。该入口随代码提供，当前实测环境是 Ubuntu ARM64，尚未在 Windows 机器上执行验证。
 
+基础回放对照现使用 `compare_global_quota.py`：HTTP、SYN、UDP 各一个由所有来源共享的1秒滑动总额度，不按 IP 分配。该命令只评估已有流量与冻结策略，不训练 Q；原 MLP 固定每IP限额仍保留为补充对照。[设置与 Q 改进讨论](../docs/global-quota-and-q-review.md)。
+
 新版分类数据采集采用独立的 `d9m-*` 网络与 `build_mlp_dataset.py`，详见 [v3 生成器说明](../docs/generator-v3.md)。下文 `d9-*`、`traffic.py` 和三档防御是最初的环境骨架，不代表新版生成器或已训练的 Q-learning 闭环。
 
 ## 从 Mac 使用

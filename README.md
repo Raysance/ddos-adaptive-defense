@@ -28,6 +28,8 @@
 
 生成器和 MLP 现已按[输入清单](artifacts/qlearning/frozen-inputs-v4-20261121.json)冻结。新增[三张 Q 表的回放训练](artifacts/qlearning/q-replay-v1-20261121/report.md)：使用原始到达时间、冻结风险分数和显式队列容量模型，学习每 IP 的三档限额。[方法与限制](docs/q-replay-v1.md)说明容量、奖励及数据边界；它不是虚拟机在线防御成绩，仍需接入真实限流和正常探测验证。首轮三个协议的 Q 策略均未超过 MLP 固定三档对照，完整失败结果同样保留。
 
+按后续讨论，基础对照改成[每协议共享总限额](artifacts/qlearning/global-quota-v1-20261121/report.md)：HTTP 98请求、SYN 60包、UDP 22,715 IP字节，均由该协议所有来源共用最近1秒额度。Q 组仍按 IP 分配，原 MLP 固定每IP限额保留作补充对照。本次未重训 Q；奖励、状态及选档约束的[改进建议](docs/global-quota-and-q-review.md)尚未实施。
+
 历史版本保留：[v1 首批实验](artifacts/mlp/mlp-v1-20261119/report.md)、[v2 功能预览](docs/generator-v2.md)、[v3 固定配置实验](docs/mlp-v3-experiment.md)。不同版本使用不同种子及配置，不能把跨版本成绩变化直接归因于某一项修改。
 
 | 内容 | 状态 |
