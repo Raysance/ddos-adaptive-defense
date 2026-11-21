@@ -2,6 +2,8 @@
 
 对应方案：基于 Q-learning 的自适应防御策略优化。
 
+最新分类实验为 2026-11-21 的 v3 正式批次，见 [配置与重现](../docs/mlp-v3-experiment.md)、[结果](../artifacts/mlp/mlp-v3-20261121/report.md)及[规则对照](../artifacts/mlp/mlp-v3-20261121/rule-comparison/report.md)。
+
 2026-11-19 已完成独立正常流量与三档攻击的首批采集和 MLP 训练。新的分类实验入口、重现步骤见 [MLP 实验说明](../docs/mlp-experiment.md)，结果见 [实验报告](../artifacts/mlp/mlp-v1-20261119/report.md)。以下命令是原有防御环境的入口。
 
 这套环境可以运行内部测试流量、切换三档防御、抓包和提取特征。Q 表目前未训练，三档阈值也是待校准的起点。环境检查通过不代表已经证明强化学习优于固定规则。

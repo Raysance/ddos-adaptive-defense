@@ -1,0 +1,1925 @@
+[
+  {
+    "samples": 751,
+    "normal": 372,
+    "attack": 379,
+    "accuracy": 0.6644474034620506,
+    "balanced_accuracy": 0.6675461741424802,
+    "precision": 1.0,
+    "attack_recall": 0.33509234828496043,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.5019762845849802,
+    "roc_auc": 0.846022356512611,
+    "confusion_matrix": [
+      [
+        372,
+        0
+      ],
+      [
+        252,
+        127
+      ]
+    ],
+    "attack_volume_recognition": 0.6703443366847585,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "1",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.585635359116022,
+        0.7377892030848329
+      ],
+      "attack_recall": [
+        0.17582417582417584,
+        0.48223350253807107
+      ],
+      "normal_false_positive_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 171,
+    "normal": 123,
+    "attack": 48,
+    "accuracy": 0.935672514619883,
+    "balanced_accuracy": 0.8854166666666667,
+    "precision": 1.0,
+    "attack_recall": 0.7708333333333334,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.8705882352941177,
+    "roc_auc": 0.994579945799458,
+    "confusion_matrix": [
+      [
+        123,
+        0
+      ],
+      [
+        11,
+        37
+      ]
+    ],
+    "attack_volume_recognition": 0.895703863820589,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "1",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 222,
+    "normal": 126,
+    "attack": 96,
+    "accuracy": 0.7567567567567568,
+    "balanced_accuracy": 0.71875,
+    "precision": 1.0,
+    "attack_recall": 0.4375,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.6086956521739131,
+    "roc_auc": 0.9285714285714286,
+    "confusion_matrix": [
+      [
+        126,
+        0
+      ],
+      [
+        54,
+        42
+      ]
+    ],
+    "attack_volume_recognition": 0.6910844629822732,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "1",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 358,
+    "normal": 123,
+    "attack": 235,
+    "accuracy": 0.4776536312849162,
+    "balanced_accuracy": 0.6021276595744681,
+    "precision": 1.0,
+    "attack_recall": 0.20425531914893616,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.3392226148409894,
+    "roc_auc": 0.7806607853312576,
+    "confusion_matrix": [
+      [
+        123,
+        0
+      ],
+      [
+        187,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 0.4235548352242031,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "1",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 751,
+    "normal": 372,
+    "attack": 379,
+    "accuracy": 0.7083888149134487,
+    "balanced_accuracy": 0.7078049195676228,
+    "precision": 0.6886792452830188,
+    "attack_recall": 0.7704485488126649,
+    "normal_false_positive_rate": 0.3548387096774194,
+    "f1": 0.7272727272727273,
+    "roc_auc": 0.8148920475501462,
+    "confusion_matrix": [
+      [
+        240,
+        132
+      ],
+      [
+        87,
+        292
+      ]
+    ],
+    "attack_volume_recognition": 0.9661001868493638,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "2",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6574585635359116,
+        0.7557840616966581
+      ],
+      "attack_recall": [
+        0.6593406593406593,
+        0.8730964467005076
+      ],
+      "normal_false_positive_rate": [
+        0.34444444444444444,
+        0.3645833333333333
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 171,
+    "normal": 123,
+    "attack": 48,
+    "accuracy": 0.7485380116959064,
+    "balanced_accuracy": 0.8252032520325203,
+    "precision": 0.5274725274725275,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.34959349593495936,
+    "f1": 0.6906474820143885,
+    "roc_auc": 0.9898373983739838,
+    "confusion_matrix": [
+      [
+        80,
+        43
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "2",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 222,
+    "normal": 126,
+    "attack": 96,
+    "accuracy": 0.7657657657657657,
+    "balanced_accuracy": 0.7849702380952381,
+    "precision": 0.664179104477612,
+    "attack_recall": 0.9270833333333334,
+    "normal_false_positive_rate": 0.35714285714285715,
+    "f1": 0.7739130434782608,
+    "roc_auc": 0.9250992063492064,
+    "confusion_matrix": [
+      [
+        81,
+        45
+      ],
+      [
+        7,
+        89
+      ]
+    ],
+    "attack_volume_recognition": 0.9895724713242962,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "2",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 358,
+    "normal": 123,
+    "attack": 235,
+    "accuracy": 0.6536312849162011,
+    "balanced_accuracy": 0.650925445424667,
+    "precision": 0.7788944723618091,
+    "attack_recall": 0.6595744680851063,
+    "normal_false_positive_rate": 0.35772357723577236,
+    "f1": 0.7142857142857143,
+    "roc_auc": 0.7360664244940321,
+    "confusion_matrix": [
+      [
+        79,
+        44
+      ],
+      [
+        80,
+        155
+      ]
+    ],
+    "attack_volume_recognition": 0.9078876283090221,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "2",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 751,
+    "normal": 372,
+    "attack": 379,
+    "accuracy": 0.7390146471371505,
+    "balanced_accuracy": 0.7378003801741992,
+    "precision": 0.6926315789473684,
+    "attack_recall": 0.8680738786279684,
+    "normal_false_positive_rate": 0.3924731182795699,
+    "f1": 0.7704918032786885,
+    "roc_auc": 0.8621726671773483,
+    "confusion_matrix": [
+      [
+        226,
+        146
+      ],
+      [
+        50,
+        329
+      ]
+    ],
+    "attack_volume_recognition": 0.9732182578521221,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "3",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6712707182320442,
+        0.8020565552699229
+      ],
+      "attack_recall": [
+        0.7802197802197802,
+        0.949238578680203
+      ],
+      "normal_false_positive_rate": [
+        0.3489583333333333,
+        0.4388888888888889
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 171,
+    "normal": 123,
+    "attack": 48,
+    "accuracy": 0.7134502923976608,
+    "balanced_accuracy": 0.8008130081300813,
+    "precision": 0.4948453608247423,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.3983739837398374,
+    "f1": 0.6620689655172414,
+    "roc_auc": 0.9269986449864498,
+    "confusion_matrix": [
+      [
+        74,
+        49
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "3",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 222,
+    "normal": 126,
+    "attack": 96,
+    "accuracy": 0.7342342342342343,
+    "balanced_accuracy": 0.7571924603174603,
+    "precision": 0.6312056737588653,
+    "attack_recall": 0.9270833333333334,
+    "normal_false_positive_rate": 0.4126984126984127,
+    "f1": 0.7510548523206751,
+    "roc_auc": 0.8599537037037037,
+    "confusion_matrix": [
+      [
+        74,
+        52
+      ],
+      [
+        7,
+        89
+      ]
+    ],
+    "attack_volume_recognition": 0.9869655891553701,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "3",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 358,
+    "normal": 123,
+    "attack": 235,
+    "accuracy": 0.7541899441340782,
+    "balanced_accuracy": 0.7255838090295796,
+    "precision": 0.810126582278481,
+    "attack_recall": 0.8170212765957446,
+    "normal_false_positive_rate": 0.36585365853658536,
+    "f1": 0.8135593220338984,
+    "roc_auc": 0.8516173672375021,
+    "confusion_matrix": [
+      [
+        78,
+        45
+      ],
+      [
+        43,
+        192
+      ]
+    ],
+    "attack_volume_recognition": 0.9321988114532685,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "3",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 751,
+    "normal": 372,
+    "attack": 379,
+    "accuracy": 0.7177097203728362,
+    "balanced_accuracy": 0.717039748063665,
+    "precision": 0.6937354988399071,
+    "attack_recall": 0.7889182058047494,
+    "normal_false_positive_rate": 0.3548387096774194,
+    "f1": 0.7382716049382716,
+    "roc_auc": 0.8297089113967147,
+    "confusion_matrix": [
+      [
+        240,
+        132
+      ],
+      [
+        80,
+        299
+      ]
+    ],
+    "attack_volume_recognition": 0.9726844025269152,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6629834254143646,
+        0.7686375321336761
+      ],
+      "attack_recall": [
+        0.6703296703296703,
+        0.8984771573604061
+      ],
+      "normal_false_positive_rate": [
+        0.34444444444444444,
+        0.3645833333333333
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 171,
+    "normal": 123,
+    "attack": 48,
+    "accuracy": 0.7485380116959064,
+    "balanced_accuracy": 0.8252032520325203,
+    "precision": 0.5274725274725275,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.34959349593495936,
+    "f1": 0.6906474820143885,
+    "roc_auc": 0.9891598915989159,
+    "confusion_matrix": [
+      [
+        80,
+        43
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 222,
+    "normal": 126,
+    "attack": 96,
+    "accuracy": 0.7657657657657657,
+    "balanced_accuracy": 0.7849702380952381,
+    "precision": 0.664179104477612,
+    "attack_recall": 0.9270833333333334,
+    "normal_false_positive_rate": 0.35714285714285715,
+    "f1": 0.7739130434782608,
+    "roc_auc": 0.9252645502645503,
+    "confusion_matrix": [
+      [
+        81,
+        45
+      ],
+      [
+        7,
+        89
+      ]
+    ],
+    "attack_volume_recognition": 0.9895724713242962,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 358,
+    "normal": 123,
+    "attack": 235,
+    "accuracy": 0.6731843575418994,
+    "balanced_accuracy": 0.6658190624459437,
+    "precision": 0.7864077669902912,
+    "attack_recall": 0.6893617021276596,
+    "normal_false_positive_rate": 0.35772357723577236,
+    "f1": 0.7346938775510204,
+    "roc_auc": 0.7585192873205328,
+    "confusion_matrix": [
+      [
+        79,
+        44
+      ],
+      [
+        73,
+        162
+      ]
+    ],
+    "attack_volume_recognition": 0.9278768233387358,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 751,
+    "normal": 372,
+    "attack": 379,
+    "accuracy": 0.7536617842876165,
+    "balanced_accuracy": 0.7529576985275342,
+    "precision": 0.7235023041474654,
+    "attack_recall": 0.8284960422163589,
+    "normal_false_positive_rate": 0.3225806451612903,
+    "f1": 0.7724477244772447,
+    "roc_auc": 0.8518597327432121,
+    "confusion_matrix": [
+      [
+        252,
+        120
+      ],
+      [
+        65,
+        314
+      ]
+    ],
+    "attack_volume_recognition": 0.9619183201352434,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed_full",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6712707182320442,
+        0.8303341902313625
+      ],
+      "attack_recall": [
+        0.7582417582417582,
+        0.8934010152284264
+      ],
+      "normal_false_positive_rate": [
+        0.234375,
+        0.4166666666666667
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 171,
+    "normal": 123,
+    "attack": 48,
+    "accuracy": 0.7602339181286549,
+    "balanced_accuracy": 0.8333333333333333,
+    "precision": 0.5393258426966292,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.3333333333333333,
+    "f1": 0.7007299270072993,
+    "roc_auc": 0.9905149051490515,
+    "confusion_matrix": [
+      [
+        82,
+        41
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed_full",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 222,
+    "normal": 126,
+    "attack": 96,
+    "accuracy": 0.7702702702702703,
+    "balanced_accuracy": 0.785218253968254,
+    "precision": 0.6771653543307087,
+    "attack_recall": 0.8958333333333334,
+    "normal_false_positive_rate": 0.3253968253968254,
+    "f1": 0.7713004484304933,
+    "roc_auc": 0.8701223544973544,
+    "confusion_matrix": [
+      [
+        85,
+        41
+      ],
+      [
+        10,
+        86
+      ]
+    ],
+    "attack_volume_recognition": 0.9762773722627737,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed_full",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 358,
+    "normal": 123,
+    "attack": 235,
+    "accuracy": 0.7402234636871509,
+    "balanced_accuracy": 0.7285071786888082,
+    "precision": 0.8256880733944955,
+    "attack_recall": 0.7659574468085106,
+    "normal_false_positive_rate": 0.3089430894308943,
+    "f1": 0.7947019867549668,
+    "roc_auc": 0.8211036152914721,
+    "confusion_matrix": [
+      [
+        85,
+        38
+      ],
+      [
+        55,
+        180
+      ]
+    ],
+    "attack_volume_recognition": 0.9089681253376554,
+    "attack_volume_units": "HTTP_requests",
+    "protocol": "http",
+    "training_regime": "mixed_full",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 751,
+    "normal": 372,
+    "attack": 379,
+    "accuracy": 0.7057256990679095,
+    "balanced_accuracy": 0.7045706017533407,
+    "precision": 0.6680851063829787,
+    "attack_recall": 0.8284960422163589,
+    "normal_false_positive_rate": 0.41935483870967744,
+    "f1": 0.7396937573616019,
+    "roc_auc": 0.7045706017533406,
+    "confusion_matrix": [
+      [
+        216,
+        156
+      ],
+      [
+        65,
+        314
+      ]
+    ],
+    "protocol": "http",
+    "training_regime": "rate_threshold",
+    "test_difficulty": "all",
+    "threshold": 5.8
+  },
+  {
+    "samples": 1043,
+    "normal": 661,
+    "attack": 382,
+    "accuracy": 0.9194630872483222,
+    "balanced_accuracy": 0.8900523560209423,
+    "precision": 1.0,
+    "attack_recall": 0.7801047120418848,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.8764705882352941,
+    "roc_auc": 0.9926990677301566,
+    "confusion_matrix": [
+      [
+        661,
+        0
+      ],
+      [
+        84,
+        298
+      ]
+    ],
+    "attack_volume_recognition": 0.9790384615384615,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "1",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.9093264248704663,
+        0.9254185692541856
+      ],
+      "attack_recall": [
+        0.7525252525252525,
+        0.8097826086956522
+      ],
+      "normal_false_positive_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 239,
+    "normal": 191,
+    "attack": 48,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        191,
+        0
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "1",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 308,
+    "normal": 212,
+    "attack": 96,
+    "accuracy": 0.9902597402597403,
+    "balanced_accuracy": 0.984375,
+    "precision": 1.0,
+    "attack_recall": 0.96875,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9841269841269841,
+    "roc_auc": 0.9982802672955975,
+    "confusion_matrix": [
+      [
+        212,
+        0
+      ],
+      [
+        3,
+        93
+      ]
+    ],
+    "attack_volume_recognition": 0.9978150036416606,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "1",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 496,
+    "normal": 258,
+    "attack": 238,
+    "accuracy": 0.8366935483870968,
+    "balanced_accuracy": 0.8298319327731092,
+    "precision": 1.0,
+    "attack_recall": 0.6596638655462185,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.7949367088607595,
+    "roc_auc": 0.9883150934792522,
+    "confusion_matrix": [
+      [
+        258,
+        0
+      ],
+      [
+        81,
+        157
+      ]
+    ],
+    "attack_volume_recognition": 0.9230769230769231,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "1",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 1043,
+    "normal": 661,
+    "attack": 382,
+    "accuracy": 0.9616490891658677,
+    "balanced_accuracy": 0.9476439790575917,
+    "precision": 1.0,
+    "attack_recall": 0.8952879581151832,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9447513812154696,
+    "roc_auc": 0.9990000079207294,
+    "confusion_matrix": [
+      [
+        661,
+        0
+      ],
+      [
+        40,
+        342
+      ]
+    ],
+    "attack_volume_recognition": 0.9918269230769231,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "2",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.9573820395738204,
+        0.9689119170984456
+      ],
+      "attack_recall": [
+        0.8585858585858586,
+        0.9347826086956522
+      ],
+      "normal_false_positive_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 239,
+    "normal": 191,
+    "attack": 48,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 0.9999999999999999,
+    "confusion_matrix": [
+      [
+        191,
+        0
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "2",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 308,
+    "normal": 212,
+    "attack": 96,
+    "accuracy": 0.9967532467532467,
+    "balanced_accuracy": 0.9947916666666667,
+    "precision": 1.0,
+    "attack_recall": 0.9895833333333334,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9947643979057592,
+    "roc_auc": 0.9999999999999999,
+    "confusion_matrix": [
+      [
+        212,
+        0
+      ],
+      [
+        1,
+        95
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "2",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 496,
+    "normal": 258,
+    "attack": 238,
+    "accuracy": 0.9213709677419355,
+    "balanced_accuracy": 0.9180672268907564,
+    "precision": 1.0,
+    "attack_recall": 0.8361344537815126,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9107551487414187,
+    "roc_auc": 0.9979724447918703,
+    "confusion_matrix": [
+      [
+        258,
+        0
+      ],
+      [
+        39,
+        199
+      ]
+    ],
+    "attack_volume_recognition": 0.9687154950312845,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "2",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 1043,
+    "normal": 661,
+    "attack": 382,
+    "accuracy": 0.9952061361457335,
+    "balanced_accuracy": 0.993455497382199,
+    "precision": 1.0,
+    "attack_recall": 0.9869109947643979,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9934123847167325,
+    "roc_auc": 0.999780199760794,
+    "confusion_matrix": [
+      [
+        661,
+        0
+      ],
+      [
+        5,
+        377
+      ]
+    ],
+    "attack_volume_recognition": 0.999423076923077,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "3",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.9939117199391172,
+        0.9974093264248705
+      ],
+      "attack_recall": [
+        0.9797979797979798,
+        0.9945652173913043
+      ],
+      "normal_false_positive_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 239,
+    "normal": 191,
+    "attack": 48,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        191,
+        0
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "3",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 308,
+    "normal": 212,
+    "attack": 96,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        212,
+        0
+      ],
+      [
+        0,
+        96
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "3",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 496,
+    "normal": 258,
+    "attack": 238,
+    "accuracy": 0.9899193548387096,
+    "balanced_accuracy": 0.9894957983193278,
+    "precision": 1.0,
+    "attack_recall": 0.9789915966386554,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9893842887473461,
+    "roc_auc": 0.9995195752719692,
+    "confusion_matrix": [
+      [
+        258,
+        0
+      ],
+      [
+        5,
+        233
+      ]
+    ],
+    "attack_volume_recognition": 0.9977916820022084,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "3",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 1043,
+    "normal": 661,
+    "attack": 382,
+    "accuracy": 0.9952061361457335,
+    "balanced_accuracy": 0.993455497382199,
+    "precision": 1.0,
+    "attack_recall": 0.9869109947643979,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9934123847167325,
+    "roc_auc": 0.999780199760794,
+    "confusion_matrix": [
+      [
+        661,
+        0
+      ],
+      [
+        5,
+        377
+      ]
+    ],
+    "attack_volume_recognition": 0.999423076923077,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.9939117199391172,
+        0.9974093264248705
+      ],
+      "attack_recall": [
+        0.9797979797979798,
+        0.9945652173913043
+      ],
+      "normal_false_positive_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 239,
+    "normal": 191,
+    "attack": 48,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        191,
+        0
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 308,
+    "normal": 212,
+    "attack": 96,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        212,
+        0
+      ],
+      [
+        0,
+        96
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 496,
+    "normal": 258,
+    "attack": 238,
+    "accuracy": 0.9899193548387096,
+    "balanced_accuracy": 0.9894957983193278,
+    "precision": 1.0,
+    "attack_recall": 0.9789915966386554,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9893842887473461,
+    "roc_auc": 0.9995195752719692,
+    "confusion_matrix": [
+      [
+        258,
+        0
+      ],
+      [
+        5,
+        233
+      ]
+    ],
+    "attack_volume_recognition": 0.9977916820022084,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 1043,
+    "normal": 661,
+    "attack": 382,
+    "accuracy": 0.9913710450623202,
+    "balanced_accuracy": 0.9882198952879582,
+    "precision": 1.0,
+    "attack_recall": 0.9764397905759162,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9880794701986755,
+    "roc_auc": 0.989326817213329,
+    "confusion_matrix": [
+      [
+        661,
+        0
+      ],
+      [
+        9,
+        373
+      ]
+    ],
+    "attack_volume_recognition": 0.9926923076923077,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed_full",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.9896373056994818,
+        0.9923896499238964
+      ],
+      "attack_recall": [
+        0.9747474747474747,
+        0.9782608695652174
+      ],
+      "normal_false_positive_rate": [
+        0.0,
+        0.0
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 239,
+    "normal": 191,
+    "attack": 48,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        191,
+        0
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed_full",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 308,
+    "normal": 212,
+    "attack": 96,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        212,
+        0
+      ],
+      [
+        0,
+        96
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed_full",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 496,
+    "normal": 258,
+    "attack": 238,
+    "accuracy": 0.9818548387096774,
+    "balanced_accuracy": 0.98109243697479,
+    "precision": 1.0,
+    "attack_recall": 0.9621848739495799,
+    "normal_false_positive_rate": 0.0,
+    "f1": 0.9807280513918629,
+    "roc_auc": 0.983812129502964,
+    "confusion_matrix": [
+      [
+        258,
+        0
+      ],
+      [
+        9,
+        229
+      ]
+    ],
+    "attack_volume_recognition": 0.972027972027972,
+    "attack_volume_units": "raw_SYN_packets",
+    "protocol": "syn",
+    "training_regime": "mixed_full",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 1043,
+    "normal": 661,
+    "attack": 382,
+    "accuracy": 0.8283796740172579,
+    "balanced_accuracy": 0.8237162477920967,
+    "precision": 0.7457627118644068,
+    "attack_recall": 0.806282722513089,
+    "normal_false_positive_rate": 0.1588502269288956,
+    "f1": 0.7748427672955975,
+    "roc_auc": 0.8237162477920966,
+    "confusion_matrix": [
+      [
+        556,
+        105
+      ],
+      [
+        74,
+        308
+      ]
+    ],
+    "protocol": "syn",
+    "training_regime": "rate_threshold",
+    "test_difficulty": "all",
+    "threshold": 6.9100000000000135
+  },
+  {
+    "samples": 779,
+    "normal": 416,
+    "attack": 363,
+    "accuracy": 0.6482670089858793,
+    "balanced_accuracy": 0.6246953803771985,
+    "precision": 0.8938053097345132,
+    "attack_recall": 0.27823691460055094,
+    "normal_false_positive_rate": 0.028846153846153848,
+    "f1": 0.42436974789915966,
+    "roc_auc": 0.7858590273363,
+    "confusion_matrix": [
+      [
+        404,
+        12
+      ],
+      [
+        262,
+        101
+      ]
+    ],
+    "attack_volume_recognition": 0.6769205261301214,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "1",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.5978835978835979,
+        0.6957605985037406
+      ],
+      "attack_recall": [
+        0.14124293785310735,
+        0.40860215053763443
+      ],
+      "normal_false_positive_rate": [
+        0.0,
+        0.05581395348837209
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 187,
+    "normal": 139,
+    "attack": 48,
+    "accuracy": 0.9251336898395722,
+    "balanced_accuracy": 0.8814448441247003,
+    "precision": 0.9047619047619048,
+    "attack_recall": 0.7916666666666666,
+    "normal_false_positive_rate": 0.02877697841726619,
+    "f1": 0.8444444444444444,
+    "roc_auc": 0.9904076738609112,
+    "confusion_matrix": [
+      [
+        135,
+        4
+      ],
+      [
+        10,
+        38
+      ]
+    ],
+    "attack_volume_recognition": 0.8767187781308574,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "1",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 235,
+    "normal": 139,
+    "attack": 96,
+    "accuracy": 0.7191489361702128,
+    "balanced_accuracy": 0.6626948441247003,
+    "precision": 0.8947368421052632,
+    "attack_recall": 0.3541666666666667,
+    "normal_false_positive_rate": 0.02877697841726619,
+    "f1": 0.5074626865671642,
+    "roc_auc": 0.8746252997601919,
+    "confusion_matrix": [
+      [
+        135,
+        4
+      ],
+      [
+        62,
+        34
+      ]
+    ],
+    "attack_volume_recognition": 0.7208633046512654,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "1",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 357,
+    "normal": 138,
+    "attack": 219,
+    "accuracy": 0.4565826330532213,
+    "balanced_accuracy": 0.5517172920389121,
+    "precision": 0.8787878787878788,
+    "attack_recall": 0.1324200913242009,
+    "normal_false_positive_rate": 0.028985507246376812,
+    "f1": 0.23015873015873015,
+    "roc_auc": 0.7018397194097015,
+    "confusion_matrix": [
+      [
+        134,
+        4
+      ],
+      [
+        190,
+        29
+      ]
+    ],
+    "attack_volume_recognition": 0.4120458705089448,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "1",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 779,
+    "normal": 416,
+    "attack": 363,
+    "accuracy": 0.7291399229781772,
+    "balanced_accuracy": 0.719544659885569,
+    "precision": 0.7835820895522388,
+    "attack_recall": 0.5785123966942148,
+    "normal_false_positive_rate": 0.13942307692307693,
+    "f1": 0.6656101426307448,
+    "roc_auc": 0.8100895316804408,
+    "confusion_matrix": [
+      [
+        358,
+        58
+      ],
+      [
+        153,
+        210
+      ]
+    ],
+    "attack_volume_recognition": 0.9134156125585849,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "2",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6904761904761905,
+        0.7655860349127181
+      ],
+      "attack_recall": [
+        0.4632768361581921,
+        0.6881720430107527
+      ],
+      "normal_false_positive_rate": [
+        0.10945273631840796,
+        0.16744186046511628
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 187,
+    "normal": 139,
+    "attack": 48,
+    "accuracy": 0.8983957219251337,
+    "balanced_accuracy": 0.9316546762589928,
+    "precision": 0.7164179104477612,
+    "attack_recall": 1.0,
+    "normal_false_positive_rate": 0.1366906474820144,
+    "f1": 0.8347826086956521,
+    "roc_auc": 0.9737709832134291,
+    "confusion_matrix": [
+      [
+        120,
+        19
+      ],
+      [
+        0,
+        48
+      ]
+    ],
+    "attack_volume_recognition": 1.0,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "2",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 235,
+    "normal": 139,
+    "attack": 96,
+    "accuracy": 0.7659574468085106,
+    "balanced_accuracy": 0.7441546762589928,
+    "precision": 0.759493670886076,
+    "attack_recall": 0.625,
+    "normal_false_positive_rate": 0.1366906474820144,
+    "f1": 0.6857142857142857,
+    "roc_auc": 0.8776229016786571,
+    "confusion_matrix": [
+      [
+        120,
+        19
+      ],
+      [
+        36,
+        60
+      ]
+    ],
+    "attack_volume_recognition": 0.8945119610268039,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "2",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 357,
+    "normal": 138,
+    "attack": 219,
+    "accuracy": 0.6162464985994398,
+    "balanced_accuracy": 0.660412944212825,
+    "precision": 0.8360655737704918,
+    "attack_recall": 0.4657534246575342,
+    "normal_false_positive_rate": 0.14492753623188406,
+    "f1": 0.5982404692082112,
+    "roc_auc": 0.7433988485209451,
+    "confusion_matrix": [
+      [
+        118,
+        20
+      ],
+      [
+        117,
+        102
+      ]
+    ],
+    "attack_volume_recognition": 0.8344807957605371,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "2",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 779,
+    "normal": 416,
+    "attack": 363,
+    "accuracy": 0.7086007702182285,
+    "balanced_accuracy": 0.6997874284806103,
+    "precision": 0.7446043165467626,
+    "attack_recall": 0.5702479338842975,
+    "normal_false_positive_rate": 0.17067307692307693,
+    "f1": 0.6458658346333853,
+    "roc_auc": 0.7833624708624709,
+    "confusion_matrix": [
+      [
+        345,
+        71
+      ],
+      [
+        156,
+        207
+      ]
+    ],
+    "attack_volume_recognition": 0.77924386433503,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "3",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6587301587301587,
+        0.7556109725685786
+      ],
+      "attack_recall": [
+        0.4519774011299435,
+        0.6827956989247311
+      ],
+      "normal_false_positive_rate": [
+        0.15920398009950248,
+        0.1813953488372093
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 187,
+    "normal": 139,
+    "attack": 48,
+    "accuracy": 0.7754010695187166,
+    "balanced_accuracy": 0.7261690647482014,
+    "precision": 0.5555555555555556,
+    "attack_recall": 0.625,
+    "normal_false_positive_rate": 0.17266187050359713,
+    "f1": 0.5882352941176471,
+    "roc_auc": 0.8764988009592326,
+    "confusion_matrix": [
+      [
+        115,
+        24
+      ],
+      [
+        18,
+        30
+      ]
+    ],
+    "attack_volume_recognition": 0.6803765765706061,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "3",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 235,
+    "normal": 139,
+    "attack": 96,
+    "accuracy": 0.7361702127659574,
+    "balanced_accuracy": 0.7076963429256595,
+    "precision": 0.7361111111111112,
+    "attack_recall": 0.5520833333333334,
+    "normal_false_positive_rate": 0.1366906474820144,
+    "f1": 0.6309523809523809,
+    "roc_auc": 0.8178207434052758,
+    "confusion_matrix": [
+      [
+        120,
+        19
+      ],
+      [
+        43,
+        53
+      ]
+    ],
+    "attack_volume_recognition": 0.8136040240935906,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "3",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 357,
+    "normal": 138,
+    "attack": 219,
+    "accuracy": 0.6554621848739496,
+    "balanced_accuracy": 0.6816557474687314,
+    "precision": 0.8157894736842105,
+    "attack_recall": 0.5662100456621004,
+    "normal_false_positive_rate": 0.2028985507246377,
+    "f1": 0.6684636118598383,
+    "roc_auc": 0.7465091655085699,
+    "confusion_matrix": [
+      [
+        110,
+        28
+      ],
+      [
+        95,
+        124
+      ]
+    ],
+    "attack_volume_recognition": 0.8573070816896731,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "3",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 779,
+    "normal": 416,
+    "attack": 363,
+    "accuracy": 0.7317073170731707,
+    "balanced_accuracy": 0.7222994808222081,
+    "precision": 0.7851851851851852,
+    "attack_recall": 0.5840220385674931,
+    "normal_false_positive_rate": 0.13942307692307693,
+    "f1": 0.669826224328594,
+    "roc_auc": 0.8042222928586564,
+    "confusion_matrix": [
+      [
+        358,
+        58
+      ],
+      [
+        151,
+        212
+      ]
+    ],
+    "attack_volume_recognition": 0.881369147810311,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6772486772486772,
+        0.7830423940149626
+      ],
+      "attack_recall": [
+        0.4406779661016949,
+        0.7204301075268817
+      ],
+      "normal_false_positive_rate": [
+        0.11442786069651742,
+        0.16279069767441862
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 187,
+    "normal": 139,
+    "attack": 48,
+    "accuracy": 0.8716577540106952,
+    "balanced_accuracy": 0.8795713429256595,
+    "precision": 0.6935483870967742,
+    "attack_recall": 0.8958333333333334,
+    "normal_false_positive_rate": 0.1366906474820144,
+    "f1": 0.7818181818181819,
+    "roc_auc": 0.9473920863309353,
+    "confusion_matrix": [
+      [
+        120,
+        19
+      ],
+      [
+        5,
+        43
+      ]
+    ],
+    "attack_volume_recognition": 0.9452100639851022,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 235,
+    "normal": 139,
+    "attack": 96,
+    "accuracy": 0.7446808510638298,
+    "balanced_accuracy": 0.718113009592326,
+    "precision": 0.7432432432432432,
+    "attack_recall": 0.5729166666666666,
+    "normal_false_positive_rate": 0.1366906474820144,
+    "f1": 0.6470588235294118,
+    "roc_auc": 0.8545413669064749,
+    "confusion_matrix": [
+      [
+        120,
+        19
+      ],
+      [
+        41,
+        55
+      ]
+    ],
+    "attack_volume_recognition": 0.8597000880556368,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 357,
+    "normal": 138,
+    "attack": 219,
+    "accuracy": 0.6498599439775911,
+    "balanced_accuracy": 0.6878102044867977,
+    "precision": 0.8507462686567164,
+    "attack_recall": 0.5205479452054794,
+    "normal_false_positive_rate": 0.14492753623188406,
+    "f1": 0.6458923512747875,
+    "roc_auc": 0.7517371451260672,
+    "confusion_matrix": [
+      [
+        118,
+        20
+      ],
+      [
+        105,
+        114
+      ]
+    ],
+    "attack_volume_recognition": 0.8304724203086495,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 779,
+    "normal": 416,
+    "attack": 363,
+    "accuracy": 0.7329910141206675,
+    "balanced_accuracy": 0.725607252595889,
+    "precision": 0.764505119453925,
+    "attack_recall": 0.6170798898071626,
+    "normal_false_positive_rate": 0.1658653846153846,
+    "f1": 0.6829268292682927,
+    "roc_auc": 0.7703499152362789,
+    "confusion_matrix": [
+      [
+        347,
+        69
+      ],
+      [
+        139,
+        224
+      ]
+    ],
+    "attack_volume_recognition": 0.9033472761175225,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed_full",
+    "test_difficulty": "all",
+    "paired_episode_bootstrap_95ci": {
+      "accuracy": [
+        0.6798941798941799,
+        0.7830423940149626
+      ],
+      "attack_recall": [
+        0.4858757062146893,
+        0.7419354838709677
+      ],
+      "normal_false_positive_rate": [
+        0.14925373134328357,
+        0.1813953488372093
+      ]
+    },
+    "independent_normal_scenario_blocks": 2
+  },
+  {
+    "samples": 187,
+    "normal": 139,
+    "attack": 48,
+    "accuracy": 0.8663101604278075,
+    "balanced_accuracy": 0.9032523980815348,
+    "precision": 0.6619718309859155,
+    "attack_recall": 0.9791666666666666,
+    "normal_false_positive_rate": 0.17266187050359713,
+    "f1": 0.7899159663865546,
+    "roc_auc": 0.9455935251798561,
+    "confusion_matrix": [
+      [
+        115,
+        24
+      ],
+      [
+        1,
+        47
+      ]
+    ],
+    "attack_volume_recognition": 0.9884218223107315,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed_full",
+    "test_difficulty": "1"
+  },
+  {
+    "samples": 235,
+    "normal": 139,
+    "attack": 96,
+    "accuracy": 0.7531914893617021,
+    "balanced_accuracy": 0.7301408872901678,
+    "precision": 0.7435897435897436,
+    "attack_recall": 0.6041666666666666,
+    "normal_false_positive_rate": 0.14388489208633093,
+    "f1": 0.6666666666666666,
+    "roc_auc": 0.7851468824940049,
+    "confusion_matrix": [
+      [
+        119,
+        20
+      ],
+      [
+        38,
+        58
+      ]
+    ],
+    "attack_volume_recognition": 0.8705062627325347,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed_full",
+    "test_difficulty": "2"
+  },
+  {
+    "samples": 357,
+    "normal": 138,
+    "attack": 219,
+    "accuracy": 0.6498599439775911,
+    "balanced_accuracy": 0.6811097875719674,
+    "precision": 0.8263888888888888,
+    "attack_recall": 0.54337899543379,
+    "normal_false_positive_rate": 0.18115942028985507,
+    "f1": 0.6556473829201102,
+    "roc_auc": 0.7262921050890081,
+    "confusion_matrix": [
+      [
+        113,
+        25
+      ],
+      [
+        100,
+        119
+      ]
+    ],
+    "attack_volume_recognition": 0.8392680030387715,
+    "attack_volume_units": "IP_bytes",
+    "protocol": "udp",
+    "training_regime": "mixed_full",
+    "test_difficulty": "3"
+  },
+  {
+    "samples": 779,
+    "normal": 416,
+    "attack": 363,
+    "accuracy": 0.668806161745828,
+    "balanced_accuracy": 0.6793746026700572,
+    "precision": 0.6047904191616766,
+    "attack_recall": 0.8347107438016529,
+    "normal_false_positive_rate": 0.47596153846153844,
+    "f1": 0.7013888888888888,
+    "roc_auc": 0.6793746026700573,
+    "confusion_matrix": [
+      [
+        218,
+        198
+      ],
+      [
+        60,
+        303
+      ]
+    ],
+    "protocol": "udp",
+    "training_regime": "rate_threshold",
+    "test_difficulty": "all",
+    "threshold": 3.6
+  }
+]

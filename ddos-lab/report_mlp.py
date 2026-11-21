@@ -24,7 +24,9 @@ def main():
     plt.rcParams.update({'axes.unicode_minus': False, 'font.size': 10, 'savefig.facecolor': '#fafbfd',
                          'figure.facecolor': '#fafbfd', 'axes.spines.top': False, 'axes.spines.right': False})
     records = json.loads((root / 'evaluation.json').read_text())
-    counts = json.loads((dataset / 'sample-counts.json').read_text())
+    manifest = json.loads((dataset / 'manifest.json').read_text())
+    audit = json.loads((dataset / 'audit.json').read_text())['summary']
+    run = json.loads((root / 'run.json').read_text())
     lookup = {(r['protocol'], r['training_regime'], r['test_difficulty']): r for r in records}
     regimes = ['1', '2', '3', 'mixed']
     names = ['仅简单', '仅中等', '仅困难', '三档混合']
@@ -72,9 +74,25 @@ def main():
         w.writeheader()
         w.writerows(flat)
 
-    lines = ['# MLP 首批实验结果', '',
+    quality_note = (
+        f"本轮 {audit['episodes']} 轮采集，抓包内核丢包 {audit['capture_drops']}；"
+        f"攻击端发送队列满 {audit['generator_queue_full_errors']} 次，"
+        f"攻击/正常端因调度迟到跳过 {audit.get('attack_deadline_misses', 0)} / "
+        f"{audit.get('normal_deadline_misses', 0)} 个计划事件。"
+        f"最差轮次全部攻击事件的调度迟到 P99 为 {audit['max_attack_schedule_lag_p99_seconds']:.3f} 秒"
+        "（包含跳过事件）；这不是网络 RTT。三档实际到达流量不能视为严格等量。"
+        "保留全部轮次并在 audit.json 中记录，不按测试结果删选。"
+    )
+    retries_path = dataset / 'collection-retries.json'
+    if retries_path.exists():
+        retries = json.loads(retries_path.read_text())
+        quality_note += (f' 有 {len(retries)} 次未完成采集因运行故障按原配置重试，'
+                         '失败原始记录保存在 failed-attempts/，原因见 collection-retries.json；'
+                         '这些未完成尝试不进入训练或测试。')
+    splits = run['split_episode_counts']
+    lines = ['# MLP 分类实验结果', '',
              '这是隔离虚拟网络中生成的数据，评估单位是源 IP 的 5 秒窗口。结果只适用于当前生成器分布，不代表公网 DDoS 泛化能力或实际拦截效果。', '',
-             '本轮采集存在发送端积压：558 个计划 HTTP 请求因发送队列满而未发送，最差轮次的发送延迟 P99 为 5.64 秒。抓包内核丢包为 0，但三档实际到达流量不能视为严格等量。保留全部轮次并在 audit.json 中记录，不按测试结果删选。', '',
+             quality_note, '',
              '## 全量混合模型', '',
              '主模型在查看测试结果前指定为三档混合全量训练。四组等量对照单独列出。', '',
              '| 类型 | 训练窗口 | 测试窗口 | 准确率 | 平衡准确率 | 攻击召回率 | 正常误报率 | 攻击流量识别覆盖率 |',
@@ -83,6 +101,14 @@ def main():
         r = lookup[(protocol, 'mixed_full', 'all')]
         config = json.loads((root / f'{protocol}-train-mixed_full' / 'config.json').read_text())
         lines.append(f'| {protocol.upper()} | {config["training_samples"]} | {r["samples"]} | {r["accuracy"]:.2%} | {r["balanced_accuracy"]:.2%} | {r["attack_recall"]:.2%} | {r["normal_false_positive_rate"]:.2%} | {r["attack_volume_recognition"]:.2%} |')
+    lines += ['', '## 主模型按攻击难度拆分', '',
+              '使用上面同一个三档混合全量模型；这里只拆分测试数据，不重新训练或调整阈值。', '',
+              '| 类型 | 难度 | 正常窗口 | 攻击窗口 | 攻击召回率 | 正常误报率 |',
+              '|---|---|---:|---:|---:|---:|']
+    for protocol in FEATURES:
+        for difficulty, name in zip(('1', '2', '3'), ('简单', '中等', '困难')):
+            r = lookup[(protocol, 'mixed_full', difficulty)]
+            lines.append(f'| {protocol.upper()} | {name} | {r["normal"]} | {r["attack"]} | {r["attack_recall"]:.2%} | {r["normal_false_positive_rate"]:.2%} |')
     lines += ['', '## 等量训练对照', '',
               '| 类型 | 训练来源 | 训练窗口 | 测试准确率 | 攻击召回率 | 正常误报率 |',
               '|---|---|---:|---:|---:|---:|']
@@ -97,14 +123,15 @@ def main():
         r = lookup[(protocol, 'rate_threshold', 'all')]
         lines.append(f'| {protocol.upper()} | {r["threshold"]:.2f} 次/秒 | {r["accuracy"]:.2%} | {r["attack_recall"]:.2%} | {r["normal_false_positive_rate"]:.2%} |')
     lines += ['', '## 数据和统计边界', '',
-              '- 60 个独立实验轮次按 36/12/12 分为训练、验证、测试；单次 16 秒。四种场景包括 HTTP、SYN、UDP 单独攻击及三者混合。',
-              '- 相邻窗口重叠，不能把数千窗口当作数千次独立网络实验。同一场景/重复编号的三档共用正常计划；JSON 中的区间按这个配对场景块 bootstrap。每协议测试集只有 2 个独立正常场景块（6 轮），区间仅供初步描述，不用来声称统计显著性。',
+              f'- {audit["episodes"]} 个实验轮次按 {splits["train"]}/{splits["validation"]}/{splits["test"]} 分为训练、验证、测试；单次 {manifest["duration"]} 秒。场景为 {", ".join(sorted({p["profile"] for p in manifest["episodes"]}))}；生成器版本为 {manifest.get("generator_version", "v1")}。',
+              '- 相邻窗口重叠，不能把数千窗口当作数千次独立网络实验。同一场景/重复编号的三档共用正常计划；JSON 中的区间按这个配对场景块 bootstrap。每协议的独立测试场景块数为 ' + '、'.join(f'{p.upper()} {lookup[(p, "mixed_full", "all")]["independent_normal_scenario_blocks"]}' for p in FEATURES) + '，小样本区间仅供初步描述，不用来声称统计显著性。',
               '- 真实来源标记只用于监督训练和评价，不是输入特征。不同划分的正常流量种子也不重用。',
               '- 模型固定 3→32→16→1；阈值 0.5。归一化与缺失值填补只在训练数据拟合；验证集选训练轮数，测试集不参与选择。',
               '- 攻击流量覆盖率使用每个窗口最后 1 秒的增量，避免重复计数；HTTP 按请求、SYN 按原始攻击 SYN、UDP 按 IP 字节。最初 4 秒的冷启动不纳入这一指标。',
               '- SYN 的完整掩护建连不自动算作攻击窗口。握手完成率排除未成熟样本，缺失率在数据检查中记录。',
               '- 当前正常 TCP 主要来自无丢包的局域网，握手完成率很高；这一点可能使 SYN 分类比真实网络容易。',
               '- HTTP、UDP 的正常高频和攻击低频可能在三个特征上重合；高召回与低误报不保证同时实现。',
+              '- 单轮正常与攻击共用起止边界，统计窗口也从回合起点计时；攻击内部随机切换不读取防御窗口。本轮没有验证正常背景先运行、攻击随机接入或长期连续运行的情况。累计流量时长不等于单次连续运行时长。',
               '- 速率和字节率属于绝对量，模型可能依赖当前生成器的数值范围。log1p 与标准化并不提供尺度不变性；相对特征也不能保证鲁棒性。目前仅验证同一生成规则的留出数据，尚未验证训练范围之外的速率、不同正常访问规模或外部攻击来源。',
               '- 后续鲁棒性实验应先冻结模型与阈值，再独立改变攻击速率及正常访问规模，使用新的场景种子采集并分别报告召回率与误报率；不能只缩放 CSV 后声称完成真实流量泛化测试。',
               '- 未运行在线 MLP 自动拦截，未训练 Q 表，未证明攻击使服务器过载。', '',
