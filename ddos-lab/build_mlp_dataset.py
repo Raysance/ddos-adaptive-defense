@@ -240,11 +240,11 @@ def main():
                           key=lambda p: p['difficulty'])
     if a.max_episodes:
         schedule = schedule[:a.max_episodes]
-    manifest = {'version': 4, 'generator_version': 'v3-unified-switching', 'generator_seed': a.seed, 'duration': a.duration,
+    manifest = {'version': 5, 'generator_version': 'v4-udp-byte-budget', 'generator_seed': a.seed, 'duration': a.duration,
                 'episodes': schedule, 'features_from': 'HTTP ingress log + real server-interface PCAP',
                 'normal_traffic': 'independent client; paired normal seeds within each split across difficulty',
                 'defense': 'No adaptive limiting during classification data collection',
-                'matched_budgets': 'Expected mean events/s match across difficulty for each protocol and repetition; UDP uses the same payload distribution in each paired group',
+                'matched_budgets': 'Expected mean events/s for HTTP/SYN and victim IP bytes/s for UDP match across paired difficulties. UDP normal sources target 128–8192 IP bytes/s; attack groups target 48–64 KiB/s. UDP sizes overlap; packet rates derive from the byte budget.',
                 'temporal_process': {'initial_mode': 'Uniform choice of steady or pulse',
                                      'dwell_distribution': 'log-uniform seconds, rounded up to 0.1 s and clipped at episode end',
                                      'dwell_seconds': list(MODE_DWELL_SECONDS),

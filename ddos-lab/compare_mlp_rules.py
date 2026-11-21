@@ -6,6 +6,7 @@ follow-up requested after the primary test results; it does not replace them.
 import argparse
 import csv
 import json
+from itertools import combinations
 from pathlib import Path
 import joblib
 import numpy as np
@@ -29,6 +30,38 @@ def choose_cutoff(y, score, objective):
         if best is None or key > best[0]:
             best = (key, float(threshold), recall, fpr)
     return best[1:]
+
+
+def fit_boolean_pair(train, validation, test, y, features, indices, operation, objective):
+    """Fit two oriented thresholds from a fixed training-quantile grid, on validation."""
+    i, j = indices
+    direction = [(-1 if features[k] == 'handshake_completion' else 1) for k in (i, j)]
+    grids = []
+    for k, sign in zip((i, j), direction):
+        scores = sign * train[:, k]
+        validation_scores = sign * validation[:, k]
+        grids.append(np.unique(np.r_[np.nextafter(min(scores.min(), validation_scores.min()), -np.inf),
+                                    np.quantile(scores, np.linspace(0, 1, 21)),
+                                    np.nextafter(max(scores.max(), validation_scores.max()), np.inf)]))
+    combine = np.logical_and if operation == 'AND' else np.logical_or
+    best = None
+    for left in grids[0]:
+        a = direction[0] * validation[:, i] >= left
+        for right in grids[1]:
+            prediction = combine(a, direction[1] * validation[:, j] >= right)
+            recall = float(prediction[y == 1].mean())
+            fpr = float(prediction[y == 0].mean())
+            if objective == 'validation_fpr_5pct' and fpr > .05:
+                continue
+            key = ((recall, -fpr) if objective == 'validation_fpr_5pct'
+                   else ((recall + 1 - fpr) / 2, -fpr))
+            if best is None or key > best[0]:
+                best = (key, left, right, recall, fpr)
+    _, left, right, recall, fpr = best
+    prediction = combine(direction[0] * test[:, i] >= left, direction[1] * test[:, j] >= right)
+    parameters = {'features': [features[i], features[j]], 'directions': direction,
+                  'oriented_thresholds': [float(left), float(right)], 'operator': operation}
+    return prediction.astype(float), parameters, recall, fpr
 
 
 def main():
@@ -73,6 +106,19 @@ def main():
                 result.update(protocol=protocol, method=method, objective=objective,
                               threshold=threshold, validation_recall=vr, validation_fpr=vf)
                 records.append(result)
+        for indices in combinations(range(len(features)), 2):
+            for operation in ('AND', 'OR'):
+                for objective in ('validation_balanced_accuracy', 'validation_fpr_5pct'):
+                    predicted, parameters, vr, vf = fit_boolean_pair(
+                        x['train'], x['validation'], x['test'], y['validation'],
+                        features, indices, operation, objective)
+                    result = metrics(y['test'], predicted)
+                    result.pop('roc_auc')
+                    result.update(protocol=protocol,
+                                  method=operation + '(' + ','.join(parameters['features']) + ')',
+                                  objective=objective, parameters=parameters,
+                                  validation_recall=vr, validation_fpr=vf)
+                    records.append(result)
         fixed = metrics(y['test'], scorers['mlp']['test'])
         fixed.update(protocol=protocol, method='mlp', objective='original_fixed_0.5', threshold=.5)
         records.append(fixed)
@@ -80,13 +126,14 @@ def main():
                'notes': ['Primary MLP weights and primary 0.5-threshold results are unchanged.',
                          'Training fits imputation/tree; validation selects all comparison cutoffs; test only evaluates.',
                          'The 5% false-positive cap applies to validation, not guaranteed test FPR.',
+                         'All three feature pairs are compared under AND and OR. Candidate thresholds use 21 training quantiles plus endpoints; validation selects them.',
                          'A depth-two tree is a simple learned combination rule, not a fully engineered firewall.',
                          'Overlapping windows and few independent episodes limit generalization claims.'],
                'results': records, 'depth2_rules': rules}
     (output / 'results.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
     lines = ['# 同输入的规则与 MLP 对照', '',
              '这是原主模型冻结后的补充分析。' + ('本轮在已查看主测试结果后加入，属于探索性分析，不能冒充预先约定的确认性检验。' if args.exploratory else ''), '',
-             '所有方法读取同样三个特征。单特征阈值和比较用的 MLP 阈值仅在验证集选择；深度为 2、叶节点至少 20 个训练样本的规则树仅用训练集拟合。主报告的 MLP 阈值仍为 0.5。', '',
+             '所有方法读取同样三个特征。单特征阈值和比较用的 MLP 阈值仅在验证集选择；深度为 2、叶节点至少 20 个训练样本的规则树仅用训练集拟合。另比较三组特征对的 AND / OR，共六种简单组合规则，阈值候选来自训练分位数，由验证集选择。握手完成率使用低值方向，其余指标使用高值方向。主报告的 MLP 阈值仍为 0.5。', '',
              '| 协议 | 方法 | 选阈值目标 | 测试识别率 | 测试误报率 |',
              '|---|---|---|---:|---:|']
     for r in records:

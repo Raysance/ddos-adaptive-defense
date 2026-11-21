@@ -9,7 +9,7 @@ from unittest.mock import patch
 import json
 from build_mlp_dataset import plans
 from mlp_common import dns_query, dns_response, reflected_query, syn_packet, checksum, events, payload_size, expired_event
-from traffic_profiles import mean_rate, mode_schedule, switching_shape, MODE_DWELL_SECONDS
+from traffic_profiles import mean_rate, mode_schedule, switching_shape, MODE_DWELL_SECONDS, udp_cost
 from extract_mlp_features import extract_episode, burst, burst_excess
 
 
@@ -43,11 +43,26 @@ class DatasetTests(unittest.TestCase):
                 budget = 0
                 for a in actors:
                     self.assertLessEqual(max(a['rates']), 200)
-                    budget += mean_rate(a)
+                    budget += mean_rate(a) * (udp_cost(a) if protocol == 'udp' else 1)
                 budgets.append(budget)
                 self.assertAlmostEqual(budget, actors[0]['episode_target_mean'], places=4)
             self.assertAlmostEqual(budgets[0], budgets[1], places=4)
             self.assertAlmostEqual(budgets[1], budgets[2], places=4)
+
+    def test_udp_budget_uses_actual_reply_bytes_and_normal_source_targets(self):
+        actor = {'payload_range': [64, 1200], 'payload_mode': 700}
+        rng = random.Random(901)
+        observed = [28 + len(dns_response(dns_query(0, payload_size(actor, rng)))) for _ in range(10000)]
+        self.assertAlmostEqual(sum(observed) / len(observed), udp_cost(actor), delta=8)
+        for plan in self.schedule:
+            for a in plan['actors']:
+                if a['protocol'] != 'udp':
+                    continue
+                self.assertLessEqual(max(a['rates']), 100 if a['role'] == 'normal' else 200)
+                if a['role'] == 'normal':
+                    self.assertAlmostEqual(mean_rate(a) * udp_cost(a), a['target_byte_rate'], places=4)
+                    self.assertGreaterEqual(a['target_byte_rate'], 128)
+                    self.assertLessEqual(a['target_byte_rate'], 8192)
 
     def test_unified_process_reproducible_and_covers_long_and_switching_runs(self):
         observed = set()
