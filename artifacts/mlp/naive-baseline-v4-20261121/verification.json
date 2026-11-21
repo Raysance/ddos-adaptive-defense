@@ -1,0 +1,35 @@
+{
+  "protocols": {
+    "http": {
+      "data_and_model_hash_match": true,
+      "normal_only_p95_recomputed": true,
+      "rule_confusion_recomputed": true,
+      "mlp_matches_frozen_v4": true,
+      "threshold": 30.0
+    },
+    "syn": {
+      "data_and_model_hash_match": true,
+      "normal_only_p95_recomputed": true,
+      "rule_confusion_recomputed": true,
+      "mlp_matches_frozen_v4": true,
+      "threshold": 11.0
+    },
+    "udp": {
+      "data_and_model_hash_match": true,
+      "normal_only_p95_recomputed": true,
+      "rule_confusion_recomputed": true,
+      "mlp_matches_frozen_v4": true,
+      "threshold": 6150.0
+    }
+  },
+  "source_sha256": {
+    "naive_rules.py": "fc1ee7a46f332b3619bcd543a78ac2f8976a95e2dadf2514a8b1af8a07b7805d",
+    "compare_mlp_rules.py": "224bbfe33b43d1ea1947983a1d1ef0c46ade711bd4e7f5fbc7f7199feae86250",
+    "compare_tuned_rules.py": "7226097d72251837ba0c85fcb989724cb0b7a26fa3b267dc961b874b34182fc0",
+    "train_mlp.py": "70e389cb7ad6ccb268015c66ca37ac1e961dbb4bf39fbc348df42430c802344d",
+    "report_mlp.py": "5632d220bca1507ed14882eacfca2113e3e34f50738b8447806304fa5713482c",
+    "test_naive_rules.py": "517d25d3a4d2973836b6ac9d1af5393dd3cf7676c84e17ce52cb259d06f5be19"
+  },
+  "unit_tests": "test_naive_rules.py: 3 passed (calibration isolation, threshold boundary, missing normal data)",
+  "notes": "No traffic generated, no dataset or model weights changed. Independent standard-library recalculation matches VM evaluation."
+}

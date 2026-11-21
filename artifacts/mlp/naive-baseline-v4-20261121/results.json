@@ -1,0 +1,194 @@
+{
+  "comparison": "normal-training P95 vs frozen MLP at 0.5",
+  "rules": {
+    "http": {
+      "protocol": "http",
+      "feature": "request_rate",
+      "unit": "requests/s",
+      "threshold": 30.0,
+      "operator": ">",
+      "calibration": "normal_training_p95_nearest_rank",
+      "quantile": 0.95,
+      "normal_training_samples": 1245,
+      "rank": 1183
+    },
+    "syn": {
+      "protocol": "syn",
+      "feature": "syn_rate",
+      "unit": "SYN/s",
+      "threshold": 11.0,
+      "operator": ">",
+      "calibration": "normal_training_p95_nearest_rank",
+      "quantile": 0.95,
+      "normal_training_samples": 2086,
+      "rank": 1982
+    },
+    "udp": {
+      "protocol": "udp",
+      "feature": "byte_rate",
+      "unit": "IP bytes/s",
+      "threshold": 6150.0,
+      "operator": ">",
+      "calibration": "normal_training_p95_nearest_rank",
+      "quantile": 0.95,
+      "normal_training_samples": 1223,
+      "rank": 1162
+    }
+  },
+  "input_sha256": {
+    "features.csv": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d",
+    "http-model.joblib": "2bddf878681cbdf8aa82317c7dce76e1c7b84fb0b90f9ef5f929840d13aa9892",
+    "syn-model.joblib": "2a0ced466c12a97d0a69c5d7e428fcd125928b3e3401cd698f946e52338d29d6",
+    "udp-model.joblib": "14818f4b9fcf5e787720e769c5fd8451fb556d9ef3050bc23d73713fe5c00f01"
+  },
+  "results": [
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.5939947780678851,
+      "balanced_accuracy": 0.6022472293265132,
+      "precision": 0.9878048780487805,
+      "attack_recall": 0.2071611253196931,
+      "normal_false_positive_rate": 0.0026666666666666666,
+      "f1": 0.34249471458773784,
+      "confusion_matrix": [
+        [
+          374,
+          1
+        ],
+        [
+          310,
+          81
+        ]
+      ],
+      "protocol": "http",
+      "method": "naive_p95"
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7845953002610966,
+      "balanced_accuracy": 0.7839829497016197,
+      "precision": 0.775609756097561,
+      "attack_recall": 0.8132992327365729,
+      "normal_false_positive_rate": 0.24533333333333332,
+      "f1": 0.7940074906367042,
+      "roc_auc": 0.8827689684569481,
+      "confusion_matrix": [
+        [
+          283,
+          92
+        ],
+        [
+          73,
+          318
+        ]
+      ],
+      "protocol": "http",
+      "method": "mlp"
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.8561967833491012,
+      "balanced_accuracy": 0.8270275919732442,
+      "precision": 0.8354037267080745,
+      "attack_recall": 0.7309782608695652,
+      "normal_false_positive_rate": 0.07692307692307693,
+      "f1": 0.7797101449275362,
+      "confusion_matrix": [
+        [
+          636,
+          53
+        ],
+        [
+          99,
+          269
+        ]
+      ],
+      "protocol": "syn",
+      "method": "naive_p95"
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9924314096499527,
+      "balanced_accuracy": 0.9891304347826086,
+      "precision": 1.0,
+      "attack_recall": 0.9782608695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.989010989010989,
+      "roc_auc": 0.9902189688900109,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          8,
+          360
+        ]
+      ],
+      "protocol": "syn",
+      "method": "mlp"
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7650834403080873,
+      "balanced_accuracy": 0.7593358395989975,
+      "precision": 0.9900497512437811,
+      "attack_recall": 0.5236842105263158,
+      "normal_false_positive_rate": 0.005012531328320802,
+      "f1": 0.685025817555938,
+      "confusion_matrix": [
+        [
+          397,
+          2
+        ],
+        [
+          181,
+          199
+        ]
+      ],
+      "protocol": "udp",
+      "method": "naive_p95"
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8780487804878049,
+      "balanced_accuracy": 0.8781328320802004,
+      "precision": 0.8701298701298701,
+      "attack_recall": 0.881578947368421,
+      "normal_false_positive_rate": 0.12531328320802004,
+      "f1": 0.8758169934640523,
+      "roc_auc": 0.9493701358659806,
+      "confusion_matrix": [
+        [
+          349,
+          50
+        ],
+        [
+          45,
+          335
+        ]
+      ],
+      "protocol": "udp",
+      "method": "mlp"
+    }
+  ],
+  "notes": [
+    "No rule tuning on validation or attack rows; fixed feature and P95 policy.",
+    "Generator, dataset and MLP weights are unchanged.",
+    "Supplementary analysis after viewing v4 test results, not a new held-out experiment.",
+    "This simpler baseline does not supersede archived tuned-rule results.",
+    "P95 calibration does not guarantee 5% test FPR."
+  ]
+}

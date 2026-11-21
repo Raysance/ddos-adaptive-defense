@@ -29,7 +29,7 @@ UDP 带宽压力由“包速率 × 平均 IP 包大小”共同决定。v4 先�
 
 测试前固定对照：每个单特征的高/低阈值、三组特征对的 AND 与 OR（共六种组合）、深度 2 的规则树、MLP。所有方法使用同样三个特征；缺失值处理只在训练集拟合。组合阈值从 21 个训练分位数及端点中选择，端点允许覆盖验证范围，以包含全部接收/全部拒绝的候选；验证集决定最终阈值，测试集不参与选择。
 
-另列验证误报率不超过 5% 时的操作点，测试误报率可能高于 5%，不能声称它们的测试误报完全相等。主 MLP 的 0.5 结果单独保留。比较脚本为 `ddos-lab/compare_mlp_rules.py`。
+另列验证误报率不超过 5% 时的操作点，测试误报率可能高于 5%，不能声称它们的测试误报完全相等。主 MLP 的 0.5 结果单独保留。历史比较脚本现保存在 `ddos-lab/compare_tuned_rules.py`；当前默认比较已改为[朴素 P95 基线](naive-baseline.md)。
 
 这次修改用于表达高字节负载的 UDP 反射场景，不保证 MLP 更优。如果单字节阈值或组合规则表现更好，也保留完整结果；不根据测试结果挑规则、换主模型或调整生成参数。v3 的补充对照是在看到主测试结果后加入的探索性分析，与本轮提前固定的对照区分。
 
@@ -39,9 +39,11 @@ sudo .venv/bin/python build_mlp_dataset.py --output results/mlp-v4-20261121 --re
 sudo .venv/bin/python extract_mlp_features.py results/mlp-v4-20261121
 sudo .venv/bin/python audit_mlp_data.py results/mlp-v4-20261121
 sudo .venv/bin/python train_mlp.py results/mlp-v4-20261121 --output results/models-v4-20261121 --seed 2718
-sudo .venv/bin/python compare_mlp_rules.py results/mlp-v4-20261121 --models results/models-v4-20261121
+sudo .venv/bin/python compare_tuned_rules.py results/mlp-v4-20261121 --models results/models-v4-20261121
 sudo .venv/bin/python report_mlp.py results/models-v4-20261121 --dataset results/mlp-v4-20261121
 ```
+
+上述是原 v4 全流程。原训练代码与全部结果可在提交 `70cb05f` 复现；当前 `train_mlp.py` 的附带规则结果改为正常训练 P95，MLP 训练流程不变。补充比较无需重跑采集或训练，见[朴素规则的独立命令](naive-baseline.md)。
 
 ## 信息边界
 

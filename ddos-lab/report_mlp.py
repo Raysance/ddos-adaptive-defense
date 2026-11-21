@@ -118,10 +118,14 @@ def main():
             config = json.loads((root / f'{protocol}-train-{regime}' / 'config.json').read_text())
             lines.append(f'| {protocol.upper()} | {name} | {config["training_samples"]} | {r["accuracy"]:.2%} | {r["attack_recall"]:.2%} | {r["normal_false_positive_rate"]:.2%} |')
     lines += ['', '## 仅按速率阈值判断的基线', '',
-              '| 类型 | 阈值 | 准确率 | 攻击召回率 | 正常误报率 |', '|---|---:|---:|---:|---:|']
+              '| 类型 | 阈值来源 | 阈值 | 准确率 | 攻击召回率 | 正常误报率 |', '|---|---|---:|---:|---:|---:|']
     for protocol in FEATURES:
-        r = lookup[(protocol, 'rate_threshold', 'all')]
-        lines.append(f'| {protocol.upper()} | {r["threshold"]:.2f} 次/秒 | {r["accuracy"]:.2%} | {r["attack_recall"]:.2%} | {r["normal_false_positive_rate"]:.2%} |')
+        r = lookup.get((protocol, 'naive_p95', 'all'))
+        source = '正常训练 P95' if r is not None else '旧版验证集择优'
+        if r is None:
+            r = lookup[(protocol, 'rate_threshold', 'all')]
+        unit = r.get('unit', '次/秒')
+        lines.append(f'| {protocol.upper()} | {source} | {r["threshold"]:.2f} {unit} | {r["accuracy"]:.2%} | {r["attack_recall"]:.2%} | {r["normal_false_positive_rate"]:.2%} |')
     lines += ['', '## 数据和统计边界', '',
               f'- {audit["episodes"]} 个实验轮次按 {splits["train"]}/{splits["validation"]}/{splits["test"]} 分为训练、验证、测试；单次 {manifest["duration"]} 秒。场景为 {", ".join(sorted({p["profile"] for p in manifest["episodes"]}))}；生成器版本为 {manifest.get("generator_version", "v1")}。',
               '- 相邻窗口重叠，不能把数千窗口当作数千次独立网络实验。同一场景/重复编号的三档共用正常计划；JSON 中的区间按这个配对场景块 bootstrap。每协议的独立测试场景块数为 ' + '、'.join(f'{p.upper()} {lookup[(p, "mixed_full", "all")]["independent_normal_scenario_blocks"]}' for p in FEATURES) + '，小样本区间仅供初步描述，不用来声称统计显著性。',

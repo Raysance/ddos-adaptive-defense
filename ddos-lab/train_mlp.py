@@ -20,6 +20,7 @@ from sklearn.metrics import (accuracy_score, balanced_accuracy_score, precision_
                              f1_score, roc_auc_score, confusion_matrix, log_loss)
 from sklearn.utils.class_weight import compute_sample_weight
 from mlp_common import FEATURES
+from naive_rules import calibrate_normal_p95, predict_rule
 
 
 def matrix(rows, features):
@@ -189,15 +190,12 @@ def main():
                                    | {'training_regime': regime, 'risk': float(prob), 'prediction': int(prob >= .5)})
             print(json.dumps({'model': name, 'train_rows': len(selected), 'epoch': epoch,
                               'seconds': config['seconds'], 'test': evaluation[-4]}, ensure_ascii=False), flush=True)
-        # Transparent scalar-rate baseline, selected on validation only.
-        validation = [r for r in data if r['split'] == 'validation']
-        v = matrix(validation, features)[:, 0]
-        vy = np.array([int(r['label']) for r in validation])
-        candidates = np.unique(np.r_[0, np.quantile(v, np.linspace(0, 1, 201)), v.max() + 1])
-        threshold = max(candidates, key=lambda t: balanced_accuracy_score(vy, v >= t))
-        rate_pred = (xt[:, 0] >= threshold).astype(float)
+        # Fixed feature/P95 policy; only normal training rows calibrate the rule.
+        rule = calibrate_normal_p95(data, protocol)
+        rate_pred = np.array(predict_rule(test, rule), dtype=float)
         values = metrics(yt, rate_pred)
-        values.update(protocol=protocol, training_regime='rate_threshold', test_difficulty='all', threshold=float(threshold))
+        values.pop('roc_auc')
+        values.update(rule, training_regime='naive_p95', test_difficulty='all')
         evaluation.append(values)
     (output / 'evaluation.json').write_text(json.dumps(evaluation, ensure_ascii=False, indent=2))
     (output / 'run.json').write_text(json.dumps({'wall_seconds': time.monotonic() - total_started,

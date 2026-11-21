@@ -2,7 +2,7 @@
 
 对应方案：基于 Q-learning 的自适应防御策略优化。
 
-最新分类实验为 2026-11-21 的 v4 正式批次，见 [配置与重现](../docs/generator-v4.md)、[结果与结论](../artifacts/mlp/mlp-v4-20261121/README.md)及[全部规则对照](../artifacts/mlp/mlp-v4-20261121/rule-comparison/report.md)。
+最新分类实验为 2026-11-21 的 v4 正式批次，见 [配置与重现](../docs/generator-v4.md)和[结果与结论](../artifacts/mlp/mlp-v4-20261121/README.md)。当前规则基线使用[正常训练 P95 单阈值](../docs/naive-baseline.md)，见[补充比较结果](../artifacts/mlp/naive-baseline-v4-20261121/report.md)；原[调优规则对照](../artifacts/mlp/mlp-v4-20261121/rule-comparison/report.md)保留作历史记录。
 
 2026-11-19 已完成独立正常流量与三档攻击的首批采集和 MLP 训练。新的分类实验入口、重现步骤见 [MLP 实验说明](../docs/mlp-experiment.md)，结果见 [实验报告](../artifacts/mlp/mlp-v1-20261119/report.md)。以下命令是原有防御环境的入口。
 
