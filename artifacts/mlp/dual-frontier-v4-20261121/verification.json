@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "http": {
+      "sample_alignment": true,
+      "curve_counts_recomputed": true,
+      "pareto_sets_verified": true,
+      "all_fp_budgets_verified": true,
+      "rule_points": 210,
+      "mlp_points": 566
+    },
+    "syn": {
+      "sample_alignment": true,
+      "curve_counts_recomputed": true,
+      "pareto_sets_verified": true,
+      "all_fp_budgets_verified": true,
+      "rule_points": 251,
+      "mlp_points": 247
+    },
+    "udp": {
+      "sample_alignment": true,
+      "curve_counts_recomputed": true,
+      "pareto_sets_verified": true,
+      "all_fp_budgets_verified": true,
+      "rule_points": 663,
+      "mlp_points": 671
+    }
+  },
+  "unit_tests": "9 passed",
+  "plot": "Unified full axes; no inset; visually checked",
+  "data_and_weights": "unchanged hashes verified"
+}

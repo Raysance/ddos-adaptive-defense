@@ -43,3 +43,23 @@ cd /home/ubuntu/ddos-lab
 ```
 
 可用 `--font /path/to/chinese-font.ttf` 绘制中文图；不指定则输出英文。原始 P95 默认配置不变。[结果](../artifacts/mlp/threshold-frontier-v4-20261121/report.md)中“达到 MLP 识别率的最低误报”来自完整测试曲线，仅用于描述当前测试集上的可达边界，不是对未来流量有效的阈值推荐。不从两个选定档位推断全部阈值，也不外推到多条件调优规则。
+
+## 两种阈值都扫描的补充图
+
+`sweep_mlp_thresholds.py` 复用冻结模型的逐样本风险分，按协议、回合、IP、窗口结束时刻对齐原测试数据，核对标签、0.5 原预测和模型/数据校验值。只改变分类门槛，不重训 MLP，不改变生成器。
+
+规则使用 `流量指标 > 阈值`，MLP 使用 `风险分 >= 阈值`。阈值的单位和意义不同，图上统一比较最终的识别率与误报率。完整枚举含所有预测不同的阈值及两端点；每个误报预算下取最高可达识别率，得到确定性分类器的帕累托阶梯，不平滑或随机混合。
+
+```bash
+cd /home/ubuntu/ddos-lab
+.venv/bin/python sweep_mlp_thresholds.py results/mlp-v4-20261121 \
+  --models results/models-v4-20261121 \
+  --rule-reference results/threshold-frontier-v4-20261121/results.json \
+  --output results/dual-frontier-v4-20261121
+```
+
+可加 `--font` 输出中文。三幅子图使用相同完整坐标，不作局部放大。P95 基线和原 MLP 0.5 点仍标在图中。
+
+[实测](../artifacts/mlp/dual-frontier-v4-20261121/report.md)：HTTP、SYN 的 MLP 前沿全程不劣于规则（末端重合）；UDP 的两条前沿有交叉，误报预算 `[0, 3/399)` 时规则更优，其后 MLP 领先直至末端重合。不能把三类都写成完全包络。完整阈值计数见 `all-thresholds.csv`，逐误报预算比较见 `budget-comparison.csv`。
+
+这是同一已查看测试集的描述性分析，不据曲线选择新的部署门槛，不代替独立验证。正式朴素基线仍是正常训练 P95。

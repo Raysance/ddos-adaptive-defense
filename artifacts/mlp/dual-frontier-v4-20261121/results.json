@@ -1,0 +1,4000 @@
+{
+  "protocols": {
+    "http": {
+      "rule_feature": "request_rate",
+      "unit": "requests/s",
+      "normal_samples": 375,
+      "attack_samples": 391,
+      "rule_pareto": [
+        {
+          "threshold": 31.4,
+          "tp": 75,
+          "fp": 0,
+          "fn": 316,
+          "tn": 375,
+          "attack_recall": 0.1918158567774936,
+          "normal_false_positive_rate": 0.0
+        },
+        {
+          "threshold": 29.8,
+          "tp": 81,
+          "fp": 1,
+          "fn": 310,
+          "tn": 374,
+          "attack_recall": 0.2071611253196931,
+          "normal_false_positive_rate": 0.0026666666666666666
+        },
+        {
+          "threshold": 28.8,
+          "tp": 85,
+          "fp": 2,
+          "fn": 306,
+          "tn": 373,
+          "attack_recall": 0.21739130434782608,
+          "normal_false_positive_rate": 0.005333333333333333
+        },
+        {
+          "threshold": 27.6,
+          "tp": 86,
+          "fp": 4,
+          "fn": 305,
+          "tn": 371,
+          "attack_recall": 0.21994884910485935,
+          "normal_false_positive_rate": 0.010666666666666666
+        },
+        {
+          "threshold": 27.0,
+          "tp": 89,
+          "fp": 5,
+          "fn": 302,
+          "tn": 370,
+          "attack_recall": 0.22762148337595908,
+          "normal_false_positive_rate": 0.013333333333333334
+        },
+        {
+          "threshold": 26.0,
+          "tp": 90,
+          "fp": 6,
+          "fn": 301,
+          "tn": 369,
+          "attack_recall": 0.23017902813299232,
+          "normal_false_positive_rate": 0.016
+        },
+        {
+          "threshold": 25.6,
+          "tp": 91,
+          "fp": 7,
+          "fn": 300,
+          "tn": 368,
+          "attack_recall": 0.23273657289002558,
+          "normal_false_positive_rate": 0.018666666666666668
+        },
+        {
+          "threshold": 25.2,
+          "tp": 94,
+          "fp": 8,
+          "fn": 297,
+          "tn": 367,
+          "attack_recall": 0.24040920716112532,
+          "normal_false_positive_rate": 0.021333333333333333
+        },
+        {
+          "threshold": 25.0,
+          "tp": 97,
+          "fp": 9,
+          "fn": 294,
+          "tn": 366,
+          "attack_recall": 0.24808184143222506,
+          "normal_false_positive_rate": 0.024
+        },
+        {
+          "threshold": 24.6,
+          "tp": 99,
+          "fp": 10,
+          "fn": 292,
+          "tn": 365,
+          "attack_recall": 0.2531969309462916,
+          "normal_false_positive_rate": 0.02666666666666667
+        },
+        {
+          "threshold": 24.2,
+          "tp": 100,
+          "fp": 11,
+          "fn": 291,
+          "tn": 364,
+          "attack_recall": 0.2557544757033248,
+          "normal_false_positive_rate": 0.029333333333333333
+        },
+        {
+          "threshold": 24.0,
+          "tp": 101,
+          "fp": 12,
+          "fn": 290,
+          "tn": 363,
+          "attack_recall": 0.25831202046035806,
+          "normal_false_positive_rate": 0.032
+        },
+        {
+          "threshold": 23.6,
+          "tp": 102,
+          "fp": 13,
+          "fn": 289,
+          "tn": 362,
+          "attack_recall": 0.2608695652173913,
+          "normal_false_positive_rate": 0.034666666666666665
+        },
+        {
+          "threshold": 23.4,
+          "tp": 103,
+          "fp": 14,
+          "fn": 288,
+          "tn": 361,
+          "attack_recall": 0.26342710997442453,
+          "normal_false_positive_rate": 0.037333333333333336
+        },
+        {
+          "threshold": 23.0,
+          "tp": 104,
+          "fp": 15,
+          "fn": 287,
+          "tn": 360,
+          "attack_recall": 0.2659846547314578,
+          "normal_false_positive_rate": 0.04
+        },
+        {
+          "threshold": 22.6,
+          "tp": 106,
+          "fp": 16,
+          "fn": 285,
+          "tn": 359,
+          "attack_recall": 0.2710997442455243,
+          "normal_false_positive_rate": 0.042666666666666665
+        },
+        {
+          "threshold": 22.0,
+          "tp": 110,
+          "fp": 17,
+          "fn": 281,
+          "tn": 358,
+          "attack_recall": 0.2813299232736573,
+          "normal_false_positive_rate": 0.04533333333333334
+        },
+        {
+          "threshold": 21.8,
+          "tp": 112,
+          "fp": 18,
+          "fn": 279,
+          "tn": 357,
+          "attack_recall": 0.2864450127877238,
+          "normal_false_positive_rate": 0.048
+        },
+        {
+          "threshold": 20.6,
+          "tp": 121,
+          "fp": 23,
+          "fn": 270,
+          "tn": 352,
+          "attack_recall": 0.309462915601023,
+          "normal_false_positive_rate": 0.06133333333333333
+        },
+        {
+          "threshold": 20.2,
+          "tp": 123,
+          "fp": 24,
+          "fn": 268,
+          "tn": 351,
+          "attack_recall": 0.3145780051150895,
+          "normal_false_positive_rate": 0.064
+        },
+        {
+          "threshold": 20.0,
+          "tp": 124,
+          "fp": 28,
+          "fn": 267,
+          "tn": 347,
+          "attack_recall": 0.3171355498721228,
+          "normal_false_positive_rate": 0.07466666666666667
+        },
+        {
+          "threshold": 19.6,
+          "tp": 125,
+          "fp": 31,
+          "fn": 266,
+          "tn": 344,
+          "attack_recall": 0.319693094629156,
+          "normal_false_positive_rate": 0.08266666666666667
+        },
+        {
+          "threshold": 19.0,
+          "tp": 128,
+          "fp": 32,
+          "fn": 263,
+          "tn": 343,
+          "attack_recall": 0.3273657289002558,
+          "normal_false_positive_rate": 0.08533333333333333
+        },
+        {
+          "threshold": 18.6,
+          "tp": 131,
+          "fp": 37,
+          "fn": 260,
+          "tn": 338,
+          "attack_recall": 0.3350383631713555,
+          "normal_false_positive_rate": 0.09866666666666667
+        },
+        {
+          "threshold": 18.2,
+          "tp": 136,
+          "fp": 38,
+          "fn": 255,
+          "tn": 337,
+          "attack_recall": 0.34782608695652173,
+          "normal_false_positive_rate": 0.10133333333333333
+        },
+        {
+          "threshold": 18.0,
+          "tp": 139,
+          "fp": 40,
+          "fn": 252,
+          "tn": 335,
+          "attack_recall": 0.3554987212276215,
+          "normal_false_positive_rate": 0.10666666666666667
+        },
+        {
+          "threshold": 17.4,
+          "tp": 144,
+          "fp": 42,
+          "fn": 247,
+          "tn": 333,
+          "attack_recall": 0.36828644501278773,
+          "normal_false_positive_rate": 0.112
+        },
+        {
+          "threshold": 17.2,
+          "tp": 147,
+          "fp": 43,
+          "fn": 244,
+          "tn": 332,
+          "attack_recall": 0.37595907928388744,
+          "normal_false_positive_rate": 0.11466666666666667
+        },
+        {
+          "threshold": 17.0,
+          "tp": 150,
+          "fp": 44,
+          "fn": 241,
+          "tn": 331,
+          "attack_recall": 0.3836317135549872,
+          "normal_false_positive_rate": 0.11733333333333333
+        },
+        {
+          "threshold": 16.8,
+          "tp": 153,
+          "fp": 45,
+          "fn": 238,
+          "tn": 330,
+          "attack_recall": 0.391304347826087,
+          "normal_false_positive_rate": 0.12
+        },
+        {
+          "threshold": 16.2,
+          "tp": 160,
+          "fp": 46,
+          "fn": 231,
+          "tn": 329,
+          "attack_recall": 0.4092071611253197,
+          "normal_false_positive_rate": 0.12266666666666666
+        },
+        {
+          "threshold": 15.8,
+          "tp": 164,
+          "fp": 48,
+          "fn": 227,
+          "tn": 327,
+          "attack_recall": 0.4194373401534527,
+          "normal_false_positive_rate": 0.128
+        },
+        {
+          "threshold": 15.4,
+          "tp": 165,
+          "fp": 50,
+          "fn": 226,
+          "tn": 325,
+          "attack_recall": 0.4219948849104859,
+          "normal_false_positive_rate": 0.13333333333333333
+        },
+        {
+          "threshold": 15.0,
+          "tp": 168,
+          "fp": 53,
+          "fn": 223,
+          "tn": 322,
+          "attack_recall": 0.4296675191815857,
+          "normal_false_positive_rate": 0.14133333333333334
+        },
+        {
+          "threshold": 14.8,
+          "tp": 170,
+          "fp": 54,
+          "fn": 221,
+          "tn": 321,
+          "attack_recall": 0.43478260869565216,
+          "normal_false_positive_rate": 0.144
+        },
+        {
+          "threshold": 14.0,
+          "tp": 177,
+          "fp": 57,
+          "fn": 214,
+          "tn": 318,
+          "attack_recall": 0.45268542199488493,
+          "normal_false_positive_rate": 0.152
+        },
+        {
+          "threshold": 13.8,
+          "tp": 180,
+          "fp": 59,
+          "fn": 211,
+          "tn": 316,
+          "attack_recall": 0.46035805626598464,
+          "normal_false_positive_rate": 0.15733333333333333
+        },
+        {
+          "threshold": 13.4,
+          "tp": 185,
+          "fp": 60,
+          "fn": 206,
+          "tn": 315,
+          "attack_recall": 0.4731457800511509,
+          "normal_false_positive_rate": 0.16
+        },
+        {
+          "threshold": 13.0,
+          "tp": 188,
+          "fp": 61,
+          "fn": 203,
+          "tn": 314,
+          "attack_recall": 0.48081841432225064,
+          "normal_false_positive_rate": 0.16266666666666665
+        },
+        {
+          "threshold": 12.6,
+          "tp": 193,
+          "fp": 62,
+          "fn": 198,
+          "tn": 313,
+          "attack_recall": 0.4936061381074169,
+          "normal_false_positive_rate": 0.16533333333333333
+        },
+        {
+          "threshold": 12.4,
+          "tp": 197,
+          "fp": 63,
+          "fn": 194,
+          "tn": 312,
+          "attack_recall": 0.5038363171355499,
+          "normal_false_positive_rate": 0.168
+        },
+        {
+          "threshold": 12.0,
+          "tp": 203,
+          "fp": 65,
+          "fn": 188,
+          "tn": 310,
+          "attack_recall": 0.5191815856777494,
+          "normal_false_positive_rate": 0.17333333333333334
+        },
+        {
+          "threshold": 11.8,
+          "tp": 204,
+          "fp": 66,
+          "fn": 187,
+          "tn": 309,
+          "attack_recall": 0.5217391304347826,
+          "normal_false_positive_rate": 0.176
+        },
+        {
+          "threshold": 11.4,
+          "tp": 207,
+          "fp": 67,
+          "fn": 184,
+          "tn": 308,
+          "attack_recall": 0.5294117647058824,
+          "normal_false_positive_rate": 0.17866666666666667
+        },
+        {
+          "threshold": 11.2,
+          "tp": 208,
+          "fp": 70,
+          "fn": 183,
+          "tn": 305,
+          "attack_recall": 0.5319693094629157,
+          "normal_false_positive_rate": 0.18666666666666668
+        },
+        {
+          "threshold": 11.0,
+          "tp": 210,
+          "fp": 71,
+          "fn": 181,
+          "tn": 304,
+          "attack_recall": 0.5370843989769821,
+          "normal_false_positive_rate": 0.18933333333333333
+        },
+        {
+          "threshold": 10.8,
+          "tp": 212,
+          "fp": 72,
+          "fn": 179,
+          "tn": 303,
+          "attack_recall": 0.5421994884910486,
+          "normal_false_positive_rate": 0.192
+        },
+        {
+          "threshold": 10.6,
+          "tp": 213,
+          "fp": 73,
+          "fn": 178,
+          "tn": 302,
+          "attack_recall": 0.5447570332480819,
+          "normal_false_positive_rate": 0.19466666666666665
+        },
+        {
+          "threshold": 10.4,
+          "tp": 214,
+          "fp": 74,
+          "fn": 177,
+          "tn": 301,
+          "attack_recall": 0.5473145780051151,
+          "normal_false_positive_rate": 0.19733333333333333
+        },
+        {
+          "threshold": 9.6,
+          "tp": 223,
+          "fp": 75,
+          "fn": 168,
+          "tn": 300,
+          "attack_recall": 0.5703324808184144,
+          "normal_false_positive_rate": 0.2
+        },
+        {
+          "threshold": 9.4,
+          "tp": 228,
+          "fp": 78,
+          "fn": 163,
+          "tn": 297,
+          "attack_recall": 0.5831202046035806,
+          "normal_false_positive_rate": 0.208
+        },
+        {
+          "threshold": 9.2,
+          "tp": 231,
+          "fp": 80,
+          "fn": 160,
+          "tn": 295,
+          "attack_recall": 0.5907928388746803,
+          "normal_false_positive_rate": 0.21333333333333335
+        },
+        {
+          "threshold": 8.8,
+          "tp": 239,
+          "fp": 83,
+          "fn": 152,
+          "tn": 292,
+          "attack_recall": 0.6112531969309463,
+          "normal_false_positive_rate": 0.22133333333333333
+        },
+        {
+          "threshold": 8.4,
+          "tp": 242,
+          "fp": 86,
+          "fn": 149,
+          "tn": 289,
+          "attack_recall": 0.618925831202046,
+          "normal_false_positive_rate": 0.22933333333333333
+        },
+        {
+          "threshold": 8.0,
+          "tp": 245,
+          "fp": 88,
+          "fn": 146,
+          "tn": 287,
+          "attack_recall": 0.6265984654731458,
+          "normal_false_positive_rate": 0.23466666666666666
+        },
+        {
+          "threshold": 7.8,
+          "tp": 247,
+          "fp": 89,
+          "fn": 144,
+          "tn": 286,
+          "attack_recall": 0.6317135549872123,
+          "normal_false_positive_rate": 0.23733333333333334
+        },
+        {
+          "threshold": 7.4,
+          "tp": 249,
+          "fp": 95,
+          "fn": 142,
+          "tn": 280,
+          "attack_recall": 0.6368286445012787,
+          "normal_false_positive_rate": 0.25333333333333335
+        },
+        {
+          "threshold": 7.0,
+          "tp": 256,
+          "fp": 98,
+          "fn": 135,
+          "tn": 277,
+          "attack_recall": 0.6547314578005116,
+          "normal_false_positive_rate": 0.2613333333333333
+        },
+        {
+          "threshold": 6.8,
+          "tp": 259,
+          "fp": 100,
+          "fn": 132,
+          "tn": 275,
+          "attack_recall": 0.6624040920716112,
+          "normal_false_positive_rate": 0.26666666666666666
+        },
+        {
+          "threshold": 6.6,
+          "tp": 265,
+          "fp": 101,
+          "fn": 126,
+          "tn": 274,
+          "attack_recall": 0.6777493606138107,
+          "normal_false_positive_rate": 0.2693333333333333
+        },
+        {
+          "threshold": 6.4,
+          "tp": 267,
+          "fp": 106,
+          "fn": 124,
+          "tn": 269,
+          "attack_recall": 0.6828644501278772,
+          "normal_false_positive_rate": 0.2826666666666667
+        },
+        {
+          "threshold": 6.2,
+          "tp": 270,
+          "fp": 108,
+          "fn": 121,
+          "tn": 267,
+          "attack_recall": 0.690537084398977,
+          "normal_false_positive_rate": 0.288
+        },
+        {
+          "threshold": 6.0,
+          "tp": 273,
+          "fp": 116,
+          "fn": 118,
+          "tn": 259,
+          "attack_recall": 0.6982097186700768,
+          "normal_false_positive_rate": 0.30933333333333335
+        },
+        {
+          "threshold": 5.8,
+          "tp": 277,
+          "fp": 118,
+          "fn": 114,
+          "tn": 257,
+          "attack_recall": 0.7084398976982097,
+          "normal_false_positive_rate": 0.31466666666666665
+        },
+        {
+          "threshold": 5.4,
+          "tp": 284,
+          "fp": 121,
+          "fn": 107,
+          "tn": 254,
+          "attack_recall": 0.7263427109974424,
+          "normal_false_positive_rate": 0.32266666666666666
+        },
+        {
+          "threshold": 5.2,
+          "tp": 292,
+          "fp": 124,
+          "fn": 99,
+          "tn": 251,
+          "attack_recall": 0.7468030690537084,
+          "normal_false_positive_rate": 0.33066666666666666
+        },
+        {
+          "threshold": 5.0,
+          "tp": 297,
+          "fp": 129,
+          "fn": 94,
+          "tn": 246,
+          "attack_recall": 0.7595907928388747,
+          "normal_false_positive_rate": 0.344
+        },
+        {
+          "threshold": 4.8,
+          "tp": 305,
+          "fp": 133,
+          "fn": 86,
+          "tn": 242,
+          "attack_recall": 0.7800511508951407,
+          "normal_false_positive_rate": 0.3546666666666667
+        },
+        {
+          "threshold": 4.6,
+          "tp": 307,
+          "fp": 137,
+          "fn": 84,
+          "tn": 238,
+          "attack_recall": 0.7851662404092071,
+          "normal_false_positive_rate": 0.36533333333333334
+        },
+        {
+          "threshold": 4.4,
+          "tp": 310,
+          "fp": 141,
+          "fn": 81,
+          "tn": 234,
+          "attack_recall": 0.7928388746803069,
+          "normal_false_positive_rate": 0.376
+        },
+        {
+          "threshold": 4.2,
+          "tp": 314,
+          "fp": 143,
+          "fn": 77,
+          "tn": 232,
+          "attack_recall": 0.80306905370844,
+          "normal_false_positive_rate": 0.38133333333333336
+        },
+        {
+          "threshold": 4.0,
+          "tp": 318,
+          "fp": 147,
+          "fn": 73,
+          "tn": 228,
+          "attack_recall": 0.8132992327365729,
+          "normal_false_positive_rate": 0.392
+        },
+        {
+          "threshold": 3.8,
+          "tp": 325,
+          "fp": 149,
+          "fn": 66,
+          "tn": 226,
+          "attack_recall": 0.8312020460358056,
+          "normal_false_positive_rate": 0.3973333333333333
+        },
+        {
+          "threshold": 3.6,
+          "tp": 329,
+          "fp": 150,
+          "fn": 62,
+          "tn": 225,
+          "attack_recall": 0.8414322250639387,
+          "normal_false_positive_rate": 0.4
+        },
+        {
+          "threshold": 3.4,
+          "tp": 333,
+          "fp": 156,
+          "fn": 58,
+          "tn": 219,
+          "attack_recall": 0.8516624040920716,
+          "normal_false_positive_rate": 0.416
+        },
+        {
+          "threshold": 3.2,
+          "tp": 339,
+          "fp": 164,
+          "fn": 52,
+          "tn": 211,
+          "attack_recall": 0.8670076726342711,
+          "normal_false_positive_rate": 0.43733333333333335
+        },
+        {
+          "threshold": 3.0,
+          "tp": 344,
+          "fp": 177,
+          "fn": 47,
+          "tn": 198,
+          "attack_recall": 0.8797953964194374,
+          "normal_false_positive_rate": 0.472
+        },
+        {
+          "threshold": 2.8,
+          "tp": 348,
+          "fp": 186,
+          "fn": 43,
+          "tn": 189,
+          "attack_recall": 0.8900255754475703,
+          "normal_false_positive_rate": 0.496
+        },
+        {
+          "threshold": 2.6,
+          "tp": 350,
+          "fp": 190,
+          "fn": 41,
+          "tn": 185,
+          "attack_recall": 0.8951406649616368,
+          "normal_false_positive_rate": 0.5066666666666667
+        },
+        {
+          "threshold": 2.4,
+          "tp": 355,
+          "fp": 198,
+          "fn": 36,
+          "tn": 177,
+          "attack_recall": 0.907928388746803,
+          "normal_false_positive_rate": 0.528
+        },
+        {
+          "threshold": 2.2,
+          "tp": 361,
+          "fp": 203,
+          "fn": 30,
+          "tn": 172,
+          "attack_recall": 0.9232736572890026,
+          "normal_false_positive_rate": 0.5413333333333333
+        },
+        {
+          "threshold": 2.0,
+          "tp": 364,
+          "fp": 208,
+          "fn": 27,
+          "tn": 167,
+          "attack_recall": 0.9309462915601023,
+          "normal_false_positive_rate": 0.5546666666666666
+        },
+        {
+          "threshold": 1.8,
+          "tp": 365,
+          "fp": 213,
+          "fn": 26,
+          "tn": 162,
+          "attack_recall": 0.9335038363171355,
+          "normal_false_positive_rate": 0.568
+        },
+        {
+          "threshold": 1.6,
+          "tp": 370,
+          "fp": 216,
+          "fn": 21,
+          "tn": 159,
+          "attack_recall": 0.9462915601023018,
+          "normal_false_positive_rate": 0.576
+        },
+        {
+          "threshold": 1.4,
+          "tp": 377,
+          "fp": 232,
+          "fn": 14,
+          "tn": 143,
+          "attack_recall": 0.9641943734015346,
+          "normal_false_positive_rate": 0.6186666666666667
+        },
+        {
+          "threshold": 1.2,
+          "tp": 378,
+          "fp": 246,
+          "fn": 13,
+          "tn": 129,
+          "attack_recall": 0.9667519181585678,
+          "normal_false_positive_rate": 0.656
+        },
+        {
+          "threshold": 0.8,
+          "tp": 381,
+          "fp": 286,
+          "fn": 10,
+          "tn": 89,
+          "attack_recall": 0.9744245524296675,
+          "normal_false_positive_rate": 0.7626666666666667
+        },
+        {
+          "threshold": 0.6,
+          "tp": 384,
+          "fp": 309,
+          "fn": 7,
+          "tn": 66,
+          "attack_recall": 0.9820971867007673,
+          "normal_false_positive_rate": 0.824
+        },
+        {
+          "threshold": 0.2,
+          "tp": 387,
+          "fp": 352,
+          "fn": 4,
+          "tn": 23,
+          "attack_recall": 0.989769820971867,
+          "normal_false_positive_rate": 0.9386666666666666
+        },
+        {
+          "threshold": -1.0,
+          "tp": 391,
+          "fp": 375,
+          "fn": 0,
+          "tn": 0,
+          "attack_recall": 1.0,
+          "normal_false_positive_rate": 1.0
+        }
+      ],
+      "mlp_pareto": [
+        {
+          "threshold": 0.9453145152103483,
+          "tp": 89,
+          "fp": 0,
+          "fn": 302,
+          "tn": 375,
+          "attack_recall": 0.22762148337595908,
+          "normal_false_positive_rate": 0.0
+        },
+        {
+          "threshold": 0.9422820834871845,
+          "tp": 93,
+          "fp": 1,
+          "fn": 298,
+          "tn": 374,
+          "attack_recall": 0.23785166240409208,
+          "normal_false_positive_rate": 0.0026666666666666666
+        },
+        {
+          "threshold": 0.9279335673145822,
+          "tp": 108,
+          "fp": 2,
+          "fn": 283,
+          "tn": 373,
+          "attack_recall": 0.27621483375959077,
+          "normal_false_positive_rate": 0.005333333333333333
+        },
+        {
+          "threshold": 0.8842352784941223,
+          "tp": 142,
+          "fp": 3,
+          "fn": 249,
+          "tn": 372,
+          "attack_recall": 0.3631713554987212,
+          "normal_false_positive_rate": 0.008
+        },
+        {
+          "threshold": 0.8826047686098047,
+          "tp": 143,
+          "fp": 4,
+          "fn": 248,
+          "tn": 371,
+          "attack_recall": 0.3657289002557545,
+          "normal_false_positive_rate": 0.010666666666666666
+        },
+        {
+          "threshold": 0.878762683237681,
+          "tp": 148,
+          "fp": 5,
+          "fn": 243,
+          "tn": 370,
+          "attack_recall": 0.37851662404092073,
+          "normal_false_positive_rate": 0.013333333333333334
+        },
+        {
+          "threshold": 0.8768283193453448,
+          "tp": 149,
+          "fp": 6,
+          "fn": 242,
+          "tn": 369,
+          "attack_recall": 0.38107416879795397,
+          "normal_false_positive_rate": 0.016
+        },
+        {
+          "threshold": 0.8625529379215487,
+          "tp": 161,
+          "fp": 7,
+          "fn": 230,
+          "tn": 368,
+          "attack_recall": 0.4117647058823529,
+          "normal_false_positive_rate": 0.018666666666666668
+        },
+        {
+          "threshold": 0.8409728648643612,
+          "tp": 173,
+          "fp": 8,
+          "fn": 218,
+          "tn": 367,
+          "attack_recall": 0.4424552429667519,
+          "normal_false_positive_rate": 0.021333333333333333
+        },
+        {
+          "threshold": 0.8388036418819192,
+          "tp": 176,
+          "fp": 10,
+          "fn": 215,
+          "tn": 365,
+          "attack_recall": 0.45012787723785164,
+          "normal_false_positive_rate": 0.02666666666666667
+        },
+        {
+          "threshold": 0.8189640077049128,
+          "tp": 190,
+          "fp": 13,
+          "fn": 201,
+          "tn": 362,
+          "attack_recall": 0.4859335038363171,
+          "normal_false_positive_rate": 0.034666666666666665
+        },
+        {
+          "threshold": 0.8128655167298773,
+          "tp": 194,
+          "fp": 14,
+          "fn": 197,
+          "tn": 361,
+          "attack_recall": 0.4961636828644501,
+          "normal_false_positive_rate": 0.037333333333333336
+        },
+        {
+          "threshold": 0.8086070126163313,
+          "tp": 195,
+          "fp": 15,
+          "fn": 196,
+          "tn": 360,
+          "attack_recall": 0.49872122762148335,
+          "normal_false_positive_rate": 0.04
+        },
+        {
+          "threshold": 0.8001211573663146,
+          "tp": 202,
+          "fp": 16,
+          "fn": 189,
+          "tn": 359,
+          "attack_recall": 0.5166240409207161,
+          "normal_false_positive_rate": 0.042666666666666665
+        },
+        {
+          "threshold": 0.792550744704974,
+          "tp": 205,
+          "fp": 17,
+          "fn": 186,
+          "tn": 358,
+          "attack_recall": 0.5242966751918159,
+          "normal_false_positive_rate": 0.04533333333333334
+        },
+        {
+          "threshold": 0.7900517513627912,
+          "tp": 207,
+          "fp": 18,
+          "fn": 184,
+          "tn": 357,
+          "attack_recall": 0.5294117647058824,
+          "normal_false_positive_rate": 0.048
+        },
+        {
+          "threshold": 0.7854694671422514,
+          "tp": 213,
+          "fp": 19,
+          "fn": 178,
+          "tn": 356,
+          "attack_recall": 0.5447570332480819,
+          "normal_false_positive_rate": 0.050666666666666665
+        },
+        {
+          "threshold": 0.7788888214838707,
+          "tp": 215,
+          "fp": 20,
+          "fn": 176,
+          "tn": 355,
+          "attack_recall": 0.5498721227621484,
+          "normal_false_positive_rate": 0.05333333333333334
+        },
+        {
+          "threshold": 0.7686889328682279,
+          "tp": 217,
+          "fp": 22,
+          "fn": 174,
+          "tn": 353,
+          "attack_recall": 0.5549872122762148,
+          "normal_false_positive_rate": 0.058666666666666666
+        },
+        {
+          "threshold": 0.7562903521471185,
+          "tp": 220,
+          "fp": 24,
+          "fn": 171,
+          "tn": 351,
+          "attack_recall": 0.5626598465473146,
+          "normal_false_positive_rate": 0.064
+        },
+        {
+          "threshold": 0.7556233474522166,
+          "tp": 221,
+          "fp": 25,
+          "fn": 170,
+          "tn": 350,
+          "attack_recall": 0.5652173913043478,
+          "normal_false_positive_rate": 0.06666666666666667
+        },
+        {
+          "threshold": 0.7431443898466371,
+          "tp": 226,
+          "fp": 26,
+          "fn": 165,
+          "tn": 349,
+          "attack_recall": 0.578005115089514,
+          "normal_false_positive_rate": 0.06933333333333333
+        },
+        {
+          "threshold": 0.740693741415923,
+          "tp": 229,
+          "fp": 27,
+          "fn": 162,
+          "tn": 348,
+          "attack_recall": 0.5856777493606138,
+          "normal_false_positive_rate": 0.072
+        },
+        {
+          "threshold": 0.7229237586908637,
+          "tp": 237,
+          "fp": 28,
+          "fn": 154,
+          "tn": 347,
+          "attack_recall": 0.6061381074168798,
+          "normal_false_positive_rate": 0.07466666666666667
+        },
+        {
+          "threshold": 0.7121687716967628,
+          "tp": 240,
+          "fp": 30,
+          "fn": 151,
+          "tn": 345,
+          "attack_recall": 0.6138107416879796,
+          "normal_false_positive_rate": 0.08
+        },
+        {
+          "threshold": 0.7039930936199909,
+          "tp": 241,
+          "fp": 34,
+          "fn": 150,
+          "tn": 341,
+          "attack_recall": 0.6163682864450127,
+          "normal_false_positive_rate": 0.09066666666666667
+        },
+        {
+          "threshold": 0.7023497751162291,
+          "tp": 242,
+          "fp": 35,
+          "fn": 149,
+          "tn": 340,
+          "attack_recall": 0.618925831202046,
+          "normal_false_positive_rate": 0.09333333333333334
+        },
+        {
+          "threshold": 0.7001412958355262,
+          "tp": 244,
+          "fp": 36,
+          "fn": 147,
+          "tn": 339,
+          "attack_recall": 0.6240409207161125,
+          "normal_false_positive_rate": 0.096
+        },
+        {
+          "threshold": 0.6882554118368158,
+          "tp": 246,
+          "fp": 40,
+          "fn": 145,
+          "tn": 335,
+          "attack_recall": 0.629156010230179,
+          "normal_false_positive_rate": 0.10666666666666667
+        },
+        {
+          "threshold": 0.6821302150300962,
+          "tp": 247,
+          "fp": 41,
+          "fn": 144,
+          "tn": 334,
+          "attack_recall": 0.6317135549872123,
+          "normal_false_positive_rate": 0.10933333333333334
+        },
+        {
+          "threshold": 0.6769017752935365,
+          "tp": 249,
+          "fp": 42,
+          "fn": 142,
+          "tn": 333,
+          "attack_recall": 0.6368286445012787,
+          "normal_false_positive_rate": 0.112
+        },
+        {
+          "threshold": 0.6696896901438869,
+          "tp": 256,
+          "fp": 45,
+          "fn": 135,
+          "tn": 330,
+          "attack_recall": 0.6547314578005116,
+          "normal_false_positive_rate": 0.12
+        },
+        {
+          "threshold": 0.6690325012384787,
+          "tp": 258,
+          "fp": 46,
+          "fn": 133,
+          "tn": 329,
+          "attack_recall": 0.659846547314578,
+          "normal_false_positive_rate": 0.12266666666666666
+        },
+        {
+          "threshold": 0.6639324848556174,
+          "tp": 261,
+          "fp": 48,
+          "fn": 130,
+          "tn": 327,
+          "attack_recall": 0.6675191815856778,
+          "normal_false_positive_rate": 0.128
+        },
+        {
+          "threshold": 0.6626902385072199,
+          "tp": 264,
+          "fp": 49,
+          "fn": 127,
+          "tn": 326,
+          "attack_recall": 0.6751918158567775,
+          "normal_false_positive_rate": 0.13066666666666665
+        },
+        {
+          "threshold": 0.6496370150961512,
+          "tp": 271,
+          "fp": 50,
+          "fn": 120,
+          "tn": 325,
+          "attack_recall": 0.6930946291560103,
+          "normal_false_positive_rate": 0.13333333333333333
+        },
+        {
+          "threshold": 0.6449559082033623,
+          "tp": 272,
+          "fp": 51,
+          "fn": 119,
+          "tn": 324,
+          "attack_recall": 0.6956521739130435,
+          "normal_false_positive_rate": 0.136
+        },
+        {
+          "threshold": 0.6444084333648005,
+          "tp": 273,
+          "fp": 52,
+          "fn": 118,
+          "tn": 323,
+          "attack_recall": 0.6982097186700768,
+          "normal_false_positive_rate": 0.13866666666666666
+        },
+        {
+          "threshold": 0.6359657566768779,
+          "tp": 278,
+          "fp": 55,
+          "fn": 113,
+          "tn": 320,
+          "attack_recall": 0.710997442455243,
+          "normal_false_positive_rate": 0.14666666666666667
+        },
+        {
+          "threshold": 0.632341226858778,
+          "tp": 281,
+          "fp": 57,
+          "fn": 110,
+          "tn": 318,
+          "attack_recall": 0.7186700767263428,
+          "normal_false_positive_rate": 0.152
+        },
+        {
+          "threshold": 0.6296281694118451,
+          "tp": 283,
+          "fp": 58,
+          "fn": 108,
+          "tn": 317,
+          "attack_recall": 0.7237851662404092,
+          "normal_false_positive_rate": 0.15466666666666667
+        },
+        {
+          "threshold": 0.6201079210328763,
+          "tp": 287,
+          "fp": 59,
+          "fn": 104,
+          "tn": 316,
+          "attack_recall": 0.7340153452685422,
+          "normal_false_positive_rate": 0.15733333333333333
+        },
+        {
+          "threshold": 0.6144250823992169,
+          "tp": 292,
+          "fp": 60,
+          "fn": 99,
+          "tn": 315,
+          "attack_recall": 0.7468030690537084,
+          "normal_false_positive_rate": 0.16
+        },
+        {
+          "threshold": 0.6122393903184876,
+          "tp": 293,
+          "fp": 62,
+          "fn": 98,
+          "tn": 313,
+          "attack_recall": 0.7493606138107417,
+          "normal_false_positive_rate": 0.16533333333333333
+        },
+        {
+          "threshold": 0.6078439830960591,
+          "tp": 294,
+          "fp": 64,
+          "fn": 97,
+          "tn": 311,
+          "attack_recall": 0.7519181585677749,
+          "normal_false_positive_rate": 0.17066666666666666
+        },
+        {
+          "threshold": 0.5995659697957149,
+          "tp": 295,
+          "fp": 68,
+          "fn": 96,
+          "tn": 307,
+          "attack_recall": 0.7544757033248082,
+          "normal_false_positive_rate": 0.18133333333333335
+        },
+        {
+          "threshold": 0.5982857243748033,
+          "tp": 296,
+          "fp": 70,
+          "fn": 95,
+          "tn": 305,
+          "attack_recall": 0.7570332480818415,
+          "normal_false_positive_rate": 0.18666666666666668
+        },
+        {
+          "threshold": 0.5951931705870293,
+          "tp": 298,
+          "fp": 72,
+          "fn": 93,
+          "tn": 303,
+          "attack_recall": 0.7621483375959079,
+          "normal_false_positive_rate": 0.192
+        },
+        {
+          "threshold": 0.5944184809603557,
+          "tp": 299,
+          "fp": 73,
+          "fn": 92,
+          "tn": 302,
+          "attack_recall": 0.7647058823529411,
+          "normal_false_positive_rate": 0.19466666666666665
+        },
+        {
+          "threshold": 0.5892419801914901,
+          "tp": 301,
+          "fp": 74,
+          "fn": 90,
+          "tn": 301,
+          "attack_recall": 0.7698209718670077,
+          "normal_false_positive_rate": 0.19733333333333333
+        },
+        {
+          "threshold": 0.5685402784237359,
+          "tp": 304,
+          "fp": 78,
+          "fn": 87,
+          "tn": 297,
+          "attack_recall": 0.7774936061381074,
+          "normal_false_positive_rate": 0.208
+        },
+        {
+          "threshold": 0.5521363150704539,
+          "tp": 307,
+          "fp": 81,
+          "fn": 84,
+          "tn": 294,
+          "attack_recall": 0.7851662404092071,
+          "normal_false_positive_rate": 0.216
+        },
+        {
+          "threshold": 0.5479356757565123,
+          "tp": 308,
+          "fp": 82,
+          "fn": 83,
+          "tn": 293,
+          "attack_recall": 0.7877237851662404,
+          "normal_false_positive_rate": 0.21866666666666668
+        },
+        {
+          "threshold": 0.5464715907101654,
+          "tp": 310,
+          "fp": 83,
+          "fn": 81,
+          "tn": 292,
+          "attack_recall": 0.7928388746803069,
+          "normal_false_positive_rate": 0.22133333333333333
+        },
+        {
+          "threshold": 0.5353577308881915,
+          "tp": 314,
+          "fp": 85,
+          "fn": 77,
+          "tn": 290,
+          "attack_recall": 0.80306905370844,
+          "normal_false_positive_rate": 0.22666666666666666
+        },
+        {
+          "threshold": 0.5242299545060836,
+          "tp": 316,
+          "fp": 89,
+          "fn": 75,
+          "tn": 286,
+          "attack_recall": 0.8081841432225064,
+          "normal_false_positive_rate": 0.23733333333333334
+        },
+        {
+          "threshold": 0.5099847863322324,
+          "tp": 318,
+          "fp": 90,
+          "fn": 73,
+          "tn": 285,
+          "attack_recall": 0.8132992327365729,
+          "normal_false_positive_rate": 0.24
+        },
+        {
+          "threshold": 0.44690331730095584,
+          "tp": 329,
+          "fp": 92,
+          "fn": 62,
+          "tn": 283,
+          "attack_recall": 0.8414322250639387,
+          "normal_false_positive_rate": 0.24533333333333332
+        },
+        {
+          "threshold": 0.44032728046155667,
+          "tp": 330,
+          "fp": 94,
+          "fn": 61,
+          "tn": 281,
+          "attack_recall": 0.8439897698209718,
+          "normal_false_positive_rate": 0.25066666666666665
+        },
+        {
+          "threshold": 0.4271741068132887,
+          "tp": 334,
+          "fp": 96,
+          "fn": 57,
+          "tn": 279,
+          "attack_recall": 0.8542199488491049,
+          "normal_false_positive_rate": 0.256
+        },
+        {
+          "threshold": 0.4104675118033272,
+          "tp": 341,
+          "fp": 97,
+          "fn": 50,
+          "tn": 278,
+          "attack_recall": 0.8721227621483376,
+          "normal_false_positive_rate": 0.25866666666666666
+        },
+        {
+          "threshold": 0.40027991568227406,
+          "tp": 342,
+          "fp": 99,
+          "fn": 49,
+          "tn": 276,
+          "attack_recall": 0.8746803069053708,
+          "normal_false_positive_rate": 0.264
+        },
+        {
+          "threshold": 0.38992234838481954,
+          "tp": 343,
+          "fp": 103,
+          "fn": 48,
+          "tn": 272,
+          "attack_recall": 0.8772378516624041,
+          "normal_false_positive_rate": 0.27466666666666667
+        },
+        {
+          "threshold": 0.38187514276662893,
+          "tp": 345,
+          "fp": 104,
+          "fn": 46,
+          "tn": 271,
+          "attack_recall": 0.8823529411764706,
+          "normal_false_positive_rate": 0.2773333333333333
+        },
+        {
+          "threshold": 0.3675281193676114,
+          "tp": 346,
+          "fp": 108,
+          "fn": 45,
+          "tn": 267,
+          "attack_recall": 0.8849104859335039,
+          "normal_false_positive_rate": 0.288
+        },
+        {
+          "threshold": 0.35931412734073254,
+          "tp": 348,
+          "fp": 113,
+          "fn": 43,
+          "tn": 262,
+          "attack_recall": 0.8900255754475703,
+          "normal_false_positive_rate": 0.30133333333333334
+        },
+        {
+          "threshold": 0.336691479131624,
+          "tp": 349,
+          "fp": 118,
+          "fn": 42,
+          "tn": 257,
+          "attack_recall": 0.8925831202046036,
+          "normal_false_positive_rate": 0.31466666666666665
+        },
+        {
+          "threshold": 0.3296238564276493,
+          "tp": 351,
+          "fp": 119,
+          "fn": 40,
+          "tn": 256,
+          "attack_recall": 0.8976982097186701,
+          "normal_false_positive_rate": 0.31733333333333336
+        },
+        {
+          "threshold": 0.31783071064393337,
+          "tp": 354,
+          "fp": 120,
+          "fn": 37,
+          "tn": 255,
+          "attack_recall": 0.9053708439897699,
+          "normal_false_positive_rate": 0.32
+        },
+        {
+          "threshold": 0.3156047318118172,
+          "tp": 355,
+          "fp": 121,
+          "fn": 36,
+          "tn": 254,
+          "attack_recall": 0.907928388746803,
+          "normal_false_positive_rate": 0.32266666666666666
+        },
+        {
+          "threshold": 0.30149909688269383,
+          "tp": 359,
+          "fp": 130,
+          "fn": 32,
+          "tn": 245,
+          "attack_recall": 0.9181585677749361,
+          "normal_false_positive_rate": 0.3466666666666667
+        },
+        {
+          "threshold": 0.29149057283225344,
+          "tp": 361,
+          "fp": 136,
+          "fn": 30,
+          "tn": 239,
+          "attack_recall": 0.9232736572890026,
+          "normal_false_positive_rate": 0.3626666666666667
+        },
+        {
+          "threshold": 0.2826690726108816,
+          "tp": 362,
+          "fp": 139,
+          "fn": 29,
+          "tn": 236,
+          "attack_recall": 0.9258312020460358,
+          "normal_false_positive_rate": 0.37066666666666664
+        },
+        {
+          "threshold": 0.2653595892145477,
+          "tp": 366,
+          "fp": 141,
+          "fn": 25,
+          "tn": 234,
+          "attack_recall": 0.9360613810741688,
+          "normal_false_positive_rate": 0.376
+        },
+        {
+          "threshold": 0.25788556760884296,
+          "tp": 367,
+          "fp": 146,
+          "fn": 24,
+          "tn": 229,
+          "attack_recall": 0.9386189258312021,
+          "normal_false_positive_rate": 0.3893333333333333
+        },
+        {
+          "threshold": 0.25272760158365304,
+          "tp": 369,
+          "fp": 148,
+          "fn": 22,
+          "tn": 227,
+          "attack_recall": 0.9437340153452686,
+          "normal_false_positive_rate": 0.39466666666666667
+        },
+        {
+          "threshold": 0.24588904469318573,
+          "tp": 370,
+          "fp": 156,
+          "fn": 21,
+          "tn": 219,
+          "attack_recall": 0.9462915601023018,
+          "normal_false_positive_rate": 0.416
+        },
+        {
+          "threshold": 0.2300298072321086,
+          "tp": 372,
+          "fp": 161,
+          "fn": 19,
+          "tn": 214,
+          "attack_recall": 0.9514066496163683,
+          "normal_false_positive_rate": 0.42933333333333334
+        },
+        {
+          "threshold": 0.22588134160072396,
+          "tp": 373,
+          "fp": 170,
+          "fn": 18,
+          "tn": 205,
+          "attack_recall": 0.9539641943734015,
+          "normal_false_positive_rate": 0.4533333333333333
+        },
+        {
+          "threshold": 0.21293260105533607,
+          "tp": 374,
+          "fp": 179,
+          "fn": 17,
+          "tn": 196,
+          "attack_recall": 0.9565217391304348,
+          "normal_false_positive_rate": 0.47733333333333333
+        },
+        {
+          "threshold": 0.21229149283667392,
+          "tp": 375,
+          "fp": 180,
+          "fn": 16,
+          "tn": 195,
+          "attack_recall": 0.959079283887468,
+          "normal_false_positive_rate": 0.48
+        },
+        {
+          "threshold": 0.21137978615661168,
+          "tp": 376,
+          "fp": 181,
+          "fn": 15,
+          "tn": 194,
+          "attack_recall": 0.9616368286445013,
+          "normal_false_positive_rate": 0.4826666666666667
+        },
+        {
+          "threshold": 0.20425716415712145,
+          "tp": 377,
+          "fp": 184,
+          "fn": 14,
+          "tn": 191,
+          "attack_recall": 0.9641943734015346,
+          "normal_false_positive_rate": 0.49066666666666664
+        },
+        {
+          "threshold": 0.20325480668683144,
+          "tp": 378,
+          "fp": 185,
+          "fn": 13,
+          "tn": 190,
+          "attack_recall": 0.9667519181585678,
+          "normal_false_positive_rate": 0.49333333333333335
+        },
+        {
+          "threshold": 0.2002264563192499,
+          "tp": 380,
+          "fp": 187,
+          "fn": 11,
+          "tn": 188,
+          "attack_recall": 0.9718670076726342,
+          "normal_false_positive_rate": 0.49866666666666665
+        },
+        {
+          "threshold": 0.19335568136618014,
+          "tp": 381,
+          "fp": 198,
+          "fn": 10,
+          "tn": 177,
+          "attack_recall": 0.9744245524296675,
+          "normal_false_positive_rate": 0.528
+        },
+        {
+          "threshold": 0.18833921677984777,
+          "tp": 382,
+          "fp": 216,
+          "fn": 9,
+          "tn": 159,
+          "attack_recall": 0.9769820971867008,
+          "normal_false_positive_rate": 0.576
+        },
+        {
+          "threshold": 0.16852193790374415,
+          "tp": 383,
+          "fp": 236,
+          "fn": 8,
+          "tn": 139,
+          "attack_recall": 0.979539641943734,
+          "normal_false_positive_rate": 0.6293333333333333
+        },
+        {
+          "threshold": 0.16470563327091284,
+          "tp": 384,
+          "fp": 239,
+          "fn": 7,
+          "tn": 136,
+          "attack_recall": 0.9820971867007673,
+          "normal_false_positive_rate": 0.6373333333333333
+        },
+        {
+          "threshold": 0.11727174907519324,
+          "tp": 385,
+          "fp": 264,
+          "fn": 6,
+          "tn": 111,
+          "attack_recall": 0.9846547314578005,
+          "normal_false_positive_rate": 0.704
+        },
+        {
+          "threshold": 0.06560113837521943,
+          "tp": 387,
+          "fp": 352,
+          "fn": 4,
+          "tn": 23,
+          "attack_recall": 0.989769820971867,
+          "normal_false_positive_rate": 0.9386666666666666
+        },
+        {
+          "threshold": 0.0,
+          "tp": 391,
+          "fp": 375,
+          "fn": 0,
+          "tn": 0,
+          "attack_recall": 1.0,
+          "normal_false_positive_rate": 1.0
+        }
+      ],
+      "mlp_05": {
+        "threshold": 0.5,
+        "tp": 318,
+        "fp": 92,
+        "fn": 73,
+        "tn": 283,
+        "attack_recall": 0.8132992327365729,
+        "normal_false_positive_rate": 0.24533333333333332
+      },
+      "p95": {
+        "threshold": 30.0,
+        "tp": 81,
+        "fp": 1,
+        "fn": 310,
+        "tn": 374,
+        "attack_recall": 0.2071611253196931,
+        "normal_false_positive_rate": 0.0026666666666666666,
+        "quantile": 0.95
+      },
+      "intervals": [
+        {
+          "outcome": "mlp_better",
+          "start_fp_budget": 0,
+          "end_fp_budget": 351,
+          "fpr_from_inclusive": 0.0,
+          "fpr_to_exclusive": 0.9386666666666666,
+          "includes_one": false
+        },
+        {
+          "outcome": "equal",
+          "start_fp_budget": 352,
+          "end_fp_budget": 375,
+          "fpr_from_inclusive": 0.9386666666666666,
+          "fpr_to_exclusive": 1.0,
+          "includes_one": true
+        }
+      ],
+      "mlp_never_worse_on_this_test": true,
+      "examples": [
+        {
+          "fp_budget": 0,
+          "fpr_budget": 0.0,
+          "rule_tp": 75,
+          "mlp_tp": 89,
+          "rule_recall": 0.1918158567774936,
+          "mlp_recall": 0.22762148337595908,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.0
+        },
+        {
+          "fp_budget": 3,
+          "fpr_budget": 0.008,
+          "rule_tp": 85,
+          "mlp_tp": 142,
+          "rule_recall": 0.21739130434782608,
+          "mlp_recall": 0.3631713554987212,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.01
+        },
+        {
+          "fp_budget": 18,
+          "fpr_budget": 0.048,
+          "rule_tp": 112,
+          "mlp_tp": 207,
+          "rule_recall": 0.2864450127877238,
+          "mlp_recall": 0.5294117647058824,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.05
+        },
+        {
+          "fp_budget": 37,
+          "fpr_budget": 0.09866666666666667,
+          "rule_tp": 131,
+          "mlp_tp": 244,
+          "rule_recall": 0.3350383631713555,
+          "mlp_recall": 0.6240409207161125,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.1
+        },
+        {
+          "fp_budget": 75,
+          "fpr_budget": 0.2,
+          "rule_tp": 223,
+          "mlp_tp": 301,
+          "rule_recall": 0.5703324808184144,
+          "mlp_recall": 0.7698209718670077,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.2
+        }
+      ]
+    },
+    "syn": {
+      "rule_feature": "syn_rate",
+      "unit": "SYN/s",
+      "normal_samples": 689,
+      "attack_samples": 368,
+      "rule_pareto": [
+        {
+          "threshold": 28.0,
+          "tp": 173,
+          "fp": 0,
+          "fn": 195,
+          "tn": 689,
+          "attack_recall": 0.4701086956521739,
+          "normal_false_positive_rate": 0.0
+        },
+        {
+          "threshold": 27.6,
+          "tp": 179,
+          "fp": 1,
+          "fn": 189,
+          "tn": 688,
+          "attack_recall": 0.48641304347826086,
+          "normal_false_positive_rate": 0.001451378809869376
+        },
+        {
+          "threshold": 25.8,
+          "tp": 184,
+          "fp": 2,
+          "fn": 184,
+          "tn": 687,
+          "attack_recall": 0.5,
+          "normal_false_positive_rate": 0.002902757619738752
+        },
+        {
+          "threshold": 22.6,
+          "tp": 197,
+          "fp": 3,
+          "fn": 171,
+          "tn": 686,
+          "attack_recall": 0.5353260869565217,
+          "normal_false_positive_rate": 0.0043541364296081275
+        },
+        {
+          "threshold": 20.8,
+          "tp": 207,
+          "fp": 4,
+          "fn": 161,
+          "tn": 685,
+          "attack_recall": 0.5625,
+          "normal_false_positive_rate": 0.005805515239477504
+        },
+        {
+          "threshold": 20.0,
+          "tp": 210,
+          "fp": 5,
+          "fn": 158,
+          "tn": 684,
+          "attack_recall": 0.5706521739130435,
+          "normal_false_positive_rate": 0.00725689404934688
+        },
+        {
+          "threshold": 17.2,
+          "tp": 230,
+          "fp": 6,
+          "fn": 138,
+          "tn": 683,
+          "attack_recall": 0.625,
+          "normal_false_positive_rate": 0.008708272859216255
+        },
+        {
+          "threshold": 17.0,
+          "tp": 231,
+          "fp": 7,
+          "fn": 137,
+          "tn": 682,
+          "attack_recall": 0.6277173913043478,
+          "normal_false_positive_rate": 0.010159651669085631
+        },
+        {
+          "threshold": 16.8,
+          "tp": 233,
+          "fp": 8,
+          "fn": 135,
+          "tn": 681,
+          "attack_recall": 0.6331521739130435,
+          "normal_false_positive_rate": 0.011611030478955007
+        },
+        {
+          "threshold": 15.4,
+          "tp": 238,
+          "fp": 11,
+          "fn": 130,
+          "tn": 678,
+          "attack_recall": 0.6467391304347826,
+          "normal_false_positive_rate": 0.015965166908563134
+        },
+        {
+          "threshold": 15.2,
+          "tp": 239,
+          "fp": 12,
+          "fn": 129,
+          "tn": 677,
+          "attack_recall": 0.6494565217391305,
+          "normal_false_positive_rate": 0.01741654571843251
+        },
+        {
+          "threshold": 14.4,
+          "tp": 246,
+          "fp": 15,
+          "fn": 122,
+          "tn": 674,
+          "attack_recall": 0.6684782608695652,
+          "normal_false_positive_rate": 0.02177068214804064
+        },
+        {
+          "threshold": 14.2,
+          "tp": 249,
+          "fp": 16,
+          "fn": 119,
+          "tn": 673,
+          "attack_recall": 0.6766304347826086,
+          "normal_false_positive_rate": 0.023222060957910014
+        },
+        {
+          "threshold": 13.8,
+          "tp": 251,
+          "fp": 18,
+          "fn": 117,
+          "tn": 671,
+          "attack_recall": 0.6820652173913043,
+          "normal_false_positive_rate": 0.026124818577648767
+        },
+        {
+          "threshold": 13.2,
+          "tp": 254,
+          "fp": 23,
+          "fn": 114,
+          "tn": 666,
+          "attack_recall": 0.6902173913043478,
+          "normal_false_positive_rate": 0.033381712626995644
+        },
+        {
+          "threshold": 13.0,
+          "tp": 255,
+          "fp": 25,
+          "fn": 113,
+          "tn": 664,
+          "attack_recall": 0.6929347826086957,
+          "normal_false_positive_rate": 0.036284470246734396
+        },
+        {
+          "threshold": 12.2,
+          "tp": 258,
+          "fp": 35,
+          "fn": 110,
+          "tn": 654,
+          "attack_recall": 0.7010869565217391,
+          "normal_false_positive_rate": 0.05079825834542816
+        },
+        {
+          "threshold": 12.0,
+          "tp": 261,
+          "fp": 43,
+          "fn": 107,
+          "tn": 646,
+          "attack_recall": 0.7092391304347826,
+          "normal_false_positive_rate": 0.062409288824383166
+        },
+        {
+          "threshold": 11.6,
+          "tp": 265,
+          "fp": 45,
+          "fn": 103,
+          "tn": 644,
+          "attack_recall": 0.720108695652174,
+          "normal_false_positive_rate": 0.06531204644412192
+        },
+        {
+          "threshold": 11.4,
+          "tp": 266,
+          "fp": 48,
+          "fn": 102,
+          "tn": 641,
+          "attack_recall": 0.7228260869565217,
+          "normal_false_positive_rate": 0.06966618287373004
+        },
+        {
+          "threshold": 11.0,
+          "tp": 269,
+          "fp": 53,
+          "fn": 99,
+          "tn": 636,
+          "attack_recall": 0.7309782608695652,
+          "normal_false_positive_rate": 0.07692307692307693
+        },
+        {
+          "threshold": 10.8,
+          "tp": 271,
+          "fp": 54,
+          "fn": 97,
+          "tn": 635,
+          "attack_recall": 0.7364130434782609,
+          "normal_false_positive_rate": 0.0783744557329463
+        },
+        {
+          "threshold": 10.4,
+          "tp": 274,
+          "fp": 58,
+          "fn": 94,
+          "tn": 631,
+          "attack_recall": 0.7445652173913043,
+          "normal_false_positive_rate": 0.0841799709724238
+        },
+        {
+          "threshold": 10.2,
+          "tp": 277,
+          "fp": 59,
+          "fn": 91,
+          "tn": 630,
+          "attack_recall": 0.7527173913043478,
+          "normal_false_positive_rate": 0.08563134978229318
+        },
+        {
+          "threshold": 8.8,
+          "tp": 285,
+          "fp": 60,
+          "fn": 83,
+          "tn": 629,
+          "attack_recall": 0.7744565217391305,
+          "normal_false_positive_rate": 0.08708272859216255
+        },
+        {
+          "threshold": 8.6,
+          "tp": 287,
+          "fp": 62,
+          "fn": 81,
+          "tn": 627,
+          "attack_recall": 0.779891304347826,
+          "normal_false_positive_rate": 0.0899854862119013
+        },
+        {
+          "threshold": 7.8,
+          "tp": 291,
+          "fp": 64,
+          "fn": 77,
+          "tn": 625,
+          "attack_recall": 0.7907608695652174,
+          "normal_false_positive_rate": 0.09288824383164006
+        },
+        {
+          "threshold": 7.6,
+          "tp": 296,
+          "fp": 65,
+          "fn": 72,
+          "tn": 624,
+          "attack_recall": 0.8043478260869565,
+          "normal_false_positive_rate": 0.09433962264150944
+        },
+        {
+          "threshold": 7.2,
+          "tp": 299,
+          "fp": 67,
+          "fn": 69,
+          "tn": 622,
+          "attack_recall": 0.8125,
+          "normal_false_positive_rate": 0.09724238026124818
+        },
+        {
+          "threshold": 6.6,
+          "tp": 303,
+          "fp": 68,
+          "fn": 65,
+          "tn": 621,
+          "attack_recall": 0.8233695652173914,
+          "normal_false_positive_rate": 0.09869375907111756
+        },
+        {
+          "threshold": 6.2,
+          "tp": 309,
+          "fp": 73,
+          "fn": 59,
+          "tn": 616,
+          "attack_recall": 0.8396739130434783,
+          "normal_false_positive_rate": 0.10595065312046444
+        },
+        {
+          "threshold": 6.0,
+          "tp": 310,
+          "fp": 77,
+          "fn": 58,
+          "tn": 612,
+          "attack_recall": 0.842391304347826,
+          "normal_false_positive_rate": 0.11175616835994194
+        },
+        {
+          "threshold": 5.6,
+          "tp": 314,
+          "fp": 78,
+          "fn": 54,
+          "tn": 611,
+          "attack_recall": 0.8532608695652174,
+          "normal_false_positive_rate": 0.11320754716981132
+        },
+        {
+          "threshold": 5.4,
+          "tp": 316,
+          "fp": 79,
+          "fn": 52,
+          "tn": 610,
+          "attack_recall": 0.8586956521739131,
+          "normal_false_positive_rate": 0.11465892597968069
+        },
+        {
+          "threshold": 5.2,
+          "tp": 318,
+          "fp": 85,
+          "fn": 50,
+          "tn": 604,
+          "attack_recall": 0.8641304347826086,
+          "normal_false_positive_rate": 0.12336719883889695
+        },
+        {
+          "threshold": 4.8,
+          "tp": 321,
+          "fp": 109,
+          "fn": 47,
+          "tn": 580,
+          "attack_recall": 0.8722826086956522,
+          "normal_false_positive_rate": 0.15820029027576196
+        },
+        {
+          "threshold": 4.6,
+          "tp": 323,
+          "fp": 118,
+          "fn": 45,
+          "tn": 571,
+          "attack_recall": 0.8777173913043478,
+          "normal_false_positive_rate": 0.17126269956458637
+        },
+        {
+          "threshold": 4.4,
+          "tp": 326,
+          "fp": 121,
+          "fn": 42,
+          "tn": 568,
+          "attack_recall": 0.8858695652173914,
+          "normal_false_positive_rate": 0.17561683599419448
+        },
+        {
+          "threshold": 4.0,
+          "tp": 328,
+          "fp": 136,
+          "fn": 40,
+          "tn": 553,
+          "attack_recall": 0.8913043478260869,
+          "normal_false_positive_rate": 0.19738751814223512
+        },
+        {
+          "threshold": 3.8,
+          "tp": 332,
+          "fp": 142,
+          "fn": 36,
+          "tn": 547,
+          "attack_recall": 0.9021739130434783,
+          "normal_false_positive_rate": 0.20609579100145137
+        },
+        {
+          "threshold": 3.6,
+          "tp": 333,
+          "fp": 149,
+          "fn": 35,
+          "tn": 540,
+          "attack_recall": 0.904891304347826,
+          "normal_false_positive_rate": 0.216255442670537
+        },
+        {
+          "threshold": 3.4,
+          "tp": 338,
+          "fp": 155,
+          "fn": 30,
+          "tn": 534,
+          "attack_recall": 0.9184782608695652,
+          "normal_false_positive_rate": 0.22496371552975328
+        },
+        {
+          "threshold": 3.2,
+          "tp": 339,
+          "fp": 163,
+          "fn": 29,
+          "tn": 526,
+          "attack_recall": 0.9211956521739131,
+          "normal_false_positive_rate": 0.2365747460087083
+        },
+        {
+          "threshold": 3.0,
+          "tp": 341,
+          "fp": 177,
+          "fn": 27,
+          "tn": 512,
+          "attack_recall": 0.9266304347826086,
+          "normal_false_positive_rate": 0.25689404934687954
+        },
+        {
+          "threshold": 2.8,
+          "tp": 342,
+          "fp": 189,
+          "fn": 26,
+          "tn": 500,
+          "attack_recall": 0.9293478260869565,
+          "normal_false_positive_rate": 0.274310595065312
+        },
+        {
+          "threshold": 2.6,
+          "tp": 346,
+          "fp": 193,
+          "fn": 22,
+          "tn": 496,
+          "attack_recall": 0.9402173913043478,
+          "normal_false_positive_rate": 0.28011611030478956
+        },
+        {
+          "threshold": 2.4,
+          "tp": 347,
+          "fp": 196,
+          "fn": 21,
+          "tn": 493,
+          "attack_recall": 0.9429347826086957,
+          "normal_false_positive_rate": 0.2844702467343977
+        },
+        {
+          "threshold": 2.2,
+          "tp": 348,
+          "fp": 199,
+          "fn": 20,
+          "tn": 490,
+          "attack_recall": 0.9456521739130435,
+          "normal_false_positive_rate": 0.2888243831640058
+        },
+        {
+          "threshold": 2.0,
+          "tp": 350,
+          "fp": 206,
+          "fn": 18,
+          "tn": 483,
+          "attack_recall": 0.9510869565217391,
+          "normal_false_positive_rate": 0.29898403483309144
+        },
+        {
+          "threshold": 1.8,
+          "tp": 355,
+          "fp": 212,
+          "fn": 13,
+          "tn": 477,
+          "attack_recall": 0.9646739130434783,
+          "normal_false_positive_rate": 0.3076923076923077
+        },
+        {
+          "threshold": 1.4,
+          "tp": 356,
+          "fp": 240,
+          "fn": 12,
+          "tn": 449,
+          "attack_recall": 0.967391304347826,
+          "normal_false_positive_rate": 0.3483309143686502
+        },
+        {
+          "threshold": 1.2,
+          "tp": 360,
+          "fp": 256,
+          "fn": 8,
+          "tn": 433,
+          "attack_recall": 0.9782608695652174,
+          "normal_false_positive_rate": 0.37155297532656023
+        },
+        {
+          "threshold": 1.0,
+          "tp": 361,
+          "fp": 289,
+          "fn": 7,
+          "tn": 400,
+          "attack_recall": 0.9809782608695652,
+          "normal_false_positive_rate": 0.41944847605224966
+        },
+        {
+          "threshold": 0.8,
+          "tp": 363,
+          "fp": 338,
+          "fn": 5,
+          "tn": 351,
+          "attack_recall": 0.9864130434782609,
+          "normal_false_positive_rate": 0.49056603773584906
+        },
+        {
+          "threshold": 0.6,
+          "tp": 365,
+          "fp": 403,
+          "fn": 3,
+          "tn": 286,
+          "attack_recall": 0.9918478260869565,
+          "normal_false_positive_rate": 0.5849056603773585
+        },
+        {
+          "threshold": 0.2,
+          "tp": 367,
+          "fp": 576,
+          "fn": 1,
+          "tn": 113,
+          "attack_recall": 0.9972826086956522,
+          "normal_false_positive_rate": 0.8359941944847605
+        },
+        {
+          "threshold": -1.0,
+          "tp": 368,
+          "fp": 689,
+          "fn": 0,
+          "tn": 0,
+          "attack_recall": 1.0,
+          "normal_false_positive_rate": 1.0
+        }
+      ],
+      "mlp_pareto": [
+        {
+          "threshold": 0.06713262369792299,
+          "tp": 360,
+          "fp": 0,
+          "fn": 8,
+          "tn": 689,
+          "attack_recall": 0.9782608695652174,
+          "normal_false_positive_rate": 0.0
+        },
+        {
+          "threshold": 0.039420947324646946,
+          "tp": 361,
+          "fp": 136,
+          "fn": 7,
+          "tn": 553,
+          "attack_recall": 0.9809782608695652,
+          "normal_false_positive_rate": 0.19738751814223512
+        },
+        {
+          "threshold": 0.01964758332316984,
+          "tp": 363,
+          "fp": 212,
+          "fn": 5,
+          "tn": 477,
+          "attack_recall": 0.9864130434782609,
+          "normal_false_positive_rate": 0.3076923076923077
+        },
+        {
+          "threshold": 0.014260865117711387,
+          "tp": 365,
+          "fp": 256,
+          "fn": 3,
+          "tn": 433,
+          "attack_recall": 0.9918478260869565,
+          "normal_false_positive_rate": 0.37155297532656023
+        },
+        {
+          "threshold": 0.01255901244876873,
+          "tp": 366,
+          "fp": 289,
+          "fn": 2,
+          "tn": 400,
+          "attack_recall": 0.9945652173913043,
+          "normal_false_positive_rate": 0.41944847605224966
+        },
+        {
+          "threshold": 0.006155730585726301,
+          "tp": 367,
+          "fp": 576,
+          "fn": 1,
+          "tn": 113,
+          "attack_recall": 0.9972826086956522,
+          "normal_false_positive_rate": 0.8359941944847605
+        },
+        {
+          "threshold": 0.0,
+          "tp": 368,
+          "fp": 689,
+          "fn": 0,
+          "tn": 0,
+          "attack_recall": 1.0,
+          "normal_false_positive_rate": 1.0
+        }
+      ],
+      "mlp_05": {
+        "threshold": 0.5,
+        "tp": 360,
+        "fp": 0,
+        "fn": 8,
+        "tn": 689,
+        "attack_recall": 0.9782608695652174,
+        "normal_false_positive_rate": 0.0
+      },
+      "p95": {
+        "threshold": 11.0,
+        "tp": 269,
+        "fp": 53,
+        "fn": 99,
+        "tn": 636,
+        "attack_recall": 0.7309782608695652,
+        "normal_false_positive_rate": 0.07692307692307693,
+        "quantile": 0.95
+      },
+      "intervals": [
+        {
+          "outcome": "mlp_better",
+          "start_fp_budget": 0,
+          "end_fp_budget": 575,
+          "fpr_from_inclusive": 0.0,
+          "fpr_to_exclusive": 0.8359941944847605,
+          "includes_one": false
+        },
+        {
+          "outcome": "equal",
+          "start_fp_budget": 576,
+          "end_fp_budget": 689,
+          "fpr_from_inclusive": 0.8359941944847605,
+          "fpr_to_exclusive": 1.0,
+          "includes_one": true
+        }
+      ],
+      "mlp_never_worse_on_this_test": true,
+      "examples": [
+        {
+          "fp_budget": 0,
+          "fpr_budget": 0.0,
+          "rule_tp": 173,
+          "mlp_tp": 360,
+          "rule_recall": 0.4701086956521739,
+          "mlp_recall": 0.9782608695652174,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.0
+        },
+        {
+          "fp_budget": 6,
+          "fpr_budget": 0.008708272859216255,
+          "rule_tp": 230,
+          "mlp_tp": 360,
+          "rule_recall": 0.625,
+          "mlp_recall": 0.9782608695652174,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.01
+        },
+        {
+          "fp_budget": 34,
+          "fpr_budget": 0.04934687953555878,
+          "rule_tp": 255,
+          "mlp_tp": 360,
+          "rule_recall": 0.6929347826086957,
+          "mlp_recall": 0.9782608695652174,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.05
+        },
+        {
+          "fp_budget": 68,
+          "fpr_budget": 0.09869375907111756,
+          "rule_tp": 303,
+          "mlp_tp": 360,
+          "rule_recall": 0.8233695652173914,
+          "mlp_recall": 0.9782608695652174,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.1
+        },
+        {
+          "fp_budget": 137,
+          "fpr_budget": 0.1988388969521045,
+          "rule_tp": 328,
+          "mlp_tp": 361,
+          "rule_recall": 0.8913043478260869,
+          "mlp_recall": 0.9809782608695652,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.2
+        }
+      ]
+    },
+    "udp": {
+      "rule_feature": "byte_rate",
+      "unit": "IP bytes/s",
+      "normal_samples": 399,
+      "attack_samples": 380,
+      "rule_pareto": [
+        {
+          "threshold": 6931.6,
+          "tp": 175,
+          "fp": 0,
+          "fn": 205,
+          "tn": 399,
+          "attack_recall": 0.4605263157894737,
+          "normal_false_positive_rate": 0.0
+        },
+        {
+          "threshold": 6346.6,
+          "tp": 193,
+          "fp": 1,
+          "fn": 187,
+          "tn": 398,
+          "attack_recall": 0.5078947368421053,
+          "normal_false_positive_rate": 0.002506265664160401
+        },
+        {
+          "threshold": 5993.2,
+          "tp": 201,
+          "fp": 2,
+          "fn": 179,
+          "tn": 397,
+          "attack_recall": 0.5289473684210526,
+          "normal_false_positive_rate": 0.005012531328320802
+        },
+        {
+          "threshold": 5800.8,
+          "tp": 203,
+          "fp": 3,
+          "fn": 177,
+          "tn": 396,
+          "attack_recall": 0.5342105263157895,
+          "normal_false_positive_rate": 0.007518796992481203
+        },
+        {
+          "threshold": 5617.4,
+          "tp": 211,
+          "fp": 4,
+          "fn": 169,
+          "tn": 395,
+          "attack_recall": 0.5552631578947368,
+          "normal_false_positive_rate": 0.010025062656641603
+        },
+        {
+          "threshold": 5599.0,
+          "tp": 212,
+          "fp": 5,
+          "fn": 168,
+          "tn": 394,
+          "attack_recall": 0.5578947368421052,
+          "normal_false_positive_rate": 0.012531328320802004
+        },
+        {
+          "threshold": 5523.0,
+          "tp": 219,
+          "fp": 6,
+          "fn": 161,
+          "tn": 393,
+          "attack_recall": 0.5763157894736842,
+          "normal_false_positive_rate": 0.015037593984962405
+        },
+        {
+          "threshold": 5463.2,
+          "tp": 221,
+          "fp": 7,
+          "fn": 159,
+          "tn": 392,
+          "attack_recall": 0.5815789473684211,
+          "normal_false_positive_rate": 0.017543859649122806
+        },
+        {
+          "threshold": 5096.6,
+          "tp": 229,
+          "fp": 8,
+          "fn": 151,
+          "tn": 391,
+          "attack_recall": 0.6026315789473684,
+          "normal_false_positive_rate": 0.020050125313283207
+        },
+        {
+          "threshold": 4919.0,
+          "tp": 233,
+          "fp": 10,
+          "fn": 147,
+          "tn": 389,
+          "attack_recall": 0.6131578947368421,
+          "normal_false_positive_rate": 0.02506265664160401
+        },
+        {
+          "threshold": 4891.4,
+          "tp": 234,
+          "fp": 11,
+          "fn": 146,
+          "tn": 388,
+          "attack_recall": 0.6157894736842106,
+          "normal_false_positive_rate": 0.02756892230576441
+        },
+        {
+          "threshold": 4865.6,
+          "tp": 236,
+          "fp": 12,
+          "fn": 144,
+          "tn": 387,
+          "attack_recall": 0.6210526315789474,
+          "normal_false_positive_rate": 0.03007518796992481
+        },
+        {
+          "threshold": 4720.2,
+          "tp": 244,
+          "fp": 13,
+          "fn": 136,
+          "tn": 386,
+          "attack_recall": 0.6421052631578947,
+          "normal_false_positive_rate": 0.03258145363408521
+        },
+        {
+          "threshold": 4666.6,
+          "tp": 246,
+          "fp": 14,
+          "fn": 134,
+          "tn": 385,
+          "attack_recall": 0.6473684210526316,
+          "normal_false_positive_rate": 0.03508771929824561
+        },
+        {
+          "threshold": 4614.8,
+          "tp": 248,
+          "fp": 15,
+          "fn": 132,
+          "tn": 384,
+          "attack_recall": 0.6526315789473685,
+          "normal_false_positive_rate": 0.03759398496240601
+        },
+        {
+          "threshold": 4584.4,
+          "tp": 249,
+          "fp": 16,
+          "fn": 131,
+          "tn": 383,
+          "attack_recall": 0.6552631578947369,
+          "normal_false_positive_rate": 0.040100250626566414
+        },
+        {
+          "threshold": 4520.6,
+          "tp": 252,
+          "fp": 17,
+          "fn": 128,
+          "tn": 382,
+          "attack_recall": 0.6631578947368421,
+          "normal_false_positive_rate": 0.042606516290726815
+        },
+        {
+          "threshold": 4509.0,
+          "tp": 253,
+          "fp": 18,
+          "fn": 127,
+          "tn": 381,
+          "attack_recall": 0.6657894736842105,
+          "normal_false_positive_rate": 0.045112781954887216
+        },
+        {
+          "threshold": 4470.0,
+          "tp": 254,
+          "fp": 19,
+          "fn": 126,
+          "tn": 380,
+          "attack_recall": 0.6684210526315789,
+          "normal_false_positive_rate": 0.047619047619047616
+        },
+        {
+          "threshold": 4448.0,
+          "tp": 256,
+          "fp": 20,
+          "fn": 124,
+          "tn": 379,
+          "attack_recall": 0.6736842105263158,
+          "normal_false_positive_rate": 0.05012531328320802
+        },
+        {
+          "threshold": 4318.0,
+          "tp": 257,
+          "fp": 25,
+          "fn": 123,
+          "tn": 374,
+          "attack_recall": 0.6763157894736842,
+          "normal_false_positive_rate": 0.06265664160401002
+        },
+        {
+          "threshold": 4274.6,
+          "tp": 260,
+          "fp": 26,
+          "fn": 120,
+          "tn": 373,
+          "attack_recall": 0.6842105263157895,
+          "normal_false_positive_rate": 0.06516290726817042
+        },
+        {
+          "threshold": 4205.2,
+          "tp": 267,
+          "fp": 27,
+          "fn": 113,
+          "tn": 372,
+          "attack_recall": 0.7026315789473684,
+          "normal_false_positive_rate": 0.06766917293233082
+        },
+        {
+          "threshold": 4153.4,
+          "tp": 268,
+          "fp": 28,
+          "fn": 112,
+          "tn": 371,
+          "attack_recall": 0.7052631578947368,
+          "normal_false_positive_rate": 0.07017543859649122
+        },
+        {
+          "threshold": 4110.6,
+          "tp": 270,
+          "fp": 30,
+          "fn": 110,
+          "tn": 369,
+          "attack_recall": 0.7105263157894737,
+          "normal_false_positive_rate": 0.07518796992481203
+        },
+        {
+          "threshold": 4073.8,
+          "tp": 271,
+          "fp": 31,
+          "fn": 109,
+          "tn": 368,
+          "attack_recall": 0.7131578947368421,
+          "normal_false_positive_rate": 0.07769423558897243
+        },
+        {
+          "threshold": 4016.8,
+          "tp": 273,
+          "fp": 33,
+          "fn": 107,
+          "tn": 366,
+          "attack_recall": 0.718421052631579,
+          "normal_false_positive_rate": 0.08270676691729323
+        },
+        {
+          "threshold": 3979.0,
+          "tp": 276,
+          "fp": 34,
+          "fn": 104,
+          "tn": 365,
+          "attack_recall": 0.7263157894736842,
+          "normal_false_positive_rate": 0.08521303258145363
+        },
+        {
+          "threshold": 3964.8,
+          "tp": 278,
+          "fp": 35,
+          "fn": 102,
+          "tn": 364,
+          "attack_recall": 0.7315789473684211,
+          "normal_false_positive_rate": 0.08771929824561403
+        },
+        {
+          "threshold": 3957.0,
+          "tp": 279,
+          "fp": 36,
+          "fn": 101,
+          "tn": 363,
+          "attack_recall": 0.7342105263157894,
+          "normal_false_positive_rate": 0.09022556390977443
+        },
+        {
+          "threshold": 3926.8,
+          "tp": 280,
+          "fp": 38,
+          "fn": 100,
+          "tn": 361,
+          "attack_recall": 0.7368421052631579,
+          "normal_false_positive_rate": 0.09523809523809523
+        },
+        {
+          "threshold": 3832.6,
+          "tp": 286,
+          "fp": 40,
+          "fn": 94,
+          "tn": 359,
+          "attack_recall": 0.7526315789473684,
+          "normal_false_positive_rate": 0.10025062656641603
+        },
+        {
+          "threshold": 3749.8,
+          "tp": 288,
+          "fp": 45,
+          "fn": 92,
+          "tn": 354,
+          "attack_recall": 0.7578947368421053,
+          "normal_false_positive_rate": 0.11278195488721804
+        },
+        {
+          "threshold": 3618.0,
+          "tp": 296,
+          "fp": 47,
+          "fn": 84,
+          "tn": 352,
+          "attack_recall": 0.7789473684210526,
+          "normal_false_positive_rate": 0.11779448621553884
+        },
+        {
+          "threshold": 3605.0,
+          "tp": 297,
+          "fp": 48,
+          "fn": 83,
+          "tn": 351,
+          "attack_recall": 0.781578947368421,
+          "normal_false_positive_rate": 0.12030075187969924
+        },
+        {
+          "threshold": 3562.4,
+          "tp": 300,
+          "fp": 50,
+          "fn": 80,
+          "tn": 349,
+          "attack_recall": 0.7894736842105263,
+          "normal_false_positive_rate": 0.12531328320802004
+        },
+        {
+          "threshold": 3521.8,
+          "tp": 301,
+          "fp": 51,
+          "fn": 79,
+          "tn": 348,
+          "attack_recall": 0.7921052631578948,
+          "normal_false_positive_rate": 0.12781954887218044
+        },
+        {
+          "threshold": 3495.6,
+          "tp": 302,
+          "fp": 52,
+          "fn": 78,
+          "tn": 347,
+          "attack_recall": 0.7947368421052632,
+          "normal_false_positive_rate": 0.13032581453634084
+        },
+        {
+          "threshold": 3488.8,
+          "tp": 303,
+          "fp": 53,
+          "fn": 77,
+          "tn": 346,
+          "attack_recall": 0.7973684210526316,
+          "normal_false_positive_rate": 0.13283208020050125
+        },
+        {
+          "threshold": 3340.0,
+          "tp": 305,
+          "fp": 57,
+          "fn": 75,
+          "tn": 342,
+          "attack_recall": 0.8026315789473685,
+          "normal_false_positive_rate": 0.14285714285714285
+        },
+        {
+          "threshold": 3293.2,
+          "tp": 308,
+          "fp": 58,
+          "fn": 72,
+          "tn": 341,
+          "attack_recall": 0.8105263157894737,
+          "normal_false_positive_rate": 0.14536340852130325
+        },
+        {
+          "threshold": 3278.8,
+          "tp": 309,
+          "fp": 59,
+          "fn": 71,
+          "tn": 340,
+          "attack_recall": 0.8131578947368421,
+          "normal_false_positive_rate": 0.14786967418546365
+        },
+        {
+          "threshold": 3236.6,
+          "tp": 311,
+          "fp": 61,
+          "fn": 69,
+          "tn": 338,
+          "attack_recall": 0.8184210526315789,
+          "normal_false_positive_rate": 0.15288220551378445
+        },
+        {
+          "threshold": 3219.2,
+          "tp": 312,
+          "fp": 62,
+          "fn": 68,
+          "tn": 337,
+          "attack_recall": 0.8210526315789474,
+          "normal_false_positive_rate": 0.15538847117794485
+        },
+        {
+          "threshold": 3133.4,
+          "tp": 314,
+          "fp": 66,
+          "fn": 66,
+          "tn": 333,
+          "attack_recall": 0.8263157894736842,
+          "normal_false_positive_rate": 0.16541353383458646
+        },
+        {
+          "threshold": 3109.8,
+          "tp": 315,
+          "fp": 69,
+          "fn": 65,
+          "tn": 330,
+          "attack_recall": 0.8289473684210527,
+          "normal_false_positive_rate": 0.17293233082706766
+        },
+        {
+          "threshold": 3090.0,
+          "tp": 316,
+          "fp": 70,
+          "fn": 64,
+          "tn": 329,
+          "attack_recall": 0.8315789473684211,
+          "normal_false_positive_rate": 0.17543859649122806
+        },
+        {
+          "threshold": 2934.2,
+          "tp": 319,
+          "fp": 83,
+          "fn": 61,
+          "tn": 316,
+          "attack_recall": 0.8394736842105263,
+          "normal_false_positive_rate": 0.20802005012531327
+        },
+        {
+          "threshold": 2886.2,
+          "tp": 320,
+          "fp": 86,
+          "fn": 60,
+          "tn": 313,
+          "attack_recall": 0.8421052631578947,
+          "normal_false_positive_rate": 0.21553884711779447
+        },
+        {
+          "threshold": 2857.2,
+          "tp": 321,
+          "fp": 88,
+          "fn": 59,
+          "tn": 311,
+          "attack_recall": 0.8447368421052631,
+          "normal_false_positive_rate": 0.22055137844611528
+        },
+        {
+          "threshold": 2780.8,
+          "tp": 323,
+          "fp": 95,
+          "fn": 57,
+          "tn": 304,
+          "attack_recall": 0.85,
+          "normal_false_positive_rate": 0.23809523809523808
+        },
+        {
+          "threshold": 2704.6,
+          "tp": 324,
+          "fp": 98,
+          "fn": 56,
+          "tn": 301,
+          "attack_recall": 0.8526315789473684,
+          "normal_false_positive_rate": 0.24561403508771928
+        },
+        {
+          "threshold": 2666.8,
+          "tp": 325,
+          "fp": 99,
+          "fn": 55,
+          "tn": 300,
+          "attack_recall": 0.8552631578947368,
+          "normal_false_positive_rate": 0.24812030075187969
+        },
+        {
+          "threshold": 2605.6,
+          "tp": 326,
+          "fp": 105,
+          "fn": 54,
+          "tn": 294,
+          "attack_recall": 0.8578947368421053,
+          "normal_false_positive_rate": 0.2631578947368421
+        },
+        {
+          "threshold": 2562.0,
+          "tp": 328,
+          "fp": 106,
+          "fn": 52,
+          "tn": 293,
+          "attack_recall": 0.8631578947368421,
+          "normal_false_positive_rate": 0.2656641604010025
+        },
+        {
+          "threshold": 2514.0,
+          "tp": 329,
+          "fp": 107,
+          "fn": 51,
+          "tn": 292,
+          "attack_recall": 0.8657894736842106,
+          "normal_false_positive_rate": 0.2681704260651629
+        },
+        {
+          "threshold": 2504.6,
+          "tp": 330,
+          "fp": 108,
+          "fn": 50,
+          "tn": 291,
+          "attack_recall": 0.868421052631579,
+          "normal_false_positive_rate": 0.2706766917293233
+        },
+        {
+          "threshold": 2427.4,
+          "tp": 331,
+          "fp": 112,
+          "fn": 49,
+          "tn": 287,
+          "attack_recall": 0.8710526315789474,
+          "normal_false_positive_rate": 0.2807017543859649
+        },
+        {
+          "threshold": 2328.4,
+          "tp": 332,
+          "fp": 118,
+          "fn": 48,
+          "tn": 281,
+          "attack_recall": 0.8736842105263158,
+          "normal_false_positive_rate": 0.2957393483709273
+        },
+        {
+          "threshold": 2272.6,
+          "tp": 333,
+          "fp": 119,
+          "fn": 47,
+          "tn": 280,
+          "attack_recall": 0.8763157894736842,
+          "normal_false_positive_rate": 0.2982456140350877
+        },
+        {
+          "threshold": 2199.6,
+          "tp": 334,
+          "fp": 126,
+          "fn": 46,
+          "tn": 273,
+          "attack_recall": 0.8789473684210526,
+          "normal_false_positive_rate": 0.3157894736842105
+        },
+        {
+          "threshold": 2116.2,
+          "tp": 336,
+          "fp": 130,
+          "fn": 44,
+          "tn": 269,
+          "attack_recall": 0.8842105263157894,
+          "normal_false_positive_rate": 0.3258145363408521
+        },
+        {
+          "threshold": 2077.2,
+          "tp": 337,
+          "fp": 133,
+          "fn": 43,
+          "tn": 266,
+          "attack_recall": 0.8868421052631579,
+          "normal_false_positive_rate": 0.3333333333333333
+        },
+        {
+          "threshold": 1993.8,
+          "tp": 338,
+          "fp": 137,
+          "fn": 42,
+          "tn": 262,
+          "attack_recall": 0.8894736842105263,
+          "normal_false_positive_rate": 0.3433583959899749
+        },
+        {
+          "threshold": 1954.0,
+          "tp": 341,
+          "fp": 139,
+          "fn": 39,
+          "tn": 260,
+          "attack_recall": 0.8973684210526316,
+          "normal_false_positive_rate": 0.3483709273182957
+        },
+        {
+          "threshold": 1939.8,
+          "tp": 342,
+          "fp": 141,
+          "fn": 38,
+          "tn": 258,
+          "attack_recall": 0.9,
+          "normal_false_positive_rate": 0.3533834586466165
+        },
+        {
+          "threshold": 1872.2,
+          "tp": 346,
+          "fp": 146,
+          "fn": 34,
+          "tn": 253,
+          "attack_recall": 0.9105263157894737,
+          "normal_false_positive_rate": 0.3659147869674185
+        },
+        {
+          "threshold": 1822.6,
+          "tp": 349,
+          "fp": 147,
+          "fn": 31,
+          "tn": 252,
+          "attack_recall": 0.9184210526315789,
+          "normal_false_positive_rate": 0.3684210526315789
+        },
+        {
+          "threshold": 1766.0,
+          "tp": 351,
+          "fp": 149,
+          "fn": 29,
+          "tn": 250,
+          "attack_recall": 0.9236842105263158,
+          "normal_false_positive_rate": 0.37343358395989973
+        },
+        {
+          "threshold": 1662.0,
+          "tp": 352,
+          "fp": 153,
+          "fn": 28,
+          "tn": 246,
+          "attack_recall": 0.9263157894736842,
+          "normal_false_positive_rate": 0.38345864661654133
+        },
+        {
+          "threshold": 1641.2,
+          "tp": 353,
+          "fp": 155,
+          "fn": 27,
+          "tn": 244,
+          "attack_recall": 0.9289473684210526,
+          "normal_false_positive_rate": 0.38847117794486213
+        },
+        {
+          "threshold": 1571.2,
+          "tp": 355,
+          "fp": 156,
+          "fn": 25,
+          "tn": 243,
+          "attack_recall": 0.9342105263157895,
+          "normal_false_positive_rate": 0.39097744360902253
+        },
+        {
+          "threshold": 1563.4,
+          "tp": 356,
+          "fp": 157,
+          "fn": 24,
+          "tn": 242,
+          "attack_recall": 0.9368421052631579,
+          "normal_false_positive_rate": 0.39348370927318294
+        },
+        {
+          "threshold": 1535.6,
+          "tp": 357,
+          "fp": 159,
+          "fn": 23,
+          "tn": 240,
+          "attack_recall": 0.9394736842105263,
+          "normal_false_positive_rate": 0.39849624060150374
+        },
+        {
+          "threshold": 1521.0,
+          "tp": 358,
+          "fp": 161,
+          "fn": 22,
+          "tn": 238,
+          "attack_recall": 0.9421052631578948,
+          "normal_false_positive_rate": 0.40350877192982454
+        },
+        {
+          "threshold": 1482.8,
+          "tp": 359,
+          "fp": 163,
+          "fn": 21,
+          "tn": 236,
+          "attack_recall": 0.9447368421052632,
+          "normal_false_positive_rate": 0.40852130325814534
+        },
+        {
+          "threshold": 1384.2,
+          "tp": 360,
+          "fp": 174,
+          "fn": 20,
+          "tn": 225,
+          "attack_recall": 0.9473684210526315,
+          "normal_false_positive_rate": 0.43609022556390975
+        },
+        {
+          "threshold": 1318.4,
+          "tp": 361,
+          "fp": 179,
+          "fn": 19,
+          "tn": 220,
+          "attack_recall": 0.95,
+          "normal_false_positive_rate": 0.44862155388471175
+        },
+        {
+          "threshold": 1216.6,
+          "tp": 362,
+          "fp": 191,
+          "fn": 18,
+          "tn": 208,
+          "attack_recall": 0.9526315789473684,
+          "normal_false_positive_rate": 0.47869674185463656
+        },
+        {
+          "threshold": 1073.4,
+          "tp": 363,
+          "fp": 217,
+          "fn": 17,
+          "tn": 182,
+          "attack_recall": 0.9552631578947368,
+          "normal_false_positive_rate": 0.543859649122807
+        },
+        {
+          "threshold": 1033.0,
+          "tp": 364,
+          "fp": 218,
+          "fn": 16,
+          "tn": 181,
+          "attack_recall": 0.9578947368421052,
+          "normal_false_positive_rate": 0.5463659147869674
+        },
+        {
+          "threshold": 1021.8,
+          "tp": 365,
+          "fp": 220,
+          "fn": 15,
+          "tn": 179,
+          "attack_recall": 0.9605263157894737,
+          "normal_false_positive_rate": 0.5513784461152882
+        },
+        {
+          "threshold": 984.0,
+          "tp": 366,
+          "fp": 221,
+          "fn": 14,
+          "tn": 178,
+          "attack_recall": 0.9631578947368421,
+          "normal_false_positive_rate": 0.5538847117794486
+        },
+        {
+          "threshold": 813.0,
+          "tp": 367,
+          "fp": 235,
+          "fn": 13,
+          "tn": 164,
+          "attack_recall": 0.9657894736842105,
+          "normal_false_positive_rate": 0.5889724310776943
+        },
+        {
+          "threshold": 752.8,
+          "tp": 368,
+          "fp": 241,
+          "fn": 12,
+          "tn": 158,
+          "attack_recall": 0.968421052631579,
+          "normal_false_positive_rate": 0.6040100250626567
+        },
+        {
+          "threshold": 647.8,
+          "tp": 369,
+          "fp": 246,
+          "fn": 11,
+          "tn": 153,
+          "attack_recall": 0.9710526315789474,
+          "normal_false_positive_rate": 0.6165413533834586
+        },
+        {
+          "threshold": 613.6,
+          "tp": 370,
+          "fp": 252,
+          "fn": 10,
+          "tn": 147,
+          "attack_recall": 0.9736842105263158,
+          "normal_false_positive_rate": 0.631578947368421
+        },
+        {
+          "threshold": 602.6,
+          "tp": 371,
+          "fp": 253,
+          "fn": 9,
+          "tn": 146,
+          "attack_recall": 0.9763157894736842,
+          "normal_false_positive_rate": 0.6340852130325815
+        },
+        {
+          "threshold": 386.6,
+          "tp": 373,
+          "fp": 313,
+          "fn": 7,
+          "tn": 86,
+          "attack_recall": 0.9815789473684211,
+          "normal_false_positive_rate": 0.7844611528822055
+        },
+        {
+          "threshold": 357.2,
+          "tp": 374,
+          "fp": 320,
+          "fn": 6,
+          "tn": 79,
+          "attack_recall": 0.9842105263157894,
+          "normal_false_positive_rate": 0.8020050125313283
+        },
+        {
+          "threshold": 346.6,
+          "tp": 375,
+          "fp": 321,
+          "fn": 5,
+          "tn": 78,
+          "attack_recall": 0.9868421052631579,
+          "normal_false_positive_rate": 0.8045112781954887
+        },
+        {
+          "threshold": 286.4,
+          "tp": 377,
+          "fp": 339,
+          "fn": 3,
+          "tn": 60,
+          "attack_recall": 0.9921052631578947,
+          "normal_false_positive_rate": 0.849624060150376
+        },
+        {
+          "threshold": 230.2,
+          "tp": 378,
+          "fp": 358,
+          "fn": 2,
+          "tn": 41,
+          "attack_recall": 0.9947368421052631,
+          "normal_false_positive_rate": 0.8972431077694235
+        },
+        {
+          "threshold": 150.6,
+          "tp": 379,
+          "fp": 387,
+          "fn": 1,
+          "tn": 12,
+          "attack_recall": 0.9973684210526316,
+          "normal_false_positive_rate": 0.9699248120300752
+        },
+        {
+          "threshold": -1.0,
+          "tp": 380,
+          "fp": 399,
+          "fn": 0,
+          "tn": 0,
+          "attack_recall": 1.0,
+          "normal_false_positive_rate": 1.0
+        }
+      ],
+      "mlp_pareto": [
+        {
+          "threshold": 0.9892483129299197,
+          "tp": 154,
+          "fp": 0,
+          "fn": 226,
+          "tn": 399,
+          "attack_recall": 0.4052631578947368,
+          "normal_false_positive_rate": 0.0
+        },
+        {
+          "threshold": 0.9811615987917165,
+          "tp": 178,
+          "fp": 1,
+          "fn": 202,
+          "tn": 398,
+          "attack_recall": 0.46842105263157896,
+          "normal_false_positive_rate": 0.002506265664160401
+        },
+        {
+          "threshold": 0.9712939884289624,
+          "tp": 194,
+          "fp": 2,
+          "fn": 186,
+          "tn": 397,
+          "attack_recall": 0.5105263157894737,
+          "normal_false_positive_rate": 0.005012531328320802
+        },
+        {
+          "threshold": 0.9602916482462096,
+          "tp": 212,
+          "fp": 3,
+          "fn": 168,
+          "tn": 396,
+          "attack_recall": 0.5578947368421052,
+          "normal_false_positive_rate": 0.007518796992481203
+        },
+        {
+          "threshold": 0.957194131743231,
+          "tp": 213,
+          "fp": 4,
+          "fn": 167,
+          "tn": 395,
+          "attack_recall": 0.5605263157894737,
+          "normal_false_positive_rate": 0.010025062656641603
+        },
+        {
+          "threshold": 0.9464603390545888,
+          "tp": 224,
+          "fp": 5,
+          "fn": 156,
+          "tn": 394,
+          "attack_recall": 0.5894736842105263,
+          "normal_false_positive_rate": 0.012531328320802004
+        },
+        {
+          "threshold": 0.9428332550551992,
+          "tp": 228,
+          "fp": 6,
+          "fn": 152,
+          "tn": 393,
+          "attack_recall": 0.6,
+          "normal_false_positive_rate": 0.015037593984962405
+        },
+        {
+          "threshold": 0.9365281958505463,
+          "tp": 234,
+          "fp": 7,
+          "fn": 146,
+          "tn": 392,
+          "attack_recall": 0.6157894736842106,
+          "normal_false_positive_rate": 0.017543859649122806
+        },
+        {
+          "threshold": 0.9249744570388927,
+          "tp": 246,
+          "fp": 9,
+          "fn": 134,
+          "tn": 390,
+          "attack_recall": 0.6473684210526316,
+          "normal_false_positive_rate": 0.022556390977443608
+        },
+        {
+          "threshold": 0.9095594243275754,
+          "tp": 252,
+          "fp": 10,
+          "fn": 128,
+          "tn": 389,
+          "attack_recall": 0.6631578947368421,
+          "normal_false_positive_rate": 0.02506265664160401
+        },
+        {
+          "threshold": 0.8947462968765076,
+          "tp": 256,
+          "fp": 11,
+          "fn": 124,
+          "tn": 388,
+          "attack_recall": 0.6736842105263158,
+          "normal_false_positive_rate": 0.02756892230576441
+        },
+        {
+          "threshold": 0.8724810879328095,
+          "tp": 268,
+          "fp": 14,
+          "fn": 112,
+          "tn": 385,
+          "attack_recall": 0.7052631578947368,
+          "normal_false_positive_rate": 0.03508771929824561
+        },
+        {
+          "threshold": 0.866896565748338,
+          "tp": 270,
+          "fp": 15,
+          "fn": 110,
+          "tn": 384,
+          "attack_recall": 0.7105263157894737,
+          "normal_false_positive_rate": 0.03759398496240601
+        },
+        {
+          "threshold": 0.8505502589769757,
+          "tp": 273,
+          "fp": 16,
+          "fn": 107,
+          "tn": 383,
+          "attack_recall": 0.718421052631579,
+          "normal_false_positive_rate": 0.040100250626566414
+        },
+        {
+          "threshold": 0.8412661740214606,
+          "tp": 274,
+          "fp": 18,
+          "fn": 106,
+          "tn": 381,
+          "attack_recall": 0.7210526315789474,
+          "normal_false_positive_rate": 0.045112781954887216
+        },
+        {
+          "threshold": 0.8347019531473687,
+          "tp": 278,
+          "fp": 19,
+          "fn": 102,
+          "tn": 380,
+          "attack_recall": 0.7315789473684211,
+          "normal_false_positive_rate": 0.047619047619047616
+        },
+        {
+          "threshold": 0.8241330456709811,
+          "tp": 280,
+          "fp": 20,
+          "fn": 100,
+          "tn": 379,
+          "attack_recall": 0.7368421052631579,
+          "normal_false_positive_rate": 0.05012531328320802
+        },
+        {
+          "threshold": 0.7940308386480922,
+          "tp": 294,
+          "fp": 21,
+          "fn": 86,
+          "tn": 378,
+          "attack_recall": 0.7736842105263158,
+          "normal_false_positive_rate": 0.05263157894736842
+        },
+        {
+          "threshold": 0.7826831107288889,
+          "tp": 295,
+          "fp": 23,
+          "fn": 85,
+          "tn": 376,
+          "attack_recall": 0.7763157894736842,
+          "normal_false_positive_rate": 0.05764411027568922
+        },
+        {
+          "threshold": 0.7737734537573918,
+          "tp": 296,
+          "fp": 26,
+          "fn": 84,
+          "tn": 373,
+          "attack_recall": 0.7789473684210526,
+          "normal_false_positive_rate": 0.06516290726817042
+        },
+        {
+          "threshold": 0.7475196965395207,
+          "tp": 302,
+          "fp": 29,
+          "fn": 78,
+          "tn": 370,
+          "attack_recall": 0.7947368421052632,
+          "normal_false_positive_rate": 0.07268170426065163
+        },
+        {
+          "threshold": 0.7172303334644002,
+          "tp": 307,
+          "fp": 30,
+          "fn": 73,
+          "tn": 369,
+          "attack_recall": 0.8078947368421052,
+          "normal_false_positive_rate": 0.07518796992481203
+        },
+        {
+          "threshold": 0.7096543480318448,
+          "tp": 308,
+          "fp": 31,
+          "fn": 72,
+          "tn": 368,
+          "attack_recall": 0.8105263157894737,
+          "normal_false_positive_rate": 0.07769423558897243
+        },
+        {
+          "threshold": 0.6988596968266617,
+          "tp": 309,
+          "fp": 32,
+          "fn": 71,
+          "tn": 367,
+          "attack_recall": 0.8131578947368421,
+          "normal_false_positive_rate": 0.08020050125313283
+        },
+        {
+          "threshold": 0.6793041496611036,
+          "tp": 310,
+          "fp": 35,
+          "fn": 70,
+          "tn": 364,
+          "attack_recall": 0.8157894736842105,
+          "normal_false_positive_rate": 0.08771929824561403
+        },
+        {
+          "threshold": 0.6670456699709347,
+          "tp": 313,
+          "fp": 36,
+          "fn": 67,
+          "tn": 363,
+          "attack_recall": 0.8236842105263158,
+          "normal_false_positive_rate": 0.09022556390977443
+        },
+        {
+          "threshold": 0.6344581233615991,
+          "tp": 319,
+          "fp": 38,
+          "fn": 61,
+          "tn": 361,
+          "attack_recall": 0.8394736842105263,
+          "normal_false_positive_rate": 0.09523809523809523
+        },
+        {
+          "threshold": 0.6007870203581059,
+          "tp": 324,
+          "fp": 40,
+          "fn": 56,
+          "tn": 359,
+          "attack_recall": 0.8526315789473684,
+          "normal_false_positive_rate": 0.10025062656641603
+        },
+        {
+          "threshold": 0.5889801074457589,
+          "tp": 325,
+          "fp": 42,
+          "fn": 55,
+          "tn": 357,
+          "attack_recall": 0.8552631578947368,
+          "normal_false_positive_rate": 0.10526315789473684
+        },
+        {
+          "threshold": 0.561591107723179,
+          "tp": 327,
+          "fp": 44,
+          "fn": 53,
+          "tn": 355,
+          "attack_recall": 0.8605263157894737,
+          "normal_false_positive_rate": 0.11027568922305764
+        },
+        {
+          "threshold": 0.541853339776672,
+          "tp": 328,
+          "fp": 47,
+          "fn": 52,
+          "tn": 352,
+          "attack_recall": 0.8631578947368421,
+          "normal_false_positive_rate": 0.11779448621553884
+        },
+        {
+          "threshold": 0.5264143359267477,
+          "tp": 329,
+          "fp": 48,
+          "fn": 51,
+          "tn": 351,
+          "attack_recall": 0.8657894736842106,
+          "normal_false_positive_rate": 0.12030075187969924
+        },
+        {
+          "threshold": 0.5162007977899326,
+          "tp": 330,
+          "fp": 49,
+          "fn": 50,
+          "tn": 350,
+          "attack_recall": 0.868421052631579,
+          "normal_false_positive_rate": 0.12280701754385964
+        },
+        {
+          "threshold": 0.49502764590635984,
+          "tp": 336,
+          "fp": 50,
+          "fn": 44,
+          "tn": 349,
+          "attack_recall": 0.8842105263157894,
+          "normal_false_positive_rate": 0.12531328320802004
+        },
+        {
+          "threshold": 0.4823883567176186,
+          "tp": 337,
+          "fp": 53,
+          "fn": 43,
+          "tn": 346,
+          "attack_recall": 0.8868421052631579,
+          "normal_false_positive_rate": 0.13283208020050125
+        },
+        {
+          "threshold": 0.47182698426380315,
+          "tp": 340,
+          "fp": 54,
+          "fn": 40,
+          "tn": 345,
+          "attack_recall": 0.8947368421052632,
+          "normal_false_positive_rate": 0.13533834586466165
+        },
+        {
+          "threshold": 0.46557770367284096,
+          "tp": 341,
+          "fp": 55,
+          "fn": 39,
+          "tn": 344,
+          "attack_recall": 0.8973684210526316,
+          "normal_false_positive_rate": 0.13784461152882205
+        },
+        {
+          "threshold": 0.4630680634807609,
+          "tp": 342,
+          "fp": 57,
+          "fn": 38,
+          "tn": 342,
+          "attack_recall": 0.9,
+          "normal_false_positive_rate": 0.14285714285714285
+        },
+        {
+          "threshold": 0.442814060810319,
+          "tp": 343,
+          "fp": 61,
+          "fn": 37,
+          "tn": 338,
+          "attack_recall": 0.9026315789473685,
+          "normal_false_positive_rate": 0.15288220551378445
+        },
+        {
+          "threshold": 0.43344234638326556,
+          "tp": 344,
+          "fp": 62,
+          "fn": 36,
+          "tn": 337,
+          "attack_recall": 0.9052631578947369,
+          "normal_false_positive_rate": 0.15538847117794485
+        },
+        {
+          "threshold": 0.4063178519648775,
+          "tp": 349,
+          "fp": 63,
+          "fn": 31,
+          "tn": 336,
+          "attack_recall": 0.9184210526315789,
+          "normal_false_positive_rate": 0.15789473684210525
+        },
+        {
+          "threshold": 0.3950913221864521,
+          "tp": 350,
+          "fp": 67,
+          "fn": 30,
+          "tn": 332,
+          "attack_recall": 0.9210526315789473,
+          "normal_false_positive_rate": 0.16791979949874686
+        },
+        {
+          "threshold": 0.38160272361464337,
+          "tp": 351,
+          "fp": 69,
+          "fn": 29,
+          "tn": 330,
+          "attack_recall": 0.9236842105263158,
+          "normal_false_positive_rate": 0.17293233082706766
+        },
+        {
+          "threshold": 0.37865977551256563,
+          "tp": 352,
+          "fp": 71,
+          "fn": 28,
+          "tn": 328,
+          "attack_recall": 0.9263157894736842,
+          "normal_false_positive_rate": 0.17794486215538846
+        },
+        {
+          "threshold": 0.3570212104260417,
+          "tp": 354,
+          "fp": 76,
+          "fn": 26,
+          "tn": 323,
+          "attack_recall": 0.9315789473684211,
+          "normal_false_positive_rate": 0.19047619047619047
+        },
+        {
+          "threshold": 0.3521570045334033,
+          "tp": 356,
+          "fp": 77,
+          "fn": 24,
+          "tn": 322,
+          "attack_recall": 0.9368421052631579,
+          "normal_false_positive_rate": 0.19298245614035087
+        },
+        {
+          "threshold": 0.34597482514099803,
+          "tp": 358,
+          "fp": 78,
+          "fn": 22,
+          "tn": 321,
+          "attack_recall": 0.9421052631578948,
+          "normal_false_positive_rate": 0.19548872180451127
+        },
+        {
+          "threshold": 0.33528324739811016,
+          "tp": 360,
+          "fp": 80,
+          "fn": 20,
+          "tn": 319,
+          "attack_recall": 0.9473684210526315,
+          "normal_false_positive_rate": 0.20050125313283207
+        },
+        {
+          "threshold": 0.3078508340014099,
+          "tp": 361,
+          "fp": 90,
+          "fn": 19,
+          "tn": 309,
+          "attack_recall": 0.95,
+          "normal_false_positive_rate": 0.22556390977443608
+        },
+        {
+          "threshold": 0.2972440556771404,
+          "tp": 362,
+          "fp": 93,
+          "fn": 18,
+          "tn": 306,
+          "attack_recall": 0.9526315789473684,
+          "normal_false_positive_rate": 0.23308270676691728
+        },
+        {
+          "threshold": 0.27833373210182666,
+          "tp": 363,
+          "fp": 99,
+          "fn": 17,
+          "tn": 300,
+          "attack_recall": 0.9552631578947368,
+          "normal_false_positive_rate": 0.24812030075187969
+        },
+        {
+          "threshold": 0.265553124070707,
+          "tp": 364,
+          "fp": 100,
+          "fn": 16,
+          "tn": 299,
+          "attack_recall": 0.9578947368421052,
+          "normal_false_positive_rate": 0.2506265664160401
+        },
+        {
+          "threshold": 0.25762926018268917,
+          "tp": 365,
+          "fp": 101,
+          "fn": 15,
+          "tn": 298,
+          "attack_recall": 0.9605263157894737,
+          "normal_false_positive_rate": 0.2531328320802005
+        },
+        {
+          "threshold": 0.2280532993131308,
+          "tp": 367,
+          "fp": 109,
+          "fn": 13,
+          "tn": 290,
+          "attack_recall": 0.9657894736842105,
+          "normal_false_positive_rate": 0.2731829573934837
+        },
+        {
+          "threshold": 0.21007747656325923,
+          "tp": 368,
+          "fp": 111,
+          "fn": 12,
+          "tn": 288,
+          "attack_recall": 0.968421052631579,
+          "normal_false_positive_rate": 0.2781954887218045
+        },
+        {
+          "threshold": 0.19441149617940534,
+          "tp": 370,
+          "fp": 118,
+          "fn": 10,
+          "tn": 281,
+          "attack_recall": 0.9736842105263158,
+          "normal_false_positive_rate": 0.2957393483709273
+        },
+        {
+          "threshold": 0.1704815972013911,
+          "tp": 371,
+          "fp": 124,
+          "fn": 9,
+          "tn": 275,
+          "attack_recall": 0.9763157894736842,
+          "normal_false_positive_rate": 0.3107769423558897
+        },
+        {
+          "threshold": 0.15917644766022349,
+          "tp": 372,
+          "fp": 137,
+          "fn": 8,
+          "tn": 262,
+          "attack_recall": 0.9789473684210527,
+          "normal_false_positive_rate": 0.3433583959899749
+        },
+        {
+          "threshold": 0.10516330313546939,
+          "tp": 373,
+          "fp": 174,
+          "fn": 7,
+          "tn": 225,
+          "attack_recall": 0.9815789473684211,
+          "normal_false_positive_rate": 0.43609022556390975
+        },
+        {
+          "threshold": 0.08892408193717045,
+          "tp": 374,
+          "fp": 193,
+          "fn": 6,
+          "tn": 206,
+          "attack_recall": 0.9842105263157894,
+          "normal_false_positive_rate": 0.48370927318295737
+        },
+        {
+          "threshold": 0.08437570249237424,
+          "tp": 375,
+          "fp": 201,
+          "fn": 5,
+          "tn": 198,
+          "attack_recall": 0.9868421052631579,
+          "normal_false_positive_rate": 0.5037593984962406
+        },
+        {
+          "threshold": 0.05523454043906821,
+          "tp": 376,
+          "fp": 257,
+          "fn": 4,
+          "tn": 142,
+          "attack_recall": 0.9894736842105263,
+          "normal_false_positive_rate": 0.6441102756892231
+        },
+        {
+          "threshold": 0.04735324625885142,
+          "tp": 377,
+          "fp": 268,
+          "fn": 3,
+          "tn": 131,
+          "attack_recall": 0.9921052631578947,
+          "normal_false_positive_rate": 0.6716791979949874
+        },
+        {
+          "threshold": 0.04612351976285532,
+          "tp": 378,
+          "fp": 270,
+          "fn": 2,
+          "tn": 129,
+          "attack_recall": 0.9947368421052631,
+          "normal_false_positive_rate": 0.6766917293233082
+        },
+        {
+          "threshold": 0.03350700750015646,
+          "tp": 379,
+          "fp": 310,
+          "fn": 1,
+          "tn": 89,
+          "attack_recall": 0.9973684210526316,
+          "normal_false_positive_rate": 0.7769423558897243
+        },
+        {
+          "threshold": 0.0,
+          "tp": 380,
+          "fp": 399,
+          "fn": 0,
+          "tn": 0,
+          "attack_recall": 1.0,
+          "normal_false_positive_rate": 1.0
+        }
+      ],
+      "mlp_05": {
+        "threshold": 0.5,
+        "tp": 335,
+        "fp": 50,
+        "fn": 45,
+        "tn": 349,
+        "attack_recall": 0.881578947368421,
+        "normal_false_positive_rate": 0.12531328320802004
+      },
+      "p95": {
+        "threshold": 6150.0,
+        "tp": 199,
+        "fp": 2,
+        "fn": 181,
+        "tn": 397,
+        "attack_recall": 0.5236842105263158,
+        "normal_false_positive_rate": 0.005012531328320802,
+        "quantile": 0.95
+      },
+      "intervals": [
+        {
+          "outcome": "rule_better",
+          "start_fp_budget": 0,
+          "end_fp_budget": 2,
+          "fpr_from_inclusive": 0.0,
+          "fpr_to_exclusive": 0.007518796992481203,
+          "includes_one": false
+        },
+        {
+          "outcome": "mlp_better",
+          "start_fp_budget": 3,
+          "end_fp_budget": 386,
+          "fpr_from_inclusive": 0.007518796992481203,
+          "fpr_to_exclusive": 0.9699248120300752,
+          "includes_one": false
+        },
+        {
+          "outcome": "equal",
+          "start_fp_budget": 387,
+          "end_fp_budget": 399,
+          "fpr_from_inclusive": 0.9699248120300752,
+          "fpr_to_exclusive": 1.0,
+          "includes_one": true
+        }
+      ],
+      "mlp_never_worse_on_this_test": false,
+      "examples": [
+        {
+          "fp_budget": 0,
+          "fpr_budget": 0.0,
+          "rule_tp": 175,
+          "mlp_tp": 154,
+          "rule_recall": 0.4605263157894737,
+          "mlp_recall": 0.4052631578947368,
+          "outcome": "rule_better",
+          "requested_fpr_budget": 0.0
+        },
+        {
+          "fp_budget": 3,
+          "fpr_budget": 0.007518796992481203,
+          "rule_tp": 203,
+          "mlp_tp": 212,
+          "rule_recall": 0.5342105263157895,
+          "mlp_recall": 0.5578947368421052,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.01
+        },
+        {
+          "fp_budget": 19,
+          "fpr_budget": 0.047619047619047616,
+          "rule_tp": 254,
+          "mlp_tp": 278,
+          "rule_recall": 0.6684210526315789,
+          "mlp_recall": 0.7315789473684211,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.05
+        },
+        {
+          "fp_budget": 39,
+          "fpr_budget": 0.09774436090225563,
+          "rule_tp": 280,
+          "mlp_tp": 319,
+          "rule_recall": 0.7368421052631579,
+          "mlp_recall": 0.8394736842105263,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.1
+        },
+        {
+          "fp_budget": 79,
+          "fpr_budget": 0.19799498746867167,
+          "rule_tp": 316,
+          "mlp_tp": 358,
+          "rule_recall": 0.8315789473684211,
+          "mlp_recall": 0.9421052631578948,
+          "outcome": "mlp_better",
+          "requested_fpr_budget": 0.2
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Rule threshold is a traffic rate in physical units; MLP threshold is a risk-score cutoff. The axes compare recall and FPR, not threshold numbers.",
+    "Only thresholds vary. Data, labels, features, MLP weights and the P95/default-0.5 settings are unchanged.",
+    "All attainable deterministic classifications are included, with all-positive/all-negative endpoints. A saturated score of 1 can need an endpoint cutoff above 1 for all-negative.",
+    "Empirical Pareto steps give the best recall within each false-positive budget, without random mixing or smoothing.",
+    "This is descriptive analysis on the already-viewed test set, not threshold selection for deployment or independent evidence of generalization.",
+    "Only the three specified scalar-rule features are compared; results do not apply to all multifeature rules."
+  ],
+  "input_sha256": {
+    "features.csv": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d",
+    "http-model.joblib": "2bddf878681cbdf8aa82317c7dce76e1c7b84fb0b90f9ef5f929840d13aa9892",
+    "syn-model.joblib": "2a0ced466c12a97d0a69c5d7e428fcd125928b3e3401cd698f946e52338d29d6",
+    "udp-model.joblib": "14818f4b9fcf5e787720e769c5fd8451fb556d9ef3050bc23d73713fe5c00f01"
+  },
+  "reference_sha256": "ccf73de05781f3761f1fa842aecb2c036592b458ea18e4a6dc1a7b4c63da2443",
+  "predictions_sha256": "b7f9ea619fde2b0d357e9885ff760feeee06a2aaa9acc55049f6bdb9132b2e92",
+  "output_sha256": {
+    "all-thresholds.csv": "a6e704aef398a2591d4ff054780a3f124942e86b0fd8064105ed45ed3f7aa5f4",
+    "budget-comparison.csv": "ace2dfaed09573778a947c5f751f11a3b0570847399f25582a85765222239aa5"
+  },
+  "source_sha256": {
+    "sweep_mlp_thresholds.py": "cc160da222f2ce4c36200b10a44c2391224ecd2bd05bf0f2bc080157e1cddf74",
+    "sweep_rule_thresholds.py": "1b78e534749b197cac6139fcd3f9826beb36214391c85ffe3b5c7c0f71bd859e",
+    "naive_rules.py": "fc1ee7a46f332b3619bcd543a78ac2f8976a95e2dadf2514a8b1af8a07b7805d"
+  }
+}
