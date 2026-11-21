@@ -1,0 +1,34 @@
+{
+  "definition": "Fixed0.5 MLP has no lower test recall and no higher test FPR, with one strict improvement; rules selected by validation balanced accuracy. Descriptive result, not significance claim.",
+  "protocols": [
+    {
+      "protocol": "http",
+      "pareto_better_than": [
+        "AND(request_rate,requests_per_connection)",
+        "OR(request_rate,requests_per_connection)"
+      ],
+      "candidate_count": 6
+    },
+    {
+      "protocol": "syn",
+      "pareto_better_than": [
+        "AND(syn_rate,handshake_completion)",
+        "OR(syn_rate,handshake_completion)",
+        "AND(syn_rate,syn_retransmission_ratio)",
+        "OR(syn_rate,syn_retransmission_ratio)",
+        "AND(handshake_completion,syn_retransmission_ratio)",
+        "OR(handshake_completion,syn_retransmission_ratio)"
+      ],
+      "candidate_count": 6
+    },
+    {
+      "protocol": "udp",
+      "pareto_better_than": [
+        "OR(packet_rate,byte_rate)",
+        "AND(packet_rate,burst_excess)",
+        "OR(packet_rate,burst_excess)"
+      ],
+      "candidate_count": 6
+    }
+  ]
+}

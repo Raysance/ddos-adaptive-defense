@@ -1,0 +1,60 @@
+{
+  "version": "mlp-v4-20261121",
+  "source_commit": "9762868f2fd06b52cc456022c94849ca549fcc5c",
+  "generator_version": "v4-udp-byte-budget",
+  "generator_seed": 2026112103,
+  "duration_seconds": 16,
+  "episodes": 60,
+  "split_episodes": {
+    "train": 36,
+    "validation": 12,
+    "test": 12
+  },
+  "main_regime": "mixed_full",
+  "architecture": [
+    3,
+    32,
+    16,
+    1
+  ],
+  "threshold": 0.5,
+  "training_seed": 2718,
+  "quality_seed": 2026112110,
+  "quality_data_used_for_training": false,
+  "baseline_protocol": "All scalar high/low thresholds; all 3 feature pairs under AND and OR; depth-2 tree; frozen MLP. Validation chooses comparison cutoffs, never test. Primary MLP threshold remains 0.5.",
+  "udp_normal_byte_budget_Bps": [
+    128,
+    8192
+  ],
+  "udp_attack_group_byte_budget_Bps": [
+    49152,
+    65536
+  ],
+  "tests_before_collection": {
+    "pipeline_unittests": 13,
+    "unchanged_http_syn_comparisons": 18,
+    "rule_test_input_invariance_checks": 6
+  },
+  "source_sha256": {
+    "audit_mlp_data.py": "073602c952a2f924259fad62264c98277c80c8b4b0ab0144710d9c6254948b67",
+    "traffic_profiles.py": "f869787e8cd17ce9df3be2f390bdd3aa44d66f897c7ee0498a4d29d9766490bb",
+    "services.py": "5312c552784eabcfbb3411c1096e7fc2eb92381b2880afec5e9594c8f4e96aca",
+    "report_mlp.py": "3c85955882a0c4c774d633241842273ac84d6f29fbc76ae549b19ad8143c6f95",
+    "mlp_common.py": "f9f559022ada59ef824f52bf5b83260bb32173cb1fe8c94db19393453afd1232",
+    "pcap_features.py": "30dd850efd52d793e6931233cafddcf4a6fc39f3040863cb5ee1120ddbfa5b52",
+    "build_mlp_dataset.py": "7a2f485bd5d8ff889474d0b726054882224fffa7aa1e3bed75fdfbdddf35522f",
+    "labctl.py": "a22fa03c38cee07fbcd9e4eef570b00e01d4fd5158e05c069b69fc86dba3e8f4",
+    "attack_generator.py": "ff8337e10cee5f4e6e0774c1ebb3fcb4cc3f6affb860e02e41192e79f86fc41c",
+    "normal_client.py": "4b5b16cd08e3017a609e9c2c22e0627371a5397b749eaacf09e1bf7009da2661",
+    "test_mlp_pipeline.py": "518cc81728818d0031df054e83e9906e30aaf502613fea4f71e1548bdc5611aa",
+    "traffic.py": "7c63ec912f89da290203b97baf317050400876919b9cfcb6269a01dac01a14d0",
+    "mlp_services.py": "d8b275838bc05a337e6894ac9a6e8dd8a405bedca4e343bbae93385a37a26229",
+    "qtable.py": "cc0e711ab439d780a3ab34636ac7a1ce5781fd728708241e31a3b5fb4571efa3",
+    "compare_mlp_rules.py": "4ab086b80446a3d0d60c08694ec7c353fd8049afb5d6ccb113d8215c2876c5ef",
+    "plot_mlp_preview.py": "1f34bc8a26acfa95cc866d0d1a77486d028cbedb147b6531195905c1429fb2f9",
+    "train_mlp.py": "3323efcc22718324dad89b00e6566959a927f18c91be52561768b1fbd774ace6",
+    "extract_mlp_features.py": "9d147ce2611977fb878a409fac01d3162c7b7cb275b0a5da546285e0817b1189",
+    "smoke.py": "1c1cd817670e39c3b4134ae89ef9e8845392b388e7afa0bdd6ea0274e9ddbf95"
+  },
+  "no_result_target": "No target accuracy or required winner; no test-based generator/model changes; no Q training"
+}

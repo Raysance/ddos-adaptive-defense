@@ -1,0 +1,26 @@
+{
+  "version": "v2-fano-excess",
+  "features": {
+    "http": [
+      "request_rate",
+      "burst_excess",
+      "requests_per_connection"
+    ],
+    "syn": [
+      "syn_rate",
+      "handshake_completion",
+      "syn_retransmission_ratio"
+    ],
+    "udp": [
+      "packet_rate",
+      "byte_rate",
+      "burst_excess"
+    ]
+  },
+  "window_seconds": 5.0,
+  "stride_seconds": 1,
+  "bin_seconds": 0.1,
+  "burst_excess": "max(0, sample_variance(bin_counts) / mean(bin_counts) - 1); N<2 => 0",
+  "burst_ratio": "Legacy diagnostic only; not a v2 model input",
+  "note": "Timing dispersion is not a maliciousness label. v1 weights require v1 feature names."
+}

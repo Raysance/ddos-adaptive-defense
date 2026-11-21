@@ -1,0 +1,111 @@
+{
+  "models": [
+    {
+      "model": "http-train-1",
+      "test_predictions": 766,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "http-train-2",
+      "test_predictions": 766,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "http-train-3",
+      "test_predictions": 766,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "http-train-mixed",
+      "test_predictions": 766,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "http-train-mixed_full",
+      "test_predictions": 766,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "syn-train-1",
+      "test_predictions": 1057,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "syn-train-2",
+      "test_predictions": 1057,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "syn-train-3",
+      "test_predictions": 1057,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "syn-train-mixed",
+      "test_predictions": 1057,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "syn-train-mixed_full",
+      "test_predictions": 1057,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "udp-train-1",
+      "test_predictions": 779,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "udp-train-2",
+      "test_predictions": 779,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "udp-train-3",
+      "test_predictions": 779,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "udp-train-mixed",
+      "test_predictions": 779,
+      "portable_max_error": 0.0
+    },
+    {
+      "model": "udp-train-mixed_full",
+      "test_predictions": 779,
+      "portable_max_error": 0.0
+    }
+  ],
+  "feature_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d",
+  "source_hashes_unchanged": true,
+  "training_rows_train_only": true,
+  "prediction_rows_complete_test_only": true,
+  "saved_predictions_match_reloaded_models": true,
+  "portable_weights_match_predictions": true,
+  "confusion_counts_and_primary_rates_recomputed": true,
+  "generator_event_logs_match_seeded_schedules": true,
+  "generator_counts": {
+    "attack/http/planned": 70666,
+    "attack/http/deadline_missed": 7627,
+    "attack/http/generator_skipped": 7627,
+    "normal/http/planned": 21168,
+    "normal/http/deadline_missed": 1963,
+    "normal/http/generator_skipped": 1963,
+    "attack/syn/planned": 108702,
+    "attack/syn/deadline_missed": 10167,
+    "attack/syn/generator_skipped": 10167,
+    "attack/udp/planned": 35528,
+    "attack/udp/deadline_missed": 4584,
+    "attack/udp/generator_skipped": 4584,
+    "normal/syn/planned": 12159,
+    "normal/syn/deadline_missed": 1006,
+    "normal/syn/generator_skipped": 1006,
+    "normal/udp/planned": 8448,
+    "normal/udp/deadline_missed": 1144,
+    "normal/udp/generator_skipped": 1144
+  },
+  "notes": [
+    "No data, predictions, thresholds or weights were changed during verification.",
+    "Feature medians describe error groups; they do not establish causal feature importance."
+  ]
+}

@@ -1,0 +1,1442 @@
+[
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.41",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.42",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.42",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.45",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.44",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.46",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.44",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.47",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.44",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.47",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.41",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.44",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.41",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.41",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.45",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.40",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.40",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.44",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.40",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.40",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.42",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.46",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.43",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.44",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.40",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.42",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.46",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.44",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.46",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.47",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.42",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.44",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.42",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.44",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.42",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.46",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.46",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.45",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.42",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.46",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.40",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.47",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.40",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.45",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.43",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.45",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.47",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.42",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.40",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.40",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.42",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.40",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.86",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.42",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "7"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.43",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.43",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.43",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.44",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.41",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.44",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.44",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.46",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "15"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.45",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.42",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.47",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.86",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.93",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.43",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.95",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.47",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "5"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "16"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.45",
+    "window_end": "13"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.41",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.41",
+    "window_end": "14"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.45",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.92",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "8"
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "ip": "10.99.0.47",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.89",
+    "window_end": "6"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.82",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.41",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.87",
+    "window_end": "12"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.41",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.82",
+    "window_end": "10"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.42",
+    "window_end": "11"
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "ip": "10.99.0.90",
+    "window_end": "9"
+  },
+  {
+    "episode": "http-switching-d1-r00",
+    "ip": "10.99.0.88",
+    "window_end": "7"
+  }
+]

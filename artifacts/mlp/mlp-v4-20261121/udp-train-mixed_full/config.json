@@ -1,0 +1,32 @@
+{
+  "protocol": "udp",
+  "training_regime": "mixed_full",
+  "features": [
+    "packet_rate",
+    "byte_rate",
+    "burst_excess"
+  ],
+  "feature_version": "v2-fano-excess",
+  "architecture": [
+    3,
+    32,
+    16,
+    1
+  ],
+  "activation": "ReLU / sigmoid",
+  "threshold": 0.5,
+  "preprocessing": "training-only median imputation -> log1p -> StandardScaler",
+  "training_samples": 2377,
+  "samples_per_class": null,
+  "training_class_counts": {
+    "0": 1223,
+    "1": 1154
+  },
+  "sample_weight": "balanced",
+  "validation_samples": 779,
+  "selected_epoch": 6,
+  "seed": 2718,
+  "sklearn": "1.7.2",
+  "seconds": 1.612,
+  "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+}

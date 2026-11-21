@@ -1,0 +1,2868 @@
+{
+  "exploratory_after_primary_test": false,
+  "notes": [
+    "Primary MLP weights and primary 0.5-threshold results are unchanged.",
+    "Training fits imputation/tree; validation selects all comparison cutoffs; test only evaluates.",
+    "The 5% false-positive cap applies to validation, not guaranteed test FPR.",
+    "All three feature pairs are compared under AND and OR. Candidate thresholds use 21 training quantiles plus endpoints; validation selects them.",
+    "A depth-two tree is a simple learned combination rule, not a fully engineered firewall.",
+    "Overlapping windows and few independent episodes limit generalization claims."
+  ],
+  "results": [
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.793733681462141,
+      "balanced_accuracy": 0.7919522591645354,
+      "precision": 0.7571743929359823,
+      "attack_recall": 0.8772378516624041,
+      "normal_false_positive_rate": 0.29333333333333333,
+      "f1": 0.8127962085308057,
+      "confusion_matrix": [
+        [
+          265,
+          110
+        ],
+        [
+          48,
+          343
+        ]
+      ],
+      "protocol": "http",
+      "method": "depth2_rules",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.6363308794181534,
+      "validation_recall": 0.8486486486486486,
+      "validation_fpr": 0.19651741293532338
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7010443864229765,
+      "balanced_accuracy": 0.7066700767263427,
+      "precision": 0.95,
+      "attack_recall": 0.4373401534526854,
+      "normal_false_positive_rate": 0.024,
+      "f1": 0.5989492119089317,
+      "confusion_matrix": [
+        [
+          366,
+          9
+        ],
+        [
+          220,
+          171
+        ]
+      ],
+      "protocol": "http",
+      "method": "depth2_rules",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.9258018386108281,
+      "validation_recall": 0.3567567567567568,
+      "validation_fpr": 0.0024875621890547263
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7859007832898173,
+      "balanced_accuracy": 0.7852617220801364,
+      "precision": 0.7761557177615572,
+      "attack_recall": 0.8158567774936062,
+      "normal_false_positive_rate": 0.24533333333333332,
+      "f1": 0.7955112219451371,
+      "confusion_matrix": [
+        [
+          283,
+          92
+        ],
+        [
+          72,
+          319
+        ]
+      ],
+      "protocol": "http",
+      "method": "mlp",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.49507694154453236,
+      "validation_recall": 0.8081081081081081,
+      "validation_fpr": 0.11691542288557213
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7819843342036553,
+      "balanced_accuracy": 0.783225916453538,
+      "precision": 0.827485380116959,
+      "attack_recall": 0.7237851662404092,
+      "normal_false_positive_rate": 0.15733333333333333,
+      "f1": 0.772169167803547,
+      "confusion_matrix": [
+        [
+          316,
+          59
+        ],
+        [
+          108,
+          283
+        ]
+      ],
+      "protocol": "http",
+      "method": "mlp",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.6275104208618671,
+      "validation_recall": 0.7135135135135136,
+      "validation_fpr": 0.04228855721393035
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6383812010443864,
+      "balanced_accuracy": 0.6427246376811594,
+      "precision": 0.7522123893805309,
+      "attack_recall": 0.43478260869565216,
+      "normal_false_positive_rate": 0.14933333333333335,
+      "f1": 0.5510534846029174,
+      "confusion_matrix": [
+        [
+          319,
+          56
+        ],
+        [
+          221,
+          170
+        ]
+      ],
+      "protocol": "http",
+      "method": "request_rate_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 14.6,
+      "validation_recall": 0.6,
+      "validation_fpr": 0.10696517412935323
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6161879895561357,
+      "balanced_accuracy": 0.6227314578005115,
+      "precision": 0.8344827586206897,
+      "attack_recall": 0.309462915601023,
+      "normal_false_positive_rate": 0.064,
+      "f1": 0.45149253731343286,
+      "confusion_matrix": [
+        [
+          351,
+          24
+        ],
+        [
+          270,
+          121
+        ]
+      ],
+      "protocol": "http",
+      "method": "request_rate_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 20.6,
+      "validation_recall": 0.4837837837837838,
+      "validation_fpr": 0.04975124378109453
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.489556135770235,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          375,
+          0
+        ],
+        [
+          391,
+          0
+        ]
+      ],
+      "protocol": "http",
+      "method": "request_rate_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": -0.19999999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.489556135770235,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          375,
+          0
+        ],
+        [
+          391,
+          0
+        ]
+      ],
+      "protocol": "http",
+      "method": "request_rate_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": -0.19999999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7819843342036553,
+      "balanced_accuracy": 0.7809343563512361,
+      "precision": 0.7629107981220657,
+      "attack_recall": 0.8312020460358056,
+      "normal_false_positive_rate": 0.2693333333333333,
+      "f1": 0.795593635250918,
+      "confusion_matrix": [
+        [
+          274,
+          101
+        ],
+        [
+          66,
+          325
+        ]
+      ],
+      "protocol": "http",
+      "method": "burst_excess_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.4106984408670298,
+      "validation_recall": 0.7702702702702703,
+      "validation_fpr": 0.1417910447761194
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7845953002610966,
+      "balanced_accuracy": 0.7862199488491048,
+      "precision": 0.8445121951219512,
+      "attack_recall": 0.7084398976982097,
+      "normal_false_positive_rate": 0.136,
+      "f1": 0.7705146036161336,
+      "confusion_matrix": [
+        [
+          324,
+          51
+        ],
+        [
+          114,
+          277
+        ]
+      ],
+      "protocol": "http",
+      "method": "burst_excess_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.6933939452558278,
+      "validation_recall": 0.6405405405405405,
+      "validation_fpr": 0.04975124378109453
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.489556135770235,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          375,
+          0
+        ],
+        [
+          391,
+          0
+        ]
+      ],
+      "protocol": "http",
+      "method": "burst_excess_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 5e-324,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.489556135770235,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          375,
+          0
+        ],
+        [
+          391,
+          0
+        ]
+      ],
+      "protocol": "http",
+      "method": "burst_excess_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": 5e-324,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6971279373368147,
+      "balanced_accuracy": 0.6973231031543052,
+      "precision": 0.7097625329815304,
+      "attack_recall": 0.6879795396419437,
+      "normal_false_positive_rate": 0.29333333333333333,
+      "f1": 0.6987012987012987,
+      "confusion_matrix": [
+        [
+          265,
+          110
+        ],
+        [
+          122,
+          269
+        ]
+      ],
+      "protocol": "http",
+      "method": "requests_per_connection_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 6.25,
+      "validation_recall": 0.8432432432432433,
+      "validation_fpr": 0.30845771144278605
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.5626631853785901,
+      "balanced_accuracy": 0.57030179028133,
+      "precision": 0.7692307692307693,
+      "attack_recall": 0.20460358056265984,
+      "normal_false_positive_rate": 0.064,
+      "f1": 0.32323232323232326,
+      "confusion_matrix": [
+        [
+          351,
+          24
+        ],
+        [
+          311,
+          80
+        ]
+      ],
+      "protocol": "http",
+      "method": "requests_per_connection_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 14.857142857142858,
+      "validation_recall": 0.4,
+      "validation_fpr": 0.04477611940298507
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.489556135770235,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          375,
+          0
+        ],
+        [
+          391,
+          0
+        ]
+      ],
+      "protocol": "http",
+      "method": "requests_per_connection_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": -0.9999999999999999,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.489556135770235,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          375,
+          0
+        ],
+        [
+          391,
+          0
+        ]
+      ],
+      "protocol": "http",
+      "method": "requests_per_connection_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": -0.9999999999999999,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7872062663185379,
+      "balanced_accuracy": 0.7859948849104859,
+      "precision": 0.7638888888888888,
+      "attack_recall": 0.8439897698209718,
+      "normal_false_positive_rate": 0.272,
+      "f1": 0.8019441069258809,
+      "confusion_matrix": [
+        [
+          273,
+          102
+        ],
+        [
+          61,
+          330
+        ]
+      ],
+      "protocol": "http",
+      "method": "AND(request_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.19999999999999998,
+          0.3858730264346074
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.7837837837837838,
+      "validation_fpr": 0.15920398009950248
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7767624020887729,
+      "balanced_accuracy": 0.7788201193520887,
+      "precision": 0.8525641025641025,
+      "attack_recall": 0.680306905370844,
+      "normal_false_positive_rate": 0.12266666666666666,
+      "f1": 0.7567567567567568,
+      "confusion_matrix": [
+        [
+          329,
+          46
+        ],
+        [
+          125,
+          266
+        ]
+      ],
+      "protocol": "http",
+      "method": "AND(request_rate,burst_excess)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.19999999999999998,
+          0.7804988662131519
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.6,
+      "validation_fpr": 0.0472636815920398
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7885117493472585,
+      "balanced_accuracy": 0.7889650468883205,
+      "precision": 0.8086253369272237,
+      "attack_recall": 0.7672634271099744,
+      "normal_false_positive_rate": 0.18933333333333333,
+      "f1": 0.7874015748031497,
+      "confusion_matrix": [
+        [
+          304,
+          71
+        ],
+        [
+          91,
+          300
+        ]
+      ],
+      "protocol": "http",
+      "method": "OR(request_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          24.6,
+          0.639455782312925
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.7594594594594595,
+      "validation_fpr": 0.05970149253731343
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7872062663185379,
+      "balanced_accuracy": 0.788613810741688,
+      "precision": 0.8392857142857143,
+      "attack_recall": 0.7212276214833759,
+      "normal_false_positive_rate": 0.144,
+      "f1": 0.7757909215955984,
+      "confusion_matrix": [
+        [
+          321,
+          54
+        ],
+        [
+          109,
+          282
+        ]
+      ],
+      "protocol": "http",
+      "method": "OR(request_rate,burst_excess)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          24.6,
+          0.7804988662131519
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.7216216216216216,
+      "validation_fpr": 0.0472636815920398
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6932114882506527,
+      "balanced_accuracy": 0.6927229326513213,
+      "precision": 0.693069306930693,
+      "attack_recall": 0.7161125319693095,
+      "normal_false_positive_rate": 0.33066666666666666,
+      "f1": 0.7044025157232704,
+      "confusion_matrix": [
+        [
+          251,
+          124
+        ],
+        [
+          111,
+          280
+        ]
+      ],
+      "protocol": "http",
+      "method": "AND(request_rate,requests_per_connection)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.19999999999999998,
+          5.75
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8621621621621621,
+      "validation_fpr": 0.3333333333333333
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6109660574412533,
+      "balanced_accuracy": 0.6176709292412617,
+      "precision": 0.8345323741007195,
+      "attack_recall": 0.2966751918158568,
+      "normal_false_positive_rate": 0.06133333333333333,
+      "f1": 0.4377358490566038,
+      "confusion_matrix": [
+        [
+          352,
+          23
+        ],
+        [
+          275,
+          116
+        ]
+      ],
+      "protocol": "http",
+      "method": "AND(request_rate,requests_per_connection)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          21.2,
+          0.9999999999999999
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.47297297297297297,
+      "validation_fpr": 0.04228855721393035
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6879895561357703,
+      "balanced_accuracy": 0.6887536231884058,
+      "precision": 0.7122905027932961,
+      "attack_recall": 0.6521739130434783,
+      "normal_false_positive_rate": 0.27466666666666667,
+      "f1": 0.6809078771695594,
+      "confusion_matrix": [
+        [
+          272,
+          103
+        ],
+        [
+          136,
+          255
+        ]
+      ],
+      "protocol": "http",
+      "method": "OR(request_rate,requests_per_connection)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          17.060000000000038,
+          6.816666666666666
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.8189189189189189,
+      "validation_fpr": 0.2885572139303483
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6266318537859008,
+      "balanced_accuracy": 0.6329616368286446,
+      "precision": 0.8431372549019608,
+      "attack_recall": 0.329923273657289,
+      "normal_false_positive_rate": 0.064,
+      "f1": 0.4742647058823529,
+      "confusion_matrix": [
+        [
+          351,
+          24
+        ],
+        [
+          262,
+          129
+        ]
+      ],
+      "protocol": "http",
+      "method": "OR(request_rate,requests_per_connection)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          21.2,
+          16.9
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.5351351351351351,
+      "validation_fpr": 0.0472636815920398
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7872062663185379,
+      "balanced_accuracy": 0.7859948849104859,
+      "precision": 0.7638888888888888,
+      "attack_recall": 0.8439897698209718,
+      "normal_false_positive_rate": 0.272,
+      "f1": 0.8019441069258809,
+      "confusion_matrix": [
+        [
+          273,
+          102
+        ],
+        [
+          61,
+          330
+        ]
+      ],
+      "protocol": "http",
+      "method": "AND(burst_excess,requests_per_connection)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "burst_excess",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.3858730264346074,
+          0.9999999999999999
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.7837837837837838,
+      "validation_fpr": 0.15920398009950248
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7767624020887729,
+      "balanced_accuracy": 0.7788201193520887,
+      "precision": 0.8525641025641025,
+      "attack_recall": 0.680306905370844,
+      "normal_false_positive_rate": 0.12266666666666666,
+      "f1": 0.7567567567567568,
+      "confusion_matrix": [
+        [
+          329,
+          46
+        ],
+        [
+          125,
+          266
+        ]
+      ],
+      "protocol": "http",
+      "method": "AND(burst_excess,requests_per_connection)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "burst_excess",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.7804988662131519,
+          0.9999999999999999
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.6,
+      "validation_fpr": 0.0472636815920398
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7845953002610966,
+      "balanced_accuracy": 0.7830554134697357,
+      "precision": 0.7545045045045045,
+      "attack_recall": 0.8567774936061381,
+      "normal_false_positive_rate": 0.2906666666666667,
+      "f1": 0.8023952095808383,
+      "confusion_matrix": [
+        [
+          266,
+          109
+        ],
+        [
+          56,
+          335
+        ]
+      ],
+      "protocol": "http",
+      "method": "OR(burst_excess,requests_per_connection)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "burst_excess",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.3858730264346074,
+          16.9
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.8324324324324325,
+      "validation_fpr": 0.16666666666666666
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7767624020887729,
+      "balanced_accuracy": 0.7782745098039217,
+      "precision": 0.8313253012048193,
+      "attack_recall": 0.7058823529411765,
+      "normal_false_positive_rate": 0.14933333333333335,
+      "f1": 0.7634854771784232,
+      "confusion_matrix": [
+        [
+          319,
+          56
+        ],
+        [
+          115,
+          276
+        ]
+      ],
+      "protocol": "http",
+      "method": "OR(burst_excess,requests_per_connection)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "burst_excess",
+          "requests_per_connection"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.7804988662131519,
+          19.5
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.6513513513513514,
+      "validation_fpr": 0.0472636815920398
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7845953002610966,
+      "balanced_accuracy": 0.7839829497016197,
+      "precision": 0.775609756097561,
+      "attack_recall": 0.8132992327365729,
+      "normal_false_positive_rate": 0.24533333333333332,
+      "f1": 0.7940074906367042,
+      "roc_auc": 0.8827689684569481,
+      "confusion_matrix": [
+        [
+          283,
+          92
+        ],
+        [
+          73,
+          318
+        ]
+      ],
+      "protocol": "http",
+      "method": "mlp",
+      "objective": "original_fixed_0.5",
+      "threshold": 0.5
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9895931882686849,
+      "balanced_accuracy": 0.9850543478260869,
+      "precision": 1.0,
+      "attack_recall": 0.970108695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9848275862068966,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          11,
+          357
+        ]
+      ],
+      "protocol": "syn",
+      "method": "depth2_rules",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 1.0,
+      "validation_recall": 0.9683377308707124,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9895931882686849,
+      "balanced_accuracy": 0.9850543478260869,
+      "precision": 1.0,
+      "attack_recall": 0.970108695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9848275862068966,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          11,
+          357
+        ]
+      ],
+      "protocol": "syn",
+      "method": "depth2_rules",
+      "objective": "validation_fpr_5pct",
+      "threshold": 1.0,
+      "validation_recall": 0.9683377308707124,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9924314096499527,
+      "balanced_accuracy": 0.9891304347826086,
+      "precision": 1.0,
+      "attack_recall": 0.9782608695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.989010989010989,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          8,
+          360
+        ]
+      ],
+      "protocol": "syn",
+      "method": "mlp",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.7125829648530952,
+      "validation_recall": 0.9762532981530343,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9924314096499527,
+      "balanced_accuracy": 0.9891304347826086,
+      "precision": 1.0,
+      "attack_recall": 0.9782608695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.989010989010989,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          8,
+          360
+        ]
+      ],
+      "protocol": "syn",
+      "method": "mlp",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.7125829648530952,
+      "validation_recall": 0.9762532981530343,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.8637653736991485,
+      "balanced_accuracy": 0.8448602259102669,
+      "precision": 0.8181818181818182,
+      "attack_recall": 0.782608695652174,
+      "normal_false_positive_rate": 0.09288824383164006,
+      "f1": 0.8,
+      "confusion_matrix": [
+        [
+          625,
+          64
+        ],
+        [
+          80,
+          288
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_rate_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 8.4,
+      "validation_recall": 0.8443271767810027,
+      "validation_fpr": 0.1344165435745938
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.8694418164616841,
+      "balanced_accuracy": 0.8283251561809806,
+      "precision": 0.9107142857142857,
+      "attack_recall": 0.6929347826086957,
+      "normal_false_positive_rate": 0.036284470246734396,
+      "f1": 0.7870370370370371,
+      "confusion_matrix": [
+        [
+          664,
+          25
+        ],
+        [
+          113,
+          255
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_rate_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 13.2,
+      "validation_recall": 0.7335092348284961,
+      "validation_fpr": 0.04579025110782865
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.651844843897824,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          368,
+          0
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_rate_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": -0.19999999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.651844843897824,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          368,
+          0
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_rate_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": -0.19999999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.651844843897824,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          368,
+          0
+        ]
+      ],
+      "protocol": "syn",
+      "method": "handshake_completion_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 1.0000000000000002,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.651844843897824,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          368,
+          0
+        ]
+      ],
+      "protocol": "syn",
+      "method": "handshake_completion_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 1.0000000000000002,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9895931882686849,
+      "balanced_accuracy": 0.9850543478260869,
+      "precision": 1.0,
+      "attack_recall": 0.970108695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9848275862068966,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          11,
+          357
+        ]
+      ],
+      "protocol": "syn",
+      "method": "handshake_completion_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": -0.9230769230769231,
+      "validation_recall": 0.9683377308707124,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9895931882686849,
+      "balanced_accuracy": 0.9850543478260869,
+      "precision": 1.0,
+      "attack_recall": 0.970108695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9848275862068966,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          11,
+          357
+        ]
+      ],
+      "protocol": "syn",
+      "method": "handshake_completion_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": -0.9230769230769231,
+      "validation_recall": 0.9683377308707124,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9422894985808893,
+      "balanced_accuracy": 0.9171195652173914,
+      "precision": 1.0,
+      "attack_recall": 0.8342391304347826,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9096296296296297,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          61,
+          307
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_retransmission_ratio_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.003067484662576687,
+      "validation_recall": 0.8364116094986808,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9422894985808893,
+      "balanced_accuracy": 0.9171195652173914,
+      "precision": 1.0,
+      "attack_recall": 0.8342391304347826,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9096296296296297,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          61,
+          307
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_retransmission_ratio_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.003067484662576687,
+      "validation_recall": 0.8364116094986808,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.651844843897824,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          368,
+          0
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_retransmission_ratio_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 5e-324,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.651844843897824,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          368,
+          0
+        ]
+      ],
+      "protocol": "syn",
+      "method": "syn_retransmission_ratio_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": 5e-324,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9631031220435194,
+      "balanced_accuracy": 0.9470108695652174,
+      "precision": 1.0,
+      "attack_recall": 0.8940217391304348,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9440459110473458,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          39,
+          329
+        ]
+      ],
+      "protocol": "syn",
+      "method": "AND(syn_rate,handshake_completion)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "handshake_completion"
+        ],
+        "directions": [
+          1,
+          -1
+        ],
+        "oriented_thresholds": [
+          0.19999999999999998,
+          -0.7605475040257645
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8284960422163589,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9631031220435194,
+      "balanced_accuracy": 0.9470108695652174,
+      "precision": 1.0,
+      "attack_recall": 0.8940217391304348,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9440459110473458,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          39,
+          329
+        ]
+      ],
+      "protocol": "syn",
+      "method": "AND(syn_rate,handshake_completion)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "handshake_completion"
+        ],
+        "directions": [
+          1,
+          -1
+        ],
+        "oriented_thresholds": [
+          0.19999999999999998,
+          -0.7605475040257645
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8284960422163589,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9649952696310312,
+      "balanced_accuracy": 0.9535262983530006,
+      "precision": 0.9825072886297376,
+      "attack_recall": 0.9157608695652174,
+      "normal_false_positive_rate": 0.008708272859216255,
+      "f1": 0.9479606188466948,
+      "confusion_matrix": [
+        [
+          683,
+          6
+        ],
+        [
+          31,
+          337
+        ]
+      ],
+      "protocol": "syn",
+      "method": "OR(syn_rate,handshake_completion)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "handshake_completion"
+        ],
+        "directions": [
+          1,
+          -1
+        ],
+        "oriented_thresholds": [
+          19.160000000000036,
+          -0.7605475040257645
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.9340369393139841,
+      "validation_fpr": 0.0029542097488921715
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9649952696310312,
+      "balanced_accuracy": 0.9535262983530006,
+      "precision": 0.9825072886297376,
+      "attack_recall": 0.9157608695652174,
+      "normal_false_positive_rate": 0.008708272859216255,
+      "f1": 0.9479606188466948,
+      "confusion_matrix": [
+        [
+          683,
+          6
+        ],
+        [
+          31,
+          337
+        ]
+      ],
+      "protocol": "syn",
+      "method": "OR(syn_rate,handshake_completion)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "handshake_completion"
+        ],
+        "directions": [
+          1,
+          -1
+        ],
+        "oriented_thresholds": [
+          19.160000000000036,
+          -0.7605475040257645
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.9340369393139841,
+      "validation_fpr": 0.0029542097488921715
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9318826868495743,
+      "balanced_accuracy": 0.9021739130434783,
+      "precision": 1.0,
+      "attack_recall": 0.8043478260869565,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.891566265060241,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          72,
+          296
+        ]
+      ],
+      "protocol": "syn",
+      "method": "AND(syn_rate,syn_retransmission_ratio)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.19999999999999998,
+          0.009925619427614402
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8021108179419525,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9318826868495743,
+      "balanced_accuracy": 0.9021739130434783,
+      "precision": 1.0,
+      "attack_recall": 0.8043478260869565,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.891566265060241,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          72,
+          296
+        ]
+      ],
+      "protocol": "syn",
+      "method": "AND(syn_rate,syn_retransmission_ratio)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          0.19999999999999998,
+          0.009925619427614402
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8021108179419525,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9394512771996215,
+      "balanced_accuracy": 0.9168415157443048,
+      "precision": 0.9810126582278481,
+      "attack_recall": 0.842391304347826,
+      "normal_false_positive_rate": 0.008708272859216255,
+      "f1": 0.9064327485380117,
+      "confusion_matrix": [
+        [
+          683,
+          6
+        ],
+        [
+          58,
+          310
+        ]
+      ],
+      "protocol": "syn",
+      "method": "OR(syn_rate,syn_retransmission_ratio)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          19.160000000000036,
+          0.009925619427614402
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.8733509234828496,
+      "validation_fpr": 0.0029542097488921715
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9394512771996215,
+      "balanced_accuracy": 0.9168415157443048,
+      "precision": 0.9810126582278481,
+      "attack_recall": 0.842391304347826,
+      "normal_false_positive_rate": 0.008708272859216255,
+      "f1": 0.9064327485380117,
+      "confusion_matrix": [
+        [
+          683,
+          6
+        ],
+        [
+          58,
+          310
+        ]
+      ],
+      "protocol": "syn",
+      "method": "OR(syn_rate,syn_retransmission_ratio)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "syn_rate",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          19.160000000000036,
+          0.009925619427614402
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.8733509234828496,
+      "validation_fpr": 0.0029542097488921715
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9631031220435194,
+      "balanced_accuracy": 0.9470108695652174,
+      "precision": 1.0,
+      "attack_recall": 0.8940217391304348,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9440459110473458,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          39,
+          329
+        ]
+      ],
+      "protocol": "syn",
+      "method": "AND(handshake_completion,syn_retransmission_ratio)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "handshake_completion",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          -1,
+          1
+        ],
+        "oriented_thresholds": [
+          -0.7605475040257645,
+          -5e-324
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8284960422163589,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9631031220435194,
+      "balanced_accuracy": 0.9470108695652174,
+      "precision": 1.0,
+      "attack_recall": 0.8940217391304348,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9440459110473458,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          39,
+          329
+        ]
+      ],
+      "protocol": "syn",
+      "method": "AND(handshake_completion,syn_retransmission_ratio)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "handshake_completion",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          -1,
+          1
+        ],
+        "oriented_thresholds": [
+          -0.7605475040257645,
+          -5e-324
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8284960422163589,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9820245979186376,
+      "balanced_accuracy": 0.9741847826086957,
+      "precision": 1.0,
+      "attack_recall": 0.9483695652173914,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9735006973500697,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          19,
+          349
+        ]
+      ],
+      "protocol": "syn",
+      "method": "OR(handshake_completion,syn_retransmission_ratio)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "handshake_completion",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          -1,
+          1
+        ],
+        "oriented_thresholds": [
+          -0.7605475040257645,
+          0.009925619427614402
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.9155672823218998,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9820245979186376,
+      "balanced_accuracy": 0.9741847826086957,
+      "precision": 1.0,
+      "attack_recall": 0.9483695652173914,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9735006973500697,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          19,
+          349
+        ]
+      ],
+      "protocol": "syn",
+      "method": "OR(handshake_completion,syn_retransmission_ratio)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "handshake_completion",
+          "syn_retransmission_ratio"
+        ],
+        "directions": [
+          -1,
+          1
+        ],
+        "oriented_thresholds": [
+          -0.7605475040257645,
+          0.009925619427614402
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.9155672823218998,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9924314096499527,
+      "balanced_accuracy": 0.9891304347826086,
+      "precision": 1.0,
+      "attack_recall": 0.9782608695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.989010989010989,
+      "roc_auc": 0.9902189688900109,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          8,
+          360
+        ]
+      ],
+      "protocol": "syn",
+      "method": "mlp",
+      "objective": "original_fixed_0.5",
+      "threshold": 0.5
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8433889602053916,
+      "balanced_accuracy": 0.8455513784461153,
+      "precision": 0.7853982300884956,
+      "attack_recall": 0.9342105263157895,
+      "normal_false_positive_rate": 0.24310776942355888,
+      "f1": 0.8533653846153846,
+      "confusion_matrix": [
+        [
+          302,
+          97
+        ],
+        [
+          25,
+          355
+        ]
+      ],
+      "protocol": "udp",
+      "method": "depth2_rules",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.6469741134477006,
+      "validation_recall": 0.916010498687664,
+      "validation_fpr": 0.2914572864321608
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.711168164313222,
+      "balanced_accuracy": 0.7039473684210527,
+      "precision": 1.0,
+      "attack_recall": 0.40789473684210525,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.5794392523364486,
+      "confusion_matrix": [
+        [
+          399,
+          0
+        ],
+        [
+          225,
+          155
+        ]
+      ],
+      "protocol": "udp",
+      "method": "depth2_rules",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.9866051478482922,
+      "validation_recall": 0.4120734908136483,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8754813863928113,
+      "balanced_accuracy": 0.8763157894736842,
+      "precision": 0.8459657701711492,
+      "attack_recall": 0.9105263157894737,
+      "normal_false_positive_rate": 0.15789473684210525,
+      "f1": 0.8770595690747782,
+      "confusion_matrix": [
+        [
+          336,
+          63
+        ],
+        [
+          34,
+          346
+        ]
+      ],
+      "protocol": "udp",
+      "method": "mlp",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.4279392857808111,
+      "validation_recall": 0.9081364829396326,
+      "validation_fpr": 0.16080402010050251
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8626444159178434,
+      "balanced_accuracy": 0.8610902255639098,
+      "precision": 0.9099099099099099,
+      "attack_recall": 0.7973684210526316,
+      "normal_false_positive_rate": 0.07518796992481203,
+      "f1": 0.8499298737727911,
+      "confusion_matrix": [
+        [
+          369,
+          30
+        ],
+        [
+          77,
+          303
+        ]
+      ],
+      "protocol": "udp",
+      "method": "mlp",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.7432898294598614,
+      "validation_recall": 0.6194225721784777,
+      "validation_fpr": 0.04522613065326633
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7792041078305519,
+      "balanced_accuracy": 0.7776942355889724,
+      "precision": 0.8095238095238095,
+      "attack_recall": 0.7157894736842105,
+      "normal_false_positive_rate": 0.16040100250626566,
+      "f1": 0.7597765363128491,
+      "confusion_matrix": [
+        [
+          335,
+          64
+        ],
+        [
+          108,
+          272
+        ]
+      ],
+      "protocol": "udp",
+      "method": "packet_rate_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 5.6,
+      "validation_recall": 0.6876640419947506,
+      "validation_fpr": 0.0829145728643216
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7715019255455713,
+      "balanced_accuracy": 0.768859649122807,
+      "precision": 0.8366666666666667,
+      "attack_recall": 0.6605263157894737,
+      "normal_false_positive_rate": 0.12280701754385964,
+      "f1": 0.7382352941176471,
+      "confusion_matrix": [
+        [
+          350,
+          49
+        ],
+        [
+          129,
+          251
+        ]
+      ],
+      "protocol": "udp",
+      "method": "packet_rate_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 6.6,
+      "validation_recall": 0.6010498687664042,
+      "validation_fpr": 0.04522613065326633
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.5121951219512195,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          399,
+          0
+        ],
+        [
+          380,
+          0
+        ]
+      ],
+      "protocol": "udp",
+      "method": "packet_rate_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": -0.19999999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.5121951219512195,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          399,
+          0
+        ],
+        [
+          380,
+          0
+        ]
+      ],
+      "protocol": "udp",
+      "method": "packet_rate_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": -0.19999999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8164313222079589,
+      "balanced_accuracy": 0.8135338345864662,
+      "precision": 0.9072164948453608,
+      "attack_recall": 0.6947368421052632,
+      "normal_false_positive_rate": 0.06766917293233082,
+      "f1": 0.7868852459016393,
+      "confusion_matrix": [
+        [
+          372,
+          27
+        ],
+        [
+          116,
+          264
+        ]
+      ],
+      "protocol": "udp",
+      "method": "byte_rate_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 4261.2,
+      "validation_recall": 0.7559055118110236,
+      "validation_fpr": 0.09798994974874371
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7881899871630296,
+      "balanced_accuracy": 0.7833959899749374,
+      "precision": 0.9653679653679653,
+      "attack_recall": 0.5868421052631579,
+      "normal_false_positive_rate": 0.020050125313283207,
+      "f1": 0.7299509001636661,
+      "confusion_matrix": [
+        [
+          391,
+          8
+        ],
+        [
+          157,
+          223
+        ]
+      ],
+      "protocol": "udp",
+      "method": "byte_rate_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 5428.8,
+      "validation_recall": 0.6482939632545932,
+      "validation_fpr": 0.04271356783919598
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.5121951219512195,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          399,
+          0
+        ],
+        [
+          380,
+          0
+        ]
+      ],
+      "protocol": "udp",
+      "method": "byte_rate_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": -70.79999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.5121951219512195,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          399,
+          0
+        ],
+        [
+          380,
+          0
+        ]
+      ],
+      "protocol": "udp",
+      "method": "byte_rate_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": -70.79999999999998,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7894736842105263,
+      "balanced_accuracy": 0.787468671679198,
+      "precision": 0.8375,
+      "attack_recall": 0.7052631578947368,
+      "normal_false_positive_rate": 0.13032581453634084,
+      "f1": 0.7657142857142857,
+      "confusion_matrix": [
+        [
+          347,
+          52
+        ],
+        [
+          112,
+          268
+        ]
+      ],
+      "protocol": "udp",
+      "method": "burst_excess_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.3411078717201168,
+      "validation_recall": 0.6272965879265092,
+      "validation_fpr": 0.17336683417085427
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7471116816431322,
+      "balanced_accuracy": 0.7419799498746866,
+      "precision": 0.9140271493212669,
+      "attack_recall": 0.531578947368421,
+      "normal_false_positive_rate": 0.047619047619047616,
+      "f1": 0.6722129783693843,
+      "confusion_matrix": [
+        [
+          380,
+          19
+        ],
+        [
+          178,
+          202
+        ]
+      ],
+      "protocol": "udp",
+      "method": "burst_excess_high",
+      "objective": "validation_fpr_5pct",
+      "threshold": 0.7235621521335804,
+      "validation_recall": 0.3963254593175853,
+      "validation_fpr": 0.04773869346733668
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.5121951219512195,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          399,
+          0
+        ],
+        [
+          380,
+          0
+        ]
+      ],
+      "protocol": "udp",
+      "method": "burst_excess_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 5e-324,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.5121951219512195,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": [
+        [
+          399,
+          0
+        ],
+        [
+          380,
+          0
+        ]
+      ],
+      "protocol": "udp",
+      "method": "burst_excess_low",
+      "objective": "validation_fpr_5pct",
+      "threshold": 5e-324,
+      "validation_recall": 0.0,
+      "validation_fpr": 0.0
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7958921694480102,
+      "balanced_accuracy": 0.7918546365914787,
+      "precision": 0.9333333333333333,
+      "attack_recall": 0.6263157894736842,
+      "normal_false_positive_rate": 0.042606516290726815,
+      "f1": 0.7496062992125985,
+      "confusion_matrix": [
+        [
+          382,
+          17
+        ],
+        [
+          142,
+          238
+        ]
+      ],
+      "protocol": "udp",
+      "method": "AND(packet_rate,byte_rate)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "byte_rate"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          5.0,
+          4522.880000000003
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.7270341207349081,
+      "validation_fpr": 0.06532663316582915
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7946084724005135,
+      "balanced_accuracy": 0.7903508771929825,
+      "precision": 0.9435483870967742,
+      "attack_recall": 0.6157894736842106,
+      "normal_false_positive_rate": 0.03508771929824561,
+      "f1": 0.7452229299363057,
+      "confusion_matrix": [
+        [
+          385,
+          14
+        ],
+        [
+          146,
+          234
+        ]
+      ],
+      "protocol": "udp",
+      "method": "AND(packet_rate,byte_rate)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "byte_rate"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          5.6,
+          4522.880000000003
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.6876640419947506,
+      "validation_fpr": 0.032663316582914576
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8215661103979461,
+      "balanced_accuracy": 0.8206140350877194,
+      "precision": 0.8413597733711048,
+      "attack_recall": 0.781578947368421,
+      "normal_false_positive_rate": 0.14035087719298245,
+      "f1": 0.810368349249659,
+      "confusion_matrix": [
+        [
+          343,
+          56
+        ],
+        [
+          83,
+          297
+        ]
+      ],
+      "protocol": "udp",
+      "method": "OR(packet_rate,byte_rate)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "byte_rate"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          7.8,
+          3620.0
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.8057742782152231,
+      "validation_fpr": 0.16080402010050251
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.79204107830552,
+      "balanced_accuracy": 0.7891604010025062,
+      "precision": 0.8732876712328768,
+      "attack_recall": 0.6710526315789473,
+      "normal_false_positive_rate": 0.09273182957393483,
+      "f1": 0.7589285714285714,
+      "confusion_matrix": [
+        [
+          362,
+          37
+        ],
+        [
+          125,
+          255
+        ]
+      ],
+      "protocol": "udp",
+      "method": "OR(packet_rate,byte_rate)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "byte_rate"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          7.8,
+          5437.64
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.6430446194225722,
+      "validation_fpr": 0.04271356783919598
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7792041078305519,
+      "balanced_accuracy": 0.7776942355889724,
+      "precision": 0.8095238095238095,
+      "attack_recall": 0.7157894736842105,
+      "normal_false_positive_rate": 0.16040100250626566,
+      "f1": 0.7597765363128491,
+      "confusion_matrix": [
+        [
+          335,
+          64
+        ],
+        [
+          108,
+          272
+        ]
+      ],
+      "protocol": "udp",
+      "method": "AND(packet_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          5.6,
+          -5e-324
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.6876640419947506,
+      "validation_fpr": 0.0829145728643216
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7715019255455713,
+      "balanced_accuracy": 0.768859649122807,
+      "precision": 0.8366666666666667,
+      "attack_recall": 0.6605263157894737,
+      "normal_false_positive_rate": 0.12280701754385964,
+      "f1": 0.7382352941176471,
+      "confusion_matrix": [
+        [
+          350,
+          49
+        ],
+        [
+          129,
+          251
+        ]
+      ],
+      "protocol": "udp",
+      "method": "AND(packet_rate,burst_excess)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          6.6,
+          -5e-324
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.6010498687664042,
+      "validation_fpr": 0.04522613065326633
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8228498074454429,
+      "balanced_accuracy": 0.8228696741854636,
+      "precision": 0.8151041666666666,
+      "attack_recall": 0.8236842105263158,
+      "normal_false_positive_rate": 0.17794486215538846,
+      "f1": 0.819371727748691,
+      "confusion_matrix": [
+        [
+          328,
+          71
+        ],
+        [
+          67,
+          313
+        ]
+      ],
+      "protocol": "udp",
+      "method": "OR(packet_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          5.6,
+          0.7959183673469385
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.7742782152230971,
+      "validation_fpr": 0.11306532663316583
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8112965340179717,
+      "balanced_accuracy": 0.8099624060150377,
+      "precision": 0.841642228739003,
+      "attack_recall": 0.7552631578947369,
+      "normal_false_positive_rate": 0.13533834586466165,
+      "f1": 0.7961165048543689,
+      "confusion_matrix": [
+        [
+          345,
+          54
+        ],
+        [
+          93,
+          287
+        ]
+      ],
+      "protocol": "udp",
+      "method": "OR(packet_rate,burst_excess)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "packet_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          6.6,
+          1.2294587400177475
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.6561679790026247,
+      "validation_fpr": 0.04773869346733668
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8318356867779204,
+      "balanced_accuracy": 0.8305764411027569,
+      "precision": 0.8629737609329446,
+      "attack_recall": 0.7789473684210526,
+      "normal_false_positive_rate": 0.11779448621553884,
+      "f1": 0.8188105117565698,
+      "confusion_matrix": [
+        [
+          352,
+          47
+        ],
+        [
+          84,
+          296
+        ]
+      ],
+      "protocol": "udp",
+      "method": "AND(byte_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "byte_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          3620.0,
+          -5e-324
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.8057742782152231,
+      "validation_fpr": 0.16080402010050251
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.7881899871630296,
+      "balanced_accuracy": 0.7833959899749374,
+      "precision": 0.9653679653679653,
+      "attack_recall": 0.5868421052631579,
+      "normal_false_positive_rate": 0.020050125313283207,
+      "f1": 0.7299509001636661,
+      "confusion_matrix": [
+        [
+          391,
+          8
+        ],
+        [
+          157,
+          223
+        ]
+      ],
+      "protocol": "udp",
+      "method": "AND(byte_rate,burst_excess)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "byte_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          5437.64,
+          -5e-324
+        ],
+        "operator": "AND"
+      },
+      "validation_recall": 0.6430446194225722,
+      "validation_fpr": 0.04271356783919598
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8857509627727856,
+      "balanced_accuracy": 0.8851503759398496,
+      "precision": 0.9008264462809917,
+      "attack_recall": 0.8605263157894737,
+      "normal_false_positive_rate": 0.09022556390977443,
+      "f1": 0.8802153432032301,
+      "confusion_matrix": [
+        [
+          363,
+          36
+        ],
+        [
+          53,
+          327
+        ]
+      ],
+      "protocol": "udp",
+      "method": "OR(byte_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "byte_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          4522.880000000003,
+          0.7959183673469385
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.8083989501312336,
+      "validation_fpr": 0.10804020100502512
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8626444159178434,
+      "balanced_accuracy": 0.8600250626566416,
+      "precision": 0.9565217391304348,
+      "attack_recall": 0.7526315789473684,
+      "normal_false_positive_rate": 0.03258145363408521,
+      "f1": 0.8424153166421208,
+      "confusion_matrix": [
+        [
+          386,
+          13
+        ],
+        [
+          94,
+          286
+        ]
+      ],
+      "protocol": "udp",
+      "method": "OR(byte_rate,burst_excess)",
+      "objective": "validation_fpr_5pct",
+      "parameters": {
+        "features": [
+          "byte_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          5437.64,
+          1.2294587400177475
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.6981627296587927,
+      "validation_fpr": 0.04522613065326633
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8780487804878049,
+      "balanced_accuracy": 0.8781328320802004,
+      "precision": 0.8701298701298701,
+      "attack_recall": 0.881578947368421,
+      "normal_false_positive_rate": 0.12531328320802004,
+      "f1": 0.8758169934640523,
+      "roc_auc": 0.9493701358659806,
+      "confusion_matrix": [
+        [
+          349,
+          50
+        ],
+        [
+          45,
+          335
+        ]
+      ],
+      "protocol": "udp",
+      "method": "mlp",
+      "objective": "original_fixed_0.5",
+      "threshold": 0.5
+    }
+  ],
+  "depth2_rules": {
+    "http": "|--- burst_excess <= 0.3345\n|   |--- request_rate <= 25.7000\n|   |   |--- class: 0\n|   |--- request_rate >  25.7000\n|   |   |--- class: 1\n|--- burst_excess >  0.3345\n|   |--- burst_excess <= 1.5228\n|   |   |--- class: 1\n|   |--- burst_excess >  1.5228\n|   |   |--- class: 1\n",
+    "syn": "|--- handshake_completion <= 0.9706\n|   |--- class: 1\n|--- handshake_completion >  0.9706\n|   |--- syn_rate <= 5.7000\n|   |   |--- class: 0\n|   |--- syn_rate >  5.7000\n|   |   |--- class: 0\n",
+    "udp": "|--- byte_rate <= 2954.1001\n|   |--- burst_excess <= 0.6155\n|   |   |--- class: 0\n|   |--- burst_excess >  0.6155\n|   |   |--- class: 1\n|--- byte_rate >  2954.1001\n|   |--- byte_rate <= 7827.3999\n|   |   |--- class: 1\n|   |--- byte_rate >  7827.3999\n|   |   |--- class: 1\n"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "build_mlp_dataset.py": "7a2f485bd5d8ff889474d0b726054882224fffa7aa1e3bed75fdfbdddf35522f",
+  "traffic_profiles.py": "f869787e8cd17ce9df3be2f390bdd3aa44d66f897c7ee0498a4d29d9766490bb",
+  "attack_generator.py": "ff8337e10cee5f4e6e0774c1ebb3fcb4cc3f6affb860e02e41192e79f86fc41c",
+  "normal_client.py": "4b5b16cd08e3017a609e9c2c22e0627371a5397b749eaacf09e1bf7009da2661",
+  "mlp_common.py": "f9f559022ada59ef824f52bf5b83260bb32173cb1fe8c94db19393453afd1232",
+  "mlp_services.py": "d8b275838bc05a337e6894ac9a6e8dd8a405bedca4e343bbae93385a37a26229",
+  "extract_mlp_features.py": "9d147ce2611977fb878a409fac01d3162c7b7cb275b0a5da546285e0817b1189",
+  "audit_mlp_data.py": "073602c952a2f924259fad62264c98277c80c8b4b0ab0144710d9c6254948b67",
+  "train_mlp.py": "3323efcc22718324dad89b00e6566959a927f18c91be52561768b1fbd774ace6",
+  "report_mlp.py": "3c85955882a0c4c774d633241842273ac84d6f29fbc76ae549b19ad8143c6f95",
+  "plot_mlp_preview.py": "1f34bc8a26acfa95cc866d0d1a77486d028cbedb147b6531195905c1429fb2f9",
+  "compare_mlp_rules.py": "4ab086b80446a3d0d60c08694ec7c353fd8049afb5d6ccb113d8215c2876c5ef",
+  "plot_rule_comparison.py": "741ecbfe791954168fa63d1ef5411079c57cb5607a9864abad94837d72a0e6fc"
+}

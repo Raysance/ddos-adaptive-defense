@@ -1,0 +1,22 @@
+{
+  "source_episode": "mixed-switching-d2-r00",
+  "check": "Same real packets and ingress log, all roles relabeled normal and attack truth log removed; compare every MLP feature",
+  "protocols": {
+    "http": {
+      "windows": 114,
+      "changed_labels": 48,
+      "changed_inputs": 0
+    },
+    "syn": {
+      "windows": 211,
+      "changed_labels": 48,
+      "changed_inputs": 0
+    },
+    "udp": {
+      "windows": 116,
+      "changed_labels": 48,
+      "changed_inputs": 0
+    }
+  },
+  "original_dataset_unchanged": true
+}

@@ -1,0 +1,1442 @@
+[
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.56",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.62",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.61",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.61",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.60",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.57",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.60",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.62",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.62",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.60",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.62",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.62",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.61",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.58",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.62",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.61",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.61",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.61",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.56",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.62",
+    "window_end": "11"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.62",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.56",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.60",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.63",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.61",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.61",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.56",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.61",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.56",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.56",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.61",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "11"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.63",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.57",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.61",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.63",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "11"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.57",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.56",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.56",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.57",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.57",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.58",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.56",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.60",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "11"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.61",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.62",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.63",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.63",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.59",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.59",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.62",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.59",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.61",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.58",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.62",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.57",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.60",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "11"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.59",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.62",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "11"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.61",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.185",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.61",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.56",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.59",
+    "window_end": "7"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.59",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.61",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.57",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.61",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.61",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.63",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.60",
+    "window_end": "10"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "7"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.60",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "15"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.57",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.62",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.61",
+    "window_end": "6"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.58",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.190",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "11"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.58",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "16"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.176",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "13"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "15"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "5"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.63",
+    "window_end": "16"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "13"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.58",
+    "window_end": "14"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.58",
+    "window_end": "14"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.59",
+    "window_end": "12"
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "8"
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "ip": "10.99.0.57",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.190",
+    "window_end": "9"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.184",
+    "window_end": "6"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.181",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "5"
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "8"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.178",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.56",
+    "window_end": "11"
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "ip": "10.99.0.182",
+    "window_end": "10"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.60",
+    "window_end": "12"
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "ip": "10.99.0.179",
+    "window_end": "9"
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "ip": "10.99.0.189",
+    "window_end": "7"
+  }
+]

@@ -1,0 +1,283 @@
+{
+  "selection": "Best validation balanced accuracy within scalar and combination groups; ties prefer lower validation FPR. No test-based method selection.",
+  "source_sha256": "a0eb20567042325ee7614a0a259556eecbe310f20d0e3409173f3bf0fd2c7f82",
+  "records": [
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7819843342036553,
+      "balanced_accuracy": 0.7809343563512361,
+      "precision": 0.7629107981220657,
+      "attack_recall": 0.8312020460358056,
+      "normal_false_positive_rate": 0.2693333333333333,
+      "f1": 0.795593635250918,
+      "confusion_matrix": [
+        [
+          274,
+          101
+        ],
+        [
+          66,
+          325
+        ]
+      ],
+      "protocol": "http",
+      "method": "burst_excess_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 0.4106984408670298,
+      "validation_recall": 0.7702702702702703,
+      "validation_fpr": 0.1417910447761194,
+      "display_group": "单阈值"
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7885117493472585,
+      "balanced_accuracy": 0.7889650468883205,
+      "precision": 0.8086253369272237,
+      "attack_recall": 0.7672634271099744,
+      "normal_false_positive_rate": 0.18933333333333333,
+      "f1": 0.7874015748031497,
+      "confusion_matrix": [
+        [
+          304,
+          71
+        ],
+        [
+          91,
+          300
+        ]
+      ],
+      "protocol": "http",
+      "method": "OR(request_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "request_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          24.6,
+          0.639455782312925
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.7594594594594595,
+      "validation_fpr": 0.05970149253731343,
+      "display_group": "简单组合规则"
+    },
+    {
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7845953002610966,
+      "balanced_accuracy": 0.7839829497016197,
+      "precision": 0.775609756097561,
+      "attack_recall": 0.8132992327365729,
+      "normal_false_positive_rate": 0.24533333333333332,
+      "f1": 0.7940074906367042,
+      "roc_auc": 0.8827689684569481,
+      "confusion_matrix": [
+        [
+          283,
+          92
+        ],
+        [
+          73,
+          318
+        ]
+      ],
+      "protocol": "http",
+      "method": "mlp",
+      "objective": "original_fixed_0.5",
+      "threshold": 0.5,
+      "display_group": "MLP"
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9895931882686849,
+      "balanced_accuracy": 0.9850543478260869,
+      "precision": 1.0,
+      "attack_recall": 0.970108695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9848275862068966,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          11,
+          357
+        ]
+      ],
+      "protocol": "syn",
+      "method": "handshake_completion_low",
+      "objective": "validation_balanced_accuracy",
+      "threshold": -0.9230769230769231,
+      "validation_recall": 0.9683377308707124,
+      "validation_fpr": 0.0,
+      "display_group": "单阈值"
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9895931882686849,
+      "balanced_accuracy": 0.9850543478260869,
+      "precision": 1.0,
+      "attack_recall": 0.970108695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9848275862068966,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          11,
+          357
+        ]
+      ],
+      "protocol": "syn",
+      "method": "depth2_rules",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 1.0,
+      "validation_recall": 0.9683377308707124,
+      "validation_fpr": 0.0,
+      "display_group": "简单组合规则"
+    },
+    {
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9924314096499527,
+      "balanced_accuracy": 0.9891304347826086,
+      "precision": 1.0,
+      "attack_recall": 0.9782608695652174,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.989010989010989,
+      "roc_auc": 0.9902189688900109,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          8,
+          360
+        ]
+      ],
+      "protocol": "syn",
+      "method": "mlp",
+      "objective": "original_fixed_0.5",
+      "threshold": 0.5,
+      "display_group": "MLP"
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8164313222079589,
+      "balanced_accuracy": 0.8135338345864662,
+      "precision": 0.9072164948453608,
+      "attack_recall": 0.6947368421052632,
+      "normal_false_positive_rate": 0.06766917293233082,
+      "f1": 0.7868852459016393,
+      "confusion_matrix": [
+        [
+          372,
+          27
+        ],
+        [
+          116,
+          264
+        ]
+      ],
+      "protocol": "udp",
+      "method": "byte_rate_high",
+      "objective": "validation_balanced_accuracy",
+      "threshold": 4261.2,
+      "validation_recall": 0.7559055118110236,
+      "validation_fpr": 0.09798994974874371,
+      "display_group": "单阈值"
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8857509627727856,
+      "balanced_accuracy": 0.8851503759398496,
+      "precision": 0.9008264462809917,
+      "attack_recall": 0.8605263157894737,
+      "normal_false_positive_rate": 0.09022556390977443,
+      "f1": 0.8802153432032301,
+      "confusion_matrix": [
+        [
+          363,
+          36
+        ],
+        [
+          53,
+          327
+        ]
+      ],
+      "protocol": "udp",
+      "method": "OR(byte_rate,burst_excess)",
+      "objective": "validation_balanced_accuracy",
+      "parameters": {
+        "features": [
+          "byte_rate",
+          "burst_excess"
+        ],
+        "directions": [
+          1,
+          1
+        ],
+        "oriented_thresholds": [
+          4522.880000000003,
+          0.7959183673469385
+        ],
+        "operator": "OR"
+      },
+      "validation_recall": 0.8083989501312336,
+      "validation_fpr": 0.10804020100502512,
+      "display_group": "简单组合规则"
+    },
+    {
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.8780487804878049,
+      "balanced_accuracy": 0.8781328320802004,
+      "precision": 0.8701298701298701,
+      "attack_recall": 0.881578947368421,
+      "normal_false_positive_rate": 0.12531328320802004,
+      "f1": 0.8758169934640523,
+      "roc_auc": 0.9493701358659806,
+      "confusion_matrix": [
+        [
+          349,
+          50
+        ],
+        [
+          45,
+          335
+        ]
+      ],
+      "protocol": "udp",
+      "method": "mlp",
+      "objective": "original_fixed_0.5",
+      "threshold": 0.5,
+      "display_group": "MLP"
+    }
+  ]
+}

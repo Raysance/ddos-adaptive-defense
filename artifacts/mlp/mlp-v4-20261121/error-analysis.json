@@ -1,0 +1,96 @@
+{
+  "http": {
+    "true_positive": {
+      "windows": 318,
+      "feature_medians": {
+        "request_rate": 16.0,
+        "burst_excess": 1.6321096412935,
+        "requests_per_connection": 10.6869918699187
+      }
+    },
+    "false_positive": {
+      "windows": 92,
+      "feature_medians": {
+        "request_rate": 12.5,
+        "burst_excess": 0.7787664968563739,
+        "requests_per_connection": 9.9375
+      }
+    },
+    "true_negative": {
+      "windows": 283,
+      "feature_medians": {
+        "request_rate": 1.6,
+        "burst_excess": 0.0,
+        "requests_per_connection": 1.75
+      }
+    },
+    "false_negative": {
+      "windows": 73,
+      "feature_medians": {
+        "request_rate": 3.6,
+        "burst_excess": 0.24489795918367352,
+        "requests_per_connection": 4.25
+      }
+    }
+  },
+  "syn": {
+    "true_positive": {
+      "windows": 360,
+      "feature_medians": {
+        "syn_rate": 27.299999999999997,
+        "handshake_completion": 0.37681159420289856,
+        "syn_retransmission_ratio": 0.02839144972534034
+      }
+    },
+    "true_negative": {
+      "windows": 689,
+      "feature_medians": {
+        "syn_rate": 0.8,
+        "handshake_completion": 1.0,
+        "syn_retransmission_ratio": 0.0
+      }
+    },
+    "false_negative": {
+      "windows": 8,
+      "feature_medians": {
+        "syn_rate": 1.4,
+        "handshake_completion": null,
+        "syn_retransmission_ratio": 0.0
+      }
+    }
+  },
+  "udp": {
+    "true_positive": {
+      "windows": 335,
+      "feature_medians": {
+        "packet_rate": 10.6,
+        "byte_rate": 7280.8,
+        "burst_excess": 1.018296973961999
+      }
+    },
+    "true_negative": {
+      "windows": 349,
+      "feature_medians": {
+        "packet_rate": 1.4,
+        "byte_rate": 984.0,
+        "burst_excess": 0.0
+      }
+    },
+    "false_positive": {
+      "windows": 50,
+      "feature_medians": {
+        "packet_rate": 8.7,
+        "byte_rate": 3583.7,
+        "burst_excess": 0.7004801920768309
+      }
+    },
+    "false_negative": {
+      "windows": 45,
+      "feature_medians": {
+        "packet_rate": 2.4,
+        "byte_rate": 2596.4,
+        "burst_excess": 0.04081632653061229
+      }
+    }
+  }
+}
