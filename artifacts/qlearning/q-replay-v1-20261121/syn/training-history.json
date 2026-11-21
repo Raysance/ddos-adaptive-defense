@@ -1,0 +1,622 @@
+[
+  {
+    "pass": 1,
+    "epsilon": 1.0,
+    "training_reward": 1.1290478214951638,
+    "visited_states": 54
+  },
+  {
+    "pass": 2,
+    "epsilon": 0.9904040404040404,
+    "training_reward": 1.1352768836069747,
+    "visited_states": 54
+  },
+  {
+    "pass": 3,
+    "epsilon": 0.9808080808080808,
+    "training_reward": 1.120608164387626,
+    "visited_states": 54
+  },
+  {
+    "pass": 4,
+    "epsilon": 0.9712121212121212,
+    "training_reward": 1.1139102212325207,
+    "visited_states": 54
+  },
+  {
+    "pass": 5,
+    "epsilon": 0.9616161616161616,
+    "training_reward": 1.1109742630699495,
+    "visited_states": 54,
+    "validation_reward": 1.0286243251911313
+  },
+  {
+    "pass": 6,
+    "epsilon": 0.952020202020202,
+    "training_reward": 1.1439846303100665,
+    "visited_states": 54
+  },
+  {
+    "pass": 7,
+    "epsilon": 0.9424242424242424,
+    "training_reward": 1.1438074559311222,
+    "visited_states": 54
+  },
+  {
+    "pass": 8,
+    "epsilon": 0.9328282828282828,
+    "training_reward": 1.1374120124570892,
+    "visited_states": 54
+  },
+  {
+    "pass": 9,
+    "epsilon": 0.9232323232323232,
+    "training_reward": 1.1339392003057784,
+    "visited_states": 54
+  },
+  {
+    "pass": 10,
+    "epsilon": 0.9136363636363637,
+    "training_reward": 1.1799995137303885,
+    "visited_states": 54,
+    "validation_reward": 1.3776746752912485
+  },
+  {
+    "pass": 11,
+    "epsilon": 0.9040404040404041,
+    "training_reward": 1.124751651821718,
+    "visited_states": 54
+  },
+  {
+    "pass": 12,
+    "epsilon": 0.8944444444444445,
+    "training_reward": 1.1511955895752355,
+    "visited_states": 54
+  },
+  {
+    "pass": 13,
+    "epsilon": 0.8848484848484849,
+    "training_reward": 1.129428271596534,
+    "visited_states": 54
+  },
+  {
+    "pass": 14,
+    "epsilon": 0.8752525252525253,
+    "training_reward": 1.1209055972227937,
+    "visited_states": 54
+  },
+  {
+    "pass": 15,
+    "epsilon": 0.8656565656565657,
+    "training_reward": 1.138943596716262,
+    "visited_states": 54,
+    "validation_reward": 1.054053835682309
+  },
+  {
+    "pass": 16,
+    "epsilon": 0.8560606060606061,
+    "training_reward": 1.1867470341506656,
+    "visited_states": 54
+  },
+  {
+    "pass": 17,
+    "epsilon": 0.8464646464646465,
+    "training_reward": 1.1634563821194528,
+    "visited_states": 54
+  },
+  {
+    "pass": 18,
+    "epsilon": 0.8368686868686869,
+    "training_reward": 1.1409926338377854,
+    "visited_states": 54
+  },
+  {
+    "pass": 19,
+    "epsilon": 0.8272727272727273,
+    "training_reward": 1.1471889174784524,
+    "visited_states": 54
+  },
+  {
+    "pass": 20,
+    "epsilon": 0.8176767676767677,
+    "training_reward": 1.1622913899443288,
+    "visited_states": 54,
+    "validation_reward": 1.3706473317675767
+  },
+  {
+    "pass": 21,
+    "epsilon": 0.8080808080808081,
+    "training_reward": 1.1403703564315855,
+    "visited_states": 54
+  },
+  {
+    "pass": 22,
+    "epsilon": 0.7984848484848485,
+    "training_reward": 1.105259312113528,
+    "visited_states": 54
+  },
+  {
+    "pass": 23,
+    "epsilon": 0.7888888888888889,
+    "training_reward": 1.1556559200636858,
+    "visited_states": 54
+  },
+  {
+    "pass": 24,
+    "epsilon": 0.7792929292929294,
+    "training_reward": 1.1634624085787268,
+    "visited_states": 54
+  },
+  {
+    "pass": 25,
+    "epsilon": 0.7696969696969698,
+    "training_reward": 1.203539443140629,
+    "visited_states": 54,
+    "validation_reward": 1.259901961021656
+  },
+  {
+    "pass": 26,
+    "epsilon": 0.7601010101010102,
+    "training_reward": 1.152389449684507,
+    "visited_states": 54
+  },
+  {
+    "pass": 27,
+    "epsilon": 0.7505050505050506,
+    "training_reward": 1.175880548782734,
+    "visited_states": 54
+  },
+  {
+    "pass": 28,
+    "epsilon": 0.740909090909091,
+    "training_reward": 1.1513081672474412,
+    "visited_states": 54
+  },
+  {
+    "pass": 29,
+    "epsilon": 0.7313131313131314,
+    "training_reward": 1.2250347517857754,
+    "visited_states": 54
+  },
+  {
+    "pass": 30,
+    "epsilon": 0.7217171717171718,
+    "training_reward": 1.1416795670391837,
+    "visited_states": 54,
+    "validation_reward": 1.1575172262578763
+  },
+  {
+    "pass": 31,
+    "epsilon": 0.7121212121212122,
+    "training_reward": 1.1784493388319348,
+    "visited_states": 54
+  },
+  {
+    "pass": 32,
+    "epsilon": 0.7025252525252526,
+    "training_reward": 1.150133594269956,
+    "visited_states": 54
+  },
+  {
+    "pass": 33,
+    "epsilon": 0.692929292929293,
+    "training_reward": 1.1608502606372952,
+    "visited_states": 54
+  },
+  {
+    "pass": 34,
+    "epsilon": 0.6833333333333333,
+    "training_reward": 1.1957065936244857,
+    "visited_states": 54
+  },
+  {
+    "pass": 35,
+    "epsilon": 0.6737373737373737,
+    "training_reward": 1.1311393506240308,
+    "visited_states": 54,
+    "validation_reward": 1.0860590006276298
+  },
+  {
+    "pass": 36,
+    "epsilon": 0.6641414141414141,
+    "training_reward": 1.1618129927870156,
+    "visited_states": 54
+  },
+  {
+    "pass": 37,
+    "epsilon": 0.6545454545454545,
+    "training_reward": 1.2372349222570433,
+    "visited_states": 54
+  },
+  {
+    "pass": 38,
+    "epsilon": 0.6449494949494949,
+    "training_reward": 1.1918910118443429,
+    "visited_states": 54
+  },
+  {
+    "pass": 39,
+    "epsilon": 0.6353535353535353,
+    "training_reward": 1.1743611668935223,
+    "visited_states": 54
+  },
+  {
+    "pass": 40,
+    "epsilon": 0.6257575757575757,
+    "training_reward": 1.1591943858601121,
+    "visited_states": 54,
+    "validation_reward": 1.2620361107550784
+  },
+  {
+    "pass": 41,
+    "epsilon": 0.6161616161616161,
+    "training_reward": 1.2065225434063431,
+    "visited_states": 54
+  },
+  {
+    "pass": 42,
+    "epsilon": 0.6065656565656565,
+    "training_reward": 1.1940110433725708,
+    "visited_states": 54
+  },
+  {
+    "pass": 43,
+    "epsilon": 0.5969696969696969,
+    "training_reward": 1.1071294611546785,
+    "visited_states": 54
+  },
+  {
+    "pass": 44,
+    "epsilon": 0.5873737373737373,
+    "training_reward": 1.1269167692037716,
+    "visited_states": 54
+  },
+  {
+    "pass": 45,
+    "epsilon": 0.5777777777777777,
+    "training_reward": 1.1147444378103648,
+    "visited_states": 54,
+    "validation_reward": 0.931813340767106
+  },
+  {
+    "pass": 46,
+    "epsilon": 0.5681818181818181,
+    "training_reward": 1.090404440758589,
+    "visited_states": 54
+  },
+  {
+    "pass": 47,
+    "epsilon": 0.5585858585858586,
+    "training_reward": 1.1901356318102239,
+    "visited_states": 54
+  },
+  {
+    "pass": 48,
+    "epsilon": 0.548989898989899,
+    "training_reward": 1.1380911799166427,
+    "visited_states": 54
+  },
+  {
+    "pass": 49,
+    "epsilon": 0.5393939393939394,
+    "training_reward": 1.1864833320225623,
+    "visited_states": 54
+  },
+  {
+    "pass": 50,
+    "epsilon": 0.5297979797979798,
+    "training_reward": 1.1522670262442816,
+    "visited_states": 54,
+    "validation_reward": 1.1751331048413016
+  },
+  {
+    "pass": 51,
+    "epsilon": 0.5202020202020202,
+    "training_reward": 1.2253041263265754,
+    "visited_states": 54
+  },
+  {
+    "pass": 52,
+    "epsilon": 0.5106060606060607,
+    "training_reward": 1.2180148824722132,
+    "visited_states": 54
+  },
+  {
+    "pass": 53,
+    "epsilon": 0.501010101010101,
+    "training_reward": 1.1783648532770141,
+    "visited_states": 54
+  },
+  {
+    "pass": 54,
+    "epsilon": 0.4914141414141415,
+    "training_reward": 1.1901065652687561,
+    "visited_states": 54
+  },
+  {
+    "pass": 55,
+    "epsilon": 0.4818181818181818,
+    "training_reward": 1.0975007278686049,
+    "visited_states": 54,
+    "validation_reward": 1.2387902176193368
+  },
+  {
+    "pass": 56,
+    "epsilon": 0.4722222222222222,
+    "training_reward": 1.2217836483104807,
+    "visited_states": 54
+  },
+  {
+    "pass": 57,
+    "epsilon": 0.4626262626262627,
+    "training_reward": 1.190019302714303,
+    "visited_states": 54
+  },
+  {
+    "pass": 58,
+    "epsilon": 0.453030303030303,
+    "training_reward": 1.2053928466248855,
+    "visited_states": 54
+  },
+  {
+    "pass": 59,
+    "epsilon": 0.4434343434343435,
+    "training_reward": 1.2302581706695832,
+    "visited_states": 54
+  },
+  {
+    "pass": 60,
+    "epsilon": 0.4338383838383839,
+    "training_reward": 1.2014525469208548,
+    "visited_states": 54,
+    "validation_reward": 1.2790522847172472
+  },
+  {
+    "pass": 61,
+    "epsilon": 0.4242424242424242,
+    "training_reward": 1.1808244060505033,
+    "visited_states": 54
+  },
+  {
+    "pass": 62,
+    "epsilon": 0.4146464646464647,
+    "training_reward": 1.1601091088115978,
+    "visited_states": 54
+  },
+  {
+    "pass": 63,
+    "epsilon": 0.4050505050505051,
+    "training_reward": 1.227499231719519,
+    "visited_states": 54
+  },
+  {
+    "pass": 64,
+    "epsilon": 0.3954545454545455,
+    "training_reward": 1.362309163680246,
+    "visited_states": 54
+  },
+  {
+    "pass": 65,
+    "epsilon": 0.3858585858585859,
+    "training_reward": 1.216452211067178,
+    "visited_states": 54,
+    "validation_reward": 1.1220776388545337
+  },
+  {
+    "pass": 66,
+    "epsilon": 0.3762626262626263,
+    "training_reward": 1.195598426742221,
+    "visited_states": 54
+  },
+  {
+    "pass": 67,
+    "epsilon": 0.3666666666666667,
+    "training_reward": 1.1547416179021428,
+    "visited_states": 54
+  },
+  {
+    "pass": 68,
+    "epsilon": 0.3570707070707071,
+    "training_reward": 1.1445137862280992,
+    "visited_states": 54
+  },
+  {
+    "pass": 69,
+    "epsilon": 0.3474747474747475,
+    "training_reward": 1.2153574350022924,
+    "visited_states": 54
+  },
+  {
+    "pass": 70,
+    "epsilon": 0.3378787878787879,
+    "training_reward": 1.2716020992851798,
+    "visited_states": 54,
+    "validation_reward": 1.3306536875337744
+  },
+  {
+    "pass": 71,
+    "epsilon": 0.3282828282828283,
+    "training_reward": 1.31755274160487,
+    "visited_states": 54
+  },
+  {
+    "pass": 72,
+    "epsilon": 0.3186868686868687,
+    "training_reward": 1.2894645551825694,
+    "visited_states": 54
+  },
+  {
+    "pass": 73,
+    "epsilon": 0.3090909090909092,
+    "training_reward": 1.2081827532949319,
+    "visited_states": 54
+  },
+  {
+    "pass": 74,
+    "epsilon": 0.2994949494949496,
+    "training_reward": 1.2650856137835467,
+    "visited_states": 54
+  },
+  {
+    "pass": 75,
+    "epsilon": 0.2898989898989899,
+    "training_reward": 1.1328579109645895,
+    "visited_states": 54,
+    "validation_reward": 1.1416737548100866
+  },
+  {
+    "pass": 76,
+    "epsilon": 0.2803030303030303,
+    "training_reward": 1.1903625827437834,
+    "visited_states": 54
+  },
+  {
+    "pass": 77,
+    "epsilon": 0.2707070707070707,
+    "training_reward": 1.269533518962238,
+    "visited_states": 54
+  },
+  {
+    "pass": 78,
+    "epsilon": 0.2611111111111112,
+    "training_reward": 1.1672729261348176,
+    "visited_states": 54
+  },
+  {
+    "pass": 79,
+    "epsilon": 0.2515151515151516,
+    "training_reward": 1.2537823972068598,
+    "visited_states": 54
+  },
+  {
+    "pass": 80,
+    "epsilon": 0.24191919191919198,
+    "training_reward": 1.2591146136994402,
+    "visited_states": 54,
+    "validation_reward": 1.282086329096644
+  },
+  {
+    "pass": 81,
+    "epsilon": 0.23232323232323238,
+    "training_reward": 1.227355980782625,
+    "visited_states": 54
+  },
+  {
+    "pass": 82,
+    "epsilon": 0.22272727272727266,
+    "training_reward": 1.2392595459928248,
+    "visited_states": 54
+  },
+  {
+    "pass": 83,
+    "epsilon": 0.21313131313131317,
+    "training_reward": 1.3255743055654772,
+    "visited_states": 54
+  },
+  {
+    "pass": 84,
+    "epsilon": 0.20353535353535357,
+    "training_reward": 1.3749817500643307,
+    "visited_states": 54
+  },
+  {
+    "pass": 85,
+    "epsilon": 0.19393939393939397,
+    "training_reward": 1.4097458200981892,
+    "visited_states": 54,
+    "validation_reward": 1.4769222186904643
+  },
+  {
+    "pass": 86,
+    "epsilon": 0.18434343434343436,
+    "training_reward": 1.4039498805929809,
+    "visited_states": 54
+  },
+  {
+    "pass": 87,
+    "epsilon": 0.17474747474747476,
+    "training_reward": 1.3033129637560605,
+    "visited_states": 54
+  },
+  {
+    "pass": 88,
+    "epsilon": 0.16515151515151527,
+    "training_reward": 1.2160534112062462,
+    "visited_states": 54
+  },
+  {
+    "pass": 89,
+    "epsilon": 0.15555555555555556,
+    "training_reward": 1.289965337559173,
+    "visited_states": 54
+  },
+  {
+    "pass": 90,
+    "epsilon": 0.14595959595959596,
+    "training_reward": 1.3252195882859958,
+    "visited_states": 54,
+    "validation_reward": 1.278475972119048
+  },
+  {
+    "pass": 91,
+    "epsilon": 0.13636363636363635,
+    "training_reward": 1.3676965007225492,
+    "visited_states": 54
+  },
+  {
+    "pass": 92,
+    "epsilon": 0.12676767676767675,
+    "training_reward": 1.3042300441074797,
+    "visited_states": 54
+  },
+  {
+    "pass": 93,
+    "epsilon": 0.11717171717171726,
+    "training_reward": 1.1674167315422954,
+    "visited_states": 54
+  },
+  {
+    "pass": 94,
+    "epsilon": 0.10757575757575766,
+    "training_reward": 1.2892535481144267,
+    "visited_states": 54
+  },
+  {
+    "pass": 95,
+    "epsilon": 0.09797979797979806,
+    "training_reward": 1.2429357745478555,
+    "visited_states": 54,
+    "validation_reward": 1.2683384447114727
+  },
+  {
+    "pass": 96,
+    "epsilon": 0.08838383838383834,
+    "training_reward": 1.3976430908808386,
+    "visited_states": 54
+  },
+  {
+    "pass": 97,
+    "epsilon": 0.07878787878787885,
+    "training_reward": 1.403306949711823,
+    "visited_states": 54
+  },
+  {
+    "pass": 98,
+    "epsilon": 0.06919191919191925,
+    "training_reward": 1.3879800862068978,
+    "visited_states": 54
+  },
+  {
+    "pass": 99,
+    "epsilon": 0.05959595959595965,
+    "training_reward": 1.4735606682374478,
+    "visited_states": 54
+  },
+  {
+    "pass": 100,
+    "epsilon": 0.050000000000000044,
+    "training_reward": 1.647272396926085,
+    "visited_states": 54,
+    "validation_reward": 1.5411638067169446
+  }
+]

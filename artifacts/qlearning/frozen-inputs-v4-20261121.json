@@ -1,0 +1,39 @@
+{
+  "frozen_at": "2026-11-21",
+  "base_commit": "95760f50b9de42b434dec129914898f1a6935d32",
+  "purpose": "Freeze v4 generators, data and MLP weights before separate Q-learning work",
+  "primary_models": [
+    "http-train-mixed_full",
+    "syn-train-mixed_full",
+    "udp-train-mixed_full"
+  ],
+  "sha256": {
+    "ddos-lab/traffic_profiles.py": "f869787e8cd17ce9df3be2f390bdd3aa44d66f897c7ee0498a4d29d9766490bb",
+    "ddos-lab/attack_generator.py": "ff8337e10cee5f4e6e0774c1ebb3fcb4cc3f6affb860e02e41192e79f86fc41c",
+    "ddos-lab/normal_client.py": "4b5b16cd08e3017a609e9c2c22e0627371a5397b749eaacf09e1bf7009da2661",
+    "ddos-lab/mlp_common.py": "f9f559022ada59ef824f52bf5b83260bb32173cb1fe8c94db19393453afd1232",
+    "ddos-lab/mlp_services.py": "d8b275838bc05a337e6894ac9a6e8dd8a405bedca4e343bbae93385a37a26229",
+    "ddos-lab/build_mlp_dataset.py": "7a2f485bd5d8ff889474d0b726054882224fffa7aa1e3bed75fdfbdddf35522f",
+    "ddos-lab/extract_mlp_features.py": "9d147ce2611977fb878a409fac01d3162c7b7cb275b0a5da546285e0817b1189",
+    "ddos-lab/train_mlp.py": "70e389cb7ad6ccb268015c66ca37ac1e961dbb4bf39fbc348df42430c802344d",
+    "artifacts/datasets/mlp-v4-20261121/features.csv": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d",
+    "artifacts/datasets/mlp-v4-20261121/manifest.json": "9bc503011d3faaa5c5f4571c4fd6b33c07d8bc22142bcc59713d7793fa0c0e0d",
+    "artifacts/datasets/mlp-v4-20261121/feature-schema.json": "016938bdbba1d735999743069dcf46265cd6914e45c189971edec70658e4571a",
+    "artifacts/datasets/mlp-v4-20261121/SHA256SUMS": "bc0afe950c574dc08bbfaf750e5785c5804af18c4f09b947167e612ff41a7af9",
+    "artifacts/mlp/mlp-v4-20261121/http-train-1/model.joblib": "3db962fc4e91d71d47edee9b8d79a0ff6d3d3a4983e063d5c44bf5780b0f391c",
+    "artifacts/mlp/mlp-v4-20261121/http-train-2/model.joblib": "677ea922bdc3461663e71aba809d7a3b6713d122a0e4aa2ba1c8fb787a7e5100",
+    "artifacts/mlp/mlp-v4-20261121/http-train-3/model.joblib": "60c05fe940f9f0da4d687b3b6c0bc88e40875c68f2fa2e6bc81f0538aa1b4253",
+    "artifacts/mlp/mlp-v4-20261121/http-train-mixed/model.joblib": "6bf764a78aaf36955db18c0eea25fb0f592c9ab1a1d60267aebbe5c3da888fe3",
+    "artifacts/mlp/mlp-v4-20261121/http-train-mixed_full/model.joblib": "2bddf878681cbdf8aa82317c7dce76e1c7b84fb0b90f9ef5f929840d13aa9892",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-1/model.joblib": "cade0c42e52f3b245d98121f387ae4a2e2f50fc29a1fa463137c26e54b73e42a",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-2/model.joblib": "8d56129dd15be4d49b65147d2b72d7151ff9113cfbf1e050b86823b46a2d7b5b",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-3/model.joblib": "d3a4a3eb1f4ad0dc640b596ed985d1b49cf9b9bcd67d0c2ae836ab9c10f4055d",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-mixed/model.joblib": "2c5198c29c2c2d0fef23ecadd4d1dd907f202e7a43abcab54c3e5ee17ae5700b",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-mixed_full/model.joblib": "2a0ced466c12a97d0a69c5d7e428fcd125928b3e3401cd698f946e52338d29d6",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-1/model.joblib": "7082d252e839280d86dede10b9880ff912b20aadf4def5a11e799c2974413e07",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-2/model.joblib": "63cad51c93efd790d1e29773e92c79a5847b88bc1afb9c43a182e769f6ac8406",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-3/model.joblib": "884336de7eaf182f7f3596b48b531f1ef44989aedc7e5513941c9689f2d265c1",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-mixed/model.joblib": "b1ddbdbe035485aca805a06d118509769ed93bb54c58d6925d77ff7561f57b0b",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-mixed_full/model.joblib": "14818f4b9fcf5e787720e769c5fd8451fb556d9ef3050bc23d73713fe5c00f01"
+  }
+}

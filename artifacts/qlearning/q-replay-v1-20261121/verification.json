@@ -1,0 +1,32 @@
+{
+  "http": {
+    "test_scores_match_archived_MLP": 766,
+    "verified_policies": 6,
+    "verified_test_episodes_per_policy": 6,
+    "test_decisions": 697,
+    "test_decisions_in_unvisited_states": 0
+  },
+  "syn": {
+    "test_scores_match_archived_MLP": 1057,
+    "verified_policies": 6,
+    "verified_test_episodes_per_policy": 6,
+    "test_decisions": 971,
+    "test_decisions_in_unvisited_states": 0
+  },
+  "udp": {
+    "test_scores_match_archived_MLP": 779,
+    "verified_policies": 6,
+    "verified_test_episodes_per_policy": 6,
+    "test_decisions": 713,
+    "test_decisions_in_unvisited_states": 0
+  },
+  "frozen_inputs": {
+    "verified": 27,
+    "changed": 0
+  },
+  "unit_tests": {
+    "passed": 8,
+    "failed": 0,
+    "environment": "Ubuntu ARM64; pytest test_q_replay.py"
+  }
+}
