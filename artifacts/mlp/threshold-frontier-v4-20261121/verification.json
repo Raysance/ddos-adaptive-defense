@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "http": {
+      "complete_thresholds": 210,
+      "all_counts_recomputed": true,
+      "pareto_set_verified": true,
+      "frozen_mlp_matches": true,
+      "frontier_bounds_verified": true
+    },
+    "syn": {
+      "complete_thresholds": 251,
+      "all_counts_recomputed": true,
+      "pareto_set_verified": true,
+      "frozen_mlp_matches": true,
+      "frontier_bounds_verified": true
+    },
+    "udp": {
+      "complete_thresholds": 663,
+      "all_counts_recomputed": true,
+      "pareto_set_verified": true,
+      "frozen_mlp_matches": true,
+      "frontier_bounds_verified": true
+    }
+  },
+  "unit_tests": "6 passed",
+  "plot_visually_checked": true
+}

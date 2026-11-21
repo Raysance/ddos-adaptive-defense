@@ -16,6 +16,8 @@
 
 当前默认对照改为[正常训练 P95 的朴素单阈值](docs/naive-baseline.md)：HTTP 请求速率 >30 次/秒、SYN >11 包/秒、UDP 入站 IP 字节速率 >6150 字节/秒。在同一 v4 测试集上，规则识别率依次为 20.72%、73.10%、52.37%，误报率为 0.27%、7.69%、0.50%。MLP 的识别率都更高，SYN 的误报也更低；HTTP、UDP 则有更高误报，不能称为各项全面更优。见[本次完整结果](artifacts/mlp/naive-baseline-v4-20261121/report.md)。本次没有修改生成器、重采数据或重训 MLP。
 
+进一步[扫描全部单指标规则阈值](artifacts/mlp/threshold-frontier-v4-20261121/report.md)，保持 MLP 判定阈值为 0.5：规则要达到至少 MLP 的识别率，HTTP/SYN/UDP 最低误报分别为 39.20% / 37.16% / 32.58%，MLP 为 24.53% / 0% / 12.53%。[帕累托图](artifacts/mlp/threshold-frontier-v4-20261121/threshold-tradeoff.png)展示规则前沿与 MLP 固定点；结论仅限当前测试集上的三个指定单指标规则。
+
 历史调优对照仍保留：MLP 没有全面超过验证集选出的最佳组合规则，见 [v4 原结果与结论](artifacts/mlp/mlp-v4-20261121/README.md)、[全部调优规则](artifacts/mlp/mlp-v4-20261121/rule-comparison/report.md)和[历史对比图](artifacts/mlp/mlp-v4-20261121/rule-comparison/poster-comparison.png)。原配置见 [v4 生成器说明](docs/generator-v4.md)。
 
 全部回合完成且未重试，抓包内核丢包为 0；发送端仍跳过 10.41% 攻击计划事件和 9.85% 正常计划事件，计划与实际流量存在偏差。已复核 15 个模型权重、逐样本预测及数据划分，并用同一份抓包验证修改离线标签不会改变三个 MLP 的输入。当前只是合成分布下的短回合留出分类实验，未运行在线 MLP 拦截，未训练 Q 表。

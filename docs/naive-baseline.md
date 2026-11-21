@@ -28,3 +28,18 @@ cd /home/ubuntu/ddos-lab
 输出目录必须尚不存在。输出包含阈值、两类样本计数、混淆矩阵、召回率、误报率及输入数据/模型 SHA-256。归档只存完成的结果；运行时输出先写入 `results/`。
 
 后续新训练的 `train_mlp.py` 也使用同一 P95 基线；`report_mlp.py` 可同时读取新结果和旧版验证集选阈值的结果，并分别标注来源。历史多条件比较入口为 `compare_tuned_rules.py`，原历史图入口 `plot_rule_comparison.py` 仍读取原 `rule-comparison/`，不会覆盖本次结果。
+
+## 固定 MLP 的规则阈值扫描
+
+为检查宽松规则漏报、严格规则误报的取舍，另运行 `sweep_rule_thresholds.py`。指标保持不变，示例使用固定的正常训练 P99、P95、P90、P80、P70、P60、P50、P25、P0。另枚举测试集所有不同取值对应的预测和两端点，得到完整确定性单阈值曲线。
+
+图中橙线是各误报预算内规则能取得的最高识别率，蓝星是原 MLP 的固定操作点。这里没有扫描 MLP 阈值；0.5 是实现采用的默认二分类门槛，不是验证集择优值，也不代表风险分已经校准为真实概率。
+
+```bash
+cd /home/ubuntu/ddos-lab
+.venv/bin/python sweep_rule_thresholds.py results/mlp-v4-20261121 \
+  --reference results/naive-baseline-v4-20261121/results.json \
+  --output results/threshold-frontier-v4-20261121
+```
+
+可用 `--font /path/to/chinese-font.ttf` 绘制中文图；不指定则输出英文。原始 P95 默认配置不变。[结果](../artifacts/mlp/threshold-frontier-v4-20261121/report.md)中“达到 MLP 识别率的最低误报”来自完整测试曲线，仅用于描述当前测试集上的可达边界，不是对未来流量有效的阈值推荐。不从两个选定档位推断全部阈值，也不外推到多条件调优规则。

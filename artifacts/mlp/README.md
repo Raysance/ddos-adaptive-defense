@@ -6,3 +6,4 @@
 - [mlp-v3-20261121](mlp-v3-20261121/report.md)：固定 v3 生成器重训结果，附探索性的[规则对照](mlp-v3-20261121/rule-comparison/report.md)。
 - [mlp-v4-20261121](mlp-v4-20261121/README.md)：UDP 按字节预算重采集；3 个主模型、12 个等量对照模型，附测试前确定的单阈值、六种 AND/OR 规则和浅层规则树比较。
 - [naive-baseline-v4-20261121](naive-baseline-v4-20261121/report.md)：复用 v4 数据及权重的朴素单阈值补充对照，只用正常训练窗口的 P95 校准，不使用验证集选阈值；不是重新生成的数据或新模型。
+- [threshold-frontier-v4-20261121](threshold-frontier-v4-20261121/report.md)：固定 MLP 0.5，只扫描规则阈值；包含完整阈值计数、固定分位示例、帕累托前沿和 PNG/PDF 图。测试曲线匹配点仅作描述，不作为部署参数。
