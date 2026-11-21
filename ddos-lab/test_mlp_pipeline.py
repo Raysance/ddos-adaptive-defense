@@ -9,7 +9,7 @@ from unittest.mock import patch
 import json
 from build_mlp_dataset import plans
 from mlp_common import dns_query, dns_response, reflected_query, syn_packet, checksum, events, payload_size, expired_event
-from traffic_profiles import mean_rate, PATTERNS
+from traffic_profiles import mean_rate, mode_schedule, switching_shape, MODE_DWELL_SECONDS
 from extract_mlp_features import extract_episode, burst, burst_excess
 
 
@@ -20,9 +20,10 @@ class DatasetTests(unittest.TestCase):
 
     def test_split_is_episode_and_seed_disjoint(self):
         self.assertEqual(len(self.schedule), 180)
-        for split in ('train', 'validation', 'test'):
+        for split, count in (('train', 108), ('validation', 36), ('test', 36)):
+            self.assertEqual(sum(p['split'] == split for p in self.schedule), count)
             for difficulty in (1, 2, 3):
-                self.assertEqual({p['pattern'] for p in self.schedule if p['split'] == split and p['difficulty'] == difficulty}, set(PATTERNS))
+                self.assertEqual({p['pattern'] for p in self.schedule if p['split'] == split and p['difficulty'] == difficulty}, {'switching'})
         seeds = {s: {p['normal_seed'] for p in self.schedule if p['split'] == s}
                  for s in ('train', 'validation', 'test')}
         self.assertFalse(seeds['train'] & seeds['test'])
@@ -30,7 +31,7 @@ class DatasetTests(unittest.TestCase):
         self.assertFalse(seeds['validation'] & seeds['test'])
 
     def test_paired_normal_clients_and_equal_attack_budgets(self):
-        group = sorted([p for p in self.schedule if p['profile'] == 'mixed' and p['pattern'] == 'steady' and p['episode'].endswith('r00')],
+        group = sorted([p for p in self.schedule if p['profile'] == 'mixed' and p['episode'].endswith('r00')],
                        key=lambda p: p['difficulty'])
         normals = [[a for a in p['actors'] if a['role'] == 'normal'] for p in group]
         self.assertEqual(normals[0], normals[1])
@@ -47,6 +48,39 @@ class DatasetTests(unittest.TestCase):
                 self.assertAlmostEqual(budget, actors[0]['episode_target_mean'], places=4)
             self.assertAlmostEqual(budgets[0], budgets[1], places=4)
             self.assertAlmostEqual(budgets[1], budgets[2], places=4)
+
+    def test_unified_process_reproducible_and_covers_long_and_switching_runs(self):
+        observed = set()
+        for seed in range(100):
+            segments = mode_schedule(random.Random(seed), 16)
+            self.assertEqual(segments, mode_schedule(random.Random(seed), 16))
+            self.assertEqual(segments[0]['start'], 0)
+            self.assertEqual(segments[-1]['end'], 16)
+            observed.add(segments[0]['mode'] if len(segments) == 1 else 'mixed')
+            for segment in segments:
+                self.assertGreater(segment['end'], segment['start'])
+                self.assertGreaterEqual(segment['sampled_dwell_seconds'], MODE_DWELL_SECONDS[0])
+                self.assertLessEqual(segment['sampled_dwell_seconds'], MODE_DWELL_SECONDS[1])
+            for left, right in zip(segments, segments[1:]):
+                self.assertEqual(left['end'], right['start'])
+                self.assertNotEqual(left['mode'], right['mode'])
+        self.assertEqual(observed, {'steady', 'pulse', 'mixed'})
+        values, segments = switching_shape(random.Random(17), 16)
+        self.assertEqual((values, segments), switching_shape(random.Random(17), 16))
+        self.assertEqual(len(values), 161)
+        self.assertTrue(all(math.isfinite(x) and x > 0 for x in values))
+
+    def test_source_allocation_is_separate_from_temporal_modes(self):
+        for plan in self.schedule:
+            if plan['profile'] != 'mixed' or not plan['episode'].endswith('r00'):
+                continue
+            for protocol in ('http', 'syn', 'udp'):
+                actors = [a for a in plan['actors'] if a['role'] == 'attack' and a['protocol'] == protocol]
+                self.assertEqual(len(actors), {1: 2, 2: 4, 3: 12}[plan['difficulty']])
+                active_per_knot = [sum(rate > 0 for rate in knot) for knot in zip(*(a['rates'] for a in actors))]
+                self.assertEqual(set(active_per_knot), {min(len(actors), 6)})
+                # Members of one protocol share the mode process; IP rotation is independent.
+                self.assertTrue(all(a['mode_segments'] == actors[0]['mode_segments'] for a in actors))
 
     def test_dns_is_local_only_and_actual_reflection_packet(self):
         from scapy.all import IP, TCP, UDP, DNS

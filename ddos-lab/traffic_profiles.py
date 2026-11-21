@@ -2,24 +2,40 @@
 import math
 import random
 
-PATTERNS = ('steady', 'pulse', 'switching')
+MODES = ('steady', 'pulse')
 RATE_STEP = .1
+MODE_DWELL_SECONDS = (1.0, 32.0)
 
 
-def shape(rng, pattern, duration):
-    if pattern not in PATTERNS:
-        raise ValueError('Unknown temporal pattern')
-    mode = 'steady' if pattern == 'switching' else pattern
-    switch_at = rng.uniform(2, 4)
+def mode_schedule(rng, duration):
+    """One alternating process; long draws can naturally cover an entire episode."""
+    mode = rng.choice(MODES)
+    steps = round(duration / RATE_STEP)
+    start = 0
+    segments = []
+    while start < steps:
+        dwell = math.exp(rng.uniform(*(math.log(x) for x in MODE_DWELL_SECONDS)))
+        end = min(steps, start + math.ceil(dwell / RATE_STEP))
+        segments.append({'start': round(start * RATE_STEP, 6),
+                         'end': round(end * RATE_STEP, 6), 'mode': mode,
+                         'sampled_dwell_seconds': dwell})
+        start = end
+        mode = 'pulse' if mode == 'steady' else 'steady'
+    return segments
+
+
+def switching_shape(rng, duration):
+    segments = mode_schedule(rng, duration)
+    segment_index = 0
     pulse_at, high, target, current, noise = 0.0, False, 1.0, 1.0, 0.0
     smoothing = rng.uniform(.08, .3)
     values = []
     for j in range(round(duration / RATE_STEP) + 1):
         t = j * RATE_STEP
-        if pattern == 'switching' and t >= switch_at:
-            mode = 'pulse' if mode == 'steady' else 'steady'
-            switch_at = t + rng.uniform(2, 4)
+        if segment_index + 1 < len(segments) and t >= segments[segment_index]['end']:
+            segment_index += 1
             pulse_at = t
+        mode = segments[segment_index]['mode']
         noise = .88 * noise + rng.gauss(0, .06)
         if mode == 'steady':
             target = math.exp(noise)
@@ -29,7 +45,7 @@ def shape(rng, pattern, duration):
             pulse_at = t + rng.uniform(.3, 2.5)
         current += (1 - math.exp(-RATE_STEP / smoothing)) * (target - current)
         values.append(max(.01, current))
-    return values
+    return values, segments
 
 
 def mean_rate(actor):
@@ -53,23 +69,22 @@ def normal_actors(protocols, seed, duration):
     actors = []
     for protocol in protocols:
         ips = rng.sample(POOLS['normal_' + protocol], 6)
-        patterns = list(PATTERNS) * 2
-        rng.shuffle(patterns)
         low, high = .2, 20 if protocol == 'syn' else 40
-        for i, (ip, pattern) in enumerate(zip(ips, patterns)):
+        for i, ip in enumerate(ips):
             # Stratified log-uniform sampling covers quiet and busy clients every round.
             base = math.exp(math.log(low) + (i + rng.random()) / 6 * math.log(high / low))
-            values = shape(rng, pattern, duration)
+            values, segments = switching_shape(rng, duration)
             normalizer = mean_rate({'rates': values, 'rate_interpolation': 'linear'})
             actors.append({'role': 'normal', 'protocol': protocol, 'ip': ip,
                            'rates': [min(100, base * v / normalizer) for v in values],
-                           'rate_interpolation': 'linear', 'pattern': pattern,
+                           'rate_interpolation': 'linear', 'pattern': 'switching',
+                           'mode_segments': segments,
                            'base_rate': base, 'seed': rng.randrange(2**31),
                            'reuse': [1, rng.randint(12, 100)], **payload_profile(rng)})
     return actors
 
 
-def attack_actors(protocols, seed, difficulty, duration, pattern='pulse'):
+def attack_actors(protocols, seed, difficulty, duration):
     from mlp_common import POOLS
     rng = random.Random(seed)
     actors = []
@@ -79,7 +94,7 @@ def attack_actors(protocols, seed, difficulty, duration, pattern='pulse'):
         target_mean = budget_rng.uniform(*{'http': (90, 240), 'syn': (120, 300), 'udp': (120, 300)}[protocol])
         n = {1: 2, 2: 4, 3: 12}[difficulty]
         ips = rng.sample(POOLS['attack_' + protocol], n)
-        envelope = shape(rng, pattern, duration)
+        envelope, segments = switching_shape(rng, duration)
         active = list(range(n)) if difficulty < 3 else rng.sample(range(n), 6)
         rotation_at = rng.uniform(1.5, 4.5)
         weights = [1.0] * n
@@ -98,7 +113,8 @@ def attack_actors(protocols, seed, difficulty, duration, pattern='pulse'):
         group = []
         for i, ip in enumerate(ips):
             group.append({'role': 'attack', 'protocol': protocol, 'ip': ip,
-                          'rates': rates[i], 'rate_interpolation': 'linear', 'pattern': pattern,
+                          'rates': rates[i], 'rate_interpolation': 'linear', 'pattern': 'switching',
+                          'mode_segments': segments,
                           'seed': rng.randrange(2**31), 'reuse': [1, rng.randint(12, 100)],
                           'complete_fraction': rng.uniform(*{1: (0, .2), 2: (.05, .5), 3: (.2, .85)}[difficulty]),
                           'repeat_fraction': rng.uniform(.01, .12), **payload})

@@ -14,7 +14,7 @@ import threading
 import time
 import psutil
 from mlp_common import BASE, PYTHON, PREFIX, SERVER, POOLS, check_plan, dns_query, dns_response
-from traffic_profiles import PATTERNS, normal_actors, attack_actors
+from traffic_profiles import MODE_DWELL_SECONDS, normal_actors, attack_actors
 
 NAMES = [PREFIX + k for k in ('switch', 'normal', 'attack', 'server', 'reflector')]
 OWN = BASE / 'run' / 'mlp-network-owned.json'
@@ -87,26 +87,29 @@ def net_up():
 }\n''')
 
 
-def plans(duration=16, repetitions=5, master=20261120, patterns=PATTERNS, selected_profiles=None):
+def plans(duration=16, repetitions=15, master=20261121, selected_profiles=None):
+    if repetitions < 3:
+        raise ValueError('Need separate training, validation and test repetitions')
     output = []
     profiles = {'http': ['http'], 'syn': ['syn'], 'udp': ['udp'], 'mixed': ['http', 'syn', 'udp']}
+    holdout = max(1, round(repetitions / 5))
     for repetition in range(repetitions):
-        split = 'train' if repetition < repetitions - 2 else 'validation' if repetition == repetitions - 2 else 'test'
+        split = ('train' if repetition < repetitions - 2 * holdout else
+                 'validation' if repetition < repetitions - holdout else 'test')
         for profile_index, (profile, protocols) in enumerate(profiles.items()):
             if selected_profiles is not None and profile not in selected_profiles:
                 continue
-            for pattern in patterns:
-                base_seed = master + PATTERNS.index(pattern) * 100000 + 10000 * profile_index + repetition * 100
-                for difficulty in (1, 2, 3):
-                    attack_seed = base_seed + difficulty * 1000000
-                    plan = {'episode': f'{profile}-{pattern}-d{difficulty}-r{repetition:02d}',
-                            'split': split, 'profile': profile, 'protocols': protocols,
-                            'difficulty': difficulty, 'duration': duration, 'pattern': pattern,
-                            'normal_seed': base_seed, 'attack_seed': attack_seed, 'start_barrier': True,
-                            'actors': normal_actors(protocols, base_seed, duration)
-                            + attack_actors(protocols, attack_seed, difficulty, duration, pattern)}
-                    check_plan(plan)
-                    output.append(plan)
+            base_seed = master + 10000 * profile_index + repetition * 100
+            for difficulty in (1, 2, 3):
+                attack_seed = base_seed + difficulty * 1000000
+                plan = {'episode': f'{profile}-switching-d{difficulty}-r{repetition:02d}',
+                        'split': split, 'profile': profile, 'protocols': protocols,
+                        'difficulty': difficulty, 'duration': duration, 'pattern': 'switching',
+                        'normal_seed': base_seed, 'attack_seed': attack_seed, 'start_barrier': True,
+                        'actors': normal_actors(protocols, base_seed, duration)
+                        + attack_actors(protocols, attack_seed, difficulty, duration)}
+                check_plan(plan)
+                output.append(plan)
     random.Random(master + 7).shuffle(output)
     return output
 
@@ -221,28 +224,31 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--output', required=True)
     p.add_argument('--duration', type=int, default=16, choices=range(8, 31))
-    p.add_argument('--repetitions', type=int, default=5, choices=range(3, 11))
+    p.add_argument('--repetitions', type=int, default=15, choices=range(3, 31))
     p.add_argument('--max-episodes', type=int)
-    p.add_argument('--preview', action='store_true', help='Mixed r00 at each selected pattern and difficulty; no train/test claim')
-    p.add_argument('--seed', type=int, default=20261120)
-    p.add_argument('--patterns', nargs='+', choices=PATTERNS, default=list(PATTERNS))
+    p.add_argument('--preview', action='store_true', help='Mixed r00 at each difficulty; no train/test claim')
+    p.add_argument('--seed', type=int, default=20261121)
     p.add_argument('--profiles', nargs='+', choices=['http', 'syn', 'udp', 'mixed'])
     a = p.parse_args()
     if os.geteuid() != 0:
         p.error('Run inside the Ubuntu VM with sudo')
     root = Path(a.output).resolve()
     root.mkdir(parents=True, exist_ok=True)
-    schedule = plans(a.duration, a.repetitions, a.seed, a.patterns, a.profiles)
+    schedule = plans(a.duration, a.repetitions, a.seed, a.profiles)
     if a.preview:
         schedule = sorted([p for p in schedule if p['profile'] == 'mixed' and p['episode'].endswith('r00')],
                           key=lambda p: p['difficulty'])
     if a.max_episodes:
         schedule = schedule[:a.max_episodes]
-    manifest = {'version': 3, 'generator_version': 'v2-continuous-patterns', 'generator_seed': a.seed, 'duration': a.duration,
+    manifest = {'version': 4, 'generator_version': 'v3-unified-switching', 'generator_seed': a.seed, 'duration': a.duration,
                 'episodes': schedule, 'features_from': 'HTTP ingress log + real server-interface PCAP',
                 'normal_traffic': 'independent client; paired normal seeds within each split across difficulty',
                 'defense': 'No adaptive limiting during classification data collection',
-                'matched_budgets': 'Expected mean events/s match across difficulty for each protocol and pattern; UDP uses the same payload distribution in each paired group',
+                'matched_budgets': 'Expected mean events/s match across difficulty for each protocol and repetition; UDP uses the same payload distribution in each paired group',
+                'temporal_process': {'initial_mode': 'Uniform choice of steady or pulse',
+                                     'dwell_distribution': 'log-uniform seconds, rounded up to 0.1 s and clipped at episode end',
+                                     'dwell_seconds': list(MODE_DWELL_SECONDS),
+                                     'mode_quotas': None},
                 'preview_only': a.preview,
                 'rate_interpolation': 'Linear between 0.1-second knots; Poisson thinning for arrival times',
                 'late_event_policy': 'Wait for all generators; skip and log events more than 50 ms late; never bulk catch up',
