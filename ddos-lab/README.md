@@ -4,6 +4,8 @@
 
 最新分类实验为 2026-11-21 的 v4 正式批次，见 [配置与重现](../docs/generator-v4.md)和[结果与结论](../artifacts/mlp/mlp-v4-20261121/README.md)。当前规则基线使用[正常训练 P95 单阈值](../docs/naive-baseline.md)，见[补充比较结果](../artifacts/mlp/naive-baseline-v4-20261121/report.md)；原[调优规则对照](../artifacts/mlp/mlp-v4-20261121/rule-comparison/report.md)保留作历史记录。
 
+`plot_mlp_diagnostics.py` 可直接重绘现有预测的风险分布与跨难度热力图，结果见[图表归档](../artifacts/mlp/mlp-diagnostics-v4-20261121/report.md)。使用 `dataset --models 模型目录 --output 新输出目录 --font 中文字体路径`，无需启动网络或重新训练。
+
 2026-11-19 已完成独立正常流量与三档攻击的首批采集和 MLP 训练。新的分类实验入口、重现步骤见 [MLP 实验说明](../docs/mlp-experiment.md)，结果见 [实验报告](../artifacts/mlp/mlp-v1-20261119/report.md)。以下命令是原有防御环境的入口。
 
 这套环境可以运行内部测试流量、切换三档防御、抓包和提取特征。Q 表目前未训练，三档阈值也是待校准的起点。环境检查通过不代表已经证明强化学习优于固定规则。

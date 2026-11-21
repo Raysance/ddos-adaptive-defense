@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "http": {
+      "histograms_recomputed": true,
+      "all_samples_included": true,
+      "per_class_normalization": true,
+      "heatmap_cells_verified": 12
+    },
+    "syn": {
+      "histograms_recomputed": true,
+      "all_samples_included": true,
+      "per_class_normalization": true,
+      "heatmap_cells_verified": 12
+    },
+    "udp": {
+      "histograms_recomputed": true,
+      "all_samples_included": true,
+      "per_class_normalization": true,
+      "heatmap_cells_verified": 12
+    }
+  },
+  "data_and_15_model_weights": "unchanged hashes verified",
+  "plots": "Both layouts visually inspected",
+  "metric_check": "All plotted metrics recomputed; 60 model/regime/difficulty groups matched archived evaluation during generation"
+}

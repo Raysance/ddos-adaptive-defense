@@ -20,6 +20,8 @@
 
 最新补充为[两种方法都扫描阈值](artifacts/mlp/dual-frontier-v4-20261121/report.md)：HTTP、SYN 的 MLP 前沿全程不劣于对应单指标规则；UDP 在误报预算低于约 0.75% 时规则更优，其后 MLP 领先，末端重合。[双前沿图](artifacts/mlp/dual-frontier-v4-20261121/dual-frontiers.png)使用统一坐标、没有局部放大；数据和模型权重不变，P95 仍是正式朴素基线，未另选部署阈值。
 
+同版结果另绘制了[风险分数分布](artifacts/mlp/mlp-diagnostics-v4-20261121/risk-distributions.png)和[跨难度热力图](artifacts/mlp/mlp-diagnostics-v4-20261121/cross-difficulty-heatmap.png)。前者使用三个全量主模型，后者使用每模型 288 个训练窗口的四组等量对照；均复用现有预测，细节与统计表见[图表说明](artifacts/mlp/mlp-diagnostics-v4-20261121/report.md)。
+
 历史调优对照仍保留：MLP 没有全面超过验证集选出的最佳组合规则，见 [v4 原结果与结论](artifacts/mlp/mlp-v4-20261121/README.md)、[全部调优规则](artifacts/mlp/mlp-v4-20261121/rule-comparison/report.md)和[历史对比图](artifacts/mlp/mlp-v4-20261121/rule-comparison/poster-comparison.png)。原配置见 [v4 生成器说明](docs/generator-v4.md)。
 
 全部回合完成且未重试，抓包内核丢包为 0；发送端仍跳过 10.41% 攻击计划事件和 9.85% 正常计划事件，计划与实际流量存在偏差。已复核 15 个模型权重、逐样本预测及数据划分，并用同一份抓包验证修改离线标签不会改变三个 MLP 的输入。当前只是合成分布下的短回合留出分类实验，未运行在线 MLP 拦截，未训练 Q 表。

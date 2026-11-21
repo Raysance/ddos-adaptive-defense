@@ -8,3 +8,4 @@
 - [naive-baseline-v4-20261121](naive-baseline-v4-20261121/report.md)：复用 v4 数据及权重的朴素单阈值补充对照，只用正常训练窗口的 P95 校准，不使用验证集选阈值；不是重新生成的数据或新模型。
 - [threshold-frontier-v4-20261121](threshold-frontier-v4-20261121/report.md)：固定 MLP 0.5，只扫描规则阈值；包含完整阈值计数、固定分位示例、帕累托前沿和 PNG/PDF 图。测试曲线匹配点仅作描述，不作为部署参数。
 - [dual-frontier-v4-20261121](dual-frontier-v4-20261121/report.md)：同时扫描规则流量阈值和冻结 MLP 的风险分阈值；保存完整曲线、误报预算逐项比较、交叉区间与统一坐标的 PNG/PDF 图，保留原 P95 与 MLP 0.5 操作点。
+- [mlp-diagnostics-v4-20261121](mlp-diagnostics-v4-20261121/report.md)：全量主模型的风险分数分布，以及四组等量训练对照的跨难度热力图；保存 PNG/PDF、分箱计数、每格指标与输入校验值，不重训或改数据。
