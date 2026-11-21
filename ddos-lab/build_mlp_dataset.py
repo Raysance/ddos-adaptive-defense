@@ -114,6 +114,12 @@ def plans(duration=16, repetitions=15, master=20261121, selected_profiles=None):
     return output
 
 
+def runtime_plan(plan, role):
+    """Each sender receives only its own schedule; labels stay in the offline master plan."""
+    return {k: plan[k] for k in ('start', 'duration', 'start_barrier')} | {
+        'actors': [a for a in plan['actors'] if a['role'] == role]}
+
+
 def launch(role, args, log):
     stream = Path(log).open('ab')
     proc = subprocess.Popen(['ip', 'netns', 'exec', PREFIX + role, *map(str, args)],
@@ -161,11 +167,14 @@ def run_episode(plan, root):
             raise RuntimeError('Capture startup timed out')
         plan['start'] = 0.0  # Published after all generator processes report readiness.
         (folder / 'plan.json').write_text(json.dumps(plan, indent=2))
+        for sender_role in ('normal', 'attack'):
+            (folder / f'plan-{sender_role}.json').write_text(json.dumps(runtime_plan(plan, sender_role), indent=2))
         workers = []
         for role, program, mode, file in [('normal', 'normal_client.py', ['users'], 'normal-access.jsonl'),
                                            ('server', 'normal_client.py', ['dns-user'], 'normal-dns.jsonl'),
                                            ('attack', 'attack_generator.py', [], 'attack-sent.jsonl')]:
-            proc = launch(role, [PYTHON, BASE / program, *mode, '--plan', folder / 'plan.json',
+            sender_role = 'attack' if role == 'attack' else 'normal'
+            proc = launch(role, [PYTHON, BASE / program, *mode, '--plan', folder / f'plan-{sender_role}.json',
                                 '--output', folder / file], folder / (program + '-' + role + '.log'))
             children.append(proc)
             workers.append(proc)

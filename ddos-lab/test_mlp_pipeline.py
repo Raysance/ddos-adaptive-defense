@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import json
-from build_mlp_dataset import plans
+from build_mlp_dataset import plans, runtime_plan
 from mlp_common import dns_query, dns_response, reflected_query, syn_packet, checksum, events, payload_size, expired_event
 from traffic_profiles import mean_rate, mode_schedule, switching_shape, MODE_DWELL_SECONDS, udp_cost
 from extract_mlp_features import extract_episode, burst, burst_excess
@@ -17,6 +17,14 @@ class DatasetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.schedule = plans()
+
+    def test_runtime_schedules_separate_roles_and_hide_master_seeds(self):
+        master = self.schedule[0] | {'start': 0.0}
+        for role in ('normal', 'attack'):
+            actual = runtime_plan(master, role)
+            self.assertEqual(set(actual), {'start', 'duration', 'start_barrier', 'actors'})
+            self.assertTrue(all(a['role'] == role for a in actual['actors']))
+            self.assertEqual(actual['actors'], [a for a in master['actors'] if a['role'] == role])
 
     def test_split_is_episode_and_seed_disjoint(self):
         self.assertEqual(len(self.schedule), 180)
@@ -195,6 +203,20 @@ class DatasetTests(unittest.TestCase):
             self.assertEqual(early['handshake_completion'], 0)
             self.assertEqual(later['handshake_completion'], .5)
             self.assertTrue(all(r['label'] == 0 for r in rows if r['ip'] == cover))
+            # Changing offline truth may change labels, never the observed model inputs.
+            for actor in plan['actors']:
+                actor['role'] = 'normal'
+            (root / 'plan.json').write_text(json.dumps(plan))
+            (root / 'attack-sent.jsonl').write_text('')
+            with patch('extract_mlp_features.packets', return_value=iter(captured)):
+                relabeled, _ = extract_episode(root)
+            self.assertNotEqual([r['label'] for r in rows], [r['label'] for r in relabeled])
+            for a, b in zip(rows, relabeled):
+                for feature in ('syn_rate', 'handshake_completion', 'syn_retransmission_ratio'):
+                    if math.isnan(a[feature]):
+                        self.assertTrue(math.isnan(b[feature]))
+                    else:
+                        self.assertEqual(a[feature], b[feature])
 
 
 if __name__ == '__main__':
