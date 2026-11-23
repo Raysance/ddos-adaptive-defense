@@ -1,0 +1,638 @@
+[
+  {
+    "pass": 0,
+    "validation": {
+      "normal_success": 0.9383033419023136,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.044558697514995714,
+      "attack_limited": 0.6010458320516764,
+      "normal_attempts": 2334,
+      "switch_rate": 0.1765536723163842,
+      "queue_pressure": 0.3965315571222889
+    }
+  },
+  {
+    "pass": 1,
+    "training_mean_reward": 0.6839085239085239,
+    "epsilon": 1.0,
+    "visited_states": 30
+  },
+  {
+    "pass": 2,
+    "training_mean_reward": 0.681279197749786,
+    "epsilon": 0.9879746835443038,
+    "visited_states": 38
+  },
+  {
+    "pass": 3,
+    "training_mean_reward": 0.6949614773144185,
+    "epsilon": 0.9759493670886076,
+    "visited_states": 40
+  },
+  {
+    "pass": 4,
+    "training_mean_reward": 0.7097297297297297,
+    "epsilon": 0.9639240506329114,
+    "visited_states": 41
+  },
+  {
+    "pass": 5,
+    "training_mean_reward": 0.6974587256940197,
+    "epsilon": 0.9518987341772152,
+    "visited_states": 43,
+    "validation": {
+      "normal_success": 0.9305912596401028,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.05227077977720651,
+      "attack_limited": 0.530400902286476,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0692090395480226,
+      "queue_pressure": 0.5491910812175496
+    }
+  },
+  {
+    "pass": 6,
+    "training_mean_reward": 0.7181068851657088,
+    "epsilon": 0.939873417721519,
+    "visited_states": 44
+  },
+  {
+    "pass": 7,
+    "training_mean_reward": 0.6845713586890058,
+    "epsilon": 0.9278481012658228,
+    "visited_states": 45
+  },
+  {
+    "pass": 8,
+    "training_mean_reward": 0.6594912559618442,
+    "epsilon": 0.9158227848101266,
+    "visited_states": 46
+  },
+  {
+    "pass": 9,
+    "training_mean_reward": 0.6573315396844808,
+    "epsilon": 0.9037974683544304,
+    "visited_states": 47
+  },
+  {
+    "pass": 10,
+    "training_mean_reward": 0.6651730463495169,
+    "epsilon": 0.8917721518987342,
+    "visited_states": 47,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 11,
+    "training_mean_reward": 0.6644246056010763,
+    "epsilon": 0.879746835443038,
+    "visited_states": 48
+  },
+  {
+    "pass": 12,
+    "training_mean_reward": 0.6587868411397823,
+    "epsilon": 0.8677215189873417,
+    "visited_states": 48
+  },
+  {
+    "pass": 13,
+    "training_mean_reward": 0.6781753699400758,
+    "epsilon": 0.8556962025316456,
+    "visited_states": 48
+  },
+  {
+    "pass": 14,
+    "training_mean_reward": 0.6628959276018098,
+    "epsilon": 0.8436708860759494,
+    "visited_states": 48
+  },
+  {
+    "pass": 15,
+    "training_mean_reward": 0.664678977620154,
+    "epsilon": 0.8316455696202532,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 16,
+    "training_mean_reward": 0.6688223064693654,
+    "epsilon": 0.819620253164557,
+    "visited_states": 48
+  },
+  {
+    "pass": 17,
+    "training_mean_reward": 0.6637152990094167,
+    "epsilon": 0.8075949367088607,
+    "visited_states": 48
+  },
+  {
+    "pass": 18,
+    "training_mean_reward": 0.6731099425217072,
+    "epsilon": 0.7955696202531646,
+    "visited_states": 48
+  },
+  {
+    "pass": 19,
+    "training_mean_reward": 0.6734963923199218,
+    "epsilon": 0.7835443037974684,
+    "visited_states": 48
+  },
+  {
+    "pass": 20,
+    "training_mean_reward": 0.6646936529289471,
+    "epsilon": 0.7715189873417722,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 21,
+    "training_mean_reward": 0.6683796013207778,
+    "epsilon": 0.759493670886076,
+    "visited_states": 48
+  },
+  {
+    "pass": 22,
+    "training_mean_reward": 0.6620545432310136,
+    "epsilon": 0.7474683544303797,
+    "visited_states": 48
+  },
+  {
+    "pass": 23,
+    "training_mean_reward": 0.6805943500061147,
+    "epsilon": 0.7354430379746836,
+    "visited_states": 48
+  },
+  {
+    "pass": 24,
+    "training_mean_reward": 0.6652684358566711,
+    "epsilon": 0.7234177215189874,
+    "visited_states": 48
+  },
+  {
+    "pass": 25,
+    "training_mean_reward": 0.6596429008193715,
+    "epsilon": 0.7113924050632912,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 26,
+    "training_mean_reward": 0.665972850678733,
+    "epsilon": 0.6993670886075949,
+    "visited_states": 48
+  },
+  {
+    "pass": 27,
+    "training_mean_reward": 0.6579014308426073,
+    "epsilon": 0.6873417721518987,
+    "visited_states": 48
+  },
+  {
+    "pass": 28,
+    "training_mean_reward": 0.6672324813501284,
+    "epsilon": 0.6753164556962026,
+    "visited_states": 48
+  },
+  {
+    "pass": 29,
+    "training_mean_reward": 0.6759936406995231,
+    "epsilon": 0.6632911392405063,
+    "visited_states": 48
+  },
+  {
+    "pass": 30,
+    "training_mean_reward": 0.6615947168888345,
+    "epsilon": 0.6512658227848102,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 31,
+    "training_mean_reward": 0.6647596918185154,
+    "epsilon": 0.639240506329114,
+    "visited_states": 48
+  },
+  {
+    "pass": 32,
+    "training_mean_reward": 0.6628176592882475,
+    "epsilon": 0.6272151898734177,
+    "visited_states": 48
+  },
+  {
+    "pass": 33,
+    "training_mean_reward": 0.6743133178427295,
+    "epsilon": 0.6151898734177215,
+    "visited_states": 48
+  },
+  {
+    "pass": 34,
+    "training_mean_reward": 0.6684749908279319,
+    "epsilon": 0.6031645569620254,
+    "visited_states": 48
+  },
+  {
+    "pass": 35,
+    "training_mean_reward": 0.6591096979332273,
+    "epsilon": 0.5911392405063292,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 36,
+    "training_mean_reward": 0.6755778402837226,
+    "epsilon": 0.5791139240506329,
+    "visited_states": 48
+  },
+  {
+    "pass": 37,
+    "training_mean_reward": 0.669656353185765,
+    "epsilon": 0.5670886075949368,
+    "visited_states": 48
+  },
+  {
+    "pass": 38,
+    "training_mean_reward": 0.6728995964290081,
+    "epsilon": 0.5550632911392406,
+    "visited_states": 48
+  },
+  {
+    "pass": 39,
+    "training_mean_reward": 0.6624189800660389,
+    "epsilon": 0.5430379746835443,
+    "visited_states": 48
+  },
+  {
+    "pass": 40,
+    "training_mean_reward": 0.6597211691329338,
+    "epsilon": 0.5310126582278482,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 41,
+    "training_mean_reward": 0.6682548611960377,
+    "epsilon": 0.5189873417721519,
+    "visited_states": 48
+  },
+  {
+    "pass": 42,
+    "training_mean_reward": 0.6587134645958176,
+    "epsilon": 0.5069620253164557,
+    "visited_states": 48
+  },
+  {
+    "pass": 43,
+    "training_mean_reward": 0.668585055643879,
+    "epsilon": 0.49493670886075947,
+    "visited_states": 48
+  },
+  {
+    "pass": 44,
+    "training_mean_reward": 0.6702629326158736,
+    "epsilon": 0.4829113924050633,
+    "visited_states": 48
+  },
+  {
+    "pass": 45,
+    "training_mean_reward": 0.6729411764705883,
+    "epsilon": 0.47088607594936716,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 46,
+    "training_mean_reward": 0.6702849455790634,
+    "epsilon": 0.4588607594936709,
+    "visited_states": 48
+  },
+  {
+    "pass": 47,
+    "training_mean_reward": 0.6790925767396355,
+    "epsilon": 0.44683544303797473,
+    "visited_states": 48
+  },
+  {
+    "pass": 48,
+    "training_mean_reward": 0.6729803106273693,
+    "epsilon": 0.43481012658227847,
+    "visited_states": 48
+  },
+  {
+    "pass": 49,
+    "training_mean_reward": 0.669795768619298,
+    "epsilon": 0.4227848101265823,
+    "visited_states": 48
+  },
+  {
+    "pass": 50,
+    "training_mean_reward": 0.667349883820472,
+    "epsilon": 0.41075949367088616,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 51,
+    "training_mean_reward": 0.6680860951449187,
+    "epsilon": 0.3987341772151899,
+    "visited_states": 48
+  },
+  {
+    "pass": 52,
+    "training_mean_reward": 0.6705368717133423,
+    "epsilon": 0.38670886075949373,
+    "visited_states": 48
+  },
+  {
+    "pass": 53,
+    "training_mean_reward": 0.6692894704659412,
+    "epsilon": 0.37468354430379747,
+    "visited_states": 48
+  },
+  {
+    "pass": 54,
+    "training_mean_reward": 0.6747462394521218,
+    "epsilon": 0.3626582278481013,
+    "visited_states": 48
+  },
+  {
+    "pass": 55,
+    "training_mean_reward": 0.6703094044270513,
+    "epsilon": 0.35063291139240504,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 56,
+    "training_mean_reward": 0.6693970893970893,
+    "epsilon": 0.3386075949367089,
+    "visited_states": 48
+  },
+  {
+    "pass": 57,
+    "training_mean_reward": 0.6723003546532959,
+    "epsilon": 0.32658227848101273,
+    "visited_states": 48
+  },
+  {
+    "pass": 58,
+    "training_mean_reward": 0.6720973462149932,
+    "epsilon": 0.31455696202531647,
+    "visited_states": 48
+  },
+  {
+    "pass": 59,
+    "training_mean_reward": 0.671268191268191,
+    "epsilon": 0.3025316455696203,
+    "visited_states": 48
+  },
+  {
+    "pass": 60,
+    "training_mean_reward": 0.6686779992662346,
+    "epsilon": 0.29050632911392404,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 61,
+    "training_mean_reward": 0.6635245199951082,
+    "epsilon": 0.2784810126582279,
+    "visited_states": 48
+  },
+  {
+    "pass": 62,
+    "training_mean_reward": 0.6713391219273572,
+    "epsilon": 0.26645569620253173,
+    "visited_states": 48
+  },
+  {
+    "pass": 63,
+    "training_mean_reward": 0.6622599975541152,
+    "epsilon": 0.25443037974683547,
+    "visited_states": 48
+  },
+  {
+    "pass": 64,
+    "training_mean_reward": 0.6691916350739878,
+    "epsilon": 0.2424050632911393,
+    "visited_states": 48
+  },
+  {
+    "pass": 65,
+    "training_mean_reward": 0.6709159838571603,
+    "epsilon": 0.23037974683544304,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 66,
+    "training_mean_reward": 0.6701553136847254,
+    "epsilon": 0.2183544303797469,
+    "visited_states": 48
+  },
+  {
+    "pass": 67,
+    "training_mean_reward": 0.6689348171701112,
+    "epsilon": 0.20632911392405073,
+    "visited_states": 48
+  },
+  {
+    "pass": 68,
+    "training_mean_reward": 0.6716277363336186,
+    "epsilon": 0.19430379746835447,
+    "visited_states": 48
+  },
+  {
+    "pass": 69,
+    "training_mean_reward": 0.6706934083404671,
+    "epsilon": 0.1822784810126583,
+    "visited_states": 48
+  },
+  {
+    "pass": 70,
+    "training_mean_reward": 0.6735844441726795,
+    "epsilon": 0.17025316455696204,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 71,
+    "training_mean_reward": 0.6701944478415066,
+    "epsilon": 0.15822784810126578,
+    "visited_states": 48
+  },
+  {
+    "pass": 72,
+    "training_mean_reward": 0.6721707227589581,
+    "epsilon": 0.14620253164556962,
+    "visited_states": 48
+  },
+  {
+    "pass": 73,
+    "training_mean_reward": 0.6724079735844442,
+    "epsilon": 0.13417721518987358,
+    "visited_states": 48
+  },
+  {
+    "pass": 74,
+    "training_mean_reward": 0.672439770086829,
+    "epsilon": 0.12215189873417731,
+    "visited_states": 48
+  },
+  {
+    "pass": 75,
+    "training_mean_reward": 0.665789409318821,
+    "epsilon": 0.11012658227848104,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  },
+  {
+    "pass": 76,
+    "training_mean_reward": 0.6729044881986058,
+    "epsilon": 0.09810126582278478,
+    "visited_states": 48
+  },
+  {
+    "pass": 77,
+    "training_mean_reward": 0.6714442949737066,
+    "epsilon": 0.08607594936708862,
+    "visited_states": 48
+  },
+  {
+    "pass": 78,
+    "training_mean_reward": 0.6680567445273327,
+    "epsilon": 0.07405063291139247,
+    "visited_states": 48
+  },
+  {
+    "pass": 79,
+    "training_mean_reward": 0.6685410297175002,
+    "epsilon": 0.06202531645569631,
+    "visited_states": 48
+  },
+  {
+    "pass": 80,
+    "training_mean_reward": 0.6714981044392809,
+    "epsilon": 0.050000000000000044,
+    "visited_states": 48,
+    "validation": {
+      "normal_success": 0.8453299057412168,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.13753213367609254,
+      "attack_limited": 0.43504562698656823,
+      "normal_attempts": 2334,
+      "switch_rate": 0.0,
+      "queue_pressure": 0.6162413305462803
+    }
+  }
+]

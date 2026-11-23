@@ -1,0 +1,77 @@
+{
+  "http": {
+    "selected_pass": 0,
+    "reference_rate": 41.2979797979798,
+    "prior_validation": {
+      "normal_success": 0.9383033419023136,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.044558697514995714,
+      "attack_limited": 0.6010458320516764,
+      "normal_attempts": 2334,
+      "switch_rate": 0.1765536723163842,
+      "queue_pressure": 0.3965315571222889
+    },
+    "selected_validation": {
+      "normal_success": 0.9383033419023136,
+      "normal_limited": 0.01713796058269066,
+      "normal_capacity_failed": 0.044558697514995714,
+      "attack_limited": 0.6010458320516764,
+      "normal_attempts": 2334,
+      "switch_rate": 0.1765536723163842,
+      "queue_pressure": 0.3965315571222889
+    },
+    "visited_states": 0,
+    "source_train_episodes": 18,
+    "source_validation_episodes": 6
+  },
+  "syn": {
+    "selected_pass": 5,
+    "reference_rate": 22.63131313131313,
+    "prior_validation": {
+      "normal_success": 0.9332531569452797,
+      "normal_limited": 0.05171377029464823,
+      "normal_capacity_failed": 0.01503307276007216,
+      "attack_limited": 0.9172123937054051,
+      "normal_attempts": 1663,
+      "switch_rate": 0.15447991761071062,
+      "queue_pressure": 0.21853744333445194
+    },
+    "selected_validation": {
+      "normal_success": 0.9338544798556825,
+      "normal_limited": 0.05171377029464823,
+      "normal_capacity_failed": 0.014431749849669273,
+      "attack_limited": 0.9172123937054051,
+      "normal_attempts": 1663,
+      "switch_rate": 0.1596292481977343,
+      "queue_pressure": 0.21853744333445194
+    },
+    "visited_states": 19,
+    "source_train_episodes": 18,
+    "source_validation_episodes": 6
+  },
+  "udp": {
+    "selected_pass": 80,
+    "reference_rate": 15.025252525252526,
+    "prior_validation": {
+      "normal_success": 0.8163869693978283,
+      "normal_limited": 0.1332675222112537,
+      "normal_capacity_failed": 0.050345508390918066,
+      "attack_limited": 0.7283483492845341,
+      "normal_attempts": 1013,
+      "switch_rate": 0.18706047819971872,
+      "queue_pressure": 0.32466125116783406
+    },
+    "selected_validation": {
+      "normal_success": 0.8864758144126358,
+      "normal_limited": 0.03060217176702863,
+      "normal_capacity_failed": 0.08292201382033564,
+      "attack_limited": 0.7180132181937213,
+      "normal_attempts": 1013,
+      "switch_rate": 0.19127988748241911,
+      "queue_pressure": 0.40011659999548915
+    },
+    "visited_states": 48,
+    "source_train_episodes": 18,
+    "source_validation_episodes": 6
+  }
+}

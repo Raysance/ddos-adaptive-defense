@@ -1,0 +1,128 @@
+{
+  "version": "q-v4-final-trained",
+  "seed": 271828,
+  "sensitivity": true,
+  "source_cache_sha256": "4aa71057650a28ad4dbec343817ad7f21bfa4f900a5aebc847e42b29d2a18e26",
+  "calibration": {
+    "http": {
+      "per_ip_p95": 30.0,
+      "limits": [
+        60.0,
+        30.0,
+        15.0
+      ],
+      "normal_total_p95": 79.0,
+      "capacity": 98.75,
+      "unit": "events/s"
+    },
+    "syn": {
+      "per_ip_p95": 11.0,
+      "limits": [
+        22.0,
+        11.0,
+        5.5
+      ],
+      "normal_total_p95": 48.0,
+      "capacity": 60.0,
+      "unit": "events/s"
+    },
+    "udp": {
+      "per_ip_p95": 6150.0,
+      "limits": [
+        12300.0,
+        6150.0,
+        3075.0
+      ],
+      "normal_total_p95": 18172.0,
+      "capacity": 22715.0,
+      "unit": "IP bytes/s"
+    }
+  },
+  "selection": "best strictly-positive training pass on validation; initial prior is a separate comparator",
+  "candidate": "q-v4-20261123-s314159",
+  "protocols": {
+    "http": {
+      "selected_pass": 5,
+      "validation": {
+        "normal_success": 0.9383033419023136,
+        "normal_limited": 0.01713796058269066,
+        "normal_capacity_failed": 0.044558697514995714,
+        "attack_limited": 0.6010458320516764,
+        "normal_attempts": 2334,
+        "switch_rate": 0.1765536723163842,
+        "queue_pressure": 0.3965315571222889
+      },
+      "prior_validation": {
+        "normal_success": 0.9383033419023136,
+        "normal_limited": 0.01713796058269066,
+        "normal_capacity_failed": 0.044558697514995714,
+        "attack_limited": 0.6010458320516764,
+        "normal_attempts": 2334,
+        "switch_rate": 0.1765536723163842,
+        "queue_pressure": 0.3965315571222889
+      },
+      "reference_rate": 41.2979797979798,
+      "visited_states": 40,
+      "qtable_sha256": "dcde0c2f8d17cad45a07098c37fa6756be7b0af0603e9e585723041400c10805",
+      "policy_sha256": "daba7caf1b2db97aa069a2c82437181ab9768028a46a18cd167d3f02e2f860d2"
+    },
+    "syn": {
+      "selected_pass": 5,
+      "validation": {
+        "normal_success": 0.9338544798556825,
+        "normal_limited": 0.05171377029464823,
+        "normal_capacity_failed": 0.014431749849669273,
+        "attack_limited": 0.9175056201739811,
+        "normal_attempts": 1663,
+        "switch_rate": 0.15036045314109167,
+        "queue_pressure": 0.21838652485553478
+      },
+      "prior_validation": {
+        "normal_success": 0.9332531569452797,
+        "normal_limited": 0.05171377029464823,
+        "normal_capacity_failed": 0.01503307276007216,
+        "attack_limited": 0.9172123937054051,
+        "normal_attempts": 1663,
+        "switch_rate": 0.15447991761071062,
+        "queue_pressure": 0.21853744333445194
+      },
+      "reference_rate": 22.63131313131313,
+      "visited_states": 20,
+      "qtable_sha256": "68f3596c8f876a40f26945a2b0cd4ae7dc40150e946c4cbd669f9d60ad980836",
+      "policy_sha256": "aaf2de9f12f5ae1c653a498ffc2c5239585104575982a8cf7c941a01441219fb"
+    },
+    "udp": {
+      "selected_pass": 80,
+      "validation": {
+        "normal_success": 0.8933859822309971,
+        "normal_limited": 0.04244817374136229,
+        "normal_capacity_failed": 0.06416584402764067,
+        "attack_limited": 0.738444368238925,
+        "normal_attempts": 1013,
+        "switch_rate": 0.20956399437412096,
+        "queue_pressure": 0.38945284156593757
+      },
+      "prior_validation": {
+        "normal_success": 0.8163869693978283,
+        "normal_limited": 0.1332675222112537,
+        "normal_capacity_failed": 0.050345508390918066,
+        "attack_limited": 0.7283483492845341,
+        "normal_attempts": 1013,
+        "switch_rate": 0.18706047819971872,
+        "queue_pressure": 0.32466125116783406
+      },
+      "reference_rate": 15.025252525252526,
+      "visited_states": 48,
+      "qtable_sha256": "9347c5ace842aa48ff4f56b5c652bd1797754e195244b7cfd36659cb2377f15d",
+      "policy_sha256": "79040c039b38361b9782f34f760acb6d4afb9cbad86dc38fa83028f2524fe79c"
+    }
+  },
+  "test_seen_during_selection": false,
+  "code_sha256": {
+    "q_policy_v4.py": "e990018566bc8443dbdb3cde12c351fe39c229aeb98249785f4325010d3de26a",
+    "q_policy_v2.py": "53b9ca0921436c56dffbadf893710ed25dc5d5ede5f6c97b2776aa8d9f9ca2ad",
+    "finalize_q_v4.py": "739048e72c82e34a3e4984674a79b92dc6b8a744db21592faad6d02e12ddaad0",
+    "train_q_v4.py": "7d91528fc1d2a53a9f975e5db3f5ac3a31673e07309944fdb6d4a5b976f29cc0",
+    "q_replay.py": "32c78e47f6d766e9b6ba1b406c0143b132e9af2fd4adf87515bef3ee4d6aa3c6"
+  }
+}

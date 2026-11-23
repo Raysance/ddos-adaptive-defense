@@ -1,0 +1,73 @@
+{
+  "version": "q-v4-paired-monotone-inertia",
+  "seed": 314159,
+  "passes": 80,
+  "source_cache_sha256": "4aa71057650a28ad4dbec343817ad7f21bfa4f900a5aebc847e42b29d2a18e26",
+  "calibration": {
+    "http": {
+      "per_ip_p95": 30.0,
+      "limits": [
+        60.0,
+        30.0,
+        15.0
+      ],
+      "normal_total_p95": 79.0,
+      "capacity": 98.75,
+      "unit": "events/s"
+    },
+    "syn": {
+      "per_ip_p95": 11.0,
+      "limits": [
+        22.0,
+        11.0,
+        5.5
+      ],
+      "normal_total_p95": 48.0,
+      "capacity": 60.0,
+      "unit": "events/s"
+    },
+    "udp": {
+      "per_ip_p95": 6150.0,
+      "limits": [
+        12300.0,
+        6150.0,
+        3075.0
+      ],
+      "normal_total_p95": 18172.0,
+      "capacity": 22715.0,
+      "unit": "IP bytes/s"
+    }
+  },
+  "states": 48,
+  "actions": 3,
+  "state": [
+    "risk",
+    "queue pressure",
+    "previous quota"
+  ],
+  "risk_edges": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "queue_edges": [
+    0.3,
+    0.6,
+    0.9
+  ],
+  "reward": "(normal successes - normal failures - 0.02 * switches) / normal_train_reference_rate",
+  "gamma": 0.9,
+  "alpha": "min(0.2, 1/sqrt(cell_visits))",
+  "training": "one random active source; all allowed actions tried on identical cloned state; other sources keep frozen pass policy; one branch advances behavior trajectory",
+  "policy_constraints": "action index nondecreasing in risk and queue pressure, separately including previous quota axis; max one-level change per second",
+  "policy_extraction": "exact dynamic program maximizing sum of raw Q values; raw values preserved",
+  "cutoff": "time-limit bootstrap at end of 16s capture; not a true terminal service state",
+  "selection": "validation pooled normal success first, lower switch rate breaks ties; checkpoint every 5 passes plus initial prior",
+  "simulation_only": true,
+  "code_sha256": {
+    "q_policy_v4.py": "e990018566bc8443dbdb3cde12c351fe39c229aeb98249785f4325010d3de26a",
+    "q_policy_v2.py": "53b9ca0921436c56dffbadf893710ed25dc5d5ede5f6c97b2776aa8d9f9ca2ad",
+    "train_q_v4.py": "7d91528fc1d2a53a9f975e5db3f5ac3a31673e07309944fdb6d4a5b976f29cc0",
+    "q_replay.py": "32c78e47f6d766e9b6ba1b406c0143b132e9af2fd4adf87515bef3ee4d6aa3c6"
+  }
+}
