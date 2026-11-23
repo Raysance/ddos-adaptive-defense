@@ -2,6 +2,8 @@
 
 对应方案：基于 Q-learning 的自适应防御策略优化。
 
+最新离线训练入口是 `train_q_v4.py`，检查点导出为 `finalize_q_v4.py`，测试为 `evaluate_q_final.py`。每协议48×3原始Q值与带显式单调约束的动作表分开保存；部署查 `policy.npy`。见[2026-11-23方法](../docs/q-final-20261123.md)和[冻结后新流量结果](../artifacts/qlearning/q-final-20261123/report.md)。Windows入口 `train-q-v4-windows.ps1` 尚未在Windows实测；它仅做CPU回放训练，不发流量。
+
 最新分类实验为 2026-11-21 的 v4 正式批次，见 [配置与重现](../docs/generator-v4.md)和[结果与结论](../artifacts/mlp/mlp-v4-20261121/README.md)。当前规则基线使用[正常训练 P95 单阈值](../docs/naive-baseline.md)，见[补充比较结果](../artifacts/mlp/naive-baseline-v4-20261121/report.md)；原[调优规则对照](../artifacts/mlp/mlp-v4-20261121/rule-comparison/report.md)保留作历史记录。
 
 `plot_mlp_diagnostics.py` 可直接重绘现有预测的风险分布与跨难度热力图，结果见[图表归档](../artifacts/mlp/mlp-diagnostics-v4-20261121/report.md)。使用 `dataset --models 模型目录 --output 新输出目录 --font 中文字体路径`，无需启动网络或重新训练。

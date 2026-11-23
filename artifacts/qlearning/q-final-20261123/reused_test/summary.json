@@ -1,0 +1,437 @@
+{
+  "label": "reused_test",
+  "simulation_only": true,
+  "summary": {
+    "http": {
+      "global_quota": {
+        "normal_success": 0.679729075955491,
+        "normal_limited": 0.32027092404450896,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.42920971795587826,
+        "normal_attempts": 2067,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.09259379752349194
+      },
+      "mlp_static": {
+        "normal_success": 0.8858248669569424,
+        "normal_limited": 0.11030478955007257,
+        "normal_capacity_failed": 0.0038703434929850023,
+        "attack_limited": 0.5618542306618264,
+        "normal_attempts": 2067,
+        "switch_rate": 0.2611190817790531,
+        "queue_pressure": 0.25225746810871946
+      },
+      "q_old": {
+        "normal_success": 0.8848572810836962,
+        "normal_limited": 0.09579100145137881,
+        "normal_capacity_failed": 0.019351717464925013,
+        "attack_limited": 0.5304384250209438,
+        "normal_attempts": 2067,
+        "switch_rate": 0.5494978479196556,
+        "queue_pressure": 0.29662601192381993
+      },
+      "untrained_prior": {
+        "normal_success": 0.9196903725205612,
+        "normal_limited": 0.06821480406386067,
+        "normal_capacity_failed": 0.012094823415578132,
+        "attack_limited": 0.5404914828260263,
+        "normal_attempts": 2067,
+        "switch_rate": 0.24964131994261118,
+        "queue_pressure": 0.28487755687109195
+      },
+      "q_new": {
+        "normal_success": 0.9506531204644412,
+        "normal_limited": 0.03580067731011127,
+        "normal_capacity_failed": 0.013546202225447508,
+        "attack_limited": 0.44065903378944427,
+        "normal_attempts": 2067,
+        "switch_rate": 0.08034433285509325,
+        "queue_pressure": 0.355804088145887
+      },
+      "q_seed_271828": {
+        "normal_success": 0.9196903725205612,
+        "normal_limited": 0.06821480406386067,
+        "normal_capacity_failed": 0.012094823415578132,
+        "attack_limited": 0.5404914828260263,
+        "normal_attempts": 2067,
+        "switch_rate": 0.24964131994261118,
+        "queue_pressure": 0.28487755687109195
+      },
+      "q_seed_161803": {
+        "normal_success": 0.9453313981615868,
+        "normal_limited": 0.040638606676342524,
+        "normal_capacity_failed": 0.014029995162070633,
+        "attack_limited": 0.44163641440938284,
+        "normal_attempts": 2067,
+        "switch_rate": 0.20229555236728838,
+        "queue_pressure": 0.3519682615252502
+      }
+    },
+    "syn": {
+      "global_quota": {
+        "normal_success": 0.3639322916666667,
+        "normal_limited": 0.6360677083333334,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.7290306057113587,
+        "normal_attempts": 1536,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.12621517879797287
+      },
+      "mlp_static": {
+        "normal_success": 0.9837239583333334,
+        "normal_limited": 0.013020833333333334,
+        "normal_capacity_failed": 0.0032552083333333335,
+        "attack_limited": 0.8966577026507876,
+        "normal_attempts": 1536,
+        "switch_rate": 0.1400617919670443,
+        "queue_pressure": 0.1254116301585074
+      },
+      "q_old": {
+        "normal_success": 0.935546875,
+        "normal_limited": 0.057942708333333336,
+        "normal_capacity_failed": 0.006510416666666667,
+        "attack_limited": 0.894096555256755,
+        "normal_attempts": 1536,
+        "switch_rate": 0.28527291452111225,
+        "queue_pressure": 0.11081115332520253
+      },
+      "untrained_prior": {
+        "normal_success": 0.9837239583333334,
+        "normal_limited": 0.013020833333333334,
+        "normal_capacity_failed": 0.0032552083333333335,
+        "attack_limited": 0.8964015879113842,
+        "normal_attempts": 1536,
+        "switch_rate": 0.1462409886714727,
+        "queue_pressure": 0.1418513418448474
+      },
+      "q_new": {
+        "normal_success": 0.9837239583333334,
+        "normal_limited": 0.013020833333333334,
+        "normal_capacity_failed": 0.0032552083333333335,
+        "attack_limited": 0.8964015879113842,
+        "normal_attempts": 1536,
+        "switch_rate": 0.1462409886714727,
+        "queue_pressure": 0.1418513418448474
+      },
+      "q_seed_271828": {
+        "normal_success": 0.9837239583333334,
+        "normal_limited": 0.013020833333333334,
+        "normal_capacity_failed": 0.0032552083333333335,
+        "attack_limited": 0.8964015879113842,
+        "normal_attempts": 1536,
+        "switch_rate": 0.1462409886714727,
+        "queue_pressure": 0.1418513418448474
+      },
+      "q_seed_161803": {
+        "normal_success": 0.826171875,
+        "normal_limited": 0.173828125,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.9001152516327314,
+        "normal_attempts": 1536,
+        "switch_rate": 0.04016477857878476,
+        "queue_pressure": 0.04266392895670562
+      }
+    },
+    "udp": {
+      "global_quota": {
+        "normal_success": 0.529064039408867,
+        "normal_limited": 0.470935960591133,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.6400316616855773,
+        "normal_attempts": 1015,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.12821194593984916
+      },
+      "mlp_static": {
+        "normal_success": 0.8600985221674877,
+        "normal_limited": 0.10738916256157635,
+        "normal_capacity_failed": 0.03251231527093596,
+        "attack_limited": 0.7256684456964262,
+        "normal_attempts": 1015,
+        "switch_rate": 0.19635343618513323,
+        "queue_pressure": 0.30879703160431266
+      },
+      "q_old": {
+        "normal_success": 0.7931034482758621,
+        "normal_limited": 0.1399014778325123,
+        "normal_capacity_failed": 0.06699507389162561,
+        "attack_limited": 0.6404179749907605,
+        "normal_attempts": 1015,
+        "switch_rate": 0.544179523141655,
+        "queue_pressure": 0.32518587035392127
+      },
+      "untrained_prior": {
+        "normal_success": 0.8630541871921182,
+        "normal_limited": 0.11625615763546798,
+        "normal_capacity_failed": 0.020689655172413793,
+        "attack_limited": 0.7240096993012894,
+        "normal_attempts": 1015,
+        "switch_rate": 0.2005610098176718,
+        "queue_pressure": 0.3091159760434769
+      },
+      "q_new": {
+        "normal_success": 0.9261083743842364,
+        "normal_limited": 0.04729064039408867,
+        "normal_capacity_failed": 0.026600985221674877,
+        "attack_limited": 0.715968053126446,
+        "normal_attempts": 1015,
+        "switch_rate": 0.1640953716690042,
+        "queue_pressure": 0.3538564517961018
+      },
+      "q_seed_271828": {
+        "normal_success": 0.9221674876847291,
+        "normal_limited": 0.053201970443349754,
+        "normal_capacity_failed": 0.024630541871921183,
+        "attack_limited": 0.7248678095526332,
+        "normal_attempts": 1015,
+        "switch_rate": 0.16129032258064516,
+        "queue_pressure": 0.35037457158078517
+      },
+      "q_seed_161803": {
+        "normal_success": 0.8975369458128079,
+        "normal_limited": 0.08472906403940887,
+        "normal_capacity_failed": 0.017733990147783252,
+        "attack_limited": 0.7309895295271409,
+        "normal_attempts": 1015,
+        "switch_rate": 0.24403927068723702,
+        "queue_pressure": 0.33775709147486177
+      }
+    }
+  },
+  "policy_audit": {
+    "http": {
+      "episodes": 6,
+      "visited_training_states": 43,
+      "test_decisions": 697,
+      "decisions_in_unvisited_state": 2,
+      "policy_differs_from_raw_argmax_rows": 10,
+      "risk_load_previous_monotonicity_violations": 0,
+      "prior_is_imposed": true,
+      "state_rows": 48
+    },
+    "syn": {
+      "episodes": 6,
+      "visited_training_states": 19,
+      "test_decisions": 971,
+      "decisions_in_unvisited_state": 1,
+      "policy_differs_from_raw_argmax_rows": 21,
+      "risk_load_previous_monotonicity_violations": 0,
+      "prior_is_imposed": true,
+      "state_rows": 48
+    },
+    "udp": {
+      "episodes": 6,
+      "visited_training_states": 48,
+      "test_decisions": 713,
+      "decisions_in_unvisited_state": 0,
+      "policy_differs_from_raw_argmax_rows": 8,
+      "risk_load_previous_monotonicity_violations": 0,
+      "prior_is_imposed": true,
+      "state_rows": 48
+    }
+  },
+  "cache_sha256": "4aa71057650a28ad4dbec343817ad7f21bfa4f900a5aebc847e42b29d2a18e26",
+  "frozen_selection_sha256": "a809fd7641c5e4cf0a602be43583481bff99911cf1ce27fa10530ecdd48f93d6",
+  "paired_differences": {
+    "http": {
+      "global_quota": {
+        "blocks": [
+          {
+            "block": "http-switching-d*-r04",
+            "normal_attempts": 1003,
+            "difference_pp": 34.09770687936192
+          },
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 1064,
+            "difference_pp": 20.48872180451128
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "mlp_static": {
+        "blocks": [
+          {
+            "block": "http-switching-d*-r04",
+            "normal_attempts": 1003,
+            "difference_pp": 0.9970089730807596
+          },
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 1064,
+            "difference_pp": 11.654135338345862
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "q_old": {
+        "blocks": [
+          {
+            "block": "http-switching-d*-r04",
+            "normal_attempts": 1003,
+            "difference_pp": 4.087736789631114
+          },
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 1064,
+            "difference_pp": 8.92857142857143
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "untrained_prior": {
+        "blocks": [
+          {
+            "block": "http-switching-d*-r04",
+            "normal_attempts": 1003,
+            "difference_pp": 0.09970089730807485
+          },
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 1064,
+            "difference_pp": 5.921052631578949
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      }
+    },
+    "syn": {
+      "global_quota": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 666,
+            "difference_pp": 64.11411411411412
+          },
+          {
+            "block": "syn-switching-d*-r04",
+            "normal_attempts": 870,
+            "difference_pp": 60.3448275862069
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "mlp_static": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 666,
+            "difference_pp": 0.0
+          },
+          {
+            "block": "syn-switching-d*-r04",
+            "normal_attempts": 870,
+            "difference_pp": 0.0
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "q_old": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 666,
+            "difference_pp": 11.111111111111116
+          },
+          {
+            "block": "syn-switching-d*-r04",
+            "normal_attempts": 870,
+            "difference_pp": 0.0
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "untrained_prior": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 666,
+            "difference_pp": 0.0
+          },
+          {
+            "block": "syn-switching-d*-r04",
+            "normal_attempts": 870,
+            "difference_pp": 0.0
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      }
+    },
+    "udp": {
+      "global_quota": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 423,
+            "difference_pp": 39.95271867612293
+          },
+          {
+            "block": "udp-switching-d*-r04",
+            "normal_attempts": 592,
+            "difference_pp": 39.52702702702703
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "mlp_static": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 423,
+            "difference_pp": 5.910165484633567
+          },
+          {
+            "block": "udp-switching-d*-r04",
+            "normal_attempts": 592,
+            "difference_pp": 7.094594594594595
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "q_old": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 423,
+            "difference_pp": 10.165484633569733
+          },
+          {
+            "block": "udp-switching-d*-r04",
+            "normal_attempts": 592,
+            "difference_pp": 15.540540540540537
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      },
+      "untrained_prior": {
+        "blocks": [
+          {
+            "block": "mixed-switching-d*-r04",
+            "normal_attempts": 423,
+            "difference_pp": 4.255319148936165
+          },
+          {
+            "block": "udp-switching-d*-r04",
+            "normal_attempts": 592,
+            "difference_pp": 7.770270270270274
+          }
+        ],
+        "independent_blocks": 2,
+        "note": "Three difficulties share a normal plan inside each block; few blocks, no significance claim."
+      }
+    }
+  },
+  "code_sha256": "702097aecbc69742abaf86056a7c302619a4e92726f52f56cd0f9ab915ff8c6b",
+  "training_or_selection": false
+}

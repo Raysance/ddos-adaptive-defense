@@ -70,6 +70,7 @@ def main():
     loadlabels = ['[0,.3)', '[.3,.6)', '[.6,.9)', '[.9,1]']
     for col, protocol in enumerate(protocols):
         policy = np.load(a.final / protocol / 'policy.npy').reshape(4, 4, 3)
+        visits = np.load(a.final / protocol / 'visits.npy').sum(axis=1).reshape(4, 4, 3)
         limits = spec['calibration'][protocol]['limits']
         for old in range(3):
             ax = axes[old, col]
@@ -78,13 +79,15 @@ def main():
                 for load in range(4):
                     action = policy[r, load, old]
                     value = limits[action]
-                    ax.text(load, r, f'{value:g}', ha='center', va='center', fontsize=12, color='#173448')
+                    suffix = '*' if visits[r, load, old] == 0 else ''
+                    ax.text(load, r, f'{value:g}{suffix}', ha='center', va='center', fontsize=12, color='#173448')
             ax.set_xticks(range(4), loadlabels, fontsize=9)
             ax.set_yticks(range(4), risklabels, fontsize=9)
             ax.set_title(f'{protocol.upper()} · 当前{("宽松", "中档", "严格")[old]}', fontsize=12, pad=10)
             if col == 0: ax.set_ylabel('MLP 风险分数', fontsize=10)
             if old == 2: ax.set_xlabel('队列压力（预计剩余处理秒数 / 1 秒）', fontsize=9)
-    fig.text(.11, .035, '浅蓝 = 宽松，蓝 = 中档，橙 = 严格。HTTP：请求；SYN：包（5.5 额度最多容纳 5 包）；UDP：IP 字节。', fontsize=10)
+    fig.text(.11, .045, '浅蓝 = 宽松，蓝 = 中档，橙 = 严格。* = 训练未访问的状态，动作受先验和约束影响。', fontsize=10)
+    fig.text(.11, .020, 'HTTP：请求；SYN：包（5.5 额度最多容纳 5 包）；UDP：IP 字节。', fontsize=10)
     save(fig, folder, 'action-tables')
 
     fig, axes = plt.subplots(1, 3, figsize=(14.8, 5.3), sharey=True)

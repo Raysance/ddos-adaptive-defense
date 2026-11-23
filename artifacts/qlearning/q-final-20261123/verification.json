@@ -1,0 +1,13 @@
+{
+  "frozen_generator_dataset_model_files_unchanged": 27,
+  "raw_capture_hashes_verified": 24,
+  "all_main_and_sensitivity_policy_hashes_verified": true,
+  "selected_training_code_hashes_verified": true,
+  "normal_outcome_conservation_verified_policy_episodes": 378,
+  "old_MLP_and_old_Q_replay_equal_archived_results": true,
+  "new_dataset_frozen_before_capture": true,
+  "tests_passed": 26,
+  "tests": "test_q_v4.py test_q_v2.py test_q_v3.py test_q_replay.py test_global_quota.py",
+  "windows_entrypoint_tested": false,
+  "live_Q_firewall_deployment_tested": false
+}
