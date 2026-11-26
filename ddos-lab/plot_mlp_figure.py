@@ -3,7 +3,6 @@ import argparse
 import csv
 from importlib.metadata import version
 import json
-import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -20,50 +19,40 @@ from PIL import Image
 from plot_q_poster import csv_out,sha,PROTOCOLS
 from sweep_mlp_thresholds import align_predictions
 
-NORMAL,ATTACK,MLP,RULE='#1f77b4','#ff7f0e','#00A982','#636EFA'
+PROTOCOL_COLORS={'http':'#636EFA','syn':'#00A982','udp':'#EF553B'}
 
 
-def score_plot(result,path):
-    fig,ax=plt.subplots(figsize=(5.5,2.25),layout='constrained')
-    largest=0
-    for key,color,label in [('0',NORMAL,'Normal'),('1',ATTACK,'Attack')]:
-        values=np.asarray(result['classes'][key]['fractions'])*100
-        largest=max(largest,float(values.max()))
-        ax.stairs(values,result['bin_edges'],color=color,fill=True,alpha=.15,lw=0)
-        ax.stairs(values,result['bin_edges'],color=color,lw=1.4,label=label)
-    ax.axvline(.5,color='.45',ls='--',lw=.8)
-    top=10*math.ceil((largest+2)/10)
-    ax.text(.51,top*.8,'0.5',fontsize=8,color='.4')
-    ax.set(xlim=(0,1),ylim=(0,top),xticks=[0,.25,.5,.75,1],
-           xlabel='MLP risk score',ylabel='Within-class windows (%)')
-    ax.legend(loc='upper center',ncol=2,frameon=False,fontsize=8)
-    sns.despine(ax=ax)
-    fig.savefig(path,format='svg',bbox_inches='tight',pad_inches=.03)
-    plt.close(fig)
-
-
-def tradeoff_plot(result,rows,path,protocol):
-    fig,ax=plt.subplots(figsize=(5.5,3.65),layout='constrained')
-    x=np.array([float(r['fpr_budget']) for r in rows])*100
-    y=np.array([float(r['mlp_recall']) for r in rows])*100
-    z=np.array([float(r['rule_recall']) for r in rows])*100
-    # Exact empirical envelopes, not interpolated or smoothed scores.
-    ax.fill_between(x,y,z,where=y>=z,step='post',color=MLP,alpha=.1,lw=0)
-    ax.fill_between(x,y,z,where=y<z,step='post',color=RULE,alpha=.18,lw=0)
-    ax.step(x,y,where='post',color=MLP,lw=1.5,label='MLP')
-    ax.step(x,z,where='post',color=RULE,lw=1.3,ls='--',label='Rate-only rule')
-    a,b=result['mlp_05'],result['p95']
-    ax.scatter(100*a['normal_false_positive_rate'],100*a['attack_recall'],marker='*',s=75,
-                facecolor=MLP,edgecolor='white',linewidth=.5,zorder=5,clip_on=False,label='MLP cutoff 0.5')
-    ax.scatter(100*b['normal_false_positive_rate'],100*b['attack_recall'],s=27,
-                facecolor=RULE,edgecolor='white',linewidth=.5,zorder=5,clip_on=False,label='Rule cutoff P95')
+def tradeoff_plot(results,rows,path):
+    from matplotlib.lines import Line2D
+    fig,ax=plt.subplots(figsize=(12,2.9),layout='constrained')
+    for p in PROTOCOLS:
+        color=PROTOCOL_COLORS[p]
+        current=[r for r in rows if r['protocol']==p]
+        x=np.array([float(r['fpr_budget']) for r in current])*100
+        # Keep each protocol's full empirical frontier, without pooling or smoothing.
+        ax.step(x,100*np.array([float(r['mlp_recall']) for r in current]),
+                where='post',color=color,lw=1.7)
+        ax.step(x,100*np.array([float(r['rule_recall']) for r in current]),
+                where='post',color=color,lw=1.3,ls=(0,(4,2.5)))
+        a,b=results[p]['mlp_05'],results[p]['p95']
+        ax.scatter(100*a['normal_false_positive_rate'],100*a['attack_recall'],marker='*',s=65,
+                   facecolor=color,edgecolor='white',linewidth=.5,zorder=5,clip_on=False)
+        ax.scatter(100*b['normal_false_positive_rate'],100*b['attack_recall'],s=24,
+                   facecolor=color,edgecolor='white',linewidth=.5,zorder=5,clip_on=False)
     ax.set(xlim=(0,100),ylim=(0,100),xticks=[0,25,50,75,100],yticks=[0,25,50,75,100],
            xlabel='False-positive budget (%)',ylabel='Best attack recall (%)')
-    ax.legend(loc='lower right',frameon=False,fontsize=8,handlelength=1.8)
-    if protocol=='udp':
-        ax.text(3,44,'Rule leads below\n0.75% FPR',fontsize=8,color=RULE)
+    protocols=ax.legend(handles=[Line2D([0],[0],color=PROTOCOL_COLORS[p],lw=2,label=p.upper())
+                                 for p in PROTOCOLS],loc='lower right',bbox_to_anchor=(1,.32),
+                         ncol=3,frameon=False,fontsize=8.5,handlelength=2)
+    ax.add_artist(protocols)
+    ax.legend(handles=[Line2D([0],[0],color='.3',lw=1.7,label='MLP'),
+                       Line2D([0],[0],color='.3',lw=1.3,ls=(0,(4,2.5)),label='Rate-only rule'),
+                       Line2D([0],[0],color='.3',ls='',marker='*',ms=8,label='MLP cutoff 0.5'),
+                       Line2D([0],[0],color='.3',ls='',marker='o',ms=4,label='Rule cutoff P95')],
+              loc='lower right',ncol=2,frameon=False,fontsize=8.5,handlelength=2)
+    ax.text(1.5,13,'UDP: rule leads below 0.75% FPR',fontsize=8,color=PROTOCOL_COLORS['udp'])
     sns.despine(ax=ax)
-    fig.savefig(path,format='svg',bbox_inches='tight',pad_inches=.03)
+    fig.savefig(path,format='svg',bbox_inches='tight',pad_inches=.04)
     plt.close(fig)
 
 
@@ -114,8 +103,7 @@ def main():
                               recall=original['mlp_05']['attack_recall'],fpr=original['mlp_05']['normal_false_positive_rate']))
         payload.append(dict(protocol=p,confusion=actual,budget5=b,
                             recall=original['mlp_05']['attack_recall'],fpr=original['mlp_05']['normal_false_positive_rate']))
-        score_plot(distribution,components/f'{p}-scores.svg')
-        tradeoff_plot(original,[r for r in budgets if r['protocol']==p],components/f'{p}-frontier.svg',p)
+    tradeoff_plot(front['protocols'],budgets,components/'combined-frontier.svg')
     assert len(score_rows)==2602
     data=out/'data';data.mkdir(exist_ok=True)
     (data/'layout.json').write_text(json.dumps(payload,indent=2)+'\n')
@@ -124,26 +112,24 @@ def main():
     shutil.copy2(diagnostics/'risk-distribution.csv',data/'score-bins.csv')
     renderer=Path(__file__).resolve().parent/'figure-renderer/render_mlp.cjs'
     subprocess.run(['node',str(renderer),str(data/'layout.json'),str(components/'flow-base.svg')],check=True)
-    embedded=[]
-    for i,p in enumerate(PROTOCOLS):
-        for name,y,height in [('scores',460,240),('frontier',760,425)]:
-            elem=ET.fromstring((components/f'{p}-{name}.svg').read_text())
-            elem.set('x',str(40+700*i));elem.set('y',str(y));elem.set('width','620');elem.set('height',str(height))
-            embedded.append(ET.tostring(elem,encoding='unicode'))
-    combined=(components/'flow-base.svg').read_text().replace('<!-- PLOTS -->',''.join(embedded))
+    elem=ET.fromstring((components/'combined-frontier.svg').read_text())
+    elem.set('x','40');elem.set('y','455');elem.set('width','2020');elem.set('height','490')
+    combined=(components/'flow-base.svg').read_text().replace('<!-- PLOTS -->',ET.tostring(elem,encoding='unicode'))
     combined='\n'.join(s.rstrip() for s in combined.splitlines())+'\n'
     (out/'mlp-figure.svg').write_text(combined)
     cairosvg.svg2pdf(bytestring=combined.encode(),write_to=str(out/'mlp-figure.pdf'))
-    cairosvg.svg2png(bytestring=combined.encode(),write_to=str(out/'mlp-figure.png'),output_width=6300,output_height=3780)
+    cairosvg.svg2png(bytestring=combined.encode(),write_to=str(out/'mlp-figure.png'),output_width=6300,output_height=2940)
+    shutil.copy2(components/'combined-frontier.svg',out/'combined-frontier.svg')
+    cairosvg.svg2pdf(url=str(out/'combined-frontier.svg'),write_to=str(out/'combined-frontier.pdf'))
     with Image.open(out/'mlp-figure.png') as image:
-        image.resize((2100,1260),Image.Resampling.LANCZOS).save(out/'preview.png')
+        image.resize((2100,980),Image.Resampling.LANCZOS).save(out/'preview.png')
     (out/'caption.txt').write_text(CAPTION)
     (out/'README.md').write_text(README)
     manifest=dict(input_sha256=hashes,source_root=str(repo),new_training=False,new_predictions=False,new_threshold_selection=False,
                   modified_traffic=False,post_hoc_descriptive_analysis=True,heldout_windows=2602,
                   primary_models='three frozen mixed_full v4 MLPs',fixed_threshold=.5,
                   comparator='single rate feature: HTTP requests/s; SYN packets/s; UDP IP bytes/s',
-                  not_compared_against='best tuned multifeature rules',histogram_bins=20,histogram_smoothed=False,
+                  not_compared_against='best tuned multifeature rules',layout='three confusion flows plus one shared six-curve frontier',protocols_pooled=False,
                   frontier_axes=[0,100],headline='best observed recall under <=5% test FPR budget, not a deployed cutoff',
                   packages={n:version(n) for n in ('numpy','matplotlib','seaborn','CairoSVG')},
                   script_sha256=sha(__file__),renderer_sha256=sha(renderer))
@@ -155,7 +141,7 @@ def main():
     for name in ('render_mlp.cjs','package.json','package-lock.json'):
         shutil.copy2(renderer.parent/name,node_dir/name)
     assert all(sha(repo/p)==h for p,h in hashes.items())
-    for p in components.glob('*.svg'):p.write_text('\n'.join(s.rstrip() for s in p.read_text().splitlines())+'\n')
+    for p in out.rglob('*.svg'):p.write_text('\n'.join(s.rstrip() for s in p.read_text().splitlines())+'\n')
     for p in data.glob('*.csv'):p.write_text('\n'.join(s.rstrip() for s in p.read_text().splitlines())+'\n')
     files=sorted(p for p in out.rglob('*') if p.is_file() and p.name!='SHA256SUMS' and p.suffix!='.zip')
     (out/'SHA256SUMS').write_text(''.join(f'{sha(p)}  {p.relative_to(out)}\n' for p in files))
@@ -164,18 +150,18 @@ def main():
     print(json.dumps(dict(output=str(out),heldout_windows=len(score_rows),headline=budget5,inputs_unchanged=True)))
 
 
-CAPTION="""Three frozen, protocol-specific MLPs on the existing v4 held-out test set (HTTP/SYN/UDP: 766/1,057/779 overlapping source-IP windows). Upper flows show actual confusion counts at the original score cutoff 0.5; each ribbon represents test windows, not requests or independent people. Source colours encode ground-truth normal/attack labels. Middle panels show within-class score histograms with 20 fixed bins of width 0.05, no smoothing; vertical scales differ to show each distribution, and all bins are retained. Scores are not calibrated attack probabilities. Lower panels reproduce the existing empirical threshold-sweep frontiers: maximum observed attack recall within each false-positive budget, for the MLP score and a rate-only rule (HTTP request rate, SYN packet rate, UDP IP-byte rate). Both axes retain 0–100%; stars mark MLP cutoff 0.5 and circles the original P95 rule threshold, estimated from normal training data. Headline values are best recalls under ≤5% test FPR budget, not the operating point used in the confusion flows and not newly selected deployment thresholds. HTTP/SYN/UDP recall is 52.94/97.83/73.16% for MLP versus 28.64/69.29/66.84% for the scalar rule under that budget. UDP's scalar rule is better below approximately 0.752% FPR. At cutoff 0.5, HTTP's false-positive rate is 24.53%, so neither perfect separation nor universal rule dominance is claimed. This is post-hoc descriptive reuse of synthetic local-network data; overlapping windows are correlated, no significance claim is made, and performance against the best tuned multifeature rules or real-world traffic is not established. No model, prediction, generator or deployed threshold was changed.
+CAPTION="""Three frozen, protocol-specific MLPs on the existing v4 held-out test set (HTTP/SYN/UDP: 766/1,057/779 overlapping source-IP windows). Upper flows show actual confusion counts at the original score cutoff 0.5; each ribbon represents test windows, not requests or independent people. Source colours encode ground-truth normal/attack labels. The score-distribution row has been omitted. The single lower panel reproduces the existing empirical threshold-sweep frontiers: maximum observed attack recall within each false-positive budget, for the MLP score and a rate-only rule (HTTP request rate, SYN packet rate, UDP IP-byte rate). Colours distinguish HTTP/SYN/UDP; solid lines denote MLP and dashed lines the rate-only rule. Protocol results are not pooled or averaged. Both axes retain 0–100%; stars mark MLP cutoff 0.5 and circles the original P95 rule threshold, estimated from normal training data. Headline values are best recalls under ≤5% test FPR budget, not the operating point used in the confusion flows and not newly selected deployment thresholds. HTTP/SYN/UDP recall is 52.94/97.83/73.16% for MLP versus 28.64/69.29/66.84% for the scalar rule under that budget. UDP's scalar rule is better below approximately 0.752% FPR. At cutoff 0.5, HTTP's false-positive rate is 24.53%, so neither perfect separation nor universal rule dominance is claimed. This is post-hoc descriptive reuse of synthetic local-network data; overlapping windows are correlated, no significance claim is made, and performance against the best tuned multifeature rules or real-world traffic is not established. No model, prediction, generator or deployed threshold was changed.
 
-三个协议各用一个冻结的v4全量MLP，测试窗口分别为766/1,057/779。上方流向图为原门槛0.5的真实混淆计数，单位是IP统计窗口；中间为固定20箱、每类各自归一化的分数分布，未平滑、未删箱，纵轴随协议分布改变，分数不是校准概率；下方复用此前完整阈值扫描，比较同一误报预算内最高识别率，坐标均保留0–100%。顶部数字是≤5%测试误报预算下的曲线读数，与上方门槛0.5的流向不是同一操作点，没有据此重新选择部署阈值。对照仅是单速率规则；UDP在约0.752%以下误报预算时规则更好，HTTP在0.5时误报率仍达24.53%。这些是本地合成流量的事后描述性结果，窗口相关，不能外推为真实网络或所有组合规则上的优势。数据、预测、模型和原部署门槛均未修改。
+三个协议各用一个冻结的v4全量MLP，测试窗口分别为766/1,057/779。上方流向图为原门槛0.5的真实混淆计数，单位是IP统计窗口；删除风险分数分布行，下方将三个协议的完整阈值曲线合并到一个坐标系，颜色区分协议、实线表示MLP、虚线表示单速率规则，未合并样本或平均曲线，比较同一误报预算内最高识别率，坐标均保留0–100%。顶部数字是≤5%测试误报预算下的曲线读数，与上方门槛0.5的流向不是同一操作点，没有据此重新选择部署阈值。对照仅是单速率规则；UDP在约0.752%以下误报预算时规则更好，HTTP在0.5时误报率仍达24.53%。这些是本地合成流量的事后描述性结果，窗口相关，不能外推为真实网络或所有组合规则上的优势。数据、预测、模型和原部署门槛均未修改。
 """
 
 README="""# MLP 专用 Figure
 
-本图只展示MLP，不含Q学习或服务队列结果。文件mlp-figure.pdf为单页矢量主图，另有6300×3780 PNG、SVG、预览及中英文图注caption.txt。
+本图只展示MLP，不含Q学习或服务队列结果。文件mlp-figure.pdf为单页矢量主图，另有6300×2940 PNG、SVG、预览及中英文图注caption.txt。
 
-## 三层证据
+## 两行布局
 
-每列是一个协议。上层是0.5门槛的真实类别→预测类别流向；中层是正常/攻击的风险分数分布；下层是冻结分数的完整阈值权衡。顶部直接报告≤5%误报预算时MLP与单速率规则的最高识别率。
+第一行保留HTTP、SYN、UDP三个0.5门槛分类流向图。第二行使用一个坐标系展示全部六条阈值曲线，颜色区分协议、实线/虚线区分MLP/单速率规则。取消风险分数分布行，没有合并样本、取平均或改变任何曲线。顶部仍报告≤5%误报预算时的最高识别率。单独的合并曲线另存为combined-frontier.pdf/svg，方便poster排版。
 
 | 协议 | MLP识别率（≤5% FPR） | 单速率规则识别率 | 差值 |
 |---|---:|---:|---:|
@@ -187,7 +173,7 @@ README="""# MLP 专用 Figure
 
 ## 开源图型
 
-流向图继续沿用用户认可的[Plotly Sankey官方示例](https://plotly.com/python/sankey-diagram/)，布局直接调用Plotly.js使用的@plotly/d3-sankey。分数直方图使用Seaborn/Matplotlib的经验分布绘法，参考[Seaborn联合及边缘直方图](https://seaborn.pydata.org/examples/joint_histogram.html)；曲线仍是原有的阈值扫描数据，不生成新点或平滑。样式与上一张Q流向图保持同一套字体、流程配色与矢量导出方式。
+流向图继续沿用用户认可的[Plotly Sankey官方示例](https://plotly.com/python/sankey-diagram/)，布局直接调用Plotly.js使用的@plotly/d3-sankey。曲线使用Seaborn/Matplotlib，仍是原有的阈值扫描数据，不生成新点或平滑。样式与上一张Q流向图保持同一套字体、流程配色与矢量导出方式。
 
 ## 数据与核验
 
@@ -200,7 +186,7 @@ README="""# MLP 专用 Figure
 ```bash
 npm ci --prefix ddos-lab/figure-renderer
 uv run --python 3.13 --with numpy --with matplotlib --with seaborn --with cairosvg --with pillow python ddos-lab/plot_mlp_figure.py \\
-  --output artifacts/mlp/mlp-figure-20261127
+  --output artifacts/mlp/mlp-figure-compact-20261127
 ```
 
 macOS使用Homebrew Cairo时可为Python命令添加前缀 `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`。code/归档源码和Node锁文件，data/保留混淆计数、逐窗口分数、分箱及完整误报预算扫描；manifest.json记录来源，SHA256SUMS核验产物。

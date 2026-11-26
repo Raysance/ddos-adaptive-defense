@@ -6,6 +6,8 @@
 
 ## 当前进度
 
+MLP 主图最新采用[两行紧凑版](artifacts/mlp/mlp-figure-compact-20261127/mlp-figure.pdf)：上方保留三个分类流向图，下方合并三协议共六条完整阈值曲线，颜色表示协议、实线/虚线表示MLP/单速率规则；删去分数分布行，数据不变。[独立合并曲线](artifacts/mlp/mlp-figure-compact-20261127/combined-frontier.pdf)可单独用于poster。
+
 2026-11-27 补充 [MLP 专用 Figure](artifacts/mlp/mlp-figure-20261127/mlp-figure.pdf)：以三协议为列，分别展示原 0.5 门槛下的分类流向、风险分数分布及完整阈值权衡。顶部比较同样 ≤5% 误报预算下的识别率，MLP 为 52.94% / 97.83% / 73.16%，单速率规则为 28.64% / 69.29% / 66.84%；这是此前已归档测试前沿的读数，不是新部署阈值。复用冻结 v4 数据与三个主模型，保留 HTTP 的高误报及 UDP 极低误报区间的交叉；[数据、图注和复现代码](artifacts/mlp/mlp-figure-20261127/README.md)一并归档。
 
 2026-11-27 整理[请求流向与配对结果Figure](artifacts/qlearning/q-flows-20261127/q-flow-comparison.pdf)：采用用户选定的Plotly Sankey与Seaborn联合分布参考，直接复用Plotly.js的布局引擎和Seaborn绘图组件。前三个面板展示人工/Q两次回放中正常请求的结局，第四个面板保留全部54个协议回合的配对比较。复用冻结测试，未改数据或模型；[图注、来源、数据和复现文件](artifacts/qlearning/q-flows-20261127/README.md)完整归档。
