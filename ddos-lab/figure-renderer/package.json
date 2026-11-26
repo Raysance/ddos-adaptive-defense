@@ -1,0 +1,7 @@
+{
+  "name": "ddos-figure-renderer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static SVG Sankey figures using the same layout dependency as Plotly.js",
+  "dependencies": {"@plotly/d3-sankey": "0.12.3"}
+}

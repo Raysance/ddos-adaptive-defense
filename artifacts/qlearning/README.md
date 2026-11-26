@@ -1,5 +1,7 @@
 # Q-learning 归档
 
+- [请求流向与配对结果Figure](q-flows-20261127/q-flow-comparison.pdf)：当前绘图入口，基于用户选定的Plotly Sankey与Seaborn联合分布参考；三个协议的正常请求结局及全部54个协议回合配对比较。[来源、图注与统计口径](q-flows-20261127/README.md)、源码、Node锁文件、数据与PDF/PNG/SVG均归档。只整理冻结结果，无训练或调参。
+- 设计过程版本：[SciencePlots官方样式版](q-scienceplots-20261127/README.md)、[LaTeX四联图初版](q-paper-20261127/README.md)、[早期四页说明版](q-poster-20261126/README.md)，仅作版本记录。
 - [180秒持续运行测试](q180-20261126/evaluation/report.md)：冻结原MLP和Q，36个新回合；含每10秒、按分钟和难度的结果。HTTP/UDP整体有收益，SYN和UDP困难档收益有限。
 - [32秒回合与重训对照](q32-20261126/evaluation/report.md)：原模型直接用于长回合，以及独立32秒数据重训；含每秒结果、前后段比较、原始Q及部署动作。新模型未超过原模型，完整结果保留。
 - [2026-11-23最终Q表与完整测试](q-final-20261123/report.md)：主版本及两种子敏感性、24回合新流量测试、强对照、实际动作热力图；每协议48×3。

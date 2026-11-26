@@ -6,6 +6,8 @@
 
 ## 当前进度
 
+2026-11-27 整理[请求流向与配对结果Figure](artifacts/qlearning/q-flows-20261127/q-flow-comparison.pdf)：采用用户选定的Plotly Sankey与Seaborn联合分布参考，直接复用Plotly.js的布局引擎和Seaborn绘图组件。前三个面板展示人工/Q两次回放中正常请求的结局，第四个面板保留全部54个协议回合的配对比较。复用冻结测试，未改数据或模型；[图注、来源、数据和复现文件](artifacts/qlearning/q-flows-20261127/README.md)完整归档。
+
 2026-11-26 完成[180秒持续运行测试](artifacts/qlearning/q180-20261126/evaluation/report.md)：36个全新测试回合，111,768个重叠特征窗口；冻结原16秒训练的MLP与Q，未重训或调参。HTTP/SYN/UDP正常成功率为 **84.84% / 90.61% / 83.09%**，固定MLP为79.67% / 90.34% / 75.28%，人工风险策略为82.26% / 90.30% / 75.21%。Q相对人工策略的增益为2.58 / 0.31 / 7.88个百分点；SYN额外收益很小，UDP收益主要来自简单、中等档，困难档为67.14%对人工策略65.87%，不能声称越困难优势越大或Q不可替代。
 
 最后一分钟Q的成功率为85.27% / 91.09% / 81.86%，仍高于同段固定MLP；UDP较第一分钟下降2.93个百分点，完整变化见[每10秒曲线](artifacts/qlearning/q180-20261126/evaluation/figures/timeline180.png)。本轮仍为抓包后的队列回放模拟，未部署在线防火墙；每协议仅6个独立正常场景/重复块。原始流量、全部结果及[预先指定的困难混合示例](artifacts/qlearning/q180-20261126/evaluation/figures/prespecified-example180.png)均保留。33项检查通过，抓包丢包0，发送调度跳过记录完整保留；VM已恢复2核/3GB/25GB。
