@@ -1,0 +1,30 @@
+{
+  "sha256": {
+    "ddos-lab/q_replay.py": "32c78e47f6d766e9b6ba1b406c0143b132e9af2fd4adf87515bef3ee4d6aa3c6",
+    "ddos-lab/global_quota.py": "d6ac84d61ee50e48677216b94c05f5b14fe4bd91ab071f93fa4cac1aecbd9dbb",
+    "ddos-lab/q_policy_v2.py": "53b9ca0921436c56dffbadf893710ed25dc5d5ede5f6c97b2776aa8d9f9ca2ad",
+    "ddos-lab/q_policy_v4.py": "e990018566bc8443dbdb3cde12c351fe39c229aeb98249785f4325010d3de26a",
+    "ddos-lab/evaluate_q_duration.py": "2198c738482d817f87ad3e5070051aad3efee18385db30d4921f359fa87fe145",
+    "ddos-lab/evaluate_q_long.py": "3e522ad544dd44c0ebf0c1fe521130c84c39d5882ff8d3cbefa894e9ada0bb01",
+    "ddos-lab/cache_q_holdout.py": "96b93b0224c63c95c44eac2ada414a501be7cc1b62dee1e4930bb6454e399c3f",
+    "ddos-lab/extract_mlp_features.py": "9d147ce2611977fb878a409fac01d3162c7b7cb275b0a5da546285e0817b1189",
+    "ddos-lab/train_mlp.py": "70e389cb7ad6ccb268015c66ca37ac1e961dbb4bf39fbc348df42430c802344d",
+    "ddos-lab/train_q_v2.py": "375d0e9e0db77e88e9dd11ecc04a1f4b06a2b7fef5b5890225f410d24c2cf96f",
+    "ddos-lab/report_q_long.py": "c1f5aec6bb2d0093937d737cf9c4d5d972e5358d2e975a0d11025852bacd6cde",
+    "artifacts/mlp/mlp-v4-20261121/http-train-mixed_full/model.joblib": "2bddf878681cbdf8aa82317c7dce76e1c7b84fb0b90f9ef5f929840d13aa9892",
+    "artifacts/qlearning/q-final-20261123/http/qtable.npy": "9d9cb984b92bd4923b83858a9fb151ba29b5daf59937641c6ae5b3654c6272f1",
+    "artifacts/qlearning/q-final-20261123/http/policy.npy": "ba1362dc61afd1653de41760ace66ba028f961060c18ed4eeb4abc23b1098157",
+    "artifacts/qlearning/q-final-20261123/http/visits.npy": "e40a66ce27d480c6c0e9dd61ed9fa20b3bb10576cfcaa7752dacf0576b6dea91",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-mixed_full/model.joblib": "2a0ced466c12a97d0a69c5d7e428fcd125928b3e3401cd698f946e52338d29d6",
+    "artifacts/qlearning/q-final-20261123/syn/qtable.npy": "4152ae71b52be7676a6cfa1ff6743bb98889bb056c8c7142906e3f9050f3be6b",
+    "artifacts/qlearning/q-final-20261123/syn/policy.npy": "4dad51f09c75fd9d4db56762447711d2304971c1fd3d1f26feb0b350c82dff71",
+    "artifacts/qlearning/q-final-20261123/syn/visits.npy": "7fadc3405a251436dc9e3fa5d082c9da7451ea306e083cb819d603fae85c2512",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-mixed_full/model.joblib": "14818f4b9fcf5e787720e769c5fd8451fb556d9ef3050bc23d73713fe5c00f01",
+    "artifacts/qlearning/q-final-20261123/udp/qtable.npy": "88265daf42b566448c43c0ca44286da5232c0b3f4b0c0d2d86850554a77d7c69",
+    "artifacts/qlearning/q-final-20261123/udp/policy.npy": "01921971d7c358f4748fceb7c7ad289f92e3ccca8e95974e76f130e0c2cbf925",
+    "artifacts/qlearning/q-final-20261123/udp/visits.npy": "07fa160de8a4c964a3837f48464e337f0a815d07372949d25aae423f8a6d31f4"
+  },
+  "VM_files_match_repository_files": true,
+  "models_retrained": false,
+  "report_layout_and_explanation_updated_after_evaluation": true
+}

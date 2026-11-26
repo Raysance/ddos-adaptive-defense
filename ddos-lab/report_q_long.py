@@ -53,7 +53,7 @@ def main():
         ax.set_xticks(range(4), ['共享额度', '固定MLP', '风险先验', 'MLP＋Q'], rotation=20, ha='right')
     fig.text(.065, .035, '16秒训练的模型全部冻结；无测试调参。真实抓包后的队列回放模拟，尚非在线防火墙。', fontsize=10)
     save(fig, 'success180')
-    fig, axes = canvas('后半段是否退化｜每10秒正常访问成功率', '前5秒积累特征；随后连续控制175秒，期间不重置队列、风险窗口或滑动限额。')
+    fig, axes = canvas('后半段是否退化｜每10秒正常访问成功率', '前5秒积累特征；随后连续控制175秒，期间不重置队列、风险窗口或滑动限额。', bottom=.24)
     for ax, protocol in zip(axes, PROTOCOLS):
         bins = data['ten_second_bins'][protocol]
         for name in POLICIES:
@@ -66,7 +66,7 @@ def main():
     fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.51, .055), ncol=4, frameon=False)
     fig.text(.065, .015, '同一时间格按全部正常尝试数加权；末格[175,180)仅5秒。流量组成变化会影响曲线。', fontsize=10)
     save(fig, 'timeline180')
-    fig, axes = canvas('预先指定回合｜困难混合流量的3分钟轨迹', 'mixed-switching-d3-r00，在采集前指定；单回合用于解释动态，不代表全部实验。')
+    fig, axes = canvas('预先指定回合｜困难混合流量的3分钟轨迹', 'mixed-switching-d3-r00，在采集前指定；单回合用于解释动态，不代表全部实验。', bottom=.24)
     for ax, protocol in zip(axes, PROTOCOLS):
         for name in POLICIES:
             y = []
@@ -87,6 +87,19 @@ def main():
              '## 整体正常成功率', '', '| 策略 | HTTP | SYN | UDP |', '|---|---:|---:|---:|']
     for name in POLICIES:
         lines.append('| ' + NAMES[name] + ' | ' + ' | '.join(pct(data['summary'][p][name]['normal_success']) for p in PROTOCOLS) + ' |')
+    differences = {p: 100*(data['summary'][p]['q_frozen']['normal_success']-data['summary'][p]['mlp_fixed']['normal_success']) for p in PROTOCOLS}
+    hard_udp = data['difficulties']['udp']['3']
+    lines += ['', 'Q相对固定MLP的整体差值为' + '、'.join(f'{p.upper()} {differences[p]:+.2f}个百分点' for p in PROTOCOLS) + '。'
+              f'UDP困难档为{pct(hard_udp["q_frozen"]["normal_success"])}对{pct(hard_udp["mlp_fixed"]["normal_success"])}，'
+              '增益很小；整体优势不能推广为每种协议、每档难度都明显改善。']
+    lines += ['', '“未训练风险策略”仍使用训练好的MLP，只是选限额时不用学到的Q表：风险<0.25选宽松，'
+              '0.25≤风险<0.75选中等，风险≥0.75选严格；每秒最多调整一档，不根据服务器负载改变目标档位。'
+              '它沿用Q方案的风险分档和切换限制，用于单独检查学习Q表的收益。'
+              '“MLP固定限额”对照则以1/3、2/3分风险，直接映射到三档，没有上述每次最多调一档的限制。']
+    prior_gains = {p: 100*(data['summary'][p]['q_frozen']['normal_success']-data['summary'][p]['risk_prior']['normal_success']) for p in PROTOCOLS}
+    lines += ['', '相对人工风险策略，Q的整体增益为' + '、'.join(f'{p.upper()} {prior_gains[p]:+.2f}个百分点' for p in PROTOCOLS) + '。'
+              'SYN额外收益很小，UDP收益主要来自简单和中等档。这轮不支持“越困难，Q优势越大”，'
+              '也没有与精心调优的负载反馈规则比较，不能声称Q不可替代或优于所有人工策略。']
     lines += ['', '![整体对照](figures/success180.png)', '', '## 最后一分钟是否仍有效', '',
               '第1分钟只计算[5,60)，第2、3分钟分别为[60,120)、[120,180)。所有正常请求以其到达时刻分组，'
               '允许等待最后请求的完成/超时结果，不因回合结束漏算失败。', '',
