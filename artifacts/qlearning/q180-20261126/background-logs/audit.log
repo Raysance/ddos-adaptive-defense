@@ -1,0 +1,27 @@
+{
+  "episodes": 36,
+  "window_samples": 111768,
+  "split_episodes": {
+    "test": 36
+  },
+  "capture_drops": 0,
+  "syn_missing_handshake_rows": 1882,
+  "syn_rows": 44199,
+  "source_hashes": {
+    "build_mlp_dataset.py": "7a2f485bd5d8ff889474d0b726054882224fffa7aa1e3bed75fdfbdddf35522f",
+    "mlp_common.py": "44921f4fa64cc530ff537db3b4802d398634af438fdb1ac49e241aeab4786e51",
+    "mlp_services.py": "d8b275838bc05a337e6894ac9a6e8dd8a405bedca4e343bbae93385a37a26229",
+    "attack_generator.py": "ff8337e10cee5f4e6e0774c1ebb3fcb4cc3f6affb860e02e41192e79f86fc41c",
+    "normal_client.py": "4b5b16cd08e3017a609e9c2c22e0627371a5397b749eaacf09e1bf7009da2661",
+    "traffic_profiles.py": "f869787e8cd17ce9df3be2f390bdd3aa44d66f897c7ee0498a4d29d9766490bb"
+  },
+  "total_episode_wall_seconds": 6571.617,
+  "max_attack_schedule_lag_p99_seconds": 1.3515509033203081,
+  "max_attack_attempt_schedule_lag_p99_seconds": 0.04643337249755859,
+  "generator_queue_full_errors": 0,
+  "attack_deadline_misses": 82713,
+  "normal_deadline_misses": 12405,
+  "business_success_denominator": "Actual client attempts; generator skips are reported separately",
+  "schedule_lag_note": "All-event lag includes dropped deadlines; attempt lag excludes generator skips. HTTP lag is measured before connection setup.",
+  "note": "Process CPU excludes uncharged kernel and other namespace service overhead; 100% = one core."
+}

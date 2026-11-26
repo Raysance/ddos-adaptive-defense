@@ -1,0 +1,290 @@
+[
+  {
+    "episode": "http-switching-d1-r00",
+    "captured_packets": 110435,
+    "http_requests": 37799,
+    "syn_packets": 1213,
+    "udp_packets": 0,
+    "rows": 1378
+  },
+  {
+    "episode": "http-switching-d1-r01",
+    "captured_packets": 138630,
+    "http_requests": 47297,
+    "syn_packets": 2211,
+    "udp_packets": 0,
+    "rows": 1397
+  },
+  {
+    "episode": "http-switching-d1-r02",
+    "captured_packets": 110205,
+    "http_requests": 36480,
+    "syn_packets": 1452,
+    "udp_packets": 0,
+    "rows": 1333
+  },
+  {
+    "episode": "http-switching-d2-r00",
+    "captured_packets": 108798,
+    "http_requests": 36690,
+    "syn_packets": 1554,
+    "udp_packets": 0,
+    "rows": 1728
+  },
+  {
+    "episode": "http-switching-d2-r01",
+    "captured_packets": 132560,
+    "http_requests": 46279,
+    "syn_packets": 1462,
+    "udp_packets": 0,
+    "rows": 1743
+  },
+  {
+    "episode": "http-switching-d2-r02",
+    "captured_packets": 119465,
+    "http_requests": 37087,
+    "syn_packets": 2644,
+    "udp_packets": 0,
+    "rows": 1677
+  },
+  {
+    "episode": "http-switching-d3-r00",
+    "captured_packets": 114686,
+    "http_requests": 35841,
+    "syn_packets": 2075,
+    "udp_packets": 0,
+    "rows": 2518
+  },
+  {
+    "episode": "http-switching-d3-r01",
+    "captured_packets": 134502,
+    "http_requests": 47012,
+    "syn_packets": 1703,
+    "udp_packets": 0,
+    "rows": 2470
+  },
+  {
+    "episode": "http-switching-d3-r02",
+    "captured_packets": 106569,
+    "http_requests": 35503,
+    "syn_packets": 1431,
+    "udp_packets": 0,
+    "rows": 2508
+  },
+  {
+    "episode": "mixed-switching-d1-r00",
+    "captured_packets": 240346,
+    "http_requests": 44051,
+    "syn_packets": 30895,
+    "udp_packets": 13575,
+    "rows": 4896
+  },
+  {
+    "episode": "mixed-switching-d1-r01",
+    "captured_packets": 265592,
+    "http_requests": 39309,
+    "syn_packets": 40211,
+    "udp_packets": 21984,
+    "rows": 4999
+  },
+  {
+    "episode": "mixed-switching-d1-r02",
+    "captured_packets": 344144,
+    "http_requests": 44192,
+    "syn_packets": 59543,
+    "udp_packets": 38478,
+    "rows": 4975
+  },
+  {
+    "episode": "mixed-switching-d2-r00",
+    "captured_packets": 269629,
+    "http_requests": 45954,
+    "syn_packets": 32809,
+    "udp_packets": 14056,
+    "rows": 6194
+  },
+  {
+    "episode": "mixed-switching-d2-r01",
+    "captured_packets": 283634,
+    "http_requests": 37032,
+    "syn_packets": 38113,
+    "udp_packets": 21029,
+    "rows": 6039
+  },
+  {
+    "episode": "mixed-switching-d2-r02",
+    "captured_packets": 368644,
+    "http_requests": 42167,
+    "syn_packets": 57074,
+    "udp_packets": 36773,
+    "rows": 6141
+  },
+  {
+    "episode": "mixed-switching-d3-r00",
+    "captured_packets": 303333,
+    "http_requests": 43516,
+    "syn_packets": 31749,
+    "udp_packets": 13574,
+    "rows": 9335
+  },
+  {
+    "episode": "mixed-switching-d3-r01",
+    "captured_packets": 326039,
+    "http_requests": 38628,
+    "syn_packets": 40766,
+    "udp_packets": 22528,
+    "rows": 9339
+  },
+  {
+    "episode": "mixed-switching-d3-r02",
+    "captured_packets": 434637,
+    "http_requests": 42708,
+    "syn_packets": 57794,
+    "udp_packets": 36636,
+    "rows": 9671
+  },
+  {
+    "episode": "syn-switching-d1-r00",
+    "captured_packets": 95937,
+    "http_requests": 0,
+    "syn_packets": 26760,
+    "udp_packets": 0,
+    "rows": 1366
+  },
+  {
+    "episode": "syn-switching-d1-r01",
+    "captured_packets": 153406,
+    "http_requests": 0,
+    "syn_packets": 49853,
+    "udp_packets": 0,
+    "rows": 1373
+  },
+  {
+    "episode": "syn-switching-d1-r02",
+    "captured_packets": 130655,
+    "http_requests": 0,
+    "syn_packets": 40307,
+    "udp_packets": 0,
+    "rows": 1323
+  },
+  {
+    "episode": "syn-switching-d2-r00",
+    "captured_packets": 119922,
+    "http_requests": 0,
+    "syn_packets": 26980,
+    "udp_packets": 0,
+    "rows": 1702
+  },
+  {
+    "episode": "syn-switching-d2-r01",
+    "captured_packets": 192484,
+    "http_requests": 0,
+    "syn_packets": 45980,
+    "udp_packets": 0,
+    "rows": 1708
+  },
+  {
+    "episode": "syn-switching-d2-r02",
+    "captured_packets": 145005,
+    "http_requests": 0,
+    "syn_packets": 42749,
+    "udp_packets": 0,
+    "rows": 1628
+  },
+  {
+    "episode": "syn-switching-d3-r00",
+    "captured_packets": 125537,
+    "http_requests": 0,
+    "syn_packets": 26693,
+    "udp_packets": 0,
+    "rows": 2607
+  },
+  {
+    "episode": "syn-switching-d3-r01",
+    "captured_packets": 228546,
+    "http_requests": 0,
+    "syn_packets": 51896,
+    "udp_packets": 0,
+    "rows": 2457
+  },
+  {
+    "episode": "syn-switching-d3-r02",
+    "captured_packets": 231203,
+    "http_requests": 0,
+    "syn_packets": 43251,
+    "udp_packets": 0,
+    "rows": 2518
+  },
+  {
+    "episode": "udp-switching-d1-r00",
+    "captured_packets": 19155,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 16724,
+    "rows": 1262
+  },
+  {
+    "episode": "udp-switching-d1-r01",
+    "captured_packets": 20282,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 16896,
+    "rows": 1273
+  },
+  {
+    "episode": "udp-switching-d1-r02",
+    "captured_packets": 31732,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 27456,
+    "rows": 1310
+  },
+  {
+    "episode": "udp-switching-d2-r00",
+    "captured_packets": 19374,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 17293,
+    "rows": 1618
+  },
+  {
+    "episode": "udp-switching-d2-r01",
+    "captured_packets": 19296,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 16388,
+    "rows": 1640
+  },
+  {
+    "episode": "udp-switching-d2-r02",
+    "captured_packets": 33026,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 28824,
+    "rows": 1677
+  },
+  {
+    "episode": "udp-switching-d3-r00",
+    "captured_packets": 18853,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 16837,
+    "rows": 2640
+  },
+  {
+    "episode": "udp-switching-d3-r01",
+    "captured_packets": 20161,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 17149,
+    "rows": 2626
+  },
+  {
+    "episode": "udp-switching-d3-r02",
+    "captured_packets": 33777,
+    "http_requests": 0,
+    "syn_packets": 0,
+    "udp_packets": 28661,
+    "rows": 2699
+  }
+]

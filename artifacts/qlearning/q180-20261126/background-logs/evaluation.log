@@ -1,0 +1,504 @@
+{
+  "summary": {
+    "http": {
+      "global_quota": {
+        "normal_success": 0.4685355783782195,
+        "normal_limited": 0.5314644216217804,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.6049172165036096,
+        "normal_attempts": 136122,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.11711768264413097
+      },
+      "mlp_fixed": {
+        "normal_success": 0.7966750415068835,
+        "normal_limited": 0.19851309854395321,
+        "normal_capacity_failed": 0.0048118599491632505,
+        "attack_limited": 0.774177933769733,
+        "normal_attempts": 136122,
+        "switch_rate": 0.14118599838027535,
+        "queue_pressure": 0.13840864238010286
+      },
+      "risk_prior": {
+        "normal_success": 0.822570929019556,
+        "normal_limited": 0.17009006626408663,
+        "normal_capacity_failed": 0.007339004716357385,
+        "attack_limited": 0.7688325297588583,
+        "normal_attempts": 136122,
+        "switch_rate": 0.13860643690572602,
+        "queue_pressure": 0.17028198475819642
+      },
+      "q_frozen": {
+        "normal_success": 0.8483639676172845,
+        "normal_limited": 0.14117482846270257,
+        "normal_capacity_failed": 0.01046120392001293,
+        "attack_limited": 0.6813125994347509,
+        "normal_attempts": 136122,
+        "switch_rate": 0.057920153573892436,
+        "queue_pressure": 0.36465143447472304
+      }
+    },
+    "syn": {
+      "global_quota": {
+        "normal_success": 0.31349321327478996,
+        "normal_limited": 0.68650678672521,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.7530277926866263,
+        "normal_attempts": 89734,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.15255945736025456
+      },
+      "mlp_fixed": {
+        "normal_success": 0.9033699601043083,
+        "normal_limited": 0.08433815499141908,
+        "normal_capacity_failed": 0.012291884904272628,
+        "attack_limited": 0.9302172543345857,
+        "normal_attempts": 89734,
+        "switch_rate": 0.05789389908361189,
+        "queue_pressure": 0.13875925082269522
+      },
+      "risk_prior": {
+        "normal_success": 0.9029687743776049,
+        "normal_limited": 0.08433815499141908,
+        "normal_capacity_failed": 0.012693070630975996,
+        "attack_limited": 0.9295195202202879,
+        "normal_attempts": 89734,
+        "switch_rate": 0.07071878481933738,
+        "queue_pressure": 0.143876879071606
+      },
+      "q_frozen": {
+        "normal_success": 0.9060556756636281,
+        "normal_limited": 0.08433815499141908,
+        "normal_capacity_failed": 0.009606169344952861,
+        "attack_limited": 0.930184584509836,
+        "normal_attempts": 89734,
+        "switch_rate": 0.07433431111717488,
+        "queue_pressure": 0.14164407483880145
+      }
+    },
+    "udp": {
+      "global_quota": {
+        "normal_success": 0.3939130786008563,
+        "normal_limited": 0.6060869213991437,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.6678837120884602,
+        "normal_attempts": 49516,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.12473273068964796
+      },
+      "mlp_fixed": {
+        "normal_success": 0.7528071734388885,
+        "normal_limited": 0.20676145084417158,
+        "normal_capacity_failed": 0.04043137571693998,
+        "attack_limited": 0.776896989346549,
+        "normal_attempts": 49516,
+        "switch_rate": 0.12557259804356177,
+        "queue_pressure": 0.3137612140296909
+      },
+      "risk_prior": {
+        "normal_success": 0.7521003312060748,
+        "normal_limited": 0.20355036755796108,
+        "normal_capacity_failed": 0.04434930123596413,
+        "attack_limited": 0.7728006572514254,
+        "normal_attempts": 49516,
+        "switch_rate": 0.13024204273428494,
+        "queue_pressure": 0.31720355513174336
+      },
+      "q_frozen": {
+        "normal_success": 0.8309435334033444,
+        "normal_limited": 0.12274820260117941,
+        "normal_capacity_failed": 0.04630826399547621,
+        "attack_limited": 0.7731217914012289,
+        "normal_attempts": 49516,
+        "switch_rate": 0.09058131631054762,
+        "queue_pressure": 0.3463775128287106
+      }
+    }
+  },
+  "minutes": {
+    "http": {
+      "minute1": {
+        "start": 5,
+        "end": 60,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.4650099772611258,
+            "normal_limited": 0.5349900227388742,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.6051345546984572,
+            "normal_attempts": 43098,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.1087204961443872
+          },
+          "mlp_fixed": {
+            "normal_success": 0.7897582254396955,
+            "normal_limited": 0.19546150633440068,
+            "normal_capacity_failed": 0.014780268225903755,
+            "attack_limited": 0.7396837745441796,
+            "normal_attempts": 43098,
+            "switch_rate": 0.15100578671810416,
+            "queue_pressure": 0.25808607131622996
+          },
+          "risk_prior": {
+            "normal_success": 0.8061394960322985,
+            "normal_limited": 0.17251380574504618,
+            "normal_capacity_failed": 0.021346698222655343,
+            "attack_limited": 0.7327149807152875,
+            "normal_attempts": 43098,
+            "switch_rate": 0.149995407366584,
+            "queue_pressure": 0.29495162201394554
+          },
+          "q_frozen": {
+            "normal_success": 0.8271845561278945,
+            "normal_limited": 0.14824353798320108,
+            "normal_capacity_failed": 0.024571905888904358,
+            "attack_limited": 0.6600905066619915,
+            "normal_attempts": 43098,
+            "switch_rate": 0.06723615321025075,
+            "queue_pressure": 0.45517640717611085
+          }
+        }
+      },
+      "minute2": {
+        "start": 60,
+        "end": 120,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.4726073176516246,
+            "normal_limited": 0.5273926823483754,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.6054189228705973,
+            "normal_attempts": 46381,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.1288540006194636
+          },
+          "mlp_fixed": {
+            "normal_success": 0.8100946508268472,
+            "normal_limited": 0.1899053491731528,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.7835405511691926,
+            "normal_attempts": 46381,
+            "switch_rate": 0.14172115214702244,
+            "queue_pressure": 0.09395032396402632
+          },
+          "risk_prior": {
+            "normal_success": 0.8424786011513336,
+            "normal_limited": 0.15635712899678747,
+            "normal_capacity_failed": 0.0011642698518790021,
+            "attack_limited": 0.7780248258059311,
+            "normal_attempts": 46381,
+            "switch_rate": 0.130500088354833,
+            "queue_pressure": 0.13282997721633985
+          },
+          "q_frozen": {
+            "normal_success": 0.8636510640132813,
+            "normal_limited": 0.13136844828701408,
+            "normal_capacity_failed": 0.00498048769970462,
+            "attack_limited": 0.6860422905889827,
+            "normal_attempts": 46381,
+            "switch_rate": 0.05840254461919067,
+            "queue_pressure": 0.3572758295223758
+          }
+        }
+      },
+      "minute3": {
+        "start": 120,
+        "end": 180,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.4677443560662908,
+            "normal_limited": 0.5322556439337093,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.6042053469590257,
+            "normal_attempts": 46643,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.11307878562689681
+          },
+          "mlp_fixed": {
+            "normal_success": 0.7897219304075639,
+            "normal_limited": 0.20989215959522328,
+            "normal_capacity_failed": 0.00038590999721287226,
+            "attack_limited": 0.7968830717139014,
+            "normal_attempts": 46643,
+            "switch_rate": 0.13104005748158792,
+            "queue_pressure": 0.0731626509380629
+          },
+          "risk_prior": {
+            "normal_success": 0.8179576785369723,
+            "normal_limited": 0.18150633535578758,
+            "normal_capacity_failed": 0.0005359861072401004,
+            "attack_limited": 0.7932260258908614,
+            "normal_attempts": 46643,
+            "switch_rate": 0.13571043650080833,
+            "queue_pressure": 0.0934534914822829
+          },
+          "q_frozen": {
+            "normal_success": 0.85273245717471,
+            "normal_limited": 0.14439465729048304,
+            "normal_capacity_failed": 0.002872885534806938,
+            "attack_limited": 0.6963270984538112,
+            "normal_attempts": 46643,
+            "switch_rate": 0.04832045985270343,
+            "queue_pressure": 0.28904581445079813
+          }
+        }
+      }
+    },
+    "syn": {
+      "minute1": {
+        "start": 5,
+        "end": 60,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.29621959352732635,
+            "normal_limited": 0.7037804064726737,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.7686122061365452,
+            "normal_attempts": 28489,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.13914316334706195
+          },
+          "mlp_fixed": {
+            "normal_success": 0.8908701604127909,
+            "normal_limited": 0.09157920600933693,
+            "normal_capacity_failed": 0.017550633577872163,
+            "attack_limited": 0.9243214068552768,
+            "normal_attempts": 28489,
+            "switch_rate": 0.06762619654293782,
+            "queue_pressure": 0.20095970404255714
+          },
+          "risk_prior": {
+            "normal_success": 0.8909052616799467,
+            "normal_limited": 0.09157920600933693,
+            "normal_capacity_failed": 0.017515532310716418,
+            "attack_limited": 0.9237475148426237,
+            "normal_attempts": 28489,
+            "switch_rate": 0.07816266097376214,
+            "queue_pressure": 0.20574526443211633
+          },
+          "q_frozen": {
+            "normal_success": 0.8950823124714802,
+            "normal_limited": 0.09157920600933693,
+            "normal_capacity_failed": 0.013338481519182842,
+            "attack_limited": 0.9246288490049123,
+            "normal_attempts": 28489,
+            "switch_rate": 0.08477377591074994,
+            "queue_pressure": 0.2020415607284128
+          }
+        }
+      },
+      "minute2": {
+        "start": 60,
+        "end": 120,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.31610376268139206,
+            "normal_limited": 0.6838962373186079,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.7491995510600353,
+            "normal_attempts": 31148,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.1522703889858269
+          },
+          "mlp_fixed": {
+            "normal_success": 0.9089187106716322,
+            "normal_limited": 0.07814305894439451,
+            "normal_capacity_failed": 0.01293823038397329,
+            "attack_limited": 0.9298359165742851,
+            "normal_attempts": 31148,
+            "switch_rate": 0.05221707478491065,
+            "queue_pressure": 0.1239832284713142
+          },
+          "risk_prior": {
+            "normal_success": 0.908340824451008,
+            "normal_limited": 0.07814305894439451,
+            "normal_capacity_failed": 0.013516116604597407,
+            "attack_limited": 0.9290440746121695,
+            "normal_attempts": 31148,
+            "switch_rate": 0.06551952349437459,
+            "queue_pressure": 0.12956074732297984
+          },
+          "q_frozen": {
+            "normal_success": 0.9114549890843714,
+            "normal_limited": 0.07814305894439451,
+            "normal_capacity_failed": 0.010401951971234108,
+            "attack_limited": 0.9298703444856814,
+            "normal_attempts": 31148,
+            "switch_rate": 0.06790205162144275,
+            "queue_pressure": 0.12798667324890586
+          }
+        }
+      },
+      "minute3": {
+        "start": 120,
+        "end": 180,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.32714224009037446,
+            "normal_limited": 0.6728577599096256,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.7404294164901775,
+            "normal_attempts": 30097,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.16514679524677553
+          },
+          "mlp_fixed": {
+            "normal_success": 0.9094594145595907,
+            "normal_limited": 0.083895404857627,
+            "normal_capacity_failed": 0.006645180582782337,
+            "attack_limited": 0.9369239757540349,
+            "normal_attempts": 30097,
+            "switch_rate": 0.05402202704586644,
+            "queue_pressure": 0.09651819105586937
+          },
+          "risk_prior": {
+            "normal_success": 0.9088281224042263,
+            "normal_limited": 0.083895404857627,
+            "normal_capacity_failed": 0.007276472738146659,
+            "attack_limited": 0.9361936756006719,
+            "normal_attempts": 30097,
+            "switch_rate": 0.06866025372926252,
+            "queue_pressure": 0.10148032423976437
+          },
+          "q_frozen": {
+            "normal_success": 0.910854902481975,
+            "normal_limited": 0.083895404857627,
+            "normal_capacity_failed": 0.005249692660398046,
+            "attack_limited": 0.9364565836558826,
+            "normal_attempts": 30097,
+            "switch_rate": 0.07054231144569915,
+            "queue_pressure": 0.09993711436321993
+          }
+        }
+      }
+    },
+    "udp": {
+      "minute1": {
+        "start": 5,
+        "end": 60,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.39312800896920136,
+            "normal_limited": 0.6068719910307987,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.6721192840621566,
+            "normal_attempts": 15163,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.12164103811731103
+          },
+          "mlp_fixed": {
+            "normal_success": 0.7727362659104399,
+            "normal_limited": 0.18756182813427422,
+            "normal_capacity_failed": 0.039701905955285895,
+            "attack_limited": 0.7823190660626749,
+            "normal_attempts": 15163,
+            "switch_rate": 0.13253012048192772,
+            "queue_pressure": 0.30577110765554283
+          },
+          "risk_prior": {
+            "normal_success": 0.7696366154454923,
+            "normal_limited": 0.18960627844094177,
+            "normal_capacity_failed": 0.040757106113565915,
+            "attack_limited": 0.7793087291280247,
+            "normal_attempts": 15163,
+            "switch_rate": 0.13685993975903615,
+            "queue_pressure": 0.3095130969435917
+          },
+          "q_frozen": {
+            "normal_success": 0.8479192771878916,
+            "normal_limited": 0.1063773659566049,
+            "normal_capacity_failed": 0.04570335685550353,
+            "attack_limited": 0.778961578645685,
+            "normal_attempts": 15163,
+            "switch_rate": 0.09920933734939759,
+            "queue_pressure": 0.3348840055459315
+          }
+        }
+      },
+      "minute2": {
+        "start": 60,
+        "end": 120,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.3901145886779545,
+            "normal_limited": 0.6098854113220455,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.6709871101994423,
+            "normal_attempts": 17541,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.124778847195124
+          },
+          "mlp_fixed": {
+            "normal_success": 0.7415198677384414,
+            "normal_limited": 0.21714839518841572,
+            "normal_capacity_failed": 0.04133173707314292,
+            "attack_limited": 0.7772239801844341,
+            "normal_attempts": 17541,
+            "switch_rate": 0.1211472602739726,
+            "queue_pressure": 0.3196820113934366
+          },
+          "risk_prior": {
+            "normal_success": 0.7402656633031184,
+            "normal_limited": 0.2132147540049028,
+            "normal_capacity_failed": 0.04651958269197879,
+            "attack_limited": 0.7732653856101621,
+            "normal_attempts": 17541,
+            "switch_rate": 0.12071917808219178,
+            "queue_pressure": 0.32072344254886703
+          },
+          "q_frozen": {
+            "normal_success": 0.8281169830682401,
+            "normal_limited": 0.12410922980445813,
+            "normal_capacity_failed": 0.04777378712730175,
+            "attack_limited": 0.7738280478884899,
+            "normal_attempts": 17541,
+            "switch_rate": 0.08458904109589041,
+            "queue_pressure": 0.35929975869022635
+          }
+        }
+      },
+      "minute3": {
+        "start": 120,
+        "end": 180,
+        "policies": {
+          "global_quota": {
+            "normal_success": 0.39858434451582203,
+            "normal_limited": 0.601415655484178,
+            "normal_capacity_failed": 0.0,
+            "attack_limited": 0.6605705463336884,
+            "normal_attempts": 16812,
+            "switch_rate": 0.0,
+            "queue_pressure": 0.12752066570881415
+          },
+          "mlp_fixed": {
+            "normal_success": 0.7466095645967167,
+            "normal_limited": 0.21324054246966453,
+            "normal_capacity_failed": 0.04014989293361884,
+            "attack_limited": 0.7713192876690798,
+            "normal_attempts": 16812,
+            "switch_rate": 0.12364519205757392,
+            "queue_pressure": 0.31516468084224786
+          },
+          "risk_prior": {
+            "normal_success": 0.7486319295741137,
+            "normal_limited": 0.20604330240304544,
+            "normal_capacity_failed": 0.04532476802284083,
+            "attack_limited": 0.7660308048010972,
+            "normal_attempts": 16812,
+            "switch_rate": 0.13378999393046043,
+            "queue_pressure": 0.32073325438709194
+          },
+          "q_frozen": {
+            "normal_success": 0.8185819652629075,
+            "normal_limited": 0.13609326671425173,
+            "normal_capacity_failed": 0.04532476802284083,
+            "attack_limited": 0.766746880523606,
+            "normal_attempts": 16812,
+            "switch_rate": 0.08870198560652041,
+            "queue_pressure": 0.34399098197640904
+          }
+        }
+      }
+    }
+  }
+}

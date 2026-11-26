@@ -1,0 +1,2038 @@
+{
+  "summary": {
+    "episodes": 36,
+    "window_samples": 111768,
+    "split_episodes": {
+      "test": 36
+    },
+    "capture_drops": 0,
+    "syn_missing_handshake_rows": 1882,
+    "syn_rows": 44199,
+    "source_hashes": {
+      "build_mlp_dataset.py": "7a2f485bd5d8ff889474d0b726054882224fffa7aa1e3bed75fdfbdddf35522f",
+      "mlp_common.py": "44921f4fa64cc530ff537db3b4802d398634af438fdb1ac49e241aeab4786e51",
+      "mlp_services.py": "d8b275838bc05a337e6894ac9a6e8dd8a405bedca4e343bbae93385a37a26229",
+      "attack_generator.py": "ff8337e10cee5f4e6e0774c1ebb3fcb4cc3f6affb860e02e41192e79f86fc41c",
+      "normal_client.py": "4b5b16cd08e3017a609e9c2c22e0627371a5397b749eaacf09e1bf7009da2661",
+      "traffic_profiles.py": "f869787e8cd17ce9df3be2f390bdd3aa44d66f897c7ee0498a4d29d9766490bb"
+    },
+    "total_episode_wall_seconds": 6571.617,
+    "max_attack_schedule_lag_p99_seconds": 1.3515509033203081,
+    "max_attack_attempt_schedule_lag_p99_seconds": 0.04643337249755859,
+    "generator_queue_full_errors": 0,
+    "attack_deadline_misses": 82713,
+    "normal_deadline_misses": 12405,
+    "business_success_denominator": "Actual client attempts; generator skips are reported separately",
+    "schedule_lag_note": "All-event lag includes dropped deadlines; attempt lag excludes generator skips. HTTP lag is measured before connection setup.",
+    "note": "Process CPU excludes uncharged kernel and other namespace service overhead; 100% = one core."
+  },
+  "episodes": [
+    {
+      "episode": "http-switching-d1-r00",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 181.5426603171938,
+          "observed_mean": 173.65555555555557,
+          "relative_difference": -0.04344491122834584,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 6541,
+          "successes": 6541,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.008256196975708008
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 225
+      },
+      "attack_schedule_lag_p99_seconds": 0.2933359622955318,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04159356594085693,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1449
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 11.393982808022923,
+          "peak_rss_mib": 26.578125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.7269340974212035,
+          "peak_rss_mib": 27.73828125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.5564469914040115,
+          "peak_rss_mib": 27.4609375
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 6.442120343839542,
+          "peak_rss_mib": 25.64453125
+        }
+      },
+      "wall_seconds": 182.399
+    },
+    {
+      "episode": "http-switching-d1-r01",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 219.3126801707836,
+          "observed_mean": 215.25555555555556,
+          "relative_difference": -0.018499270594243233,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 8550,
+          "successes": 8550,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.0027666807174682607
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 96
+      },
+      "attack_schedule_lag_p99_seconds": 0.06726062774658226,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03579689502716073,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 546
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 8.613165266106442,
+          "peak_rss_mib": 27.05078125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 1.7515406162464984,
+          "peak_rss_mib": 26.3828125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.4025210084033613,
+          "peak_rss_mib": 25.88671875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 4.56750700280112,
+          "peak_rss_mib": 24.546875
+        }
+      },
+      "wall_seconds": 182.403
+    },
+    {
+      "episode": "http-switching-d1-r02",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 167.58737144911518,
+          "observed_mean": 164.51111111111112,
+          "relative_difference": -0.018356158411005994,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 6872,
+          "successes": 6868,
+          "success_rate": 0.9994179278230501,
+          "p95_latency_seconds": 0.006544852256774895
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 150
+      },
+      "attack_schedule_lag_p99_seconds": 0.08953398466110234,
+      "attack_attempt_schedule_lag_p99_seconds": 0.040530264377593994,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 724
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 10.060906515580736,
+          "peak_rss_mib": 26.95703125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.2994334277620396,
+          "peak_rss_mib": 27.96875
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.7062322946175636,
+          "peak_rss_mib": 26.796875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.776203966005665,
+          "peak_rss_mib": 24.33984375
+        }
+      },
+      "wall_seconds": 182.554
+    },
+    {
+      "episode": "http-switching-d2-r00",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 181.5426603171938,
+          "observed_mean": 168.3388888888889,
+          "relative_difference": -0.07273095703916138,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 6389,
+          "successes": 6386,
+          "success_rate": 0.9995304429488183,
+          "p95_latency_seconds": 0.018223524093627926
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 377
+      },
+      "attack_schedule_lag_p99_seconds": 0.5605571770668032,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04091668128967285,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 2241,
+        "TimeoutError": 2
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 16.80058309037901,
+          "peak_rss_mib": 26.3828125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 4.570262390670553,
+          "peak_rss_mib": 27.05859375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 1.2860058309037898,
+          "peak_rss_mib": 25.7265625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 10.167346938775513,
+          "peak_rss_mib": 25.3984375
+        }
+      },
+      "wall_seconds": 182.892
+    },
+    {
+      "episode": "http-switching-d2-r01",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 219.3126801707836,
+          "observed_mean": 210.5611111111111,
+          "relative_difference": -0.03990452833305154,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 8378,
+          "successes": 8378,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.005829882621765133
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 268
+      },
+      "attack_schedule_lag_p99_seconds": 0.18654873371124306,
+      "attack_attempt_schedule_lag_p99_seconds": 0.039010047912597656,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1278
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 11.190028490028489,
+          "peak_rss_mib": 27.67578125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.154415954415954,
+          "peak_rss_mib": 26.90234375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.5700854700854702,
+          "peak_rss_mib": 27.28125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.838461538461539,
+          "peak_rss_mib": 24.77734375
+        }
+      },
+      "wall_seconds": 182.463
+    },
+    {
+      "episode": "http-switching-d2-r02",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 167.58737144911518,
+          "observed_mean": 167.84444444444443,
+          "relative_difference": 0.0015339640040079527,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 6879,
+          "successes": 6875,
+          "success_rate": 0.9994185201337403,
+          "p95_latency_seconds": 0.004896330833435051
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 143
+      },
+      "attack_schedule_lag_p99_seconds": 0.07835119962692261,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03601372241973875,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 464
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 8.903418803418804,
+          "peak_rss_mib": 26.1796875
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.017094017094017,
+          "peak_rss_mib": 27.37109375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.5253561253561254,
+          "peak_rss_mib": 27.3125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.366096866096866,
+          "peak_rss_mib": 26.08984375
+        }
+      },
+      "wall_seconds": 182.268
+    },
+    {
+      "episode": "http-switching-d3-r00",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 181.5426603171938,
+          "observed_mean": 165.01111111111112,
+          "relative_difference": -0.09106151235857471,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 6140,
+          "successes": 6130,
+          "success_rate": 0.998371335504886,
+          "p95_latency_seconds": 0.02932875156402589
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 626
+      },
+      "attack_schedule_lag_p99_seconds": 1.2065727233886687,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04203748703002923,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 3205,
+        "TimeoutError": 21,
+        "IncompleteReadError": 14
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 24.726785714285718,
+          "peak_rss_mib": 27.80859375
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 5.703571428571428,
+          "peak_rss_mib": 27.11328125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 1.6154761904761907,
+          "peak_rss_mib": 26.4765625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 13.510714285714286,
+          "peak_rss_mib": 27.16015625
+        }
+      },
+      "wall_seconds": 183.748
+    },
+    {
+      "episode": "http-switching-d3-r01",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 219.3126801707836,
+          "observed_mean": 214.42777777777778,
+          "relative_difference": -0.022273688822743172,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 8415,
+          "successes": 8415,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.006399106979370114
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 231
+      },
+      "attack_schedule_lag_p99_seconds": 0.15070777893066417,
+      "attack_attempt_schedule_lag_p99_seconds": 0.036979818344116386,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 972,
+        "IncompleteReadError": 24
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 11.851988636363636,
+          "peak_rss_mib": 27.0546875
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.635511363636364,
+          "peak_rss_mib": 27.953125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.665056818181818,
+          "peak_rss_mib": 26.64453125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 7.041477272727274,
+          "peak_rss_mib": 26.09765625
+        }
+      },
+      "wall_seconds": 182.556
+    },
+    {
+      "episode": "http-switching-d3-r02",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 167.58737144911518,
+          "observed_mean": 159.77777777777777,
+          "relative_difference": -0.04660013224032605,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 6749,
+          "successes": 6743,
+          "success_rate": 0.9991109794043562,
+          "p95_latency_seconds": 0.008136081695556541
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 273
+      },
+      "attack_schedule_lag_p99_seconds": 0.30907130241394043,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03792917251586914,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1129,
+        "IncompleteReadError": 12
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 9.998571428571429,
+          "peak_rss_mib": 26.8984375
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.5645714285714285,
+          "peak_rss_mib": 26.96875
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.576,
+          "peak_rss_mib": 27.13671875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.57942857142857,
+          "peak_rss_mib": 25.96484375
+        }
+      },
+      "wall_seconds": 182.393
+    },
+    {
+      "episode": "mixed-switching-d1-r00",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 221.21654299242624,
+          "observed_mean": 203.25555555555556,
+          "relative_difference": -0.08119188191764487,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 149.48998361765638,
+          "observed_mean": 138.15555555555557,
+          "relative_difference": -0.07582065224577424,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 54997.11024097909,
+          "observed_mean": 51494.183333333334,
+          "relative_difference": -0.06369292663372844,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 7470,
+          "successes": 7457,
+          "success_rate": 0.9982597054886212,
+          "p95_latency_seconds": 0.01248234510421748
+        },
+        "syn": {
+          "attempts": 4550,
+          "successes": 4550,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.005887198448181155
+        },
+        "udp": {
+          "attempts": 3336,
+          "successes": 3333,
+          "success_rate": 0.9991007194244604,
+          "p95_latency_seconds": 0.004408597946166992
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 1059
+      },
+      "attack_schedule_lag_p99_seconds": 1.1744757151603729,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03856789350509646,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 6350,
+        "TimeoutError": 19
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 18.31744186046512,
+          "peak_rss_mib": 27.55078125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 6.502034883720929,
+          "peak_rss_mib": 28.3203125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 3.5226744186046517,
+          "peak_rss_mib": 28.54296875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 14.69593023255814,
+          "peak_rss_mib": 27.2265625
+        }
+      },
+      "wall_seconds": 182.32
+    },
+    {
+      "episode": "mixed-switching-d1-r01",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 178.65595989117634,
+          "observed_mean": 171.55555555555554,
+          "relative_difference": -0.03974345070797427,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 198.34865675009593,
+          "observed_mean": 186.9388888888889,
+          "relative_difference": -0.057523796975254844,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 49597.426786881755,
+          "observed_mean": 46223.97777777778,
+          "relative_difference": -0.068016613515043,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 8432,
+          "successes": 8427,
+          "success_rate": 0.9994070208728653,
+          "p95_latency_seconds": 0.010232436656951902
+        },
+        "syn": {
+          "attempts": 5348,
+          "successes": 5348,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.003782999515533418
+        },
+        "udp": {
+          "attempts": 2011,
+          "successes": 2007,
+          "success_rate": 0.9980109398309299,
+          "p95_latency_seconds": 0.004294395446777344
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 808
+      },
+      "attack_schedule_lag_p99_seconds": 0.6995965337753297,
+      "attack_attempt_schedule_lag_p99_seconds": 0.035707607269287095,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 5003,
+        "TimeoutError": 17
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 17.165428571428574,
+          "peak_rss_mib": 26.41015625
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 6.7794285714285705,
+          "peak_rss_mib": 28.1875
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 3.8914285714285715,
+          "peak_rss_mib": 28.59765625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 15.439142857142857,
+          "peak_rss_mib": 27.35546875
+        }
+      },
+      "wall_seconds": 182.343
+    },
+    {
+      "episode": "mixed-switching-d1-r02",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 195.46353437518528,
+          "observed_mean": 193.62777777777777,
+          "relative_difference": -0.009391811128738933,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 289.80768897431903,
+          "observed_mean": 286.93333333333334,
+          "relative_difference": -0.009918148311242376,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 60997.31051596867,
+          "observed_mean": 60767.98333333333,
+          "relative_difference": -0.00375962777203597,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 9339,
+          "successes": 9339,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.0023503780364990236
+        },
+        "syn": {
+          "attempts": 5628,
+          "successes": 5628,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.0007228612899780268
+        },
+        "udp": {
+          "attempts": 2603,
+          "successes": 2602,
+          "success_rate": 0.9996158278908951,
+          "p95_latency_seconds": 0.0011750936508178726
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 197
+      },
+      "attack_schedule_lag_p99_seconds": 0.05918428421020505,
+      "attack_attempt_schedule_lag_p99_seconds": 0.02391953468322765,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1434,
+        "TimeoutError": 27
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 8.69719887955182,
+          "peak_rss_mib": 28.234375
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.8588235294117648,
+          "peak_rss_mib": 28.81640625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 1.864425770308123,
+          "peak_rss_mib": 29.29296875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 7.591876750700281,
+          "peak_rss_mib": 28.70703125
+        }
+      },
+      "wall_seconds": 182.755
+    },
+    {
+      "episode": "mixed-switching-d2-r00",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 221.21654299242624,
+          "observed_mean": 211.65,
+          "relative_difference": -0.04324515184541946,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 149.48998361765638,
+          "observed_mean": 144.52777777777777,
+          "relative_difference": -0.03319423629458821,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 54997.11024097909,
+          "observed_mean": 53596.16111111111,
+          "relative_difference": -0.02547314074738626,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 7861,
+          "successes": 7857,
+          "success_rate": 0.999491158885638,
+          "p95_latency_seconds": 0.0066792964935302734
+        },
+        "syn": {
+          "attempts": 4661,
+          "successes": 4661,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.0020401477813720703
+        },
+        "udp": {
+          "attempts": 3396,
+          "successes": 3393,
+          "success_rate": 0.9991166077738516,
+          "p95_latency_seconds": 0.0027098655700683594
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 497
+      },
+      "attack_schedule_lag_p99_seconds": 0.32727086544036865,
+      "attack_attempt_schedule_lag_p99_seconds": 0.0335946464538574,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 3074,
+        "TimeoutError": 13
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 13.606552706552709,
+          "peak_rss_mib": 27.94140625
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 3.9301994301994303,
+          "peak_rss_mib": 28.84765625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 2.197435897435897,
+          "peak_rss_mib": 28.50390625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 9.833618233618234,
+          "peak_rss_mib": 28.66015625
+        }
+      },
+      "wall_seconds": 182.393
+    },
+    {
+      "episode": "mixed-switching-d2-r01",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 178.65595989117634,
+          "observed_mean": 161.16666666666666,
+          "relative_difference": -0.09789370158802892,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 198.34865675009593,
+          "observed_mean": 177.40555555555557,
+          "relative_difference": -0.10558731043450957,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 49597.426786881755,
+          "observed_mean": 44309.17222222222,
+          "relative_difference": -0.1066235671334918,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 8026,
+          "successes": 8014,
+          "success_rate": 0.9985048592075754,
+          "p95_latency_seconds": 0.01740926504135132
+        },
+        "syn": {
+          "attempts": 5109,
+          "successes": 5103,
+          "success_rate": 0.998825601879037,
+          "p95_latency_seconds": 0.008956193923950188
+        },
+        "udp": {
+          "attempts": 1922,
+          "successes": 1917,
+          "success_rate": 0.9973985431841832,
+          "p95_latency_seconds": 0.0062606811523437216
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 1542
+      },
+      "attack_schedule_lag_p99_seconds": 1.3515509033203081,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03927492856979377,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 9496,
+        "TimeoutError": 80,
+        "IncompleteReadError": 4
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 20.29434523809524,
+          "peak_rss_mib": 28.46484375
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 7.360714285714285,
+          "peak_rss_mib": 29.18359375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 4.009523809523809,
+          "peak_rss_mib": 28.3125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 18.48392857142857,
+          "peak_rss_mib": 28.56640625
+        }
+      },
+      "wall_seconds": 182.437
+    },
+    {
+      "episode": "mixed-switching-d2-r02",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 195.46353437518528,
+          "observed_mean": 184.56666666666666,
+          "relative_difference": -0.05574885230307186,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 289.80768897431903,
+          "observed_mean": 277.7388888888889,
+          "relative_difference": -0.04164416799341586,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 60997.31051596867,
+          "observed_mean": 58117.48333333333,
+          "relative_difference": -0.04721236327102355,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 8945,
+          "successes": 8945,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.012408351898193344
+        },
+        "syn": {
+          "attempts": 5442,
+          "successes": 5442,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.005044901371002187
+        },
+        "udp": {
+          "attempts": 2519,
+          "successes": 2517,
+          "success_rate": 0.999206034140532,
+          "p95_latency_seconds": 0.004952979087829573
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 861
+      },
+      "attack_schedule_lag_p99_seconds": 0.3016276168823244,
+      "attack_attempt_schedule_lag_p99_seconds": 0.036590919494629004,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 6136,
+        "TimeoutError": 76
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 17.284857142857145,
+          "peak_rss_mib": 28.92578125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 5.572,
+          "peak_rss_mib": 29.09765625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 3.7731428571428576,
+          "peak_rss_mib": 28.53515625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 16.847428571428573,
+          "peak_rss_mib": 28.62890625
+        }
+      },
+      "wall_seconds": 182.424
+    },
+    {
+      "episode": "mixed-switching-d3-r00",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 221.21654299242624,
+          "observed_mean": 199.82777777777778,
+          "relative_difference": -0.09668700597758072,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 149.48998361765638,
+          "observed_mean": 136.75,
+          "relative_difference": -0.08522299159682059,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 54997.11024097909,
+          "observed_mean": 51655.822222222225,
+          "relative_difference": -0.060753883324350146,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 7552,
+          "successes": 7546,
+          "success_rate": 0.9992055084745762,
+          "p95_latency_seconds": 0.01653292179107665
+        },
+        "syn": {
+          "attempts": 4515,
+          "successes": 4515,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.005474805831909187
+        },
+        "udp": {
+          "attempts": 3295,
+          "successes": 3289,
+          "success_rate": 0.9981790591805766,
+          "p95_latency_seconds": 0.006526637077331519
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 1053
+      },
+      "attack_schedule_lag_p99_seconds": 0.6523501205444344,
+      "attack_attempt_schedule_lag_p99_seconds": 0.0398306703567505,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 6859,
+        "TimeoutError": 28,
+        "IncompleteReadError": 3
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 22.046355685131196,
+          "peak_rss_mib": 26.57421875
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 6.759475218658892,
+          "peak_rss_mib": 28.9453125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 3.684839650145773,
+          "peak_rss_mib": 28.30859375
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 19.157142857142855,
+          "peak_rss_mib": 31.4765625
+        }
+      },
+      "wall_seconds": 183.09
+    },
+    {
+      "episode": "mixed-switching-d3-r01",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 178.65595989117634,
+          "observed_mean": 167.80555555555554,
+          "relative_difference": -0.06073351452831486,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 198.34865675009593,
+          "observed_mean": 188.2111111111111,
+          "relative_difference": -0.05110972670592545,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 49597.426786881755,
+          "observed_mean": 47334.955555555556,
+          "relative_difference": -0.04561670590387584,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 8426,
+          "successes": 8423,
+          "success_rate": 0.9996439591739853,
+          "p95_latency_seconds": 0.012024939060211182
+        },
+        "syn": {
+          "attempts": 5373,
+          "successes": 5373,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.004299116134643554
+        },
+        "udp": {
+          "attempts": 2032,
+          "successes": 2030,
+          "success_rate": 0.9990157480314961,
+          "p95_latency_seconds": 0.003956258296966552
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 768
+      },
+      "attack_schedule_lag_p99_seconds": 0.4126012206077574,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03664278030395494,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 4773,
+        "TimeoutError": 30,
+        "IncompleteReadError": 21
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 16.60909090909091,
+          "peak_rss_mib": 27.578125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 5.523863636363637,
+          "peak_rss_mib": 27.90625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 3.1738636363636363,
+          "peak_rss_mib": 28.6953125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 15.45,
+          "peak_rss_mib": 30.69921875
+        }
+      },
+      "wall_seconds": 182.395
+    },
+    {
+      "episode": "mixed-switching-d3-r02",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "http": {
+          "expected_mean": 195.46353437518528,
+          "observed_mean": 187.0611111111111,
+          "relative_difference": -0.042987165309034174,
+          "unit": "events_per_second"
+        },
+        "syn": {
+          "expected_mean": 289.80768897431903,
+          "observed_mean": 275.2888888888889,
+          "relative_difference": -0.05009804997519134,
+          "unit": "events_per_second"
+        },
+        "udp": {
+          "expected_mean": 60997.31051596867,
+          "observed_mean": 57661.444444444445,
+          "relative_difference": -0.05468874026258774,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "http": {
+          "attempts": 9037,
+          "successes": 9034,
+          "success_rate": 0.9996680314263583,
+          "p95_latency_seconds": 0.01239171028137194
+        },
+        "syn": {
+          "attempts": 5535,
+          "successes": 5534,
+          "success_rate": 0.9998193315266486,
+          "p95_latency_seconds": 0.0034901618957519586
+        },
+        "udp": {
+          "attempts": 2559,
+          "successes": 2557,
+          "success_rate": 0.9992184447049629,
+          "p95_latency_seconds": 0.003392386436462402
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 636
+      },
+      "attack_schedule_lag_p99_seconds": 0.5828598260879514,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03665550708770762,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 6173,
+        "TimeoutError": 41,
+        "IncompleteReadError": 1
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 21.000569800569803,
+          "peak_rss_mib": 27.65234375
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 5.673219373219373,
+          "peak_rss_mib": 29.0078125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 3.9866096866096865,
+          "peak_rss_mib": 28.234375
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 20.703418803418803,
+          "peak_rss_mib": 32.46484375
+        }
+      },
+      "wall_seconds": 182.3
+    },
+    {
+      "episode": "syn-switching-d1-r00",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 125.8195339420531,
+          "observed_mean": 121.53888888888889,
+          "relative_difference": -0.03402210228449648,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 4883,
+          "successes": 4883,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.0019419670104980453
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 170
+      },
+      "attack_schedule_lag_p99_seconds": 0.16660530567169085,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03744585514068603,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 700,
+        "TimeoutError": 6
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 1.7756373937677052,
+          "peak_rss_mib": 26.8828125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.650991501416431,
+          "peak_rss_mib": 26.765625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.6195467422096317,
+          "peak_rss_mib": 27.4453125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 3.6093484419263455,
+          "peak_rss_mib": 24.1015625
+        }
+      },
+      "wall_seconds": 182.205
+    },
+    {
+      "episode": "syn-switching-d1-r01",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 268.5099437722324,
+          "observed_mean": 256.85,
+          "relative_difference": -0.04342462557782634,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 3620,
+          "successes": 3619,
+          "success_rate": 0.9997237569060774,
+          "p95_latency_seconds": 0.004195415973663324
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 151
+      },
+      "attack_schedule_lag_p99_seconds": 0.3537904500961304,
+      "attack_attempt_schedule_lag_p99_seconds": 0.034064090251922544,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1888,
+        "TimeoutError": 13
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 4.774137931034483,
+          "peak_rss_mib": 26.66015625
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 3.095977011494253,
+          "peak_rss_mib": 27.26953125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.9353448275862069,
+          "peak_rss_mib": 27.0234375
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 10.224137931034482,
+          "peak_rss_mib": 25.0
+        }
+      },
+      "wall_seconds": 182.292
+    },
+    {
+      "episode": "syn-switching-d1-r02",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 214.89348684063714,
+          "observed_mean": 194.93333333333334,
+          "relative_difference": -0.09288393892601339,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 5219,
+          "successes": 5218,
+          "success_rate": 0.9998083924123395,
+          "p95_latency_seconds": 0.013322877883911127
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 456
+      },
+      "attack_schedule_lag_p99_seconds": 0.8020188331604006,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04420898675918579,
+      "attack_generator_errors": {
+        "TimeoutError": 16,
+        "generator_deadline_missed": 3491
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 6.92172619047619,
+          "peak_rss_mib": 26.77734375
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 7.170535714285715,
+          "peak_rss_mib": 26.09765625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 1.7979166666666668,
+          "peak_rss_mib": 25.7890625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 14.251785714285715,
+          "peak_rss_mib": 24.734375
+        }
+      },
+      "wall_seconds": 183.826
+    },
+    {
+      "episode": "syn-switching-d2-r00",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 125.8195339420531,
+          "observed_mean": 122.37777777777778,
+          "relative_difference": -0.027354704444068588,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 4952,
+          "successes": 4952,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.00221229791641235
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 101
+      },
+      "attack_schedule_lag_p99_seconds": 0.110260660648346,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03393194675445554,
+      "attack_generator_errors": {
+        "TimeoutError": 31,
+        "generator_deadline_missed": 446
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 3.771388101983003,
+          "peak_rss_mib": 26.0625
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.64900849858357,
+          "peak_rss_mib": 26.6171875
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.5708215297450425,
+          "peak_rss_mib": 25.7109375
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.676203966005665,
+          "peak_rss_mib": 24.875
+        }
+      },
+      "wall_seconds": 182.553
+    },
+    {
+      "episode": "syn-switching-d2-r01",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 268.5099437722324,
+          "observed_mean": 236.10555555555555,
+          "relative_difference": -0.12068226510137878,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 3481,
+          "successes": 3480,
+          "success_rate": 0.9997127262280954,
+          "p95_latency_seconds": 0.0071146488189697266
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 290
+      },
+      "attack_schedule_lag_p99_seconds": 1.1221989035606452,
+      "attack_attempt_schedule_lag_p99_seconds": 0.040604887008666934,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 5981,
+        "TimeoutError": 93
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 8.953846153846156,
+          "peak_rss_mib": 28.1328125
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 3.7642011834319526,
+          "peak_rss_mib": 27.36328125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 1.1390532544378698,
+          "peak_rss_mib": 25.8828125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 15.977514792899408,
+          "peak_rss_mib": 25.71484375
+        }
+      },
+      "wall_seconds": 182.408
+    },
+    {
+      "episode": "syn-switching-d2-r02",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 214.89348684063714,
+          "observed_mean": 206.75555555555556,
+          "relative_difference": -0.0378696041686763,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 5533,
+          "successes": 5532,
+          "success_rate": 0.9998192662208567,
+          "p95_latency_seconds": 0.003390216827392575
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 142
+      },
+      "attack_schedule_lag_p99_seconds": 0.2881349349021896,
+      "attack_attempt_schedule_lag_p99_seconds": 0.0360225772857666,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1366,
+        "TimeoutError": 23
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 4.482,
+          "peak_rss_mib": 26.56640625
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 3.540571428571428,
+          "peak_rss_mib": 27.39453125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.7214285714285714,
+          "peak_rss_mib": 26.6875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 8.424285714285714,
+          "peak_rss_mib": 26.15234375
+        }
+      },
+      "wall_seconds": 182.398
+    },
+    {
+      "episode": "syn-switching-d3-r00",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 125.8195339420531,
+          "observed_mean": 120.89444444444445,
+          "relative_difference": -0.03914407678442785,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 4932,
+          "successes": 4932,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.0024476885795593215
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 121
+      },
+      "attack_schedule_lag_p99_seconds": 0.26772670745849625,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04028288364410406,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 991,
+        "TimeoutError": 20
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 4.494301994301995,
+          "peak_rss_mib": 27.2890625
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.9407407407407407,
+          "peak_rss_mib": 26.90234375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.7578347578347578,
+          "peak_rss_mib": 25.78125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 6.195726495726495,
+          "peak_rss_mib": 25.51171875
+        }
+      },
+      "wall_seconds": 182.279
+    },
+    {
+      "episode": "syn-switching-d3-r01",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 268.5099437722324,
+          "observed_mean": 267.49444444444447,
+          "relative_difference": -0.003781980337567544,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 3747,
+          "successes": 3747,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.000894522666931152
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 24
+      },
+      "attack_schedule_lag_p99_seconds": 0.039540624618530036,
+      "attack_attempt_schedule_lag_p99_seconds": 0.028368473052978516,
+      "attack_generator_errors": {
+        "TimeoutError": 46,
+        "generator_deadline_missed": 380
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 4.2706703910614525,
+          "peak_rss_mib": 27.65625
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 1.2452513966480445,
+          "peak_rss_mib": 27.0
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.4198324022346369,
+          "peak_rss_mib": 26.70703125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 6.428212290502794,
+          "peak_rss_mib": 25.62890625
+        }
+      },
+      "wall_seconds": 182.385
+    },
+    {
+      "episode": "syn-switching-d3-r02",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "syn": {
+          "expected_mean": 214.89348684063714,
+          "observed_mean": 209.48333333333332,
+          "relative_difference": -0.025175977117053966,
+          "unit": "events_per_second"
+        }
+      },
+      "normal_clients": {
+        "syn": {
+          "attempts": 5544,
+          "successes": 5544,
+          "success_rate": 1.0,
+          "p95_latency_seconds": 0.002090644836425775
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 131
+      },
+      "attack_schedule_lag_p99_seconds": 0.3337992572784423,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03425876617431642,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1020,
+        "TimeoutError": 54
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 6.39659090909091,
+          "peak_rss_mib": 25.4921875
+        },
+        "normal": {
+          "mean_cpu_percent_one_core": 2.8139204545454546,
+          "peak_rss_mib": 27.54296875
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 0.4642045454545455,
+          "peak_rss_mib": 25.6796875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 10.286079545454545,
+          "peak_rss_mib": 26.671875
+        }
+      },
+      "wall_seconds": 182.389
+    },
+    {
+      "episode": "udp-switching-d1-r00",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 51542.16271038085,
+          "observed_mean": 48957.62777777778,
+          "relative_difference": -0.05014409168520458,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 1963,
+          "successes": 1961,
+          "success_rate": 0.9989811512990321,
+          "p95_latency_seconds": 0.006816005706787097
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 134
+      },
+      "attack_schedule_lag_p99_seconds": 0.14355740547180187,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04635381698608398,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 764
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 25.91796875
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 4.0378612716763005,
+          "peak_rss_mib": 26.96875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.290173410404624,
+          "peak_rss_mib": 24.34765625
+        }
+      },
+      "wall_seconds": 182.487
+    },
+    {
+      "episode": "udp-switching-d1-r01",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 60810.94867079797,
+          "observed_mean": 58346.28333333333,
+          "relative_difference": -0.04052996033341264,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 2971,
+          "successes": 2970,
+          "success_rate": 0.9996634129922585,
+          "p95_latency_seconds": 0.0025826692581176758
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 118
+      },
+      "attack_schedule_lag_p99_seconds": 0.07882107257843016,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04563011169433595,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 494
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 26.7265625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 2.912571428571429,
+          "peak_rss_mib": 26.56640625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 3.0037142857142864,
+          "peak_rss_mib": 23.69140625
+        }
+      },
+      "wall_seconds": 183.153
+    },
+    {
+      "episode": "udp-switching-d1-r02",
+      "split": "test",
+      "difficulty": 1,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 53733.53931452024,
+          "observed_mean": 50840.305555555555,
+          "relative_difference": -0.05384409431937151,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 4015,
+          "successes": 4011,
+          "success_rate": 0.9990037359900373,
+          "p95_latency_seconds": 0.0044723749160766185
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 211
+      },
+      "attack_schedule_lag_p99_seconds": 0.7232059860229479,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03716692924499499,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 1196
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 26.58984375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 5.134883720930233,
+          "peak_rss_mib": 26.8671875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.7037790697674415,
+          "peak_rss_mib": 24.0
+        }
+      },
+      "wall_seconds": 182.301
+    },
+    {
+      "episode": "udp-switching-d2-r00",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 51542.16271038085,
+          "observed_mean": 50456.49444444444,
+          "relative_difference": -0.021063692496507323,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 2058,
+          "successes": 2057,
+          "success_rate": 0.999514091350826,
+          "p95_latency_seconds": 0.0028630971908569325
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 39
+      },
+      "attack_schedule_lag_p99_seconds": 0.05943630218505858,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04066761493682861,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 250
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 26.66796875
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 2.4931623931623927,
+          "peak_rss_mib": 27.55859375
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 2.3427350427350424,
+          "peak_rss_mib": 25.5703125
+        }
+      },
+      "wall_seconds": 182.546
+    },
+    {
+      "episode": "udp-switching-d2-r01",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 60810.94867079797,
+          "observed_mean": 56745.36111111111,
+          "relative_difference": -0.06685617719427543,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 2895,
+          "successes": 2893,
+          "success_rate": 0.9993091537132988,
+          "p95_latency_seconds": 0.006244730949401844
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 194
+      },
+      "attack_schedule_lag_p99_seconds": 0.27436834096908513,
+      "attack_attempt_schedule_lag_p99_seconds": 0.04643337249755859,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 859
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 25.25390625
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 4.472463768115942,
+          "peak_rss_mib": 28.13671875
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 5.04463768115942,
+          "peak_rss_mib": 24.88671875
+        }
+      },
+      "wall_seconds": 182.42
+    },
+    {
+      "episode": "udp-switching-d2-r02",
+      "split": "test",
+      "difficulty": 2,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 53733.53931452024,
+          "observed_mean": 53353.75,
+          "relative_difference": -0.007068012257618222,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 4174,
+          "successes": 4173,
+          "success_rate": 0.9997604216578821,
+          "p95_latency_seconds": 0.0013474464416503898
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 52
+      },
+      "attack_schedule_lag_p99_seconds": 0.049945807456970095,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03908805608749387,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 241
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 26.75
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 2.2249999999999996,
+          "peak_rss_mib": 27.3359375
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 2.3016853932584267,
+          "peak_rss_mib": 24.1015625
+        }
+      },
+      "wall_seconds": 182.225
+    },
+    {
+      "episode": "udp-switching-d3-r00",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 51542.16271038085,
+          "observed_mean": 49060.11111111111,
+          "relative_difference": -0.04815575188834369,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 2015,
+          "successes": 2014,
+          "success_rate": 0.9995037220843672,
+          "p95_latency_seconds": 0.0032622337341308566
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 82
+      },
+      "attack_schedule_lag_p99_seconds": 0.07413637638092041,
+      "attack_attempt_schedule_lag_p99_seconds": 0.046324071884155237,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 564
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 26.453125
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 2.5605714285714285,
+          "peak_rss_mib": 26.828125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 3.2617142857142856,
+          "peak_rss_mib": 24.515625
+        }
+      },
+      "wall_seconds": 183.078
+    },
+    {
+      "episode": "udp-switching-d3-r01",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 60810.94867079797,
+          "observed_mean": 59149.48888888889,
+          "relative_difference": -0.027321721141096548,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 3009,
+          "successes": 3007,
+          "success_rate": 0.9993353273512795,
+          "p95_latency_seconds": 0.0027364253997802703
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 80
+      },
+      "attack_schedule_lag_p99_seconds": 0.15709946155548146,
+      "attack_attempt_schedule_lag_p99_seconds": 0.042705636024475115,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 434
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 26.4609375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 2.664571428571428,
+          "peak_rss_mib": 27.5390625
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 2.7479999999999998,
+          "peak_rss_mib": 24.296875
+        }
+      },
+      "wall_seconds": 182.275
+    },
+    {
+      "episode": "udp-switching-d3-r02",
+      "split": "test",
+      "difficulty": 3,
+      "pattern": "switching",
+      "capture_drops": 0,
+      "budgets": {
+        "udp": {
+          "expected_mean": 53733.53931452024,
+          "observed_mean": 53149.6,
+          "relative_difference": -0.010867315311248167,
+          "unit": "victim_IP_bytes_per_second"
+        }
+      },
+      "normal_clients": {
+        "udp": {
+          "attempts": 4127,
+          "successes": 4124,
+          "success_rate": 0.9992730797189242,
+          "p95_latency_seconds": 0.002254629135131834
+        }
+      },
+      "normal_generator_errors": {
+        "generator_deadline_missed": 99
+      },
+      "attack_schedule_lag_p99_seconds": 0.06446301937103271,
+      "attack_attempt_schedule_lag_p99_seconds": 0.03626020431518551,
+      "attack_generator_errors": {
+        "generator_deadline_missed": 342
+      },
+      "process_resources": {
+        "victim_http": {
+          "mean_cpu_percent_one_core": 0.0,
+          "peak_rss_mib": 25.77734375
+        },
+        "server_dns": {
+          "mean_cpu_percent_one_core": 2.931534090909091,
+          "peak_rss_mib": 27.95703125
+        },
+        "attack": {
+          "mean_cpu_percent_one_core": 2.9377840909090907,
+          "peak_rss_mib": 24.66015625
+        }
+      },
+      "wall_seconds": 182.264
+    }
+  ]
+}

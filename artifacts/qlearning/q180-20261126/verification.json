@@ -1,0 +1,12 @@
+{
+  "original_frozen_files_unchanged": 27,
+  "episodes": 36,
+  "duration_seconds": 180,
+  "control_seconds": 175,
+  "selected_Q_hashes_verified": true,
+  "tests_passed": 33,
+  "capture_drops": 0,
+  "VM_capture_cpus": 4,
+  "VM_restored_cpus": 2,
+  "original_selection_sha256": "a809fd7641c5e4cf0a602be43583481bff99911cf1ce27fa10530ecdd48f93d6"
+}
