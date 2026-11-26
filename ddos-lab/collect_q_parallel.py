@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -20,6 +21,14 @@ def sha(path):
 
 
 def worker(a):
+    available = sorted(os.sched_getaffinity(0))
+    if len(available) < 4:
+        raise RuntimeError('Formal two-lane capture requires four vCPUs')
+    affinity = available[2 * a.worker:2 * a.worker + 2]
+    os.sched_setaffinity(0, affinity)
+    def terminate(signum, frame):
+        raise KeyboardInterrupt('Capture lane terminated; clean up owned namespaces')
+    signal.signal(signal.SIGTERM, terminate)
     from build_mlp_dataset import net_up, net_down, launch, stop, run_episode, NAMES, BASE, PYTHON, command
     manifest = json.loads((a.output / 'manifest.json').read_text())
     hashes = manifest['lane_source_sha256'][str(a.worker)]
@@ -49,7 +58,7 @@ def worker(a):
             assert all(sha(BASE / name) == expected for name, expected in hashes.items())
             plan = json.loads(claimed.read_text())
             run_episode(plan, a.output)
-            (a.output / 'episodes' / plan['episode'] / 'capture-lane.json').write_text(json.dumps({'lane': a.worker}))
+            (a.output / 'episodes' / plan['episode'] / 'capture-lane.json').write_text(json.dumps({'lane': a.worker, 'cpu_affinity': affinity}))
             claimed.rename(a.output / 'queue/done' / claimed.name)
             print(json.dumps({'episode': plan['episode'], 'lane': a.worker,
                               'completed': len(list((a.output / 'queue/done').glob('*.json'))), 'total': 48}), flush=True)
@@ -75,6 +84,8 @@ def main():
     if a.worker is not None:
         worker(a)
         return
+    if len(os.sched_getaffinity(0)) < 4:
+        raise RuntimeError('Formal two-lane capture requires four vCPUs; preserve the two-vCPU pilot separately')
     base = Path(__file__).resolve().parent
     original = json.loads((a.original_dataset / 'manifest.json').read_text())
     for name, expected in original['source_sha256'].items():
@@ -115,7 +126,7 @@ def main():
                     source_sha256=hashes['0'], lane_source_sha256=hashes,
                     original_source_sha256=original['source_sha256'],
                     runtime_delta='Copied runtime only: duration guard 30 -> 32 and isolated namespace prefix per lane',
-                    concurrency=2, test_used_for_selection=False)
+                    concurrency=2, cpus_per_lane=2, vm_vcpus=4, test_used_for_selection=False)
     (a.output / 'manifest.json').write_text(json.dumps(manifest, indent=2))
     for i, plan in enumerate(schedule):
         (a.output / 'queue/pending' / f'{i:03d}-{plan["episode"]}.json').write_text(json.dumps(plan))
