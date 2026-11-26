@@ -61,7 +61,8 @@ def worker(a):
             (a.output / 'episodes' / plan['episode'] / 'capture-lane.json').write_text(json.dumps({'lane': a.worker, 'cpu_affinity': affinity}))
             claimed.rename(a.output / 'queue/done' / claimed.name)
             print(json.dumps({'episode': plan['episode'], 'lane': a.worker,
-                              'completed': len(list((a.output / 'queue/done').glob('*.json'))), 'total': 48}), flush=True)
+                              'completed': len(list((a.output / 'queue/done').glob('*.json'))),
+                              'total': len(manifest['episodes'])}), flush=True)
     finally:
         for child in children:
             stop(child)
