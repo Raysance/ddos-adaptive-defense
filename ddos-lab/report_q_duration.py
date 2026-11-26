@@ -116,8 +116,10 @@ def main():
             for xx, v in zip(x, values): ax.text(xx, max(2, v-7), f'{v:.1f}%', ha='center', va='center', fontsize=10)
         ax.set_xticks([0, 1], ['前段：5–16秒', '后段：16–32秒'])
         ax.set_ylim(0, 100); ax.grid(axis='y', color='#e5eaf0', zorder=0); ax.set_title(protocol.upper())
-    axes[0].set_ylabel('正常访问成功率（%）'); axes[-1].legend(loc='lower right', frameon=False)
-    fig.text(.065, .035, '成功包括通过限额且在模拟服务器1秒期限内完成；被限流和容量不足均算失败。', fontsize=10)
+    axes[0].set_ylabel('正常访问成功率（%）')
+    handles, labels = axes[-1].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.76, .065), ncol=2, frameon=False, fontsize=10)
+    fig.text(.065, .025, '成功包括通过限额且在模拟服务器1秒期限内完成；被限流和容量不足均算失败。', fontsize=10)
     save(fig, 'early-late')
 
 
