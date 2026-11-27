@@ -3,7 +3,13 @@
 \newcommand{\ApproachCopy}{\textbf{Approach.} MLP estimates per-IP risk; Q-learning adapts quotas to queue pressure.}
 \newcommand{\RiskCopy}{Normalized 5 s features to risk score.\par One model per protocol.}
 \newcommand{\ControlCopy}{\(r\): risk; \(\rho\): queue pressure; \(a\): tier.\par \(b\): binning; \(\pi\): constrained policy; \(L\): quota.}
-\newcommand{\RewardCopy}{\(S/F\): protocol-wide normal success/failure counts.\par \(K\): switches; \(c\): fixed training reference.}
+\newcommand{\RewardCopy}{\(S/F\): protocol-wide normal successes/failures.\par \(K\): switches; \(c\): fixed training reference.}
+\newcommand{\RiskNote}{Risk from normalized\par 5 s features per IP.}
+\newcommand{\StateNote}{\(b\): binning; \(\rho\): queue pressure.\par \(a_{t-1}\): previous quota tier.}
+\newcommand{\QuotaNote}{\(L\): per-IP quota; \(\pi\in\mathcal C\).\par \(\mathcal C\): monotone; changes \(\leq1\) tier.}
+\newcommand{\HttpFeatures}{Request rate · burst excess\par Requests per connection}
+\newcommand{\SynFeatures}{SYN rate · handshake completion ratio\par Retransmission ratio}
+\newcommand{\UdpFeatures}{Packet rate · byte rate\par Burst excess}
 \newcommand{\PolicySetCopy}{\(\mathcal{C}\): monotone policies; at most one tier change per step.}
 \newcommand{\LearnCopy}{Train MLPs first; learn Q policies from paired replays.}
 \newcommand{\ApplyCopy}{48-state tables, 1 s decisions; enforce per-IP sliding quotas.}

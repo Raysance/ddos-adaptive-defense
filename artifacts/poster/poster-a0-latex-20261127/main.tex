@@ -1,19 +1,22 @@
-% A0 portrait poster, three vertically stacked research parts.
+% A0 portrait poster; typography follows the selected NeurIPS 2024 TURTLE reference.
 % XeLaTeX; text and data plots stay vector. Only the pipeline is raster.
 \documentclass{article}
 \usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
 \usepackage{fontspec}
-\setmainfont{DejaVuSans}[
-  Path=fonts/, Extension=.ttf,
-  UprightFont=*, BoldFont=*-Bold,
-  ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
+% Latin Modern is the OpenType continuation of the reference's Computer Modern.
+\setmainfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf,
+  ItalicFont=lmsans10-oblique.otf,
+  BoldItalicFont=lmsans10-boldoblique.otf]
+\newcommand{\PosterHeading}{\bfseries}
 \usepackage{graphicx,tikz,ragged2e,amsmath,unicode-math}
 \setmathfont{latinmodern-math.otf}
-\definecolor{Ink}{HTML}{263238}
+\definecolor{Ink}{HTML}{222222}
 \definecolor{Green}{HTML}{00A982}
 \definecolor{Purple}{HTML}{636EFA}
-\definecolor{Border}{HTML}{A9C6BE}
-\definecolor{Band}{HTML}{EAF4F0}
+\definecolor{Border}{HTML}{D8CEE4}
+\definecolor{Band}{HTML}{DFCCFB}
+\definecolor{SubInk}{HTML}{363076}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \hyphenpenalty=10000
@@ -27,20 +30,20 @@
     at ([xshift=#1mm,yshift=-#2mm]current page.north west) {#4};}
 \newcommand{\Label}[6]{%
   \Place{#1}{#2}{#3}{\fontsize{#4bp}{#5bp}\selectfont\RaggedRight #6\par}}
-\newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{32}{40}{\bfseries #4}}
+\newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{40}{48}{\PosterHeading #4}}
 \newcommand{\Panel}[4]{%
-  \begin{scope}
-    \clip[rounded corners=3mm]
-      ([xshift=#1mm,yshift=-#2mm]current page.north west)
-      rectangle ++(#3mm,-#4mm);
-    \fill[white] ([xshift=#1mm,yshift=-#2mm]current page.north west)
-      rectangle ++(#3mm,-#4mm);
-    \fill[Band] ([xshift=#1mm,yshift=-#2mm]current page.north west)
-      rectangle ++(#3mm,-22mm);
-  \end{scope}
-  \draw[Border,line width=1.4bp,rounded corners=3mm]
+  \fill[white] ([xshift=#1mm,yshift=-#2mm]current page.north west)
+    rectangle ++(#3mm,-#4mm);
+  \draw[Border,line width=1bp]
     ([xshift=#1mm,yshift=-#2mm]current page.north west)
-    rectangle ++(#3mm,-#4mm);}
+    -- ++(\dimexpr#3mm-8mm\relax,0)
+    arc[start angle=90,end angle=0,radius=8mm]
+    -- ++(0,\dimexpr8mm-#4mm\relax) -- ++(-#3mm,0) -- cycle;
+  % Rounded upper-right title corner, as in the selected reference.
+  \fill[Band] ([xshift=#1mm,yshift=-#2mm]current page.north west)
+    -- ++(\dimexpr#3mm-8mm\relax,0)
+    arc[start angle=90,end angle=0,radius=8mm] -- ++(0,-16mm)
+    -- ++(-#3mm,0) -- cycle;}
 \newsavebox{\BodyBox}
 \newlength{\BodyHeight}
 \newcommand{\Body}[8]{%
@@ -58,88 +61,96 @@
     ([xshift=#1mm,yshift=-#2mm]current page.north west) -- ++(15mm,0);
   \node[anchor=west,inner sep=0pt,text=Ink]
     at ([xshift=\dimexpr#1mm+20mm\relax,yshift=-#2mm]current page.north west)
-    {\fontsize{22bp}{28bp}\selectfont #3};}
+    {\fontsize{24bp}{30bp}\selectfont #3};}
 
 
 % A-D are subordinate evidence panels inside Part 3, without section title bars.
 \newcommand{\Subpanel}[4]{%
-  \draw[Border!65,line width=.9bp,rounded corners=2mm]
+  \draw[Border!65,line width=.8bp]
     ([xshift=#1mm,yshift=-#2mm]current page.north west)
     rectangle ++(#3mm,-#4mm);}
-\newcommand{\Subheading}[4]{\Label{#1}{#2}{#3}{26}{33}{\bfseries #4}}
+\newcommand{\Subheading}[4]{\Label{#1}{#2}{#3}{30}{37}{\PosterHeading\color{SubInk} #4}}
 
 \begin{document}
 \color{Ink}
 \begin{tikzpicture}[remember picture,overlay]
   % Exactly three first-level parts.
-  \Panel{22}{100}{797}{225}
-  \Panel{22}{337}{797}{280}
-  \Panel{22}{629}{797}{543}
-  \Subpanel{34}{674}{773}{130}
-  \Subpanel{34}{814}{435}{229}
-  \Subpanel{481}{814}{326}{229}
-  \Subpanel{34}{1053}{773}{90}
+  \Panel{22}{100}{797}{200}
+  \Panel{22}{312}{797}{268}
+  \Panel{22}{592}{797}{580}
+  \Subpanel{34}{637}{773}{145}
+  \Subpanel{34}{792}{435}{250}
+  \Subpanel{481}{792}{326}{250}
+  \Subpanel{34}{1052}{773}{90}
 
-  \Label{24}{23}{620}{86}{100}{\bfseries Risk-Aware DDoS Defense}
-  \Label{24}{64}{620}{32}{41}{MLP risk estimation + constrained Q-learning}
-  \Label{668}{28}{149}{27}{34}{\bfseries Ruiyang Li}
-  \Label{668}{44}{149}{27}{34}{\bfseries Xuanyin Wu}
-  \Label{668}{65}{149}{22}{29}{Computer Networks · 2026}
+  \Label{24}{17}{620}{80}{94}{\bfseries Risk-aware DDoS defense}
+  \Label{24}{60}{620}{32}{40}{MLP risk estimation + constrained Q-learning}
+  \Label{668}{22}{149}{30}{37}{Ruiyang Li}
+  \Label{668}{39}{149}{30}{37}{Xuanyin Wu}
+  \Label{668}{64}{149}{24}{30}{Computer Networks · 2026}
 
-  % Part 1 spans the page; definitions and objective are two internal columns.
-  \Heading{34}{106}{773}{01\quad PROBLEM FORMULATION}
-  \Body{problem}{34}{136}{773}{23}{36}{45}{\ProblemCopy}
-  \Label{34}{164}{403}{32}{40}{\bfseries STATE \& DECISION}
-  \Label{34}{185}{403}{44}{55}{\(\displaystyle\RiskEquation\)}
-  \Label{34}{214}{403}{40}{50}{\(\displaystyle\StateEquation\)}
-  \Label{34}{243}{403}{42}{52}{\(\displaystyle\QuotaEquation\)}
-  \Body{control}{34}{273}{403}{26}{29}{36}{\ControlCopy}
-  \Label{34}{303}{403}{29}{37}{\(\widetilde{\mathbf{x}}\): normalized 5 s features.}
+  % Put each definition beside the expression it explains.
+  \Heading{34}{104}{773}{01\quad Problem formulation}
+  \Body{problem}{34}{135}{773}{22}{34}{42}{\ProblemCopy}
+  \Subheading{34}{158}{420}{From traffic to quotas}
+  \Label{34}{183}{205}{40}{48}{\(\displaystyle\RiskEquation\)}
+  \Body{risk-note}{249}{181}{215}{27}{28}{35}{\RiskNote}
+  \Label{34}{217}{205}{40}{48}{\(\displaystyle\StateEquation\)}
+  \Body{state-note}{249}{215}{215}{27}{28}{35}{\StateNote}
+  \Label{34}{251}{205}{40}{48}{\(\displaystyle\QuotaEquation\)}
+  \Body{quota-note}{249}{249}{215}{40}{28}{35}{\QuotaNote}
   \draw[Border,line width=.9bp]
-    ([xshift=459mm,yshift=-164mm]current page.north west) -- ++(0,-149mm);
-  \Label{483}{164}{324}{32}{40}{\bfseries LEARNING OBJECTIVE}
-  \Label{483}{184}{324}{38}{48}{\(\displaystyle\ObjectiveEquation\)}
-  \Label{483}{229}{324}{38}{48}{\(\displaystyle\RewardEquation\)}
-  \Body{reward}{483}{264}{324}{27}{28}{35}{\RewardCopy}
-  \Body{constraints}{483}{295}{324}{25}{28}{35}{\PolicySetCopy}
+    ([xshift=477mm,yshift=-158mm]current page.north west) -- ++(0,-130mm);
+  \Subheading{495}{158}{312}{Learning objective}
+  \Label{495}{181}{312}{40}{48}{\(\displaystyle\ObjectiveEquation\)}
+  \Label{495}{228}{312}{40}{48}{\(\displaystyle\RewardEquation\)}
+  \Body{reward}{495}{268}{312}{28}{28}{35}{\RewardCopy}
 
-  % Part 2 is below formulation, with a larger diagram and short side notes.
-  \Heading{34}{343}{773}{02\quad METHOD}
-  \Place{34}{367}{490}{\includegraphics[width=490mm]{figures/pipeline.png}}
-  \Label{548}{380}{259}{32}{40}{\bfseries LEARN}
-  \Body{learn}{548}{402}{259}{50}{33}{42}{\LearnCopy}
-  \Label{548}{460}{259}{32}{40}{\bfseries APPLY}
-  \Body{apply}{548}{482}{259}{50}{33}{42}{\ApplyCopy}
-  \Label{548}{540}{259}{32}{40}{\bfseries EVALUATE}
-  \Body{evaluate}{548}{562}{259}{42}{31}{40}{Frozen MLPs and Q policies during evaluation.}
+  % Part 2: diagram, observable model inputs, and the control cadence.
+  \Heading{34}{316}{773}{02\quad Method}
+  \Place{34}{342}{460}{\includegraphics[width=460mm]{figures/pipeline.png}}
+  \Subheading{518}{343}{289}{Traffic features}
+  \Label{518}{370}{58}{28}{35}{\PosterHeading HTTP}
+  \Body{http-features}{584}{369}{223}{31}{28}{35}{\HttpFeatures}
+  \Label{518}{408}{58}{28}{35}{\PosterHeading SYN}
+  \Body{syn-features}{584}{407}{223}{31}{28}{35}{\SynFeatures}
+  \Label{518}{446}{58}{28}{35}{\PosterHeading UDP}
+  \Body{udp-features}{584}{445}{223}{31}{28}{35}{\UdpFeatures}
+  \draw[Border,line width=.8bp]
+    ([xshift=518mm,yshift=-399mm]current page.north west) -- ++(289mm,0);
+  \draw[Border,line width=.8bp]
+    ([xshift=518mm,yshift=-437mm]current page.north west) -- ++(289mm,0);
+  \Subheading{518}{487}{289}{Quota policy}
+  \Body{control-summary}{518}{510}{289}{29}{30}{37}{48 states per protocol · 3 tiers\par 1 s decisions · per-IP sliding quotas}
+  \Body{training-summary}{518}{549}{289}{25}{26}{33}{Train MLPs, then Q; freeze both for evaluation.}
 
   % Part 3: all four result figures are A-D evidence, not separate Parts.
-  \Heading{34}{635}{773}{03\quad EXPERIMENTAL RESULTS}
-  \Label{34}{661}{773}{23}{29}{Split by episode · MLP: held-out windows · Q: matched 180 s replays}
+  \Heading{34}{596}{773}{03\quad Experimental results}
+  \Label{34}{622}{773}{24}{30}{Split by episode · MLP: held-out windows · Q: matched 180 s replays}
 
-  \Subheading{46}{682}{390}{A\quad Detection trade-off}
-  \Key{507}{690}{MLP}{Green}{solid}
-  \Key{641}{690}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
-  \Body{detection}{46}{707}{240}{88}{24}{31}{\DetectionCopy}
-  \Place{325}{699}{470}{%
-    \includegraphics[width=470mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
+  \Subheading{46}{645}{390}{A\quad Detection trade-off}
+  \Key{507}{654}{MLP}{Green}{solid}
+  \Key{641}{654}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
+  \Body{detection}{46}{673}{190}{98}{26}{33}{\DetectionCopy}
+  \Place{255}{664}{540}{%
+    \includegraphics[width=540mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
 
-  \Subheading{46}{822}{411}{B\quad Traffic outcomes}
-  \Subheading{493}{822}{302}{C\quad Episode comparison}
-  \Key{68}{842}{Manual tiers (no Q)}{Purple}{solid}
-  \Key{326}{842}{Q policy}{Green}{solid}
-  \Place{101}{852}{300}{\includegraphics[width=300mm]{figures/flows.pdf}}
-  \Label{46}{1032}{411}{19}{25}{Normal / attack totals normalized separately.}
-  \Body{outcomes}{493}{845}{302}{25}{24}{31}{\OutcomesCopy}
-  \Place{561}{873}{166}{\includegraphics[height=165mm]{figures/scatter.pdf}}
+  \Subheading{46}{800}{411}{B\quad Traffic outcomes}
+  \Subheading{493}{800}{302}{C\quad Episode comparison}
+  \Key{68}{824}{Manual tiers (no Q)}{Purple}{solid}
+  \Key{326}{824}{Q policy}{Green}{solid}
+  \Place{81}{830}{340}{\includegraphics[width=340mm]{figures/flows.pdf}}
+  \Label{46}{1030}{411}{22}{28}{Normal / attack totals normalized separately.}
+  \Body{outcomes}{493}{826}{302}{28}{26}{33}{\OutcomesCopy}
+  \Place{551}{856}{186}{\includegraphics[height=180mm]{figures/scatter.pdf}}
 
-  \Subheading{46}{1061}{430}{D\quad Policy logic}
-  \Label{554}{1062}{241}{22}{29}{Previous quota: Moderate}
-  \Body{policy}{46}{1084}{265}{53}{22}{29}{\PolicyCopy}
+  \Subheading{46}{1060}{430}{D\quad Policy logic}
+  \Label{554}{1062}{241}{24}{30}{Previous quota: Moderate}
+  \Body{policy}{46}{1084}{265}{53}{24}{30}{\PolicyCopy}
   \Place{345}{1069}{450}{\includegraphics[width=450mm]{figures/policy.pdf}}
 
-  \Body{takeaway}{46}{1152}{365}{19}{20}{26}{\TakeawayCopy}
-  \Body{scope}{435}{1152}{360}{19}{20}{26}{\ScopeCopy}
+  \Body{takeaway}{46}{1149}{365}{20}{24}{30}{\TakeawayCopy}
+  \Body{scope}{435}{1149}{360}{20}{24}{30}{\ScopeCopy}
 \end{tikzpicture}
 \null
 \end{document}

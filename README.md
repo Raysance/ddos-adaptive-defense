@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-已完成 [A0 LaTeX poster 纵向三部分版](output/pdf/poster-a0-latex-v6-20261127.pdf)：Part 1、2、3 改为从上到下排列、均横跨版面。Part 1 内部区分状态与决策、学习目标，保持 38–44 pt 公式；Part 2 展示放大的流程图及简短方法说明；Part 3 统一放置 A–D 四张结果图。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v6-20261127.zip)已归档。公式对应现有风险、状态、限额、奖励与学习目标；仅流程图为位图，正文、公式和数据图均保留矢量内容。此前 PDF、ZIP 和提交均保留。
+已完成 [A0 LaTeX poster 第七版](output/pdf/poster-a0-latex-v7-20261127.pdf)：按用户选择的 NeurIPS 2024 TURTLE（B）字体方向，采用 Latin Modern Sans、白底黑字和浅紫分区条。保持问题、方法、结果的纵向三部分结构，公式旁补齐符号说明，方法区列出三协议特征。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v7-20261127.zip)已归档。只有流程图是位图，正文、公式和数据图保持矢量；图源、数据和模型不变，历史版本保留。
 
 主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
 

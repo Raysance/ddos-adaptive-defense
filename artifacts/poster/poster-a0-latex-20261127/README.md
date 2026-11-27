@@ -1,26 +1,30 @@
-# A0 LaTeX poster：纵向三部分版
+# A0 LaTeX poster：B 字体风格版
 
-当前为第六版。三个一级部分从上到下排列、均横跨版面：Part 1 研究问题与数学建模，Part 2 方法，Part 3 实验结果。Part 1 内部以两栏区分状态与决策、学习目标，研究问题为 36 pt，公式为 38–44 pt，说明文字为 28–29 pt。Part 2 将流程图放大到 490 mm 宽，侧边以 31–33 pt 简述训练、执行和评估。结果区保留 A–D 四张图，缩放时保持原比例和完整坐标。
+当前为第七版。按用户选中的 NeurIPS 2024 TURTLE 海报字体方向，正文与标题改用 Latin Modern Sans，标题用同字体粗体。白底、黑字、浅紫分区条和深紫小标题沿用该参考的视觉层级；保留 A0 竖版和从上到下的问题、方法、实验结果三个部分。
 
-本次 PDF 在 `output/pdf/poster-a0-latex-v6-20261127.pdf`，工程压缩包在 `output/latex/poster-a0-latex-v6-20261127.zip`。此前 PDF、ZIP 和 Git 提交均保留。已认可的流程图、四张数据图、模型与实验结果没有修改；公式用于表述现有实现和学习目标，不新增理论或最优性声明。
+本次 PDF 在 `output/pdf/poster-a0-latex-v7-20261127.pdf`，工程压缩包在 `output/latex/poster-a0-latex-v7-20261127.zip`。之前已交付的 v6 PDF、ZIP 和 Git 提交保留。本版是字体与版面候选，供用户审阅。
 
 ![整体预览](poster-preview.png)
 
-## 编辑与编译
+## 参考与字体
 
-- `main.tex`：A0 竖版布局、字号、配色和图的位置。
-- `content.tex`：可直接修改的英文正文。
-- `equations.tex`：可编辑的数学公式；符号定义和代码出处见 `math-notes.md`。
-- `figures/`：流程 PNG 和四张原始矢量 PDF。
-- `fonts/`：DejaVu Sans 字体与许可，随工程携带。
+- 用户选择的 B：[TURTLE, NeurIPS 2024](https://github.com/kjanjua26/turtle-neurips-poster)。参考其字体层级与浅色标题条，没有引入它的研究内容、机构标志或作者信息。
+- 参考的 `main.tex` 使用 `ae` 与 `sfdefault`，对应 Computer Modern Sans 家族。本版使用其 OpenType 延续 Latin Modern Sans，以适配 XeLaTeX；不是逐字形复刻。
+- 正文采用 Regular，标题和重点采用 Bold；数学公式保持 Latin Modern Math。字体嵌入 PDF。四张数据图内部沿用原有字体，流程图内文字仍属于已认可的位图。
+
+## 排版与编辑
+
+- `main.tex`：布局、字号、配色和图的位置。主标题 80 bp，一级标题 40 bp，二级标题 30 bp；主要正文 26–34 bp，公式 40 bp。
+- `content.tex`：英文正文。Part 1 公式旁放符号解释；Part 2 列出三协议特征和决策周期。
+- `equations.tex`：五个可编辑数学公式；代码出处与符号定义见 `math-notes.md`。
+- `figures/`：已认可的流程 PNG 和四张原始矢量 PDF，文件校验值均保持不变。
+- `fonts/`：历史 DejaVu 字体；当前正文不再调用它们。
 - `poster.pdf`：已编译的完整海报。
 
-在本目录执行 `make`，使用 XeLaTeX 编译两遍，输出 `poster.pdf`。也可将整个工程压缩包导入 Overleaf，选择 XeLaTeX，以 `main.tex` 为主文件。需要标准的 `amsmath`、`unicode-math` 包和 Latin Modern Math 字体，数学字体嵌入最终 PDF。正文高度超出预留区域时，编译会报告对应文字块。
+在本目录执行 `make`，使用 XeLaTeX 编译两遍。也可将工程压缩包导入 Overleaf，选择 XeLaTeX，以 `main.tex` 为主文件。依赖标准的 `fontspec`、`tikz`、`ragged2e`、`amsmath`、`unicode-math`，以及 TeX Live 的 `lm` 和 `lm-math` 字体包。正文高度超过预留区域时，编译会报错。
 
-## 图形格式
+## 格式与检查
 
-正文是 LaTeX 排版的嵌入字体，分隔线和图例线条由 TikZ 绘制。四张数据图直接用 `includegraphics` 引入原始 PDF，没有重新截图；其曲线、色块和图中文字保留矢量形式。整个海报只有流程图是 PNG 位图。
+A0 单页，841 × 1189 mm。正文、公式、分隔线与四张数据图保持矢量；只有流程图是位图。流程图原分辨率 1774 × 887，当前宽 460 mm，约 98 ppi。本次不重新生成该图。
 
-流程图原始分辨率为 1774 × 887，版面宽度 490 mm，对应约 92 ppi；本版原样使用已认可的图片。图内文字也属于这张位图，不能通过修改 TeX 单独编辑。四张数据图的内容需修改对应绘图源码后再导出 PDF，LaTeX 负责它们的布局。
-
-`manifest.json` 记录图源、校验值和 PDF 格式检查。模型、数据、阈值和图上数值均未改变。历史 poster 与流程图版本保留。
+已检查完整预览、公式间距、模块边界、字体嵌入、全部 30 个流向百分比及五张图源的 SHA-256；无文字越界或缺字。编译有三处不影响显示的 ragged-right 行宽提示，已目视检查。数据、模型、阈值、实验结论均未修改。`manifest.json` 记录字体、图源和检查结果。
