@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "folder": "artifacts/mlp/tabm-20261127",
+      "completion_sha256": "22351ce1379ab92759565f8154a4791c19f9f5fba2caf1cacf8dc9afaa8d78fc",
+      "macro_validation_balanced_accuracy": 0.8960999992462714,
+      "baseline_macro_validation_balanced_accuracy": 0.8991035124769695,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "folder": "artifacts/mlp/tabm-default-20261127",
+      "completion_sha256": "cf40b5de7eda3e1dccef5824f267e5bba9dcf894b10d89bb6597e346929a78c4",
+      "macro_validation_balanced_accuracy": 0.8924061016565815,
+      "baseline_macro_validation_balanced_accuracy": 0.8991035124769695,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    }
+  ],
+  "selected": "artifacts/mlp/tabm-20261127",
+  "primary_seed": 2718,
+  "criterion": "macro validation balanced accuracy at 0.5 across protocols",
+  "q_retrain_gate_passed": false,
+  "test_used_for_selection": false,
+  "changed_generator": false
+}

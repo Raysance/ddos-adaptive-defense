@@ -1,0 +1,258 @@
+{
+  "models_checked": 18,
+  "passed": true,
+  "models": [
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-2718/http",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-31415/http",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-16180/http",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-2718/syn",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-31415/syn",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-16180/syn",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-2718/udp",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-31415/udp",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-20261127/seed-16180/udp",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-2718/http",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-31415/http",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-16180/http",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-2718/syn",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-31415/syn",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-16180/syn",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-2718/udp",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-31415/udp",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    },
+    {
+      "path": "artifacts/mlp/tabm-default-20261127/seed-16180/udp",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "weights_hash_passed": true,
+      "source_hashes_passed": true,
+      "training_row_ids_match": true,
+      "preprocessing_matches_frozen_mlp": true,
+      "validation_checkpoint_correct": true,
+      "metadata_mutation_no_effect": true
+    }
+  ]
+}

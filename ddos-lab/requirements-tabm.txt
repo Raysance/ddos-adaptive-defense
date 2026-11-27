@@ -1,0 +1,7 @@
+# CPU or CUDA PyTorch builds can be selected separately on Windows.
+tabm==0.0.3
+torch==2.15.0
+scikit-learn==1.7.2
+numpy==2.3.5
+joblib>=1.4,<2
+matplotlib>=3.8,<4
