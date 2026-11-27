@@ -1,4 +1,4 @@
-% A0 portrait poster, compact bordered revision.
+% A0 portrait poster, enlarged formulation and method revision.
 % XeLaTeX; text and data plots stay vector. Only the pipeline is raster.
 \documentclass{article}
 \usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
@@ -27,7 +27,7 @@
     at ([xshift=#1mm,yshift=-#2mm]current page.north west) {#4};}
 \newcommand{\Label}[6]{%
   \Place{#1}{#2}{#3}{\fontsize{#4bp}{#5bp}\selectfont\RaggedRight #6\par}}
-\newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{30}{37}{\bfseries #4}}
+\newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{32}{40}{\bfseries #4}}
 \newcommand{\Panel}[4]{%
   \begin{scope}
     \clip[rounded corners=3mm]
@@ -58,7 +58,7 @@
     ([xshift=#1mm,yshift=-#2mm]current page.north west) -- ++(15mm,0);
   \node[anchor=west,inner sep=0pt,text=Ink]
     at ([xshift=\dimexpr#1mm+20mm\relax,yshift=-#2mm]current page.north west)
-    {\fontsize{24bp}{30bp}\selectfont #3};}
+    {\fontsize{22bp}{28bp}\selectfont #3};}
 
 
 % A-D are subordinate evidence panels inside Part 3, without section title bars.
@@ -72,13 +72,13 @@
 \color{Ink}
 \begin{tikzpicture}[remember picture,overlay]
   % Exactly three first-level parts.
-  \Panel{22}{100}{300}{350}
-  \Panel{334}{100}{485}{350}
-  \Panel{22}{462}{797}{710}
-  \Subpanel{34}{517}{773}{159}
-  \Subpanel{34}{688}{455}{316}
-  \Subpanel{501}{688}{306}{316}
-  \Subpanel{34}{1016}{773}{110}
+  \Panel{22}{100}{340}{460}
+  \Panel{374}{100}{445}{460}
+  \Panel{22}{572}{797}{600}
+  \Subpanel{34}{617}{773}{135}
+  \Subpanel{34}{762}{435}{260}
+  \Subpanel{481}{762}{326}{260}
+  \Subpanel{34}{1032}{773}{100}
 
   \Label{24}{23}{620}{86}{100}{\bfseries Risk-Aware DDoS Defense}
   \Label{24}{64}{620}{32}{41}{MLP risk estimation + constrained Q-learning}
@@ -87,59 +87,57 @@
   \Label{668}{65}{149}{22}{29}{Computer Networks · 2026}
 
   % Part 1: problem and mathematical formulation, equal in rank to the method.
-  \Heading{34}{106}{276}{01\quad PROBLEM FORMULATION}
-  \Body{problem}{34}{134}{276}{29}{27}{35}{\ProblemCopy}
-  \Label{34}{165}{276}{27}{34}{\bfseries STATE \& DECISION}
-  \Label{34}{186}{276}{32}{41}{\(\displaystyle\RiskEquation\)}
-  \Label{34}{207}{276}{29}{37}{\(\displaystyle\StateEquation\)}
-  \Label{34}{228}{276}{31}{39}{\(\displaystyle\QuotaEquation\)}
-  \Body{control}{34}{249}{276}{26}{23}{30}{\ControlCopy}
-  \Label{34}{273}{276}{22}{29}{\(\widetilde{\mathbf{x}}\): normalized 5 s features.}
+  \Heading{34}{106}{316}{01\quad PROBLEM FORMULATION}
+  \Body{problem}{34}{136}{316}{44}{34}{43}{\ProblemCopy}
+  \Label{34}{188}{316}{32}{40}{\bfseries STATE \& DECISION}
+  \Label{34}{216}{316}{44}{55}{\(\displaystyle\RiskEquation\)}
+  \Label{34}{249}{316}{40}{50}{\(\displaystyle\StateEquation\)}
+  \Label{34}{279}{316}{42}{52}{\(\displaystyle\QuotaEquation\)}
+  \Body{control}{34}{312}{316}{30}{30}{39}{\ControlCopy}
+  \Label{34}{344}{316}{29}{37}{\(\widetilde{\mathbf{x}}\): normalized 5 s features.}
 
-  \Label{34}{292}{276}{27}{34}{\bfseries LEARNING OBJECTIVE}
-  \Label{34}{312}{276}{28}{36}{\(\displaystyle\ObjectiveEquation\)}
-  \Label{34}{354}{276}{28}{36}{\(\displaystyle\RewardEquation\)}
-  \Body{reward}{34}{383}{276}{26}{23}{30}{\RewardCopy}
-  \Body{constraints}{34}{414}{276}{28}{23}{30}{\PolicySetCopy}
+  \Label{34}{368}{316}{32}{40}{\bfseries LEARNING OBJECTIVE}
+  \Label{34}{395}{316}{40}{50}{\(\displaystyle\ObjectiveEquation\)}
+  \Label{34}{447}{316}{38}{48}{\(\displaystyle\RewardEquation\)}
+  \Body{reward}{34}{484}{316}{37}{29}{36}{\RewardCopy}
+  \Body{constraints}{34}{527}{316}{29}{29}{36}{\PolicySetCopy}
 
   % Part 2: the accepted method diagram, plus two short implementation notes.
-  \Heading{346}{106}{461}{02\quad METHOD}
-  \Place{346}{134}{461}{\includegraphics[width=461mm]{figures/pipeline.png}}
-  \Label{346}{380}{218}{27}{34}{\bfseries LEARN}
-  \Label{590}{380}{217}{27}{34}{\bfseries APPLY}
-  \Body{learn}{346}{399}{218}{28}{26}{34}{\LearnCopy}
-  \Body{apply}{590}{399}{217}{28}{26}{34}{\ApplyCopy}
-  \draw[Border,line width=.9bp]
-    ([xshift=577mm,yshift=-378mm]current page.north west) -- ++(0,-47mm);
-  \Label{346}{433}{461}{23}{30}{Frozen MLPs and Q policies during evaluation.}
+  \Heading{386}{106}{421}{02\quad METHOD}
+  \Place{386}{137}{421}{\includegraphics[width=421mm]{figures/pipeline.png}}
+  \Label{386}{374}{421}{32}{40}{\bfseries LEARN}
+  \Body{learn}{386}{396}{421}{38}{33}{42}{\LearnCopy}
+  \Label{386}{441}{421}{32}{40}{\bfseries APPLY}
+  \Body{apply}{386}{463}{421}{40}{33}{42}{\ApplyCopy}
+  \Label{386}{527}{421}{28}{36}{Frozen MLPs and Q policies during evaluation.}
 
   % Part 3: all four result figures are A-D evidence, not separate Parts.
-  \Heading{34}{468}{773}{03\quad EXPERIMENTAL RESULTS}
-  \Label{34}{495}{773}{24}{30}{Split by episode · MLP: held-out windows · Q: matched 180 s replays}
+  \Heading{34}{578}{773}{03\quad EXPERIMENTAL RESULTS}
+  \Label{34}{604}{773}{23}{29}{Split by episode · MLP: held-out windows · Q: matched 180 s replays}
 
-  \Subheading{46}{525}{390}{A\quad Detection trade-off}
-  \Key{507}{533}{MLP}{Green}{solid}
-  \Key{641}{533}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
-  \Body{detection}{46}{550}{179}{112}{25}{33}{\DetectionCopy}
-  \Place{239}{549}{556}{%
-    \includegraphics[width=556mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
+  \Subheading{46}{625}{390}{A\quad Detection trade-off}
+  \Key{507}{633}{MLP}{Green}{solid}
+  \Key{641}{633}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
+  \Body{detection}{46}{650}{240}{94}{25}{33}{\DetectionCopy}
+  \Place{305}{645}{490}{%
+    \includegraphics[width=490mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
 
-  \Subheading{46}{696}{431}{B\quad Traffic outcomes}
-  \Subheading{513}{696}{282}{C\quad Episode comparison}
-  \Key{88}{723}{Manual tiers (no Q)}{Purple}{solid}
-  \Key{346}{723}{Q policy}{Green}{solid}
-  \Place{46}{737}{431}{\includegraphics[width=431mm]{figures/flows.pdf}}
-  \Label{46}{994}{431}{22}{29}{Normal / attack totals normalized separately.}
-  \Body{outcomes}{513}{720}{282}{40}{25}{33}{\OutcomesCopy}
-  \Place{541}{770}{226}{\includegraphics[height=225mm]{figures/scatter.pdf}}
+  \Subheading{46}{770}{411}{B\quad Traffic outcomes}
+  \Subheading{493}{770}{302}{C\quad Episode comparison}
+  \Key{68}{795}{Manual tiers (no Q)}{Purple}{solid}
+  \Key{326}{795}{Q policy}{Green}{solid}
+  \Place{76}{803}{350}{\includegraphics[width=350mm]{figures/flows.pdf}}
+  \Label{46}{1011}{411}{19}{25}{Normal / attack totals normalized separately.}
+  \Body{outcomes}{493}{796}{302}{35}{24}{31}{\OutcomesCopy}
+  \Place{554}{834}{181}{\includegraphics[height=180mm]{figures/scatter.pdf}}
 
-  \Subheading{46}{1024}{430}{D\quad Policy logic}
-  \Label{554}{1025}{241}{22}{29}{Previous quota: Moderate}
-  \Body{policy}{46}{1049}{240}{70}{24}{31}{\PolicyCopy}
-  \Place{307}{1043}{488}{\includegraphics[width=488mm]{figures/policy.pdf}}
+  \Subheading{46}{1040}{430}{D\quad Policy logic}
+  \Label{554}{1041}{241}{22}{29}{Previous quota: Moderate}
+  \Body{policy}{46}{1065}{240}{60}{23}{30}{\PolicyCopy}
+  \Place{307}{1050}{488}{\includegraphics[width=488mm]{figures/policy.pdf}}
 
-  \Body{takeaway}{46}{1139}{365}{29}{24}{30}{\TakeawayCopy}
-  \Body{scope}{435}{1139}{360}{29}{24}{30}{\ScopeCopy}
+  \Body{takeaway}{46}{1145}{365}{25}{22}{28}{\TakeawayCopy}
+  \Body{scope}{435}{1145}{360}{25}{22}{28}{\ScopeCopy}
 \end{tikzpicture}
 \null
 \end{document}

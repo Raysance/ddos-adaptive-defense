@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX v4: three-part research structure",
+  "version": "A0 LaTeX v5: enlarged formulation and method",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
@@ -29,7 +29,7 @@
   "data_figures": 4,
   "raster_image_count": 1,
   "raster_image": "figures/pipeline.png",
-  "pipeline_print_ppi": 97.74,
+  "pipeline_print_ppi": 107.03,
   "vector_sources": {
     "mlp.pdf": {
       "raster_images": 0,
@@ -52,7 +52,7 @@
       "text_characters": 145
     }
   },
-  "final_vector_paths": 313,
+  "final_vector_paths": 312,
   "font_audit": [
     {
       "name": "WQQUVY+DejaVuSans-Bold",
@@ -115,8 +115,8 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "7ad942979a4824b81998ca6bf10ea466e46a4ab1ef3e9f36daaab6cea814ff02",
-  "preview_sha256": "003bf7928d161c49e800abcb18cd7ece2c49963dcabec9dc0a312b4b6b336c4c",
+  "pdf_sha256": "d93bdb2090f24a10b7417e23a93a2b85462fb32d0320d270f60a1a4b4e1e576f",
+  "preview_sha256": "1209bb6e2aab23e7d92a3eacc7792bb87f67a2a435216e1ed0459fcaa96ee1f3",
   "compiler": "XeLaTeX; desktop compiler also passed",
   "qa": {
     "source_hashes": "pass; five figures unchanged",
@@ -128,11 +128,12 @@
     "three_parts_four_subfigures": true,
     "formula_code_review": "pass; definitions and learning target correspond to implementation",
     "desktop_compiler": "success",
-    "visual_review": "pass; final rendered page inspected for hierarchy, formula spacing, clipping and figure legibility"
+    "visual_review": "pass; final full-page rendering inspected after enlarging text and adjusting figure padding",
+    "typography": "pass; native problem text is 34 bp and equations are 38–44 bp"
   },
   "no_data_or_model_changes": true,
-  "previous_pdf": "output/pdf/poster-a0-latex-v3-20261127.pdf",
-  "final_pdf": "output/pdf/poster-a0-latex-v4-20261127.pdf",
+  "previous_pdf": "output/pdf/poster-a0-latex-v4-20261127.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v5-20261127.pdf",
   "panel_count": 3,
   "formula_groups": 2,
   "equation_count": 5,
@@ -156,5 +157,33 @@
     "C Episode comparison",
     "D Policy logic"
   ],
-  "objective_note": "Discounted reward is the learning target; no claim of exact or global optimization."
+  "objective_note": "Discounted reward is the learning target; no claim of exact or global optimization.",
+  "layout_revision": {
+    "top_panel_height_mm": {
+      "previous": 350,
+      "current": 460
+    },
+    "part1_width_mm": {
+      "previous": 300,
+      "current": 340
+    },
+    "results_height_mm": {
+      "previous": 710,
+      "current": 600
+    },
+    "part1_equation_sizes_bp": [
+      44,
+      40,
+      42,
+      40,
+      38
+    ],
+    "part1_body_sizes_bp": [
+      34,
+      30,
+      29
+    ],
+    "method_body_size_bp": 33,
+    "plot_content_unchanged": true
+  }
 }
