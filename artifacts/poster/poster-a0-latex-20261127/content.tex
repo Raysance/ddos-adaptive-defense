@@ -1,9 +1,12 @@
 % Concise poster copy; result values and experimental scope are unchanged.
-\newcommand{\ProblemCopy}{\textbf{Challenge.} Tighter limits block attacks, but can also reject normal users.}
+\newcommand{\ProblemCopy}{How can per-IP quotas preserve normal service under attack?}
 \newcommand{\ApproachCopy}{\textbf{Approach.} MLP estimates per-IP risk; Q-learning adapts quotas to queue pressure.}
 \newcommand{\RiskCopy}{Normalized 5 s features to risk score.\par One model per protocol.}
-\newcommand{\ControlCopy}{\(b\): binning; \(\rho\): queue pressure; \(a\): tier.\par \(\pi\): constrained policy; \(L\): quota lookup.}
-\newcommand{\RewardCopy}{\(S/F\): normal successes/failures.\par \(K\): switches; \(c\): fixed training reference.}
+\newcommand{\ControlCopy}{\(r\): risk; \(\rho\): queue pressure; \(a\): tier.\par \(b\): binning; \(\pi\): constrained policy; \(L\): quota.}
+\newcommand{\RewardCopy}{\(S/F\): protocol-wide normal success/failure counts.\par \(K\): switches; \(c\): fixed training reference.}
+\newcommand{\PolicySetCopy}{\(\mathcal{C}\): monotone policies; at most one tier change per step.}
+\newcommand{\LearnCopy}{Train MLPs first; learn Q policies from paired replays.}
+\newcommand{\ApplyCopy}{48-state tables, 1 s decisions; enforce per-IP sliding quotas.}
 \newcommand{\DetectionCopy}{MLP improves recall over most false-positive budgets.\par\vspace{7mm} For UDP, the rule leads below \textbf{0.75\% FPR}. Insets show recall gain.}
 \newcommand{\OutcomesCopy}{\textbf{40 episodes improve; 14 tie.}\par Same MLP, quotas and server capacity.}
 \newcommand{\PolicyCopy}{Higher risk or pressure \textbf{cannot loosen limits}: this direction is imposed.\par\vspace{6mm} Hatching marks states unseen in training.}

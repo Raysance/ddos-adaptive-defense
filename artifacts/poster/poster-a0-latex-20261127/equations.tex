@@ -2,5 +2,7 @@
 % Source IP and protocol indices are omitted for readability.
 \newcommand{\RiskEquation}{r_t=\sigma\!\left(f_\theta(\widetilde{\mathbf{x}}_t)\right)}
 \newcommand{\StateEquation}{s_t=\bigl(b_r(r_t),\,b_\rho(\rho_t),\,a_{t-1}\bigr)}
-\newcommand{\QuotaEquation}{\ell_t=L\!\left(\pi(s_t)\right)}
+\newcommand{\QuotaEquation}{a_t=\pi(s_t),\qquad\ell_t=L(a_t)}
 \newcommand{\RewardEquation}{R_t=\frac{S_t-F_t-0.02\,K_t}{c_{\mathrm{train}}}}
+% Learning target, not a claim that the replay algorithm solves it exactly.
+\newcommand{\ObjectiveEquation}{\max_{\pi\in\mathcal{C}}\;\mathbb{E}_\pi\!\left[\sum_{t\geq0}0.9^t R_t\right]}

@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX v3: formulas in method sidebar",
+  "version": "A0 LaTeX v4: three-part research structure",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
@@ -29,7 +29,7 @@
   "data_figures": 4,
   "raster_image_count": 1,
   "raster_image": "figures/pipeline.png",
-  "pipeline_print_ppi": 86.99,
+  "pipeline_print_ppi": 97.74,
   "vector_sources": {
     "mlp.pdf": {
       "raster_images": 0,
@@ -52,22 +52,22 @@
       "text_characters": 145
     }
   },
-  "final_vector_paths": 320,
+  "final_vector_paths": 313,
   "font_audit": [
     {
       "name": "WQQUVY+DejaVuSans-Bold",
       "type": "Type0",
-      "embedded_bytes": 50731
+      "embedded_bytes": 60203
     },
     {
       "name": "AIOTHJ+DejaVuSans",
       "type": "Type0",
-      "embedded_bytes": 48440
+      "embedded_bytes": 48296
     },
     {
       "name": "WRNAUW+LatinModernMath-Regular-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 4532
+      "embedded_bytes": 5442
     },
     {
       "name": "CDZCTJ+DejaVuSans-Bold",
@@ -115,26 +115,27 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "7b9871961c993998c77a5cf3994e83bb4fbfe2beb3e336080b6b3f49a96f27cc",
-  "preview_sha256": "01cf3f3afb48cb4429a1c9d638cdf76c1df4773175ef448457ee0a86d8102c78",
+  "pdf_sha256": "7ad942979a4824b81998ca6bf10ea466e46a4ab1ef3e9f36daaab6cea814ff02",
+  "preview_sha256": "003bf7928d161c49e800abcb18cd7ece2c49963dcabec9dc0a312b4b6b336c4c",
   "compiler": "XeLaTeX; desktop compiler also passed",
   "qa": {
-    "visual_review": "pass; full page reviewed with formulas and symbol legends",
     "source_hashes": "pass; five figures unchanged",
     "all_30_flow_percentages_retained": true,
     "no_overfull_or_missing_glyph_warnings": true,
     "native_body_text": true,
     "native_math": "Latin Modern Math embedded; not rasterized",
     "only_pipeline_is_raster": true,
-    "formula_code_review": "pass; risk/state/constrained quota/reward match frozen implementation",
-    "desktop_compiler": "success"
+    "three_parts_four_subfigures": true,
+    "formula_code_review": "pass; definitions and learning target correspond to implementation",
+    "desktop_compiler": "success",
+    "visual_review": "pass; final rendered page inspected for hierarchy, formula spacing, clipping and figure legibility"
   },
   "no_data_or_model_changes": true,
-  "previous_pdf": "output/pdf/poster-a0-latex-v2-20261127.pdf",
-  "final_pdf": "output/pdf/poster-a0-latex-v3-20261127.pdf",
-  "panel_count": 6,
-  "formula_groups": 3,
-  "equation_count": 4,
+  "previous_pdf": "output/pdf/poster-a0-latex-v3-20261127.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v4-20261127.pdf",
+  "panel_count": 3,
+  "formula_groups": 2,
+  "equation_count": 5,
   "formulas": "equations.tex",
   "formula_provenance": {
     "ddos-lab/train_mlp.py": "70e389cb7ad6ccb268015c66ca37ac1e961dbb4bf39fbc348df42430c802344d",
@@ -143,5 +144,17 @@
     "docs/q-final-20261123.md": "d7924de232aa170638953f19bc8f52dfe07f5e99073a02b8de4746e9973b9488"
   },
   "formula_notes": "math-notes.md",
-  "prior_v2_body_words": 138
+  "prior_v2_body_words": 138,
+  "parts": [
+    "Problem formulation",
+    "Method",
+    "Experimental results"
+  ],
+  "result_subpanels": [
+    "A Detection trade-off",
+    "B Traffic outcomes",
+    "C Episode comparison",
+    "D Policy logic"
+  ],
+  "objective_note": "Discounted reward is the learning target; no claim of exact or global optimization."
 }
