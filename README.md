@@ -6,6 +6,8 @@
 
 ## 当前进度
 
+主流程新增[简化候选](artifacts/poster/pipeline-simplified-20261127/README.md)：五个横向模块、一条状态反馈，训练另放顶部短流程；共 7 条箭头，无交叉。待人工审核，原图与现有 poster 保留。
+
 已制作 [A0 竖版 poster 第二稿](output/pdf/poster-a0-v2-20261127.pdf)：补齐问题、方法、实验口径、结果解释与结论，以 25–28 pt 正文串起主流程和四张数据图。[整体预览](artifacts/poster/poster-a0-v2-20261127/poster-preview.png)与[来源/复现记录](artifacts/poster/poster-a0-v2-20261127/README.md)已归档，供人工审核。数据、模型和独立原图未改；[第一稿](output/pdf/poster-a0-v1-20261127.pdf)保留备查。
 
 Poster 数据图确定为[四张](artifacts/poster/results-set-20261127/README.md)：[MLP 识别/误报权衡](artifacts/poster/results-set-20261127/01-mlp-tradeoff.pdf)、[Q 正常与攻击流量去向](artifacts/poster/results-set-20261127/02-traffic-outcomes.pdf)、[独立配对散点图](artifacts/poster/results-set-20261127/03-paired-scatter.pdf)、[Q 选档区域图优化候选](artifacts/poster/results-set-20261127/04-q-policy.pdf)。MLP 保持按协议拆分；Q 对照沿用相同 MLP + 人工风险分档。流向图补充攻击通过的代价，热力图固定上一档为适中并标出未访问状态，所有数据与模型不变。主流程另算，180 秒时序图留作备查。见[选图记录](docs/poster-figure-selection.md)。
