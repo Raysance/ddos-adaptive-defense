@@ -1,0 +1,125 @@
+{
+  "version": "A0 LaTeX poster with accepted balanced pipeline",
+  "sources": {
+    "pipeline.png": {
+      "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
+      "sha256": "e02d7cbe1f305fbcd190472411f69c2e76fd5c3bdb94f7c14995ef3384ef810e"
+    },
+    "mlp.pdf": {
+      "path": "artifacts/mlp/mlp-frontiers-inset-20261127/mlp-frontiers-inset.pdf",
+      "sha256": "50ef386234701c843df467faf6fac7310d53f3d3f51c6446349fcafb87d38260"
+    },
+    "flows.pdf": {
+      "path": "artifacts/poster/poster-a0-v1-20261127/components/flows.pdf",
+      "sha256": "1bf1b35a6a4a80a0f5c28280eb641b3998448186de570e5229fcf71502647fc3"
+    },
+    "scatter.pdf": {
+      "path": "artifacts/poster/poster-a0-v1-20261127/components/scatter.pdf",
+      "sha256": "ba6bcd3f6d9e74e38d5e9c876f0624009c4d4019c5108b451f788d2cd509921d"
+    },
+    "policy.pdf": {
+      "path": "artifacts/poster/poster-a0-v1-20261127/components/policy.pdf",
+      "sha256": "e12c8ac8240981bbaa375e5a858c8d95127131d43e4bed5b8be8d1b6fbc31a09"
+    }
+  },
+  "page_mm": [
+    841,
+    1189
+  ],
+  "data_figures": 4,
+  "raster_image_count": 1,
+  "raster_image": "figures/pipeline.png",
+  "pipeline_print_ppi": 94.86,
+  "vector_sources": {
+    "mlp.pdf": {
+      "raster_images": 0,
+      "vector_paths": 56,
+      "text_characters": 366
+    },
+    "flows.pdf": {
+      "raster_images": 0,
+      "vector_paths": 75,
+      "text_characters": 463
+    },
+    "scatter.pdf": {
+      "raster_images": 0,
+      "vector_paths": 93,
+      "text_characters": 123
+    },
+    "policy.pdf": {
+      "raster_images": 0,
+      "vector_paths": 70,
+      "text_characters": 145
+    }
+  },
+  "final_vector_paths": 304,
+  "font_audit": [
+    {
+      "name": "WQQUVY+DejaVuSans-Bold",
+      "type": "Type0",
+      "embedded_bytes": 30107
+    },
+    {
+      "name": "AIOTHJ+DejaVuSans",
+      "type": "Type0",
+      "embedded_bytes": 59540
+    },
+    {
+      "name": "CDZCTJ+DejaVuSans-Bold",
+      "type": "Type0",
+      "embedded_bytes": 17380
+    },
+    {
+      "name": "HHOYUP+DejaVuSans-Bold",
+      "type": "Type0",
+      "embedded_bytes": 14112
+    },
+    {
+      "name": "GNUATK+DejaVuSans",
+      "type": "Type0",
+      "embedded_bytes": 24568
+    },
+    {
+      "name": "GXDUII+DejaVuSans",
+      "type": "Type0",
+      "embedded_bytes": 13524
+    },
+    {
+      "name": "MFRNRE+Helvetica",
+      "type": "TrueType",
+      "embedded_bytes": 12072
+    },
+    {
+      "name": "QWQXCM+Helvetica",
+      "type": "TrueType",
+      "embedded_bytes": 9868
+    },
+    {
+      "name": "CJISBN+DejaVuSans",
+      "type": "Type0",
+      "embedded_bytes": 22520
+    },
+    {
+      "name": "HEIWBK+DejaVuSans-Bold",
+      "type": "Type0",
+      "embedded_bytes": 17800
+    },
+    {
+      "name": "HCLAJY+DejaVuSans",
+      "type": "Type0",
+      "embedded_bytes": 16452
+    }
+  ],
+  "pdf_sha256": "270c13376e911c6093a1f6d26cf72fde7f5db9d7bb9dd2ccc2062d1880ef99a7",
+  "preview_sha256": "916a938e963d535ed559c17bbb02ec6c8b649dec98c0042dabd229ef7fe7e7b6",
+  "compiler": "XeLaTeX; desktop compiler also passed",
+  "qa": {
+    "visual_review": "pass; full page reviewed after typography and placement corrections",
+    "source_hashes": "pass",
+    "all_30_flow_percentages_retained": true,
+    "no_overfull_or_missing_glyph_warnings": true,
+    "native_body_text": true,
+    "only_pipeline_is_raster": true
+  },
+  "no_data_or_model_changes": true
+}

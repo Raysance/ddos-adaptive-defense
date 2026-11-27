@@ -6,7 +6,9 @@
 
 ## 当前进度
 
-主流程最新为[中等复杂度候选](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)被认为过于朴素，保留备查。新图待人工审核，原图与现有 poster 保留。
+已完成 [A0 LaTeX poster](output/pdf/poster-a0-latex-20261127.pdf)，引入已认可的中等复杂度主流程图。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-20261127.zip)已归档；正文可编辑，四张数据图直接保留矢量 PDF，整页仅流程图为位图。XeLaTeX 与桌面编辑器编译通过，已检查全部 30 个流向百分比及原图校验值。
+
+主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
 
 已制作 [A0 竖版 poster 第二稿](output/pdf/poster-a0-v2-20261127.pdf)：补齐问题、方法、实验口径、结果解释与结论，以 25–28 pt 正文串起主流程和四张数据图。[整体预览](artifacts/poster/poster-a0-v2-20261127/poster-preview.png)与[来源/复现记录](artifacts/poster/poster-a0-v2-20261127/README.md)已归档，供人工审核。数据、模型和独立原图未改；[第一稿](output/pdf/poster-a0-v1-20261127.pdf)保留备查。
 

@@ -1,0 +1,119 @@
+% Compile with XeLaTeX or LuaLaTeX; all paths are project-relative.
+% Text is native LaTeX. Data figures are vector PDFs; only pipeline.png is raster.
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVuSans}[
+  Path=fonts/, Extension=.ttf,
+  UprightFont=*, BoldFont=*-Bold,
+  ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
+\usepackage{graphicx,tikz,ragged2e}
+\definecolor{Ink}{HTML}{263238}
+\definecolor{Green}{HTML}{00A982}
+\definecolor{Purple}{HTML}{636EFA}
+\definecolor{Rule}{HTML}{DCE4E8}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\input{content.tex}
+
+% All coordinates are millimetres from the upper-left of the A0 page.
+\newcommand{\Place}[4]{%
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt,text width=#3mm,align=left]
+    at ([xshift=#1mm,yshift=-#2mm]current page.north west) {#4};}
+\newcommand{\Label}[6]{%
+  \Place{#1}{#2}{#3}{\fontsize{#4bp}{#5bp}\selectfont\RaggedRight #6\par}}
+\newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{31}{37}{\bfseries #4}}
+\newcommand{\Separator}[1]{%
+  \draw[Rule,line width=.9bp]
+    ([xshift=24mm,yshift=-#1mm]current page.north west) --
+    ([xshift=817mm,yshift=-#1mm]current page.north west);}
+\newsavebox{\BodyBox}
+\newlength{\BodyHeight}
+% Height limits catch prose overflowing into the next panel at compilation.
+\newcommand{\Body}[8]{%
+  \Place{#2}{#3}{#4}{%
+    \setbox\BodyBox=\vbox{\hsize=#4mm\normalfont\fontsize{#6bp}{#7bp}\selectfont
+      \RaggedRight\parindent=0pt #8\par}%
+    \setlength{\BodyHeight}{\dimexpr\ht\BodyBox+\dp\BodyBox\relax}%
+    \typeout{POSTER-BOX #1: height=\the\BodyHeight; limit=#5mm}%
+    \ifdim\BodyHeight>#5mm
+      \PackageError{poster}{Body block #1 exceeds its height limit}{Shorten text or adjust its layout.}%
+    \fi
+    \usebox{\BodyBox}}}
+\newcommand{\Key}[5]{%
+  \draw[#4,line width=3bp,#5]
+    ([xshift=#1mm,yshift=-#2mm]current page.north west) -- ++(15mm,0);
+  \node[anchor=west,inner sep=0pt,text=Ink]
+    at ([xshift=\dimexpr#1mm+20mm\relax,yshift=-#2mm]current page.north west)
+    {\fontsize{24bp}{30bp}\selectfont #3};}
+
+\begin{document}
+\color{Ink}
+\begin{tikzpicture}[remember picture,overlay]
+  % Title and authors.
+  \Label{24}{23}{620}{86}{100}{\bfseries Risk-Aware DDoS Defense}
+  \Label{24}{61}{620}{33}{42}{MLP risk estimation + constrained Q-learning}
+  \Label{24}{82}{620}{27}{34}{Learning whom to limit, then deciding how much to admit.}
+  \Label{668}{29}{149}{27}{34}{\bfseries Ruiyang Li}
+  \Label{668}{45}{149}{27}{34}{\bfseries Xuanyin Wu}
+  \Label{668}{67}{149}{23}{30}{Computer Networks}
+  \Label{668}{82}{149}{23}{30}{Course Project · 2026}
+  \draw[Green,line width=5bp]
+    ([xshift=24mm,yshift=-102mm]current page.north west) --
+    ([xshift=817mm,yshift=-102mm]current page.north west);
+
+  % Problem and approach.
+  \Heading{24}{115}{388}{01\quad THE CHALLENGE}
+  \Heading{429}{115}{388}{OUR APPROACH}
+  \Body{problem}{24}{136}{388}{62}{28}{37}{\ProblemCopy}
+  \Body{approach}{429}{136}{388}{62}{28}{37}{\ApproachCopy}
+  \Separator{202}
+
+  % Accepted balanced pipeline, with method prose beside it.
+  \Heading{24}{214}{793}{02\quad DETECT RISK, THEN CHOOSE A LIMIT}
+  \Place{24}{236}{475}{\includegraphics[width=475mm]{figures/pipeline.png}}
+  \Body{method}{518}{236}{299}{238}{27}{36}{%
+    \RiskCopy\par\vspace{10mm}
+    \ControlCopy\par\vspace{10mm}
+    \ActCopy\par\vspace{10mm}
+    \SetupCopy}
+  \Separator{480}
+
+  % MLP vs single-rate rule: original vector curves, full coordinate ranges.
+  \Heading{24}{493}{227}{03\quad DETECTION}
+  \Key{507}{498}{MLP}{Green}{solid}
+  \Key{641}{498}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
+  \Body{detection}{24}{517}{227}{126}{27}{36}{\DetectionCopy}
+  \Place{269}{516}{548}{%
+    \includegraphics[width=548mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
+  \Separator{650}
+
+  % Q outcomes and paired comparison. No re-rendering or data modifications.
+  \Heading{24}{663}{475}{04\quad ADAPTIVE DEFENSE}
+  \Key{286}{669}{Manual tiers}{Purple}{solid}
+  \Key{414}{669}{Q policy}{Green}{solid}
+  \Label{518}{664}{299}{30}{38}{\bfseries What changes with Q?}
+  \Body{outcomes}{518}{684}{299}{59}{27}{36}{\OutcomesCopy}
+  \Place{24}{689}{475}{\includegraphics[width=475mm]{figures/flows.pdf}}
+  \Place{558.6}{744}{233}{%
+    \includegraphics[height=232mm]{figures/scatter.pdf}}
+  \Label{24}{970}{475}{25}{32}{Each traffic class is normalized separately.}
+  \Separator{987}
+
+  % Q policy at a fixed previous quota, including unvisited-state hatching.
+  \Heading{24}{999}{227}{05\quad POLICY LOGIC}
+  \Label{563}{1000}{254}{25}{32}{Previous quota: Moderate}
+  \Body{policy}{24}{1022}{227}{87}{26}{34}{\PolicyCopy}
+  \Place{269}{1022}{548}{\includegraphics[width=548mm]{figures/policy.pdf}}
+  \Separator{1115}
+
+  % Readable conclusions; no fine-print footnotes.
+  \Label{24}{1125}{388}{29}{36}{\bfseries TAKEAWAY}
+  \Label{429}{1125}{388}{29}{36}{\bfseries SCOPE \& NEXT STEP}
+  \Body{takeaway}{24}{1142}{388}{35}{25}{32}{\TakeawayCopy}
+  \Body{scope}{429}{1142}{388}{35}{25}{32}{\ScopeCopy}
+\end{tikzpicture}
+\null
+\end{document}
