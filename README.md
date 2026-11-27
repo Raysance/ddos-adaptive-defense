@@ -6,11 +6,11 @@
 
 ## 当前进度
 
-Poster 数据图现精简为三张：[MLP 合并前沿](artifacts/mlp/mlp-frontier-only-20261127/mlp-frontier.pdf)、原 [Q 请求流向与配对图](artifacts/qlearning/q-flows-20261127/q-flow-comparison.pdf)、[Q 三面板策略区域图](artifacts/qlearning/q-policy-simple-20261127/q-policy-simple.pdf)。取消 MLP 混淆 Sankey，180 秒时序图转为备查；Q 图固定上一档为适中，不改变任何策略或数据，斜线标记未访问状态。见[选图记录](docs/poster-figure-selection.md)。
+Poster 数据图现精简为三张：[MLP 按协议拆分的前沿](artifacts/mlp/mlp-frontiers-separated-20261127/mlp-frontiers-separated.pdf)、原 [Q 请求流向与配对图](artifacts/qlearning/q-flows-20261127/q-flow-comparison.pdf)、[Q 三面板策略区域图](artifacts/qlearning/q-policy-simple-20261127/q-policy-simple.pdf)。MLP 三个协议各用独立坐标，每个只比较两条曲线，另有独立图片；取消混淆 Sankey，180 秒时序图转为备查。Q 图固定上一档为适中，不改变策略或数据，斜线标记未访问状态。见[选图记录](docs/poster-figure-selection.md)。
 
 2026-11-27 完成 [TabM（ICLR 2025）固定特征对照](artifacts/mlp/tabm-comparison-20261127/report.md)：两种网络规模、每种三个协议和三个随机种子，共 18 个模型。验证平均平衡准确率为原 MLP 89.91%、小型 TabM 89.61%、默认规模 89.24%；小型候选在 180 秒测试中增加少量 HTTP/UDP 识别率，同时误报上升，ROC 没有稳定优势。因此保留原 MLP/Q，不继续接入。权重、完整预测、曲线和 18 个模型的隔离检查均已归档，生成器与测试数据未改。
 
-此前的 MLP [两行紧凑版](artifacts/mlp/mlp-figure-compact-20261127/mlp-figure.pdf)保留备查：上方为三个分类流向图，下方合并三协议共六条完整阈值曲线。当前 poster 只采用其[独立合并曲线](artifacts/mlp/mlp-frontier-only-20261127/mlp-frontier.pdf)，颜色表示协议、实线/虚线表示 MLP/单速率规则，数据不变。
+此前的 MLP [两行紧凑版](artifacts/mlp/mlp-figure-compact-20261127/mlp-figure.pdf)和[独立合并曲线](artifacts/mlp/mlp-frontier-only-20261127/mlp-frontier.pdf)保留备查。当前 poster 使用上方按协议拆分的版本，统一颜色表示方法，数据不变。
 
 2026-11-27 补充 [MLP 专用 Figure](artifacts/mlp/mlp-figure-20261127/mlp-figure.pdf)：以三协议为列，分别展示原 0.5 门槛下的分类流向、风险分数分布及完整阈值权衡。顶部比较同样 ≤5% 误报预算下的识别率，MLP 为 52.94% / 97.83% / 73.16%，单速率规则为 28.64% / 69.29% / 66.84%；这是此前已归档测试前沿的读数，不是新部署阈值。复用冻结 v4 数据与三个主模型，保留 HTTP 的高误报及 UDP 极低误报区间的交叉；[数据、图注和复现代码](artifacts/mlp/mlp-figure-20261127/README.md)一并归档。
 
