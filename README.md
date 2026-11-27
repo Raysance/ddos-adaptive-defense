@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-已完成 [A0 LaTeX poster](output/pdf/poster-a0-latex-20261127.pdf)，引入已认可的中等复杂度主流程图。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-20261127.zip)已归档；正文可编辑，四张数据图直接保留矢量 PDF，整页仅流程图为位图。XeLaTeX 与桌面编辑器编译通过，已检查全部 30 个流向百分比及原图校验值。
+已完成 [A0 LaTeX poster 精简分区版](output/pdf/poster-a0-latex-v2-20261127.pdf)：六个区域增加统一边框与标题条，正文从 366 词压缩到 138 词，保留关键方法与结果限制。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v2-20261127.zip)已归档；四张数据图保持原始矢量 PDF，整页仅流程图为位图。XeLaTeX 与桌面编辑器编译通过，30 个流向百分比和原图校验值均通过。第一版 PDF、ZIP 保留备查。
 
 主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
 

@@ -1,12 +1,12 @@
-% Editable poster body. Frozen results; original content from poster v2.
-\newcommand{\ProblemCopy}{Traffic limits trade attack suppression against collateral blocking. Tight limits can reject legitimate bursts; loose limits admit more attack traffic. A detector estimates suspiciousness, but the defender still has to decide how much traffic to accept as conditions change.}
-\newcommand{\ApproachCopy}{We separate \textbf{risk estimation} from \textbf{quota selection}. Three MLPs score sources in HTTP, SYN and UDP. Three Q-learning policies combine those scores with queue pressure and the previous quota, aiming to preserve normal access under attack.}
-\newcommand{\RiskCopy}{\textbf{Learn risk.} Train each MLP on labeled normal/attack windows, using five seconds of statistics per IP. HTTP uses request rate, burstiness and connection reuse. SYN uses SYN rate, handshake completion and retransmissions. UDP uses packet rate, byte rate and burstiness.}
-\newcommand{\ControlCopy}{\textbf{Learn control.} Freeze the MLPs, then try quota actions on identical replayed arrivals. Q-learning rewards normal completions and penalizes failures and needless switching; future rewards also influence the update.}
-\newcommand{\ActCopy}{\textbf{Apply the policy.} Each protocol shares a 48-state Q table across IPs. Every second it selects Loose, Moderate or Strict; a sliding-window limiter enforces the quota.}
-\newcommand{\SetupCopy}{\textbf{Evaluate fairly.} Mix independent normal clients with three difficulty levels of local attacks. Split data by episode. Control tests use 180-second traces with the same arrivals and capacity for both policies.}
-\newcommand{\DetectionCopy}{We compare MLP scores with a \textbf{single-rate rule} on the same held-out windows. Sweeping both thresholds reveals the recall / false-positive trade-off.\par\vspace{9mm} MLP leads over most budgets. UDP is an exception below about \textbf{0.75\% FPR}. Insets show the signed recall gap at the same budget.}
-\newcommand{\OutcomesCopy}{Both policies share the same MLP, quota levels and server capacity. Q reduces normal failures by \textbf{14.5\% / 3.2\% / 31.8\%} for HTTP / SYN / UDP. In the paired plot, \textbf{40} protocol episodes improve and \textbf{14} tie.}
-\newcommand{\PolicyCopy}{At a fixed previous quota, the maps show the next limit.\par\vspace{9mm} Higher risk or queue pressure \textbf{cannot loosen it}. We impose that direction; Q-learning chooses among allowed actions. Hatching marks states unseen in training.}
-\newcommand{\TakeawayCopy}{Q improves normal service, but HTTP attack admission increases from \textbf{23.12\% to 31.87\%}. Detection accuracy alone does not capture this trade-off.}
-\newcommand{\ScopeCopy}{These are local, synthetic, per-protocol queue replays. The 54 protocol episodes share six normal-plan blocks per protocol. Next, test online with shared resources.}
+% Concise poster copy; result values and experimental scope are unchanged.
+\newcommand{\ProblemCopy}{\textbf{Challenge.} Tighter limits block attacks, but can also reject normal users.}
+\newcommand{\ApproachCopy}{\textbf{Approach.} MLP estimates per-IP risk; Q-learning adapts quotas to queue pressure.}
+\newcommand{\RiskCopy}{Three supervised MLPs score each IP using 5 s of protocol-specific statistics.}
+\newcommand{\ControlCopy}{Freeze MLPs, then learn quotas. Reward normal completions; penalize failures and switching.}
+\newcommand{\ActCopy}{48 states, 3 limits; update every 1 s.}
+\newcommand{\SetupCopy}{Split by episode. Compare identical 180 s arrivals and server capacity.}
+\newcommand{\DetectionCopy}{MLP improves recall over most false-positive budgets.\par\vspace{7mm} For UDP, the rule leads below \textbf{0.75\% FPR}. Insets show recall gain.}
+\newcommand{\OutcomesCopy}{\textbf{40 episodes improve; 14 tie.}\par Same MLP, quotas and server capacity.}
+\newcommand{\PolicyCopy}{Higher risk or pressure \textbf{cannot loosen limits}: this direction is imposed.\par\vspace{6mm} Hatching marks states unseen in training.}
+\newcommand{\TakeawayCopy}{\textbf{Trade-off.} Normal service improves; HTTP attack admission rises from \textbf{23.12\% to 31.87\%}.}
+\newcommand{\ScopeCopy}{\textbf{Scope.} Synthetic local replay: 54 protocol episodes, with six independent normal-plan blocks per protocol.}

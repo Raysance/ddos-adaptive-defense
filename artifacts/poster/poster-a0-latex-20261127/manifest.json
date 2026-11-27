@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX poster with accepted balanced pipeline",
+  "version": "A0 LaTeX v2: concise copy and framed modules",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
@@ -29,7 +29,7 @@
   "data_figures": 4,
   "raster_image_count": 1,
   "raster_image": "figures/pipeline.png",
-  "pipeline_print_ppi": 94.86,
+  "pipeline_print_ppi": 86.99,
   "vector_sources": {
     "mlp.pdf": {
       "raster_images": 0,
@@ -52,17 +52,17 @@
       "text_characters": 145
     }
   },
-  "final_vector_paths": 304,
+  "final_vector_paths": 319,
   "font_audit": [
     {
       "name": "WQQUVY+DejaVuSans-Bold",
       "type": "Type0",
-      "embedded_bytes": 30107
+      "embedded_bytes": 50291
     },
     {
       "name": "AIOTHJ+DejaVuSans",
       "type": "Type0",
-      "embedded_bytes": 59540
+      "embedded_bytes": 48436
     },
     {
       "name": "CDZCTJ+DejaVuSans-Bold",
@@ -110,16 +110,38 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "270c13376e911c6093a1f6d26cf72fde7f5db9d7bb9dd2ccc2062d1880ef99a7",
-  "preview_sha256": "916a938e963d535ed559c17bbb02ec6c8b649dec98c0042dabd229ef7fe7e7b6",
+  "pdf_sha256": "90aebef0b5a1e66e58964ec09ab5fd8dbb54e9726e3d95d89f89521931f29fbd",
+  "preview_sha256": "349e005c8907ca99d4ddf4aa1a845743c9bc1f1ef9db7171fa922f09de205671",
   "compiler": "XeLaTeX; desktop compiler also passed",
   "qa": {
-    "visual_review": "pass; full page reviewed after typography and placement corrections",
-    "source_hashes": "pass",
+    "visual_review": "pass; final full-page rendering checked after final copy edit",
+    "source_hashes": "pass; all five source figures unchanged",
     "all_30_flow_percentages_retained": true,
     "no_overfull_or_missing_glyph_warnings": true,
     "native_body_text": true,
-    "only_pipeline_is_raster": true
+    "only_pipeline_is_raster": true,
+    "all_paragraph_height_checks": "pass",
+    "desktop_compiler": "success"
   },
-  "no_data_or_model_changes": true
+  "no_data_or_model_changes": true,
+  "previous_pdf": "output/pdf/poster-a0-latex-20261127.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v2-20261127.pdf",
+  "body_word_count": 138,
+  "previous_body_word_count": 366,
+  "body_reduction_pct": 62.3,
+  "word_count_scope": "content.tex prose only; excludes headings and labels inside reused figures",
+  "body_words_by_block": {
+    "ProblemCopy": 11,
+    "ApproachCopy": 11,
+    "RiskCopy": 12,
+    "ControlCopy": 12,
+    "ActCopy": 8,
+    "SetupCopy": 11,
+    "DetectionCopy": 19,
+    "OutcomesCopy": 11,
+    "PolicyCopy": 17,
+    "TakeawayCopy": 12,
+    "ScopeCopy": 14
+  },
+  "panel_count": 6
 }

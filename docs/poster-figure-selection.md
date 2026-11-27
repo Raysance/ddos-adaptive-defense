@@ -2,7 +2,7 @@
 
 更新于 2026-11-27。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
 
-用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 版](../output/pdf/poster-a0-latex-20261127.pdf)。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)包含可编辑正文、布局、字体与图源，另提供[压缩包](../output/latex/poster-a0-latex-20261127.zip)。最终 PDF 仅流程图为位图，正文、四张数据图和分隔线均保留矢量内容。原始复杂版、单线版及 A0 v2 均保留。
+用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 精简分区版](../output/pdf/poster-a0-latex-v2-20261127.pdf)。本次针对“模块边界不清、文字太多”的反馈，改为六个带边框和浅绿标题条的区域，将正文从 366 词压缩到 138 词；四张图、数据和必要的限制说明保留。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)包含可编辑正文、布局、字体与图源，另提供[压缩包](../output/latex/poster-a0-latex-v2-20261127.zip)。最终 PDF 仅流程图为位图，正文、四张数据图和边框均保留矢量内容。此前各版 PDF、ZIP 均保留。
 
 中等复杂度版将上层 MLP/Q 决策与下层流量路径分开，保留输入汇合、三个协议 MLP、结果分支，以及局部限额控制和队列压力反馈。连接不交叉，训练仍单独放顶部短流程。
 
