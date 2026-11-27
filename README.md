@@ -6,6 +6,8 @@
 
 ## 当前进度
 
+已制作 [A0 竖版 poster 第一稿](output/pdf/poster-a0-v1-20261127.pdf)，含现有主流程和四张数据图，统一正文、配色与排版。[整体预览](artifacts/poster/poster-a0-v1-20261127/poster-preview.png)与[来源/复现记录](artifacts/poster/poster-a0-v1-20261127/README.md)已归档；当前供人工审核整体视觉，未改模型和流量。
+
 Poster 数据图确定为[四张](artifacts/poster/results-set-20261127/README.md)：[MLP 识别/误报权衡](artifacts/poster/results-set-20261127/01-mlp-tradeoff.pdf)、[Q 正常与攻击流量去向](artifacts/poster/results-set-20261127/02-traffic-outcomes.pdf)、[独立配对散点图](artifacts/poster/results-set-20261127/03-paired-scatter.pdf)、[Q 选档区域图优化候选](artifacts/poster/results-set-20261127/04-q-policy.pdf)。MLP 保持按协议拆分；Q 对照沿用相同 MLP + 人工风险分档。流向图补充攻击通过的代价，热力图固定上一档为适中并标出未访问状态，所有数据与模型不变。主流程另算，180 秒时序图留作备查。见[选图记录](docs/poster-figure-selection.md)。
 
 2026-11-27 完成 [TabM（ICLR 2025）固定特征对照](artifacts/mlp/tabm-comparison-20261127/report.md)：两种网络规模、每种三个协议和三个随机种子，共 18 个模型。验证平均平衡准确率为原 MLP 89.91%、小型 TabM 89.61%、默认规模 89.24%；小型候选在 180 秒测试中增加少量 HTTP/UDP 识别率，同时误报上升，ROC 没有稳定优势。因此保留原 MLP/Q，不继续接入。权重、完整预测、曲线和 18 个模型的隔离检查均已归档，生成器与测试数据未改。
