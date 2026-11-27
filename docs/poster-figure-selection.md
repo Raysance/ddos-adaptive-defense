@@ -2,6 +2,10 @@
 
 更新于 2026-11-27。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
 
+MLP 图的紧凑版正在审核：[内嵌差值曲线候选](../artifacts/mlp/mlp-frontiers-inset-20261127/mlp-frontiers-inset.pdf)。图高降低约 26%，共用图例与轴标题，右下小图展示同一误报预算下 MLP 减去规则的识别率差。原曲线、完整坐标、测试数据和模型不变；差值小图只是同一数据的辅助阅读。此前的大号数值块方案已因视觉风格被否决，保留在 `mlp-frontiers-compact-20261127` 作为历史候选，不作为当前推荐。
+
+Poster 方向已确认为 A0 竖版（841 × 1189 mm）。建议上半部分交代问题与主流程，MLP 图通栏；下半部分用较宽的流向图搭配较窄的散点图，选档热力图通栏收尾。先确定面积和阅读顺序，再统一独立图中的大标题与图注；现有主流程原图不修改。
+
 | 编号 | 当前选用 | 用途 |
 |---|---|---|
 | 1 | [MLP 识别率与误报权衡](../artifacts/poster/results-set-20261127/01-mlp-tradeoff.pdf) | HTTP/SYN/UDP 各一个独立面板，每个只比较 MLP 与单速率规则两条线 |
