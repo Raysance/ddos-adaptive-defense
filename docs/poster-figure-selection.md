@@ -2,7 +2,7 @@
 
 更新于 2026-11-27。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
 
-主流程新增[简化候选](../artifacts/poster/pipeline-simplified-20261127/README.md)，回应用户关于细节和箭头过多的反馈。改为五个横向主模块、一条队列压力反馈，训练步骤单独放顶部；三个协议用标签表示，共 7 条箭头且无交叉。保留现有 A0 v2 与原流程图，先审核新图。
+主流程最新为[中等复杂度候选](../artifacts/poster/pipeline-balanced-20261127/README.md)。用户认为原始版过密、[单线简化版](../artifacts/poster/pipeline-simplified-20261127/README.md)过于朴素，因此将上层 MLP/Q 决策与下层流量路径分开，保留输入汇合、三个协议 MLP、结果分支，以及局部限额控制和队列压力反馈。连接不交叉，训练仍单独放顶部短流程。现有 A0 v2 和前两版图保留，等待审核新图后再决定替换。
 
 当前为 [A0 竖版第二稿](../output/pdf/poster-a0-v2-20261127.pdf)，[完整预览](../artifacts/poster/poster-a0-v2-20261127/poster-preview.png)待人工审核。用户指出第一稿过于像图集，因此本版增加 366 词英文正文，以 25–28 pt 字号解释问题、MLP 特征、Q 训练和选档、实验对照、结果收益与代价。正文放在对应图旁，结尾给出结论和实验范围；保持少留白、统一风格和均匀密度，不新增说明脚注。四张数据图、原始曲线、全部散点和来源文件均保持不变。可编辑文案与复现记录见[归档目录](../artifacts/poster/poster-a0-v2-20261127/README.md)。
 
