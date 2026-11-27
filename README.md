@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-Poster 数据图现精简为三张：[MLP 按协议拆分的前沿](artifacts/mlp/mlp-frontiers-separated-20261127/mlp-frontiers-separated.pdf)、原 [Q 请求流向与配对图](artifacts/qlearning/q-flows-20261127/q-flow-comparison.pdf)、[Q 三面板策略区域图](artifacts/qlearning/q-policy-simple-20261127/q-policy-simple.pdf)。MLP 三个协议各用独立坐标，每个只比较两条曲线，另有独立图片；取消混淆 Sankey，180 秒时序图转为备查。Q 图固定上一档为适中，不改变策略或数据，斜线标记未访问状态。见[选图记录](docs/poster-figure-selection.md)。
+Poster 数据图确定为[四张](artifacts/poster/results-set-20261127/README.md)：[MLP 识别/误报权衡](artifacts/poster/results-set-20261127/01-mlp-tradeoff.pdf)、[Q 正常与攻击流量去向](artifacts/poster/results-set-20261127/02-traffic-outcomes.pdf)、[独立配对散点图](artifacts/poster/results-set-20261127/03-paired-scatter.pdf)、[Q 选档区域图优化候选](artifacts/poster/results-set-20261127/04-q-policy.pdf)。MLP 保持按协议拆分；Q 对照沿用相同 MLP + 人工风险分档。流向图补充攻击通过的代价，热力图固定上一档为适中并标出未访问状态，所有数据与模型不变。主流程另算，180 秒时序图留作备查。见[选图记录](docs/poster-figure-selection.md)。
 
 2026-11-27 完成 [TabM（ICLR 2025）固定特征对照](artifacts/mlp/tabm-comparison-20261127/report.md)：两种网络规模、每种三个协议和三个随机种子，共 18 个模型。验证平均平衡准确率为原 MLP 89.91%、小型 TabM 89.61%、默认规模 89.24%；小型候选在 180 秒测试中增加少量 HTTP/UDP 识别率，同时误报上升，ROC 没有稳定优势。因此保留原 MLP/Q，不继续接入。权重、完整预测、曲线和 18 个模型的隔离检查均已归档，生成器与测试数据未改。
 

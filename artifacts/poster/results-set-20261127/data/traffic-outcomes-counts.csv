@@ -1,0 +1,7 @@
+protocol,policy,attack_unit,probe_attempts,probe_successes,normal_limited,normal_capacity_failed,attack_units,attack_admitted_units
+http,manual,HTTP requests,136122,111970,23153,999,576383.0,133241.0
+http,q,HTTP requests,136122,115481,19217,1424,576383.0,183686.0
+syn,manual,SYN packets,89734,81027,7568,1139,428530.0,30203.0
+syn,q,SYN packets,89734,81304,7568,862,428530.0,29918.0
+udp,manual,IP bytes,49516,37241,10079,2196,165893288.0,37690846.0
+udp,q,IP bytes,49516,41145,6078,2293,165893288.0,37637572.0

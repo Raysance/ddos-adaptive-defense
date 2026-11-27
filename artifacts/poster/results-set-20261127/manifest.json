@@ -1,0 +1,72 @@
+{
+  "version": "four-poster-result-figures",
+  "figures": [
+    "MLP trade-off",
+    "normal and attack flow",
+    "paired scatter",
+    "Q policy slice"
+  ],
+  "comparison": {
+    "without_mlp": "protocol-specific single-rate rule",
+    "without_q": "frozen MLP + manual risk tiers (risk_prior)",
+    "with_q": "same frozen MLP + learned constrained Q policy (q_frozen)"
+  },
+  "source_sha256": {
+    "summary.json": "43fc2bf0c6e93dad1a267e46c4476aba5975a1d4424e275e2552e88f931be8b0",
+    "episode-results.json.gz": "efeb73c923544ea4c22de08ac7fd79020db5491f1e245fd527e3b8680dbaeb48",
+    "second-results.json.gz": "3bfa3181664cfa2d470159de516f2cddec88795e88b7deee1ae4fe1efabdba2a"
+  },
+  "mlp_source_manifest_sha256": "fa60646cec8a7e4028be671b79d3ce7188b4d9fd42da5562421a7811083c5b81",
+  "original_scatter_svg_sha256": "7c1f863a3d98bfb24f093944d974882ad0d781e35efa8a2fae6ba07b31dec109",
+  "data_or_models_changed": false,
+  "new_training": false,
+  "simulation_only": true,
+  "normal_unit": "attempts",
+  "attack_unit_by_protocol": {
+    "http": "HTTP requests",
+    "syn": "SYN packets",
+    "udp": "IP bytes"
+  },
+  "attack_outcomes": "rate-limited or passed limiter; no claim of successful attacks",
+  "normalization": "each protocol, traffic class and policy separately to 1000; no pooling normal/attack",
+  "policy": {
+    "previous_action": 1,
+    "previous_tier": "Moderate",
+    "policy_changed": false,
+    "policy_checks": [
+      {
+        "protocol": "http",
+        "policy_sha256": "ba1362dc61afd1653de41760ace66ba028f961060c18ed4eeb4abc23b1098157",
+        "shown_states": 16,
+        "visited_states": 16
+      },
+      {
+        "protocol": "syn",
+        "policy_sha256": "4dad51f09c75fd9d4db56762447711d2304971c1fd3d1f26feb0b350c82dff71",
+        "shown_states": 16,
+        "visited_states": 8
+      },
+      {
+        "protocol": "udp",
+        "policy_sha256": "01921971d7c358f4748fceb7c7ad289f92e3ccca8e95974e76f130e0c2cbf925",
+        "shown_states": 16,
+        "visited_states": 16
+      }
+    ],
+    "example": {
+      "protocol": "http",
+      "risk": 0.85,
+      "queue_pressure": 0.75,
+      "next_quota": 15,
+      "training_visits": 45
+    }
+  },
+  "script_sha256": "322001e4a66a74ea6b61809170d7d85b27a06c68b88f97cedac88d695964f494",
+  "renderer_sha256": "6c59c96231caa6083d3bb5df2c16aa10130b5a128c3cdd87cf460436f0463fc1",
+  "packages": {
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "CairoSVG": "2.9.1"
+  }
+}
