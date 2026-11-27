@@ -2,7 +2,7 @@
 
 更新于 2026-11-27。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
 
-用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 三部分大字版](../output/pdf/poster-a0-latex-v5-20261127.pdf)。按最新意见，Part 1 研究问题和数学建模、Part 2 方法和主流程在上方并排；Part 3 统一容纳实验条件及 A–D 四张数据图。本版优先提高方法文字的可读性：上方两部分高度由 350 mm 增至 460 mm，Part 1 宽度从 300 mm 增至 340 mm，公式为 38–44 pt，说明文字为 29–34 pt。结果区缩至 600 mm，原图内容和坐标保持不变。保留明确分区和简练说明，取消“每张图各算一个 Part”的编号。公式表述现有机制及优化目标，代码对应说明一并归档。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)含可编辑正文、公式、布局、字体与图源，另提供[压缩包](../output/latex/poster-a0-latex-v5-20261127.zip)。仅流程图为位图；模型、数据、原图不变，历史 PDF、ZIP 保留。
+用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 纵向三部分版](../output/pdf/poster-a0-latex-v6-20261127.pdf)。按最新意见，Part 1 在 Part 2 上方，三个一级部分都横跨版面，阅读顺序为问题、方法、结果。Part 1 内部用两栏分别放状态与决策、学习目标，保持大字和 38–44 pt 公式；Part 2 流程图宽度从 421 mm 增至 490 mm，侧边简述训练、执行和评估；Part 3 统一容纳 A–D 四张数据图。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)含可编辑正文、公式、布局、字体与图源，另提供[压缩包](../output/latex/poster-a0-latex-v6-20261127.zip)。仅流程图为位图；模型、数据、原图不变，历史 PDF、ZIP 保留。
 
 中等复杂度版将上层 MLP/Q 决策与下层流量路径分开，保留输入汇合、三个协议 MLP、结果分支，以及局部限额控制和队列压力反馈。连接不交叉，训练仍单独放顶部短流程。
 

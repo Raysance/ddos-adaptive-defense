@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-已完成 [A0 LaTeX poster 大字版](output/pdf/poster-a0-latex-v5-20261127.pdf)：上方 Part 1、2 从 350 mm 加高到 460 mm；Part 1 加宽并将公式放大到 38–44 pt，说明文字约 30 pt。下方 Part 3 压缩为 600 mm，统一放置 A–D 四张结果图。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v5-20261127.zip)已归档。公式对应现有风险、状态、限额、奖励与学习目标；仅流程图为位图，正文、公式和数据图均保留矢量内容。此前 PDF、ZIP 和提交均保留。
+已完成 [A0 LaTeX poster 纵向三部分版](output/pdf/poster-a0-latex-v6-20261127.pdf)：Part 1、2、3 改为从上到下排列、均横跨版面。Part 1 内部区分状态与决策、学习目标，保持 38–44 pt 公式；Part 2 展示放大的流程图及简短方法说明；Part 3 统一放置 A–D 四张结果图。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v6-20261127.zip)已归档。公式对应现有风险、状态、限额、奖励与学习目标；仅流程图为位图，正文、公式和数据图均保留矢量内容。此前 PDF、ZIP 和提交均保留。
 
 主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
 
