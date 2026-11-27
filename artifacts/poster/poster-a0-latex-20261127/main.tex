@@ -7,7 +7,8 @@
   Path=fonts/, Extension=.ttf,
   UprightFont=*, BoldFont=*-Bold,
   ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
-\usepackage{graphicx,tikz,ragged2e}
+\usepackage{graphicx,tikz,ragged2e,amsmath,unicode-math}
+\setmathfont{latinmodern-math.otf}
 \definecolor{Ink}{HTML}{263238}
 \definecolor{Green}{HTML}{00A982}
 \definecolor{Purple}{HTML}{636EFA}
@@ -18,6 +19,7 @@
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 \input{content.tex}
+\input{equations.tex}
 
 % Coordinates are millimetres from the upper-left of the page.
 \newcommand{\Place}[4]{%
@@ -80,21 +82,26 @@
   \Body{problem}{34}{134}{376}{34}{29}{38}{\ProblemCopy}
   \Body{approach}{433}{134}{374}{34}{29}{38}{\ApproachCopy}
   \draw[Border,line width=1bp]
-    ([xshift=421mm,yshift=-132mm]current page.north west) -- ++(0,-29mm);
+    ([xshift=421mm,yshift=-132mm]current page.north west) -- ++(0,-23mm);
+  \Label{34}{160}{773}{24}{30}{Episode-level split · 180 s replay · Identical arrivals and capacity}
 
-  % Accepted pipeline, enlarged slightly. Brief method sidebar.
+  % Accepted pipeline, paired with formulas matching the frozen implementation.
   \Heading{34}{192}{773}{02\quad DETECT RISK, THEN ADAPT THE LIMIT}
   \Place{34}{219}{518}{\includegraphics[width=518mm]{figures/pipeline.png}}
-  \Label{574}{221}{233}{30}{37}{\bfseries MLP}
-  \Body{risk}{574}{241}{233}{48}{28}{37}{\RiskCopy}
+  \Label{574}{221}{233}{30}{37}{\bfseries MLP RISK}
+  \Label{574}{243}{233}{32}{41}{\(\displaystyle\RiskEquation\)}
+  \Body{risk}{574}{269}{233}{26}{25}{32}{\RiskCopy}
   \draw[Border,line width=1bp]
-    ([xshift=574mm,yshift=-301mm]current page.north west) -- ++(233mm,0);
-  \Label{574}{314}{233}{30}{37}{\bfseries Q-LEARNING}
-  \Body{control}{574}{334}{233}{80}{28}{37}{\ControlCopy\par\vspace{6mm}\ActCopy}
+    ([xshift=574mm,yshift=-297mm]current page.north west) -- ++(233mm,0);
+  \Label{574}{308}{233}{30}{37}{\bfseries ADAPTIVE QUOTA}
+  \Label{574}{329}{233}{28}{36}{\(\displaystyle\StateEquation\)}
+  \Label{574}{349}{233}{30}{39}{\(\displaystyle\QuotaEquation\)}
+  \Body{control}{574}{368}{233}{25}{24}{31}{\ControlCopy}
   \draw[Border,line width=1bp]
-    ([xshift=574mm,yshift=-413mm]current page.north west) -- ++(233mm,0);
-  \Label{574}{426}{233}{30}{37}{\bfseries EVALUATION}
-  \Body{setup}{574}{446}{233}{34}{27}{35}{\SetupCopy}
+    ([xshift=574mm,yshift=-399mm]current page.north west) -- ++(233mm,0);
+  \Label{574}{410}{233}{30}{37}{\bfseries TRAINING REWARD}
+  \Label{574}{430}{233}{28}{37}{\(\displaystyle\RewardEquation\)}
+  \Body{reward}{574}{457}{233}{25}{24}{31}{\RewardCopy}
 
   % Figure 1: unchanged full-range MLP frontiers, original vector PDF.
   \Heading{34}{503}{360}{03\quad ATTACK DETECTION}

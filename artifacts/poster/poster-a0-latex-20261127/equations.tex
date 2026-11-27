@@ -1,0 +1,6 @@
+% Existing implementation, expressed mathematically; no new model claims.
+% Source IP and protocol indices are omitted for readability.
+\newcommand{\RiskEquation}{r_t=\sigma\!\left(f_\theta(\widetilde{\mathbf{x}}_t)\right)}
+\newcommand{\StateEquation}{s_t=\bigl(b_r(r_t),\,b_\rho(\rho_t),\,a_{t-1}\bigr)}
+\newcommand{\QuotaEquation}{\ell_t=L\!\left(\pi(s_t)\right)}
+\newcommand{\RewardEquation}{R_t=\frac{S_t-F_t-0.02\,K_t}{c_{\mathrm{train}}}}

@@ -1,10 +1,9 @@
 % Concise poster copy; result values and experimental scope are unchanged.
 \newcommand{\ProblemCopy}{\textbf{Challenge.} Tighter limits block attacks, but can also reject normal users.}
 \newcommand{\ApproachCopy}{\textbf{Approach.} MLP estimates per-IP risk; Q-learning adapts quotas to queue pressure.}
-\newcommand{\RiskCopy}{Three supervised MLPs score each IP using 5 s of protocol-specific statistics.}
-\newcommand{\ControlCopy}{Freeze MLPs, then learn quotas. Reward normal completions; penalize failures and switching.}
-\newcommand{\ActCopy}{48 states, 3 limits; update every 1 s.}
-\newcommand{\SetupCopy}{Split by episode. Compare identical 180 s arrivals and server capacity.}
+\newcommand{\RiskCopy}{Normalized 5 s features to risk score.\par One model per protocol.}
+\newcommand{\ControlCopy}{\(b\): binning; \(\rho\): queue pressure; \(a\): tier.\par \(\pi\): constrained policy; \(L\): quota lookup.}
+\newcommand{\RewardCopy}{\(S/F\): normal successes/failures.\par \(K\): switches; \(c\): fixed training reference.}
 \newcommand{\DetectionCopy}{MLP improves recall over most false-positive budgets.\par\vspace{7mm} For UDP, the rule leads below \textbf{0.75\% FPR}. Insets show recall gain.}
 \newcommand{\OutcomesCopy}{\textbf{40 episodes improve; 14 tie.}\par Same MLP, quotas and server capacity.}
 \newcommand{\PolicyCopy}{Higher risk or pressure \textbf{cannot loosen limits}: this direction is imposed.\par\vspace{6mm} Hatching marks states unseen in training.}

@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX v2: concise copy and framed modules",
+  "version": "A0 LaTeX v3: formulas in method sidebar",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
@@ -52,17 +52,22 @@
       "text_characters": 145
     }
   },
-  "final_vector_paths": 319,
+  "final_vector_paths": 320,
   "font_audit": [
     {
       "name": "WQQUVY+DejaVuSans-Bold",
       "type": "Type0",
-      "embedded_bytes": 50291
+      "embedded_bytes": 50731
     },
     {
       "name": "AIOTHJ+DejaVuSans",
       "type": "Type0",
-      "embedded_bytes": 48436
+      "embedded_bytes": 48440
+    },
+    {
+      "name": "WRNAUW+LatinModernMath-Regular-Identity-H",
+      "type": "Type0",
+      "embedded_bytes": 4532
     },
     {
       "name": "CDZCTJ+DejaVuSans-Bold",
@@ -110,38 +115,33 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "90aebef0b5a1e66e58964ec09ab5fd8dbb54e9726e3d95d89f89521931f29fbd",
-  "preview_sha256": "349e005c8907ca99d4ddf4aa1a845743c9bc1f1ef9db7171fa922f09de205671",
+  "pdf_sha256": "7b9871961c993998c77a5cf3994e83bb4fbfe2beb3e336080b6b3f49a96f27cc",
+  "preview_sha256": "01cf3f3afb48cb4429a1c9d638cdf76c1df4773175ef448457ee0a86d8102c78",
   "compiler": "XeLaTeX; desktop compiler also passed",
   "qa": {
-    "visual_review": "pass; final full-page rendering checked after final copy edit",
-    "source_hashes": "pass; all five source figures unchanged",
+    "visual_review": "pass; full page reviewed with formulas and symbol legends",
+    "source_hashes": "pass; five figures unchanged",
     "all_30_flow_percentages_retained": true,
     "no_overfull_or_missing_glyph_warnings": true,
     "native_body_text": true,
+    "native_math": "Latin Modern Math embedded; not rasterized",
     "only_pipeline_is_raster": true,
-    "all_paragraph_height_checks": "pass",
+    "formula_code_review": "pass; risk/state/constrained quota/reward match frozen implementation",
     "desktop_compiler": "success"
   },
   "no_data_or_model_changes": true,
-  "previous_pdf": "output/pdf/poster-a0-latex-20261127.pdf",
-  "final_pdf": "output/pdf/poster-a0-latex-v2-20261127.pdf",
-  "body_word_count": 138,
-  "previous_body_word_count": 366,
-  "body_reduction_pct": 62.3,
-  "word_count_scope": "content.tex prose only; excludes headings and labels inside reused figures",
-  "body_words_by_block": {
-    "ProblemCopy": 11,
-    "ApproachCopy": 11,
-    "RiskCopy": 12,
-    "ControlCopy": 12,
-    "ActCopy": 8,
-    "SetupCopy": 11,
-    "DetectionCopy": 19,
-    "OutcomesCopy": 11,
-    "PolicyCopy": 17,
-    "TakeawayCopy": 12,
-    "ScopeCopy": 14
+  "previous_pdf": "output/pdf/poster-a0-latex-v2-20261127.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v3-20261127.pdf",
+  "panel_count": 6,
+  "formula_groups": 3,
+  "equation_count": 4,
+  "formulas": "equations.tex",
+  "formula_provenance": {
+    "ddos-lab/train_mlp.py": "70e389cb7ad6ccb268015c66ca37ac1e961dbb4bf39fbc348df42430c802344d",
+    "ddos-lab/q_policy_v2.py": "53b9ca0921436c56dffbadf893710ed25dc5d5ede5f6c97b2776aa8d9f9ca2ad",
+    "ddos-lab/q_policy_v4.py": "e990018566bc8443dbdb3cde12c351fe39c229aeb98249785f4325010d3de26a",
+    "docs/q-final-20261123.md": "d7924de232aa170638953f19bc8f52dfe07f5e99073a02b8de4746e9973b9488"
   },
-  "panel_count": 6
+  "formula_notes": "math-notes.md",
+  "prior_v2_body_words": 138
 }

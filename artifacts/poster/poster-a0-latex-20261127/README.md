@@ -1,8 +1,8 @@
-# A0 LaTeX poster：精简分区版
+# A0 LaTeX poster：公式分区版
 
-当前为第二版：六个内容区使用统一边框和浅绿色标题条；流向图与配对散点图分别成区。正文从 366 词压缩为 138 词（减少 62.3%，不含标题和图内标签），保留核心方法、实验对照、UDP 例外、HTTP 放行代价及回放范围。已认可的流程图和四张数据图原文件均未修改。
+当前为第三版：沿用第二版的六个分区、统一边框与浅绿色标题条，将方法区替换为三组公式，分别说明 MLP 风险、Q 状态与选额、训练奖励。每组配简短符号说明，实验设置移到开头。保留 UDP 例外、HTTP 放行代价及回放范围；已认可的流程图和四张数据图原文件均未修改。
 
-本次 PDF 在 `output/pdf/poster-a0-latex-v2-20261127.pdf`，工程压缩包在 `output/latex/poster-a0-latex-v2-20261127.zip`。第一版的 PDF、ZIP 和 Git 提交均保留。
+本次 PDF 在 `output/pdf/poster-a0-latex-v3-20261127.pdf`，工程压缩包在 `output/latex/poster-a0-latex-v3-20261127.zip`。前两版 PDF、ZIP 和 Git 提交均保留。第二版正文从 366 词压缩为 138 词；当前版使用公式及符号注释，不再直接比较纯文字词数。
 
 ![整体预览](poster-preview.png)
 
@@ -10,11 +10,12 @@
 
 - `main.tex`：A0 竖版布局、字号、配色和图的位置。
 - `content.tex`：可直接修改的英文正文。
+- `equations.tex`：可编辑的数学公式；符号定义和代码出处见 `math-notes.md`。
 - `figures/`：流程 PNG 和四张原始矢量 PDF。
 - `fonts/`：DejaVu Sans 字体与许可，随工程携带。
 - `poster.pdf`：已编译的完整海报。
 
-在本目录执行 `make`，使用 XeLaTeX 编译两遍，输出 `poster.pdf`。也可将整个工程压缩包导入 Overleaf，选择 XeLaTeX，以 `main.tex` 为主文件。正文高度超出预留区域时，编译会报告对应文字块。
+在本目录执行 `make`，使用 XeLaTeX 编译两遍，输出 `poster.pdf`。也可将整个工程压缩包导入 Overleaf，选择 XeLaTeX，以 `main.tex` 为主文件。需要标准的 `amsmath`、`unicode-math` 包和 Latin Modern Math 字体，数学字体嵌入最终 PDF。正文高度超出预留区域时，编译会报告对应文字块。
 
 ## 图形格式
 
