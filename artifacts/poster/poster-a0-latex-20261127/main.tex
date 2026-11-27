@@ -1,4 +1,4 @@
-% A0 portrait poster; typography follows the selected NeurIPS 2024 TURTLE reference.
+% A0 portrait poster; narrow columns and typography follow the selected TURTLE reference.
 % XeLaTeX; text and data plots stay vector. Only the pipeline is raster.
 \documentclass{article}
 \usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
@@ -64,93 +64,90 @@
     {\fontsize{24bp}{30bp}\selectfont #3};}
 
 
-% A-D are subordinate evidence panels inside Part 3, without section title bars.
-\newcommand{\Subpanel}[4]{%
-  \draw[Border!65,line width=.8bp]
-    ([xshift=#1mm,yshift=-#2mm]current page.north west)
-    rectangle ++(#3mm,-#4mm);}
+% A-D are evidence within Part 3, without redundant enclosing frames.
 \newcommand{\Subheading}[4]{\Label{#1}{#2}{#3}{30}{37}{\PosterHeading\color{SubInk} #4}}
 
 \begin{document}
 \color{Ink}
 \begin{tikzpicture}[remember picture,overlay]
-  % Exactly three first-level parts.
-  \Panel{22}{100}{797}{200}
-  \Panel{22}{312}{797}{268}
-  \Panel{22}{592}{797}{580}
-  \Subpanel{34}{637}{773}{145}
-  \Subpanel{34}{792}{435}{250}
-  \Subpanel{481}{792}{326}{250}
-  \Subpanel{34}{1052}{773}{90}
+  % Three research parts; dense internal columns follow the selected reference.
+  \Panel{22}{88}{797}{232}
+  \Panel{22}{330}{797}{260}
+  \Panel{22}{600}{797}{572}
 
-  \Label{24}{17}{620}{80}{94}{\bfseries Risk-aware DDoS defense}
-  \Label{24}{60}{620}{32}{40}{MLP risk estimation + constrained Q-learning}
-  \Label{668}{22}{149}{30}{37}{Ruiyang Li}
-  \Label{668}{39}{149}{30}{37}{Xuanyin Wu}
-  \Label{668}{64}{149}{24}{30}{Computer Networks · 2026}
+  \Label{24}{15}{620}{80}{94}{\bfseries Risk-aware DDoS defense}
+  \Label{24}{56}{620}{40}{48}{MLP risk estimation + constrained Q-learning}
+  \Label{668}{19}{149}{30}{37}{Ruiyang Li}
+  \Label{668}{36}{149}{30}{37}{Xuanyin Wu}
+  \Label{668}{61}{149}{24}{30}{Computer Networks · 2026}
 
-  % Put each definition beside the expression it explains.
-  \Heading{34}{104}{773}{01\quad Problem formulation}
-  \Body{problem}{34}{135}{773}{22}{34}{42}{\ProblemCopy}
-  \Subheading{34}{158}{420}{From traffic to quotas}
-  \Label{34}{183}{205}{40}{48}{\(\displaystyle\RiskEquation\)}
-  \Body{risk-note}{249}{181}{215}{27}{28}{35}{\RiskNote}
-  \Label{34}{217}{205}{40}{48}{\(\displaystyle\StateEquation\)}
-  \Body{state-note}{249}{215}{215}{27}{28}{35}{\StateNote}
-  \Label{34}{251}{205}{40}{48}{\(\displaystyle\QuotaEquation\)}
-  \Body{quota-note}{249}{249}{215}{40}{28}{35}{\QuotaNote}
-  \draw[Border,line width=.9bp]
-    ([xshift=477mm,yshift=-158mm]current page.north west) -- ++(0,-130mm);
-  \Subheading{495}{158}{312}{Learning objective}
-  \Label{495}{181}{312}{40}{48}{\(\displaystyle\ObjectiveEquation\)}
-  \Label{495}{228}{312}{40}{48}{\(\displaystyle\RewardEquation\)}
-  \Body{reward}{495}{268}{312}{28}{28}{35}{\RewardCopy}
+  % Part 1: three narrow columns, matching the reference's reading density.
+  \Heading{34}{92}{773}{01\quad Problem formulation}
+  \Subheading{34}{122}{242}{Why detection is not enough}
+  \Body{overview}{34}{145}{242}{126}{29}{36}{\OverviewCopy}
+  \Subheading{34}{277}{242}{Experimental setting}
+  \Body{setting}{34}{297}{242}{20}{25}{30}{Separate HTTP, SYN and UDP queues\par in a local synthetic replay.}
 
-  % Part 2: diagram, observable model inputs, and the control cadence.
-  \Heading{34}{316}{773}{02\quad Method}
-  \Place{34}{342}{460}{\includegraphics[width=460mm]{figures/pipeline.png}}
-  \Subheading{518}{343}{289}{Traffic features}
-  \Label{518}{370}{58}{28}{35}{\PosterHeading HTTP}
-  \Body{http-features}{584}{369}{223}{31}{28}{35}{\HttpFeatures}
-  \Label{518}{408}{58}{28}{35}{\PosterHeading SYN}
-  \Body{syn-features}{584}{407}{223}{31}{28}{35}{\SynFeatures}
-  \Label{518}{446}{58}{28}{35}{\PosterHeading UDP}
-  \Body{udp-features}{584}{445}{223}{31}{28}{35}{\UdpFeatures}
+  \draw[Border,line width=1bp]
+    ([xshift=287mm,yshift=-121mm]current page.north west) -- ++(0,-191mm);
+  \draw[Border,line width=1bp]
+    ([xshift=553mm,yshift=-121mm]current page.north west) -- ++(0,-191mm);
+  \Subheading{299}{122}{242}{Per-IP decision model}
+  \Label{299}{146}{242}{38}{46}{\(\displaystyle\RiskEquation\)}
+  \Body{risk-note}{299}{171}{242}{30}{27}{32}{\RiskModelCopy}
+  \Label{299}{207}{242}{34}{42}{\(\displaystyle\StateEquation\)}
+  \Body{state-note}{299}{232}{242}{32}{27}{32}{\StateModelCopy}
+  \Label{299}{270}{242}{34}{42}{\(\displaystyle\QuotaEquation\)}
+  \Body{quota-note}{299}{295}{242}{20}{25}{30}{\QuotaModelCopy}
+
+  \Subheading{565}{122}{242}{Learning objective}
+  \Label{565}{148}{242}{36}{44}{\(\displaystyle\ObjectiveEquation\)}
+  \Label{565}{198}{242}{36}{44}{\(\displaystyle\RewardEquation\)}
+  \Body{reward}{565}{233}{242}{33}{26}{31}{\RewardCopy}
+  \Body{constraints}{565}{275}{242}{40}{27}{33}{\ConstraintCopy}
+
+  % Part 2: pipeline and compact algorithm description fill complementary columns.
+  \Heading{34}{334}{773}{02\quad Method}
+  \Place{34}{361}{440}{\includegraphics[width=440mm]{figures/pipeline.png}}
+  \Subheading{499}{363}{308}{MLP: three protocol models}
+  \Body{http-features}{499}{387}{308}{23}{27}{32}{\textbf{HTTP}\quad Request rate, burst excess,\par requests per connection.}
+  \Body{syn-features}{499}{415}{308}{23}{27}{32}{\textbf{SYN}\quad SYN rate, handshake completion,\par retransmission ratio.}
+  \Body{udp-features}{499}{443}{308}{23}{27}{32}{\textbf{UDP}\quad Packet rate, byte rate,\par burst excess.}
+  \Label{499}{471}{308}{28}{34}{\(3\to32\to16\to1\)\quad ReLU hidden layers}
+  \Subheading{499}{490}{308}{Q: train, then freeze}
+  \Body{q-training}{499}{512}{308}{73}{28}{34}{\TrainingCopy}
+
+  % Part 3: one evidence region; no redundant boxes around each figure.
+  \Heading{34}{604}{773}{03\quad Experimental results}
+  \Body{evaluation}{34}{633}{773}{14}{25}{31}{\EvaluationCopy}
+  \Subheading{34}{650}{420}{A\quad Detection trade-off}
+  \Key{507}{659}{MLP}{Green}{solid}
+  \Key{641}{659}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
+  \Place{91}{662}{660}{%
+    \includegraphics[width=660mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
+  \Body{detection}{34}{804}{773}{14}{27}{33}{\DetectionCopy}
   \draw[Border,line width=.8bp]
-    ([xshift=518mm,yshift=-399mm]current page.north west) -- ++(289mm,0);
+    ([xshift=34mm,yshift=-823mm]current page.north west) -- ++(773mm,0);
+
+  \Subheading{34}{832}{435}{B\quad Traffic outcomes}
+  \Subheading{493}{832}{314}{C\quad Episode comparison}
+  \Key{56}{855}{Manual tiers (no Q)}{Purple}{solid}
+  \Key{310}{855}{Q policy}{Green}{solid}
+  \Place{81}{864}{330}{\includegraphics[width=330mm]{figures/flows.pdf}}
+  \Body{outcomes}{493}{855}{314}{24}{27}{33}{\OutcomesCopy}
+  \Place{550}{880}{180}{\includegraphics[height=176mm]{figures/scatter.pdf}}
+
+  \Label{34}{1060}{435}{23}{28}{Normal / attack totals normalized separately.}
+
+  \Subheading{34}{1075}{300}{D\quad Policy logic}
+  \Label{34}{1097}{285}{24}{30}{Previous quota: Moderate}
+  \Body{policy}{34}{1115}{285}{34}{25}{31}{\PolicyCopy}
+  \Place{345}{1075}{450}{\includegraphics[width=450mm]{figures/policy.pdf}}
+
   \draw[Border,line width=.8bp]
-    ([xshift=518mm,yshift=-437mm]current page.north west) -- ++(289mm,0);
-  \Subheading{518}{487}{289}{Quota policy}
-  \Body{control-summary}{518}{510}{289}{29}{30}{37}{48 states per protocol · 3 tiers\par 1 s decisions · per-IP sliding quotas}
-  \Body{training-summary}{518}{549}{289}{25}{26}{33}{Train MLPs, then Q; freeze both for evaluation.}
-
-  % Part 3: all four result figures are A-D evidence, not separate Parts.
-  \Heading{34}{596}{773}{03\quad Experimental results}
-  \Label{34}{622}{773}{24}{30}{Split by episode · MLP: held-out windows · Q: matched 180 s replays}
-
-  \Subheading{46}{645}{390}{A\quad Detection trade-off}
-  \Key{507}{654}{MLP}{Green}{solid}
-  \Key{641}{654}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
-  \Body{detection}{46}{673}{190}{98}{26}{33}{\DetectionCopy}
-  \Place{255}{664}{540}{%
-    \includegraphics[width=540mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
-
-  \Subheading{46}{800}{411}{B\quad Traffic outcomes}
-  \Subheading{493}{800}{302}{C\quad Episode comparison}
-  \Key{68}{824}{Manual tiers (no Q)}{Purple}{solid}
-  \Key{326}{824}{Q policy}{Green}{solid}
-  \Place{81}{830}{340}{\includegraphics[width=340mm]{figures/flows.pdf}}
-  \Label{46}{1030}{411}{22}{28}{Normal / attack totals normalized separately.}
-  \Body{outcomes}{493}{826}{302}{28}{26}{33}{\OutcomesCopy}
-  \Place{551}{856}{186}{\includegraphics[height=180mm]{figures/scatter.pdf}}
-
-  \Subheading{46}{1060}{430}{D\quad Policy logic}
-  \Label{554}{1062}{241}{24}{30}{Previous quota: Moderate}
-  \Body{policy}{46}{1084}{265}{53}{24}{30}{\PolicyCopy}
-  \Place{345}{1069}{450}{\includegraphics[width=450mm]{figures/policy.pdf}}
-
-  \Body{takeaway}{46}{1149}{365}{20}{24}{30}{\TakeawayCopy}
-  \Body{scope}{435}{1149}{360}{20}{24}{30}{\ScopeCopy}
+    ([xshift=34mm,yshift=-1149mm]current page.north west) -- ++(773mm,0);
+  \Body{takeaway}{34}{1154}{395}{18}{23}{28}{\TakeawayCopy}
+  \Body{scope}{446}{1154}{361}{18}{23}{28}{\ScopeCopy}
 \end{tikzpicture}
 \null
 \end{document}

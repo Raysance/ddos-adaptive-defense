@@ -1,20 +1,14 @@
-% Concise poster copy; result values and experimental scope are unchanged.
-\newcommand{\ProblemCopy}{How can per-IP quotas preserve normal service under attack?}
-\newcommand{\ApproachCopy}{\textbf{Approach.} MLP estimates per-IP risk; Q-learning adapts quotas to queue pressure.}
-\newcommand{\RiskCopy}{Normalized 5 s features to risk score.\par One model per protocol.}
-\newcommand{\ControlCopy}{\(r\): risk; \(\rho\): queue pressure; \(a\): tier.\par \(b\): binning; \(\pi\): constrained policy; \(L\): quota.}
-\newcommand{\RewardCopy}{\(S/F\): protocol-wide normal successes/failures.\par \(K\): switches; \(c\): fixed training reference.}
-\newcommand{\RiskNote}{Risk from normalized\par 5 s features per IP.}
-\newcommand{\StateNote}{\(b\): binning; \(\rho\): queue pressure.\par \(a_{t-1}\): previous quota tier.}
-\newcommand{\QuotaNote}{\(L\): per-IP quota; \(\pi\in\mathcal C\).\par \(\mathcal C\): monotone; changes \(\leq1\) tier.}
-\newcommand{\HttpFeatures}{Request rate · burst excess\par Requests per connection}
-\newcommand{\SynFeatures}{SYN rate · handshake completion ratio\par Retransmission ratio}
-\newcommand{\UdpFeatures}{Packet rate · byte rate\par Burst excess}
-\newcommand{\PolicySetCopy}{\(\mathcal{C}\): monotone policies; at most one tier change per step.}
-\newcommand{\LearnCopy}{Train MLPs first; learn Q policies from paired replays.}
-\newcommand{\ApplyCopy}{48-state tables, 1 s decisions; enforce per-IP sliding quotas.}
-\newcommand{\DetectionCopy}{MLP improves recall over most false-positive budgets.\par\vspace{7mm} For UDP, the rule leads below \textbf{0.75\% FPR}. Insets show recall gain.}
-\newcommand{\OutcomesCopy}{\textbf{40 episodes improve; 14 tie.}\par Same MLP, quotas and server capacity.}
-\newcommand{\PolicyCopy}{Higher risk or pressure \textbf{cannot loosen limits}: this direction is imposed.\par\vspace{6mm} Hatching marks states unseen in training.}
+% Existing methods and frozen results; compact prose supplies the research argument.
+\newcommand{\OverviewCopy}{\textbf{Threat.} HTTP, SYN and UDP floods compete with normal clients for limited service capacity.\par\vspace{3mm}\textbf{Gap.} A risk score identifies suspicious traffic, but does not specify how much of it a busy server should accept.\par\vspace{3mm}\textbf{Approach.} MLP estimates per-IP risk. Q-learning uses risk and queue pressure to select quotas that preserve normal service.\par\vspace{3mm}\textbf{Feedback.} Known normal clients provide success and failure outcomes during training.}
+\newcommand{\RiskModelCopy}{\(r_t\): risk from normalized 5 s features.\par Three protocol-specific MLPs,\par shared across source IPs.}
+\newcommand{\StateModelCopy}{Risk: 4 bins; queue pressure: 4 bins.\par Previous quota: 3 tiers.\par \textbf{48 states for each protocol.}}
+\newcommand{\QuotaModelCopy}{Three quota tiers; \(L\) maps the chosen\par action to a per-IP traffic limit.}
+\newcommand{\RewardCopy}{\(S/F\): normal successes/failures.\par \(K\): tier switches; \(c_{\mathrm{train}}\):\par fixed training reference.}
+\newcommand{\ConstraintCopy}{\(\mathcal C\): monotone policies; changes \(\leq1\) tier. These directions are imposed. Normal-client labels supply rewards, never policy inputs.}
+\newcommand{\TrainingCopy}{Freeze MLPs. For a chosen source, replay the same arrivals and queue state under each allowed tier. Reward normal completions; penalize failures and switching.\par\vspace{3mm}Freeze the selected policy for evaluation. Query it every second; a per-IP sliding counter enforces the quota without rerunning either model for each request.}
+\newcommand{\EvaluationCopy}{MLP: held-out windows. Q: 54 paired 180 s episodes; identical arrivals, MLP scores, quotas and capacity.}
+\newcommand{\DetectionCopy}{MLP improves recall over most false-positive budgets; the UDP rate rule leads below \textbf{0.75\% FPR}.}
+\newcommand{\OutcomesCopy}{\textbf{40 episodes improve; 14 tie.}\par Fewer normal failures below the diagonal.}
+\newcommand{\PolicyCopy}{Higher risk or queue pressure cannot loosen quotas: an imposed constraint.\par Hatching marks unseen states.}
 \newcommand{\TakeawayCopy}{\textbf{Trade-off.} Normal service improves; HTTP attack admission rises from \textbf{23.12\% to 31.87\%}.}
-\newcommand{\ScopeCopy}{\textbf{Scope.} Synthetic local replay: 54 protocol episodes, with six independent normal-plan blocks per protocol.}
+\newcommand{\ScopeCopy}{\textbf{Scope.} Synthetic replay; 6 independent normal-plan blocks per protocol.}

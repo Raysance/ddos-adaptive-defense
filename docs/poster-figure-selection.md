@@ -2,7 +2,7 @@
 
 更新于 2026-11-27。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
 
-用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 第七版](../output/pdf/poster-a0-latex-v7-20261127.pdf)。字体方向选用 NeurIPS 2024 TURTLE（B）：Latin Modern Sans 正文与粗体标题，白底、浅紫标题条和清晰分区。保持 Part 1 在 Part 2 上方的三部分结构，五个公式均为 40 bp，方法区列出协议特征；Part 3 统一容纳 A–D 四张数据图。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)含可编辑正文、公式和布局，另提供[压缩包](../output/latex/poster-a0-latex-v7-20261127.zip)。仅流程图为位图；五个图源的校验值、数据、模型与结论不变，历史 PDF、ZIP 保留。
+用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 第八版](../output/pdf/poster-a0-latex-v8-20261127.pdf)。沿用所选 B 字体方向，并按其内容密度重新分栏：Part 1 为研究问题、决策模型、目标三列；Part 2 用图与文字交代特征、网络和训练/执行；Part 3 把 A–D 四图整合为连续结果区，取消重复外框、放大曲线、贴近结论。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)含可编辑正文、公式和布局，另提供[压缩包](../output/latex/poster-a0-latex-v8-20261127.zip)。仅流程图为位图；五个图源的校验值、数据、模型与结论不变，历史 PDF、ZIP 保留。
 
 中等复杂度版将上层 MLP/Q 决策与下层流量路径分开，保留输入汇合、三个协议 MLP、结果分支，以及局部限额控制和队列压力反馈。连接不交叉，训练仍单独放顶部短流程。
 
