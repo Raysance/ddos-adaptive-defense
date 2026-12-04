@@ -1,25 +1,25 @@
 {
-  "version": "A0 LaTeX v10: enlarged method column",
+  "version": "A0 LaTeX v11: print-sized chart typography",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
       "sha256": "e02d7cbe1f305fbcd190472411f69c2e76fd5c3bdb94f7c14995ef3384ef810e"
     },
     "mlp.pdf": {
-      "path": "artifacts/mlp/mlp-frontiers-inset-20261127/mlp-frontiers-inset.pdf",
-      "sha256": "50ef386234701c843df467faf6fac7310d53f3d3f51c6446349fcafb87d38260"
+      "path": "artifacts/poster/print-figures-20261204/mlp.pdf",
+      "sha256": "b25a056f0fed2850c45b4aeb8f6750fe66c412daf4a1881418e65eb50b49d72a"
     },
     "flows.pdf": {
-      "path": "artifacts/poster/poster-a0-v1-20261127/components/flows.pdf",
-      "sha256": "1bf1b35a6a4a80a0f5c28280eb641b3998448186de570e5229fcf71502647fc3"
+      "path": "artifacts/poster/print-figures-20261204/flows.pdf",
+      "sha256": "0b69a0b90d8a8d779704ff2f03397d4a8287a143149a87f2956b01da20243e0c"
     },
     "scatter.pdf": {
-      "path": "artifacts/poster/poster-a0-v1-20261127/components/scatter.pdf",
+      "path": "artifacts/poster/print-figures-20261204/scatter.pdf",
       "sha256": "ba6bcd3f6d9e74e38d5e9c876f0624009c4d4019c5108b451f788d2cd509921d"
     },
     "policy.pdf": {
-      "path": "artifacts/poster/poster-a0-v1-20261127/components/policy.pdf",
-      "sha256": "e12c8ac8240981bbaa375e5a858c8d95127131d43e4bed5b8be8d1b6fbc31a09"
+      "path": "artifacts/poster/print-figures-20261204/policy.pdf",
+      "sha256": "cc872a2ed799cab61b59b35c682245fff7ceff7a0ac7fd6fe64e577249fff3c3"
     }
   },
   "page_mm": [
@@ -33,8 +33,8 @@
   "vector_sources": {
     "mlp.pdf": {
       "raster_images": 0,
-      "vector_paths": 56,
-      "text_characters": 366
+      "vector_paths": 48,
+      "text_characters": 161
     },
     "flows.pdf": {
       "raster_images": 0,
@@ -48,11 +48,11 @@
     },
     "policy.pdf": {
       "raster_images": 0,
-      "vector_paths": 70,
+      "vector_paths": 118,
       "text_characters": 145
     }
   },
-  "final_vector_paths": 317,
+  "final_vector_paths": 357,
   "font_audit": [
     {
       "name": "WQQUVY+LMSans10-Bold-Identity-H",
@@ -62,7 +62,7 @@
     {
       "name": "AIOTHJ+LMSans10-Regular-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 5967
+      "embedded_bytes": 6061
     },
     {
       "name": "WRNAUW+LatinModernMath-Regular-Identity-H",
@@ -70,24 +70,14 @@
       "embedded_bytes": 6384
     },
     {
-      "name": "CDZCTJ+DejaVuSans-Bold",
+      "name": "ITMOVX+DejaVuSans-Bold",
       "type": "Type0",
-      "embedded_bytes": 17380
+      "embedded_bytes": 15488
     },
     {
-      "name": "HHOYUP+DejaVuSans-Bold",
+      "name": "ENPOJK+DejaVuSans",
       "type": "Type0",
-      "embedded_bytes": 14112
-    },
-    {
-      "name": "GNUATK+DejaVuSans",
-      "type": "Type0",
-      "embedded_bytes": 24568
-    },
-    {
-      "name": "GXDUII+DejaVuSans",
-      "type": "Type0",
-      "embedded_bytes": 13524
+      "embedded_bytes": 20304
     },
     {
       "name": "MFRNRE+Helvetica",
@@ -115,11 +105,11 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "71b25d28371bd2ddd39aa49def3d03fbd8cf20d91c09d54f14fc24f7ec691de6",
-  "preview_sha256": "ee24f9289989d97e5db824d0c1025298671214f7551883083aa241b11b0c0930",
+  "pdf_sha256": "c18628bfac42f3668180e41fa2cf7dac068fcb61c8dd24bfbac1bf2877d5e179",
+  "preview_sha256": "35b8f9d907aa9272f8a0fbade4c2622b667f8dee46b8d4a2fa8e2e9891cc5fc6",
   "compiler": "XeLaTeX; desktop compiler also passed",
   "qa": {
-    "source_hashes": "pass; five figures unchanged",
+    "source_hashes": "pass; frozen input data/model hashes unchanged; three chart PDFs rebuilt, scatter and pipeline sources unchanged",
     "all_30_flow_percentages_retained": true,
     "no_overfull_or_missing_glyph_warnings": true,
     "native_body_text": true,
@@ -128,14 +118,16 @@
     "three_parts_four_subfigures": true,
     "formula_code_review": "pass; definitions and learning target correspond to implementation",
     "desktop_compiler": "XeLaTeX make succeeded (two passes)",
-    "visual_review": "Full-page render and method details inspected for boundaries, line breaks and density",
-    "typography": "Latin Modern Sans; formulation 29 bp, method 32 bp, results 26 bp; tables 25/28 bp; equations 34 bp",
+    "visual_review": "Full page and enlarged chart details inspected for overlap, clipping and legibility",
+    "typography": "Body 26–32 bp; all vector data-chart text at least 20 pt at A0 original size",
     "vertically_stacked_parts": "Parts 1 and 2 stacked in left column; Part 3 fills right column",
-    "underfull_notes": "Benign ragged-right line-width warnings; visually inspected. No overfull boxes or missing glyphs."
+    "underfull_notes": "Benign ragged-right line-width warnings; visually inspected. No overfull boxes or missing glyphs.",
+    "physical_print_test": "Not performed; digital A0-size audit only",
+    "pipeline_note": "Original raster artwork remains at about 112 ppi; its internal text is excluded from vector font-size checks"
   },
   "no_data_or_model_changes": true,
-  "previous_pdf": "output/pdf/poster-a0-latex-v9-20261204.pdf",
-  "final_pdf": "output/pdf/poster-a0-latex-v10-20261204.pdf",
+  "previous_pdf": "output/pdf/poster-a0-latex-v10-20261204.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v11-20261204.pdf",
   "panel_count": 3,
   "formula_groups": 2,
   "equation_count": 5,
@@ -200,10 +192,11 @@
     "pipeline_width_mm": 401,
     "mlp_plot_width_mm": 352,
     "flows_plot_width_mm": 352,
-    "scatter_plot_width_mm": 300,
+    "scatter_plot_width_mm": 270,
     "policy_plot_width_mm": 352,
-    "plot_content_unchanged": true,
-    "method_area_gain_vs_v9_percent": 31.02
+    "plot_content_unchanged": "All data retained; chart labels, tick density and dimensions revised",
+    "method_area_gain_vs_v9_percent": 31.02,
+    "print_revision": "Method dimensions unchanged; result prose shortened; plots are 108, 249.33, 269.07 and 90 mm tall"
   },
   "design_reference": {
     "name": "TURTLE, NeurIPS 2024 (selected option B)",
@@ -217,5 +210,59 @@
     "MLP recall at <=5% FPR": "artifacts/mlp/mlp-figure-20261127/README.md; artifacts/mlp/mlp-figure-20261127/data/all-budgets.csv",
     "MLP features": "ddos-lab/mlp_common.py",
     "quota and capacity": "artifacts/qlearning/q-final-20261123/selection.json; docs/q-final-20261123.md"
+  },
+  "previous_figure_sources": {
+    "pipeline.png": {
+      "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
+      "sha256": "e02d7cbe1f305fbcd190472411f69c2e76fd5c3bdb94f7c14995ef3384ef810e"
+    },
+    "mlp.pdf": {
+      "path": "artifacts/mlp/mlp-frontiers-inset-20261127/mlp-frontiers-inset.pdf",
+      "sha256": "50ef386234701c843df467faf6fac7310d53f3d3f51c6446349fcafb87d38260"
+    },
+    "flows.pdf": {
+      "path": "artifacts/poster/poster-a0-v1-20261127/components/flows.pdf",
+      "sha256": "1bf1b35a6a4a80a0f5c28280eb641b3998448186de570e5229fcf71502647fc3"
+    },
+    "scatter.pdf": {
+      "path": "artifacts/poster/poster-a0-v1-20261127/components/scatter.pdf",
+      "sha256": "ba6bcd3f6d9e74e38d5e9c876f0624009c4d4019c5108b451f788d2cd509921d"
+    },
+    "policy.pdf": {
+      "path": "artifacts/poster/poster-a0-v1-20261127/components/policy.pdf",
+      "sha256": "e12c8ac8240981bbaa375e5a858c8d95127131d43e4bed5b8be8d1b6fbc31a09"
+    }
+  },
+  "final_chart_text_min_pt": 20.000600814819336,
+  "print_figure_audit": "artifacts/poster/print-figures-20261204/manifest.json",
+  "print_chart_typography": {
+    "mlp": {
+      "width_mm": 352,
+      "height_mm": 107.99999559575866,
+      "min_print_pt": 19.999999749540084,
+      "max_print_pt": 25.99999967440211,
+      "raster_images": 0
+    },
+    "flows": {
+      "width_mm": 352,
+      "height_mm": 249.3333333333333,
+      "min_print_pt": 23.281889763779528,
+      "max_print_pt": 26.60787401574803,
+      "raster_images": 0
+    },
+    "scatter": {
+      "width_mm": 270,
+      "height_mm": 269.07152555605916,
+      "min_print_pt": 20.25568859594933,
+      "max_print_pt": 23.631636695274217,
+      "raster_images": 0
+    },
+    "policy": {
+      "width_mm": 352,
+      "height_mm": 89.99999632979889,
+      "min_print_pt": 19.999999749540084,
+      "max_print_pt": 25.99999967440211,
+      "raster_images": 0
+    }
   }
 }

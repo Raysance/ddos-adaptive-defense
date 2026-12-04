@@ -57,12 +57,12 @@ Normal and attack plans are generated separately. Easy, medium and hard attacks 
 }
 
 \newcommand{\ResultsBody}{%
-\textbf{Two comparisons.} MLP versus a rate-only detector measures detection quality. With MLP fixed, learned Q versus manual risk tiers measures the additional value of control.
+MLP vs rate-only rules; Q vs manual tiers, with the same frozen MLP.
 \Section{A\quad Detection at equal false-positive budgets}
 \hfill\textcolor{Green}{\rule{11mm}{1.1mm}} MLP\quad
 \tikz[baseline=-.5mm]{\draw[Purple,line width=.8mm,dash pattern=on 3mm off 2mm] (0,0)--(11mm,0);} Rate-only rule\par
-\includegraphics[width=\linewidth,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}\par
-MLP improves recall over most budgets. The UDP rule leads below \textbf{0.75\% FPR}; the curves do not show universal dominance.
+\includegraphics[width=\linewidth]{figures/mlp.pdf}\par
+MLP improves recall at most budgets; UDP's rule leads below \textbf{0.75\% FPR}. Insets show MLP minus rule (pp).
 \Gap
 {\fontsize{25bp}{30bp}\selectfont
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
@@ -73,20 +73,18 @@ Rate-only rule & 28.64\% & 69.29\% & 66.84\%\\
 MLP & \textbf{52.94\%} & \textbf{97.83\%} & \textbf{73.16\%}\\
 \bottomrule
 \end{tabularx}\par}
-Values read from the frozen test frontiers; they are not newly selected deployment thresholds.
+Frozen test frontiers; no deployment threshold selected.
 \Section{B\quad Where normal and attack traffic go}
 \textcolor{Purple}{\rule{11mm}{1.1mm}} Manual tiers (no Q)\quad
 \textcolor{Green}{\rule{11mm}{1.1mm}} Q policy\par
 \includegraphics[width=\linewidth]{figures/flows.pdf}\par
-Normal traffic can complete, hit its quota, or miss the service deadline. Normal and attack totals are normalized separately; passing the limiter is not equivalent to attack success.
+Normal failures: limited or deadline missed. Traffic classes normalized separately; limiter passage does not imply attack success.
 \Section{C\quad Matched episodes, same traffic}
-\textbf{40 episodes improve; 14 tie.} Lower points mean fewer normal failures with Q. The comparison preserves the MLP, quotas, arrival traces and server capacity.
-\par\vspace{2mm}{\centering\includegraphics[width=300mm]{figures/scatter.pdf}\par}
-There are \textbf{54 protocol episodes} from 36 network runs. The three difficulties share normal plans: each protocol has six independent normal-plan blocks, not 18 independent repetitions.
+\textbf{40 episodes improve; 14 tie.} Same arrivals, MLP, capacity and quotas. Lower points mean fewer normal failures.
+\par\vspace{2mm}{\centering\includegraphics[width=270mm]{figures/scatter.pdf}\par}
+\textbf{54 protocol episodes} from 36 network runs; six independent normal-plan blocks per protocol.
 \Section{D\quad Interpreting the learned quota policy}
-Previous quota fixed to Moderate; hatching marks states unseen during training.
+Previous tier: Moderate. Hatching: unvisited states. Monotone directions are imposed constraints.
 \par\vspace{2mm}\includegraphics[width=\linewidth]{figures/policy.pdf}\par
-Monotone directions are imposed constraints. The maps explain policy structure; the paired outcomes provide the performance comparison.
-\Gap
-\textbf{Trade-off and scope.} HTTP normal completion improves, while attack admission rises from 23.12\% to 31.87\%. SYN gains are small. Results are from local synthetic traffic and separate queue replays, with no online firewall or cross-protocol resource feedback.
+\textbf{Trade-off.} HTTP normal completion improves; attack admission rises 23.12\% to 31.87\%. SYN gains are small. Synthetic traces, separate offline queues; no online firewall or cross-protocol feedback.
 }

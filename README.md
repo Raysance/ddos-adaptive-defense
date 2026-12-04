@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-已完成 [A0 LaTeX poster 第十版](output/pdf/poster-a0-latex-v10-20261204.pdf)（2026-12-04）：扩大 Method 面积约 31%，流程图宽度增至 401 mm，方法正文放大到 32 bp；Part 1 精简为研究问题和核心公式，Q 表状态与约束说明归入 Method。保留纵向双栏、四类结果、A0 竖版及 B 参考字体。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v10-20261204.zip)已归档。仅流程图为位图；图源、数据、模型与实验数值不变，历史版本保留。
+已完成 [A0 LaTeX poster 第十一版](output/pdf/poster-a0-latex-v11-20261204.pdf)（2026-12-04）：保留加大的 Method，将图内标注按 A0 实际尺寸调整到约 20–27 pt。MLP 减少刻度、热力图放大标注，流向图重排标签，散点适度缩小；所有曲线、流向数值、配对点和 Q 表保持不变。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v11-20261204.zip)、[打印图源及字号审计](artifacts/poster/print-figures-20261204/README.md)已归档。按 A0、100% 打印；只有既有主流程仍为位图，历史版本保留。
 
 主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
 
