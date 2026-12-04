@@ -9,7 +9,7 @@
   ItalicFont=lmsans10-oblique.otf,
   BoldItalicFont=lmsans10-boldoblique.otf]
 \newcommand{\PosterHeading}{\bfseries}
-\usepackage{graphicx,tikz,ragged2e,amsmath,unicode-math}
+\usepackage{graphicx,tikz,ragged2e,amsmath,unicode-math,booktabs,tabularx,array}
 \setmathfont{latinmodern-math.otf}
 \definecolor{Ink}{HTML}{222222}
 \definecolor{Green}{HTML}{00A982}
@@ -30,7 +30,7 @@
     at ([xshift=#1mm,yshift=-#2mm]current page.north west) {#4};}
 \newcommand{\Label}[6]{%
   \Place{#1}{#2}{#3}{\fontsize{#4bp}{#5bp}\selectfont\RaggedRight #6\par}}
-\newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{40}{48}{\PosterHeading #4}}
+\newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{36}{43}{\PosterHeading #4}}
 \newcommand{\Panel}[4]{%
   \fill[white] ([xshift=#1mm,yshift=-#2mm]current page.north west)
     rectangle ++(#3mm,-#4mm);
@@ -67,87 +67,33 @@
 % A-D are evidence within Part 3, without redundant enclosing frames.
 \newcommand{\Subheading}[4]{\Label{#1}{#2}{#3}{30}{37}{\PosterHeading\color{SubInk} #4}}
 
+
+\newcommand{\Section}[1]{\par\vspace{4mm}{\fontsize{30bp}{35bp}\selectfont\bfseries\color{SubInk}#1\par}\vspace{2mm}}
+\newcommand{\Display}[1]{\par\vspace{2mm}{\centering\fontsize{34bp}{40bp}\selectfont\(\displaystyle#1\)\par}\vspace{3mm}}
+\newcommand{\Gap}{\par\vspace{3mm}}
+\setlength{\tabcolsep}{4mm}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
 \begin{document}
 \color{Ink}
 \begin{tikzpicture}[remember picture,overlay]
-  % Three research parts; dense internal columns follow the selected reference.
-  \Panel{22}{88}{797}{232}
-  \Panel{22}{330}{797}{260}
-  \Panel{22}{600}{797}{572}
+  % Reference-style vertical columns: formulation above method, evidence alongside.
+  \Panel{18}{86}{381}{427}
+  \Panel{18}{525}{381}{646}
+  \Panel{411}{86}{412}{1085}
 
-  \Label{24}{15}{620}{80}{94}{\bfseries Risk-aware DDoS defense}
-  \Label{24}{56}{620}{40}{48}{MLP risk estimation + constrained Q-learning}
-  \Label{668}{19}{149}{30}{37}{Ruiyang Li}
-  \Label{668}{36}{149}{30}{37}{Xuanyin Wu}
-  \Label{668}{61}{149}{24}{30}{Computer Networks · 2026}
+  \Label{20}{14}{625}{80}{94}{\bfseries Risk-aware DDoS defense}
+  \Label{20}{56}{625}{36}{43}{MLP risk estimation + constrained Q-learning}
+  \Label{670}{19}{151}{29}{35}{Ruiyang Li · Xuanyin Wu}
+  \Label{670}{58}{151}{24}{30}{Computer Networks · 2026}
 
-  % Part 1: three narrow columns, matching the reference's reading density.
-  \Heading{34}{92}{773}{01\quad Problem formulation}
-  \Subheading{34}{122}{242}{Why detection is not enough}
-  \Body{overview}{34}{145}{242}{126}{29}{36}{\OverviewCopy}
-  \Subheading{34}{277}{242}{Experimental setting}
-  \Body{setting}{34}{297}{242}{20}{25}{30}{Separate HTTP, SYN and UDP queues\par in a local synthetic replay.}
-
-  \draw[Border,line width=1bp]
-    ([xshift=287mm,yshift=-121mm]current page.north west) -- ++(0,-191mm);
-  \draw[Border,line width=1bp]
-    ([xshift=553mm,yshift=-121mm]current page.north west) -- ++(0,-191mm);
-  \Subheading{299}{122}{242}{Per-IP decision model}
-  \Label{299}{146}{242}{38}{46}{\(\displaystyle\RiskEquation\)}
-  \Body{risk-note}{299}{171}{242}{30}{27}{32}{\RiskModelCopy}
-  \Label{299}{207}{242}{34}{42}{\(\displaystyle\StateEquation\)}
-  \Body{state-note}{299}{232}{242}{32}{27}{32}{\StateModelCopy}
-  \Label{299}{270}{242}{34}{42}{\(\displaystyle\QuotaEquation\)}
-  \Body{quota-note}{299}{295}{242}{20}{25}{30}{\QuotaModelCopy}
-
-  \Subheading{565}{122}{242}{Learning objective}
-  \Label{565}{148}{242}{36}{44}{\(\displaystyle\ObjectiveEquation\)}
-  \Label{565}{198}{242}{36}{44}{\(\displaystyle\RewardEquation\)}
-  \Body{reward}{565}{233}{242}{33}{26}{31}{\RewardCopy}
-  \Body{constraints}{565}{275}{242}{40}{27}{33}{\ConstraintCopy}
-
-  % Part 2: pipeline and compact algorithm description fill complementary columns.
-  \Heading{34}{334}{773}{02\quad Method}
-  \Place{34}{361}{440}{\includegraphics[width=440mm]{figures/pipeline.png}}
-  \Subheading{499}{363}{308}{MLP: three protocol models}
-  \Body{http-features}{499}{387}{308}{23}{27}{32}{\textbf{HTTP}\quad Request rate, burst excess,\par requests per connection.}
-  \Body{syn-features}{499}{415}{308}{23}{27}{32}{\textbf{SYN}\quad SYN rate, handshake completion,\par retransmission ratio.}
-  \Body{udp-features}{499}{443}{308}{23}{27}{32}{\textbf{UDP}\quad Packet rate, byte rate,\par burst excess.}
-  \Label{499}{471}{308}{28}{34}{\(3\to32\to16\to1\)\quad ReLU hidden layers}
-  \Subheading{499}{490}{308}{Q: train, then freeze}
-  \Body{q-training}{499}{512}{308}{73}{28}{34}{\TrainingCopy}
-
-  % Part 3: one evidence region; no redundant boxes around each figure.
-  \Heading{34}{604}{773}{03\quad Experimental results}
-  \Body{evaluation}{34}{633}{773}{14}{25}{31}{\EvaluationCopy}
-  \Subheading{34}{650}{420}{A\quad Detection trade-off}
-  \Key{507}{659}{MLP}{Green}{solid}
-  \Key{641}{659}{Rate-only rule}{Purple}{dash pattern=on 10bp off 6bp}
-  \Place{91}{662}{660}{%
-    \includegraphics[width=660mm,trim=0bp 17.4bp 0bp 27bp,clip]{figures/mlp.pdf}}
-  \Body{detection}{34}{804}{773}{14}{27}{33}{\DetectionCopy}
-  \draw[Border,line width=.8bp]
-    ([xshift=34mm,yshift=-823mm]current page.north west) -- ++(773mm,0);
-
-  \Subheading{34}{832}{435}{B\quad Traffic outcomes}
-  \Subheading{493}{832}{314}{C\quad Episode comparison}
-  \Key{56}{855}{Manual tiers (no Q)}{Purple}{solid}
-  \Key{310}{855}{Q policy}{Green}{solid}
-  \Place{81}{864}{330}{\includegraphics[width=330mm]{figures/flows.pdf}}
-  \Body{outcomes}{493}{855}{314}{24}{27}{33}{\OutcomesCopy}
-  \Place{550}{880}{180}{\includegraphics[height=176mm]{figures/scatter.pdf}}
-
-  \Label{34}{1060}{435}{23}{28}{Normal / attack totals normalized separately.}
-
-  \Subheading{34}{1075}{300}{D\quad Policy logic}
-  \Label{34}{1097}{285}{24}{30}{Previous quota: Moderate}
-  \Body{policy}{34}{1115}{285}{34}{25}{31}{\PolicyCopy}
-  \Place{345}{1075}{450}{\includegraphics[width=450mm]{figures/policy.pdf}}
-
-  \draw[Border,line width=.8bp]
-    ([xshift=34mm,yshift=-1149mm]current page.north west) -- ++(773mm,0);
-  \Body{takeaway}{34}{1154}{395}{18}{23}{28}{\TakeawayCopy}
-  \Body{scope}{446}{1154}{361}{18}{23}{28}{\ScopeCopy}
+  \Heading{28}{90}{361}{01\quad Problem formulation}
+  \Body{formulation}{28}{118}{361}{386}{29}{37}{\ProblemBody}
+  \Heading{28}{529}{361}{02\quad Method}
+  \Body{method}{28}{557}{361}{604}{28}{36}{\MethodBody}
+  \Heading{421}{90}{392}{03\quad Experimental results}
+  \Body{results}{421}{118}{392}{1043}{27}{34}{\ResultsBody}
 \end{tikzpicture}
 \null
 \end{document}

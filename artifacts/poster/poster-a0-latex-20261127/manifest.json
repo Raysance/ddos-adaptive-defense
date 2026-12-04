@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX v8: dense research columns and integrated evidence",
+  "version": "A0 LaTeX v9: continuous two-column academic layout",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
@@ -29,7 +29,7 @@
   "data_figures": 4,
   "raster_image_count": 1,
   "raster_image": "figures/pipeline.png",
-  "pipeline_print_ppi": 102.41,
+  "pipeline_print_ppi": 124.82,
   "vector_sources": {
     "mlp.pdf": {
       "raster_images": 0,
@@ -52,22 +52,22 @@
       "text_characters": 145
     }
   },
-  "final_vector_paths": 312,
+  "final_vector_paths": 317,
   "font_audit": [
     {
       "name": "WQQUVY+LMSans10-Bold-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 7724
+      "embedded_bytes": 8036
     },
     {
       "name": "AIOTHJ+LMSans10-Regular-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 5382
+      "embedded_bytes": 5872
     },
     {
       "name": "WRNAUW+LatinModernMath-Regular-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 5976
+      "embedded_bytes": 6384
     },
     {
       "name": "CDZCTJ+DejaVuSans-Bold",
@@ -115,8 +115,8 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "26b15b83840270e80eddfc72800d59181d84c0e8a0db7282838e8d24fa48f7a8",
-  "preview_sha256": "b8acd9ad260b8b9a98bb45f81b393bcddee9fdbda03c01f37737d1397305479b",
+  "pdf_sha256": "401c6b4940a71c76b8dfc3f9b32c3aba890f099038f5a57f547d907bf5d69529",
+  "preview_sha256": "8a67b773894d18bc17eb5501b1d5c2c5807de794089dd3a334cc4cf00a8d4531",
   "compiler": "XeLaTeX; desktop compiler also passed",
   "qa": {
     "source_hashes": "pass; five figures unchanged",
@@ -128,14 +128,14 @@
     "three_parts_four_subfigures": true,
     "formula_code_review": "pass; definitions and learning target correspond to implementation",
     "desktop_compiler": "XeLaTeX make succeeded (two passes)",
-    "visual_review": "Final full-page and formulation renders inspected for density, formula spacing, boundaries and readable line breaks",
-    "typography": "Latin Modern Sans; 25–29 bp main prose, 34–38 bp equations, all fonts embedded",
-    "vertically_stacked_parts": true,
+    "visual_review": "Full page and formula/table/chart details inspected after final build",
+    "typography": "Latin Modern Sans; 27–29 bp main prose, 25–26 bp tables, 34 bp equations; embedded fonts",
+    "vertically_stacked_parts": "Parts 1 and 2 stacked in left column; Part 3 fills right column",
     "underfull_notes": "Benign ragged-right line-width warnings; visually inspected. No overfull boxes or missing glyphs."
   },
   "no_data_or_model_changes": true,
-  "previous_pdf": "output/pdf/poster-a0-latex-v7-20261127.pdf",
-  "final_pdf": "output/pdf/poster-a0-latex-v8-20261127.pdf",
+  "previous_pdf": "output/pdf/poster-a0-latex-v8-20261127.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v9-20261204.pdf",
   "panel_count": 3,
   "formula_groups": 2,
   "equation_count": 5,
@@ -161,63 +161,47 @@
   ],
   "objective_note": "Discounted reward is the learning target; no claim of exact or global optimization.",
   "layout_revision": {
-    "arrangement": "Three vertically stacked research parts; Part 1 has three narrow columns, Part 2 a diagram and adjacent prose, Part 3 integrated evidence without subfigure frames",
+    "arrangement": "Two continuous vertical columns; formulation above method on the left, all four results on the right",
     "panels_mm": [
       [
-        22,
-        88,
-        797,
-        232
+        18,
+        86,
+        381,
+        427
       ],
       [
-        22,
-        330,
-        797,
-        260
+        18,
+        525,
+        381,
+        646
       ],
       [
-        22,
-        600,
-        797,
-        572
+        411,
+        86,
+        412,
+        1085
       ]
     ],
-    "part1_columns_mm": [
-      [
-        34,
-        242
-      ],
-      [
-        299,
-        242
-      ],
-      [
-        565,
-        242
-      ]
-    ],
-    "part1_equation_sizes_bp": [
-      38,
-      34,
-      34,
-      36,
-      36
-    ],
-    "part1_body_sizes_bp": [
+    "main_body_sizes_bp": [
       29,
-      27,
-      26,
-      25
+      28,
+      27
     ],
-    "method_body_sizes_bp": [
-      27,
-      28
+    "main_body_leading_bp": [
+      37,
+      36,
+      34
     ],
-    "pipeline_width_mm": 440,
-    "mlp_plot_width_mm": 660,
-    "flows_plot_width_mm": 330,
-    "scatter_plot_height_mm": 176,
-    "policy_plot_width_mm": 450,
+    "table_body_sizes_bp": [
+      25,
+      26
+    ],
+    "equation_size_bp": 34,
+    "pipeline_width_mm": 361,
+    "mlp_plot_width_mm": 392,
+    "flows_plot_width_mm": 392,
+    "scatter_plot_width_mm": 300,
+    "policy_plot_width_mm": 392,
     "plot_content_unchanged": true
   },
   "design_reference": {
@@ -227,5 +211,10 @@
     "font_used": "Latin Modern Sans OpenType, Regular / Bold, standard TeX Live lm package",
     "style": "Narrow research columns, explicit short paragraphs, white background, pale lavender section bars, purple subordinate headings; adapted to A0 portrait",
     "not_a_literal_template_copy": true
+  },
+  "table_provenance": {
+    "MLP recall at <=5% FPR": "artifacts/mlp/mlp-figure-20261127/README.md; artifacts/mlp/mlp-figure-20261127/data/all-budgets.csv",
+    "MLP features": "ddos-lab/mlp_common.py",
+    "quota and capacity": "artifacts/qlearning/q-final-20261123/selection.json; docs/q-final-20261123.md"
   }
 }
