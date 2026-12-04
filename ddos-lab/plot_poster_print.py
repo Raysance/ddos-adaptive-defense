@@ -35,6 +35,8 @@ def save(fig, stem):
     # Do not use bbox_inches='tight': exact physical dimensions preserve pt sizes.
     for ext in ('pdf', 'png', 'svg'):
         fig.savefig(stem.with_suffix('.' + ext), dpi=180, facecolor='white')
+    svg = stem.with_suffix('.svg')
+    svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')
     plt.close(fig)
 
 
