@@ -1,23 +1,17 @@
 % All prose and tables describe archived models and frozen experiment outputs.
 \newcommand{\ProblemBody}{%
-\textbf{Motivation.} HTTP, SYN and UDP floods compete with normal clients for finite service capacity. A detector can identify suspicious traffic, but its risk score alone does not determine how much traffic the server should accept.
-\Gap
-\textbf{Our approach.} Separate detection from control: protocol-specific MLPs estimate per-IP risk; Q-learning combines that risk with queue pressure to select a traffic quota.
+\textbf{Research question.} HTTP, SYN and UDP floods compete with normal clients for finite capacity. How should a defender combine per-IP attack risk and queue pressure to admit normal traffic while limiting overload?
 \Section{From traffic statistics to quotas}
 \Display{\begin{aligned}
  r_t &= \sigma\!\left(f_\theta(\widetilde{\mathbf{x}}_t)\right),\\[2mm]
  s_t &= \bigl(b_r(r_t),\,b_\rho(\rho_t),\,a_{t-1}\bigr),\\[2mm]
  a_t &= \pi(s_t),\qquad \ell_t=L(a_t).
 \end{aligned}}
-Here, \(\widetilde{\mathbf{x}}_t\) contains the last 5 s of normalized per-IP statistics. \(\rho_t\) is queued work expressed as remaining service time, divided by the 1 s deadline. \(a_{t-1}\) is the previous quota tier; \(L\) maps a tier to its limit.
-\Gap
-Each protocol has one MLP and one shared Q table. Four risk bins, four pressure bins and three previous tiers give \textbf{48 states and three actions} per table.
+\(\widetilde{\mathbf{x}}_t\): normalized per-IP statistics over 5 s. \(\rho_t\): queued service time divided by the 1 s deadline. \(a_{t-1}\): previous tier. \(L\): tier-to-quota mapping.
 \Section{Learning objective and feedback}
 \Display{\ObjectiveEquation}
 \Display{\RewardEquation}
 \(S_t/F_t\) count normal successes/failures, \(K_t\) counts tier switches, and \(c_{\mathrm{train}}\) is a fixed training reference. Known normal clients supply rewards, never policy inputs.
-\Gap
-\textbf{Constraints.} Higher risk or pressure cannot loosen quotas; each decision changes at most one tier. These directions are imposed when extracting the action table from Q values.
 }
 
 \newcommand{\MethodBody}{%
@@ -25,7 +19,7 @@ Each protocol has one MLP and one shared Q table. Four risk bins, four pressure 
 \Section{Protocol-specific risk estimation}
 Three small MLPs use the architecture \(3\to32\to16\to1\), with ReLU hidden layers and a sigmoid risk output. Source IPs index statistics; the addresses themselves are not features.
 \Gap
-{\fontsize{26bp}{32bp}\selectfont
+{\fontsize{28bp}{35bp}\selectfont
 \begin{tabularx}{\linewidth}{@{}lY@{}}
 \toprule
 \textbf{Protocol} & \textbf{Input features over the last 5 s}\\
@@ -35,14 +29,18 @@ SYN & SYN rate; handshake completion ratio; retransmission ratio.\\
 UDP & Packet rate; byte rate; burst excess.\\
 \bottomrule
 \end{tabularx}\par}
+\Gap
+Each protocol has one MLP and one Q table shared across IPs. Four risk bins, four pressure bins and three previous tiers give \textbf{48 states and three actions} per table.
 \Section{Train the controller; freeze for evaluation}
 \textbf{1. Detect.} Train MLPs first and freeze their risk scores. Preprocessing statistics come only from training data.
 \Gap
 \textbf{2. Compare actions.} Hold other IP decisions fixed. From the same queue snapshot, replay identical arrivals under each allowed tier for one source. Update Q using normal-service reward and the next-state value.
 \Gap
 \textbf{3. Apply.} Freeze the selected action table. Query it every second; a per-IP sliding counter enforces quotas between decisions. A tier change does not reset the counter.
+\Gap
+\textbf{Policy constraints.} Higher risk or pressure cannot loosen quotas; each decision changes at most one tier. These directions are imposed when extracting the action table from Q values.
 \Section{Fixed resource and quota configuration}
-{\fontsize{26bp}{32bp}\selectfont
+{\fontsize{28bp}{35bp}\selectfont
 \begin{tabularx}{\linewidth}{@{}l*{4}{>{\RaggedLeft\arraybackslash}X}@{}}
 \toprule
 \textbf{Protocol} & \textbf{Loose} & \textbf{Moderate} & \textbf{Strict} & \textbf{Capacity}\\

@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-已完成 [A0 LaTeX poster 第九版](output/pdf/poster-a0-latex-v9-20261204.pdf)（2026-12-04）：采用连续纵向双栏，左侧上方为研究问题与公式，下方为方法，右侧集中呈现四组实验结果。放大正文与配对散点，压缩底部留白，加入有来源的特征、限额及同误报预算识别率表。保留 A0 竖版、B 参考字体与浅紫标题条。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v9-20261204.zip)已归档。仅流程图为位图，正文、公式、表格与数据图保持矢量；图源、数据和模型不变，历史版本保留。
+已完成 [A0 LaTeX poster 第十版](output/pdf/poster-a0-latex-v10-20261204.pdf)（2026-12-04）：扩大 Method 面积约 31%，流程图宽度增至 401 mm，方法正文放大到 32 bp；Part 1 精简为研究问题和核心公式，Q 表状态与约束说明归入 Method。保留纵向双栏、四类结果、A0 竖版及 B 参考字体。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v10-20261204.zip)已归档。仅流程图为位图；图源、数据、模型与实验数值不变，历史版本保留。
 
 主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
 
