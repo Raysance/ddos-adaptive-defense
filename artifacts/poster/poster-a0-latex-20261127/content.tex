@@ -1,6 +1,6 @@
 % All prose and tables describe archived models and frozen experiment outputs.
 \newcommand{\ProblemBody}{%
-\textbf{Research question.} HTTP, SYN and UDP floods compete with normal clients for finite capacity. How should a defender combine per-IP attack risk and queue pressure to admit normal traffic while limiting overload?
+\textbf{Research question.} HTTP, SYN and UDP floods compete with normal clients for finite capacity. How should a defender combine observed source-IP risk and queue pressure to admit normal traffic while limiting overload?
 \Section{From traffic statistics to quotas}
 \Display{\begin{aligned}
  r_t &= \sigma\!\left(f_\theta(\widetilde{\mathbf{x}}_t)\right),\\[2mm]
@@ -11,7 +11,7 @@
 \Section{Learning objective and feedback}
 \Display{\ObjectiveEquation}
 \Display{\RewardEquation}
-\(S_t/F_t\) count normal successes/failures, \(K_t\) counts tier switches, and \(c_{\mathrm{train}}\) is a fixed training reference. Known normal clients supply rewards, never policy inputs.
+\(S_t/F_t\) count normal successes/failures per batch, \(K_t\) counts tier switches, and \(c_{\mathrm{train}}\) is a fixed training reference. Client labels supply rewards, never policy inputs.
 }
 
 \newcommand{\MethodBody}{%
@@ -30,9 +30,9 @@ UDP & Packet rate; byte rate; burst excess.\\
 \bottomrule
 \end{tabularx}\par}
 \Gap
-Each protocol has one MLP and one Q table shared across IPs. Four risk bins, four pressure bins and three previous tiers give \textbf{48 states and three actions} per table.
+Models are shared across IPs within each protocol. Each Q table has \textbf{48 states and three actions}: four risk bins, four pressure bins and three previous tiers.
 \Section{Train the controller; freeze for evaluation}
-\textbf{1. Detect.} Train MLPs first and freeze their risk scores. Preprocessing statistics come only from training data.
+\textbf{1. Detect.} Freeze fitted MLPs before Q training; risk scores still vary by window. Fit preprocessing on training data only.
 \Gap
 \textbf{2. Compare actions.} Hold other IP decisions fixed. From the same queue snapshot, replay identical arrivals under each allowed tier for one source. Update Q using normal-service reward and the next-state value.
 \Gap
@@ -53,16 +53,16 @@ UDP & 12,300 & 6,150 & 3,075 & 22,715\\
 \Gap
 Units per second: HTTP requests, SYN packets and UDP IP bytes. Quotas use \(2,1,0.5\) times normal per-source P95; capacity uses \(1.25\) times normal aggregate P95, all fixed from training.
 \Section{Controlled evaluation}
-Normal and attack plans are generated separately. Easy, medium and hard attacks vary rate, pulse pattern and source activity. Split by complete episode, freeze models, then test on new 180 s traces with identical arrivals and capacities for both controllers.
+Generate normal and attack plans separately; three attack difficulties vary rate, pulses and source activity. Split by complete episode. Both controllers use identical arrivals, frozen MLPs, capacities and quota tiers.
 }
 
 \newcommand{\ResultsBody}{%
-MLP vs rate-only rules; Q vs manual tiers, with the same frozen MLP.
+A: held-out 16 s traces for MLP classification. B--C: new 180 s traces for frozen-controller replay.
 \Section{A\quad Detection at equal false-positive budgets}
 \hfill\textcolor{Green}{\rule{11mm}{1.1mm}} MLP\quad
 \tikz[baseline=-.5mm]{\draw[Purple,line width=.8mm,dash pattern=on 3mm off 2mm] (0,0)--(11mm,0);} Rate-only rule\par
 \includegraphics[width=\linewidth]{figures/mlp.pdf}\par
-MLP improves recall at most budgets; UDP's rule leads below \textbf{0.75\% FPR}. Insets show MLP minus rule (pp).
+MLP improves recall at most budgets; UDP's rule leads below about \textbf{0.75\% FPR}. Insets show MLP minus rule (pp).
 \Gap
 {\fontsize{25bp}{30bp}\selectfont
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
@@ -80,11 +80,11 @@ Frozen test frontiers; no deployment threshold selected.
 \includegraphics[width=\linewidth]{figures/flows.pdf}\par
 Normal failures: limited or deadline missed. Traffic classes normalized separately; limiter passage does not imply attack success.
 \Section{C\quad Matched episodes, same traffic}
-\textbf{40 episodes improve; 14 tie.} Same arrivals, MLP, capacity and quotas. Lower points mean fewer normal failures.
+\textbf{40 episodes improve; 14 tie.} Below the diagonal: fewer normal failures with Q.
 \par\vspace{2mm}{\centering\includegraphics[width=270mm]{figures/scatter.pdf}\par}
 \textbf{54 protocol episodes} from 36 network runs; six independent normal-plan blocks per protocol.
 \Section{D\quad Interpreting the learned quota policy}
-Previous tier: Moderate. Hatching: unvisited states. Monotone directions are imposed constraints.
+Previous tier: Moderate. Hatching: unvisited states.
 \par\vspace{2mm}\includegraphics[width=\linewidth]{figures/policy.pdf}\par
 \textbf{Trade-off.} HTTP normal completion improves; attack admission rises 23.12\% to 31.87\%. SYN gains are small. Synthetic traces, separate offline queues; no online firewall or cross-protocol feedback.
 }

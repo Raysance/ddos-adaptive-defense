@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-已完成 [A0 LaTeX poster 第十一版](output/pdf/poster-a0-latex-v11-20261204.pdf)（2026-12-04）：保留加大的 Method，将图内标注按 A0 实际尺寸调整到约 20–27 pt。MLP 减少刻度、热力图放大标注，流向图重排标签，散点适度缩小；所有曲线、流向数值、配对点和 Q 表保持不变。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v11-20261204.zip)、[打印图源及字号审计](artifacts/poster/print-figures-20261204/README.md)已归档。按 A0、100% 打印；只有既有主流程仍为位图，历史版本保留。
+已完成 [A0 LaTeX poster 第十二版](output/pdf/poster-a0-latex-v12-20261212.pdf)（2026-12-12）：保留现有布局和打印字号，整理选题、作者与右上角交大透明矢量标识，核对内容并精简重复表述。明确区分 MLP 的 16 秒测试和 Q 的 180 秒回放；数据、模型和四张图保持不变。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v12-20261212.zip)、[内容核对记录](docs/poster-content-audit-20261212.md)已归档。按 A0、100% 打印；只有既有主流程仍为位图，历史版本保留。
 
 主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
 

@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX v11: print-sized chart typography",
+  "version": "A0 LaTeX v12: content audit and official SJTU identity",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
@@ -52,17 +52,17 @@
       "text_characters": 145
     }
   },
-  "final_vector_paths": 357,
+  "final_vector_paths": 449,
   "font_audit": [
     {
       "name": "WQQUVY+LMSans10-Bold-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 7952
+      "embedded_bytes": 8005
     },
     {
       "name": "AIOTHJ+LMSans10-Regular-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 6061
+      "embedded_bytes": 6097
     },
     {
       "name": "WRNAUW+LatinModernMath-Regular-Identity-H",
@@ -105,11 +105,11 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "c18628bfac42f3668180e41fa2cf7dac068fcb61c8dd24bfbac1bf2877d5e179",
-  "preview_sha256": "35b8f9d907aa9272f8a0fbade4c2622b667f8dee46b8d4a2fa8e2e9891cc5fc6",
+  "pdf_sha256": "c0d7bed01d1d5c1a6ed9dc73aa65e8c6747879b7b22215fadf5fe57ce4c7f8c0",
+  "preview_sha256": "5b10c82c96714922b2da72c84304f3b7f204629aa84958bdb257c96c1d960a9e",
   "compiler": "XeLaTeX; desktop compiler also passed",
   "qa": {
-    "source_hashes": "pass; frozen input data/model hashes unchanged; three chart PDFs rebuilt, scatter and pipeline sources unchanged",
+    "source_hashes": "pass; all existing chart, pipeline, formula code and model provenance hashes unchanged",
     "all_30_flow_percentages_retained": true,
     "no_overfull_or_missing_glyph_warnings": true,
     "native_body_text": true,
@@ -118,16 +118,17 @@
     "three_parts_four_subfigures": true,
     "formula_code_review": "pass; definitions and learning target correspond to implementation",
     "desktop_compiler": "XeLaTeX make succeeded (two passes)",
-    "visual_review": "Full page and enlarged chart details inspected for overlap, clipping and legibility",
+    "visual_review": "Full page rendered with Poppler; header and detail crops inspected. No overlap, clipping or missing glyphs.",
     "typography": "Body 26–32 bp; all vector data-chart text at least 20 pt at A0 original size",
     "vertically_stacked_parts": "Parts 1 and 2 stacked in left column; Part 3 fills right column",
     "underfull_notes": "Benign ragged-right line-width warnings; visually inspected. No overfull boxes or missing glyphs.",
     "physical_print_test": "Not performed; digital A0-size audit only",
-    "pipeline_note": "Original raster artwork remains at about 112 ppi; its internal text is excluded from vector font-size checks"
+    "pipeline_note": "Original raster artwork remains at about 112 ppi; its internal text is excluded from vector font-size checks",
+    "content_review": "Code and raw results checked; corrected model-freezing wording, distinguished test durations, removed repeated conditions."
   },
   "no_data_or_model_changes": true,
-  "previous_pdf": "output/pdf/poster-a0-latex-v10-20261204.pdf",
-  "final_pdf": "output/pdf/poster-a0-latex-v11-20261204.pdf",
+  "previous_pdf": "output/pdf/poster-a0-latex-v11-20261204.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v12-20261212.pdf",
   "panel_count": 3,
   "formula_groups": 2,
   "equation_count": 5,
@@ -194,9 +195,10 @@
     "flows_plot_width_mm": 352,
     "scatter_plot_width_mm": 270,
     "policy_plot_width_mm": 352,
-    "plot_content_unchanged": "All data retained; chart labels, tick density and dimensions revised",
+    "plot_content_unchanged": "All four plot PDFs and pipeline PNG byte-identical to v11.",
     "method_area_gain_vs_v9_percent": 31.02,
-    "print_revision": "Method dimensions unchanged; result prose shortened; plots are 108, 249.33, 269.07 and 90 mm tall"
+    "print_revision": "Method dimensions unchanged; result prose shortened; plots are 108, 249.33, 269.07 and 90 mm tall",
+    "header": "Topic title 76 bp; method subtitle 34 bp; authors/course 30 bp on left. Official university lockup on right, 166 mm wide; transparent vector SVG with PDF equivalent."
   },
   "design_reference": {
     "name": "TURTLE, NeurIPS 2024 (selected option B)",
@@ -263,6 +265,34 @@
       "min_print_pt": 19.999999749540084,
       "max_print_pt": 25.99999967440211,
       "raster_images": 0
+    }
+  },
+  "content_audit": "content-audit.json",
+  "logo": {
+    "source_url": "https://imr.sjtu.edu.cn/upload/file/20190925/sjtu.ai.pdf",
+    "identity_reference": "https://vi.sjtu.edu.cn/index.php/articles/base/4",
+    "retrieved": "2026-12-12",
+    "source_page": 1,
+    "source_region_pt": [
+      445.0,
+      166.0,
+      601.0,
+      208.0
+    ],
+    "artwork_bounds_pt": [
+      445.9254150390625,
+      166.40512084960938,
+      600.4627075195312,
+      207.318115234375
+    ],
+    "path_count": 92,
+    "raster_images": 0,
+    "background": "transparent; no background shape",
+    "method": "Original red vector paths inside the university lockup; omit VI grid and institute-specific subtitle. No tracing or font replacement.",
+    "sha256": {
+      "official-source.pdf": "58dbdc8b0c91192baccef90ce1658c4ce5d204a20f077e6bf5cd140ea977d06d",
+      "sjtu-logo.svg": "b18c7f8e4c0a8fc283702f56a6858a136eb1dcb8b3fec91ccc72ad3a5d1ec215",
+      "sjtu-logo.pdf": "07ee94a417c096e0dba1ae8018a645a2d3d3d718293c5cb0a66f60af1b23bd90"
     }
   }
 }

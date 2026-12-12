@@ -1,8 +1,8 @@
 # Poster 数据图选用记录
 
-更新于 2026-12-04。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
+更新于 2026-12-12。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
 
-用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 第十一版](../output/pdf/poster-a0-latex-v11-20261204.pdf)。保留第十版加大的 Method，按 A0 实际印刷尺寸重绘图内字体：四类图内标注最低约 20 pt，配套[打印图源及字号审计](../artifacts/poster/print-figures-20261204/README.md)。图的曲线坐标、流向数值、散点、Q 状态切片不变，精简重复说明以容纳大字。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)和[压缩包](../output/latex/poster-a0-latex-v11-20261204.zip)可编辑；主流程仍为原位图，其余为矢量，历史交付保留。
+用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 第十二版](../output/pdf/poster-a0-latex-v12-20261212.pdf)。保留加大的 Method 和第十一版最低约 20 pt 的图内标注，配套[打印图源及字号审计](../artifacts/poster/print-figures-20261204/README.md)。本次仅核对并精简正文、整理选题与作者、加入交大透明矢量标识；四张图及其数据不变。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)和[压缩包](../output/latex/poster-a0-latex-v12-20261212.zip)可编辑；主流程仍为原位图，其余为矢量，历史交付保留。
 
 中等复杂度版将上层 MLP/Q 决策与下层流量路径分开，保留输入汇合、三个协议 MLP、结果分支，以及局部限额控制和队列压力反馈。连接不交叉，训练仍单独放顶部短流程。
 

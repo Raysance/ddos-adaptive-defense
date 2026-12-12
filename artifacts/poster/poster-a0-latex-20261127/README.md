@@ -1,10 +1,10 @@
 # A0 LaTeX poster：纵向双栏学术版
 
-当前为第十一版（2026-12-04），按 A0 实际打印字号修正数据图。保留第十版的双栏、加大的 Method 和原流程图；将 MLP、流向与 Q 热力图重新排字，四类数据图内标注最低约 20 pt。结果区精简重复说明并微调图高，使大字号仍能完整放入。
+当前为第十二版（2026-12-12）。保留双栏、加大的 Method、原流程图和第十一版约 20 pt 起的数据图字号。页眉重新排列选题名称、作者和右上角交大标识；核对方法、公式、数字与代码，区分 16 秒分类测试和 180 秒控制回放，纠正“冻结风险分数”并精简重复表述。
 
-Method 外框仍为 421 × 766 mm，流程图宽 401 mm、方法正文 32 bp。正文和模型描述未改；所有曲线坐标、30 个流向百分比、54 个配对点、直方图分箱及 Q 状态切片保持不变。[打印数据图及复现](../print-figures-20261204/README.md)单独归档。
+Method 外框仍为 421 × 766 mm，流程图宽 401 mm、方法正文 32 bp。所有曲线坐标、30 个流向百分比、54 个配对点、直方图分箱及 Q 状态切片保持不变。[打印数据图及复现](../print-figures-20261204/README.md)、[内容核对记录](../../../docs/poster-content-audit-20261212.md)和[官方标识来源](../sjtu-identity-20261212/README.md)单独归档。
 
-本次 PDF 在 `output/pdf/poster-a0-latex-v11-20261204.pdf`，工程压缩包在 `output/latex/poster-a0-latex-v11-20261204.zip`。历史 PDF、ZIP 和 Git 提交保留。
+本次 PDF 在 `output/pdf/poster-a0-latex-v12-20261212.pdf`，工程压缩包在 `output/latex/poster-a0-latex-v12-20261212.zip`。历史 PDF、ZIP 和 Git 提交保留。
 
 ![整体预览](poster-preview.png)
 
@@ -16,10 +16,11 @@ Method 外框仍为 421 × 766 mm，流程图宽 401 mm、方法正文 32 bp。�
 
 ## 排版与编辑
 
-- `main.tex`：A0 竖版 841 × 1189 mm，双栏宽度 421/372 mm，栏间 12 mm。主标题 80 bp，一级标题 36 bp，二级标题 32 bp；三部分正文分别 29、32、26 bp，公式 34 bp。
+- `main.tex`：A0 竖版 841 × 1189 mm，双栏宽度 421/372 mm，栏间 12 mm。主标题 76 bp，副标题 34 bp，作者与课程 30 bp；一级标题 36 bp，二级标题 32 bp；三部分正文分别 29、32、26 bp，公式 34 bp。
 - `content.tex`：可编辑英文正文和三张原生表格。内容连续排版，超过预留高度会触发编译错误。
 - `equations.tex`：五个数学关系；符号和实现出处见 `math-notes.md`。正文排版中将风险、状态、限额关系对齐展示。
 - `figures/`：认可的流程 PNG 和四张矢量 PDF；其中 MLP、流向和热力图来自打印字号版，散点和流程图源文件不变。
+- `figures/sjtu-logo.svg`：透明矢量校徽与中英文校名；同名 PDF 用于 LaTeX。官方来源及原始路径提取过程见 `logo-provenance.json`。
 - `fonts/`：历史 DejaVu 字体；当前正文不调用它们。
 - `poster.pdf`：编译结果；`poster-preview.png`：同一 PDF 的预览。
 

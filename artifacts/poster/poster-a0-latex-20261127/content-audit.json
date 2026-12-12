@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-12",
+  "source_sha256": {
+    "artifacts/mlp/dual-frontier-v4-20261121/budget-comparison.csv": "ace2dfaed09573778a947c5f751f11a3b0570847399f25582a85765222239aa5",
+    "artifacts/qlearning/q180-20261126/evaluation/episode-results.json.gz": "efeb73c923544ea4c22de08ac7fd79020db5491f1e245fd527e3b8680dbaeb48",
+    "artifacts/poster/results-set-20261127/data/paired-coordinates.csv": "7a73ae96fc4f85e7656b2bcc884717c6628d57fc17f0ba967efd929426ab6bcd",
+    "artifacts/qlearning/q-final-20261123/selection.json": "a809fd7641c5e4cf0a602be43583481bff99911cf1ce27fa10530ecdd48f93d6"
+  },
+  "recall_at_5_percent_fpr": {
+    "http": {
+      "rate_only": 28.64,
+      "mlp": 52.94
+    },
+    "syn": {
+      "rate_only": 69.29,
+      "mlp": 97.83
+    },
+    "udp": {
+      "rate_only": 66.84,
+      "mlp": 73.16
+    }
+  },
+  "flows_percent": {
+    "http": {
+      "manual": {
+        "normal_completed": 82.26,
+        "normal_limited": 17.01,
+        "normal_capacity_failed": 0.73,
+        "attack_passed": 23.12,
+        "attack_blocked": 76.88
+      },
+      "q": {
+        "normal_completed": 84.84,
+        "normal_limited": 14.12,
+        "normal_capacity_failed": 1.05,
+        "attack_passed": 31.87,
+        "attack_blocked": 68.13
+      }
+    },
+    "syn": {
+      "manual": {
+        "normal_completed": 90.3,
+        "normal_limited": 8.43,
+        "normal_capacity_failed": 1.27,
+        "attack_passed": 7.05,
+        "attack_blocked": 92.95
+      },
+      "q": {
+        "normal_completed": 90.61,
+        "normal_limited": 8.43,
+        "normal_capacity_failed": 0.96,
+        "attack_passed": 6.98,
+        "attack_blocked": 93.02
+      }
+    },
+    "udp": {
+      "manual": {
+        "normal_completed": 75.21,
+        "normal_limited": 20.36,
+        "normal_capacity_failed": 4.43,
+        "attack_passed": 22.72,
+        "attack_blocked": 77.28
+      },
+      "q": {
+        "normal_completed": 83.09,
+        "normal_limited": 12.27,
+        "normal_capacity_failed": 4.63,
+        "attack_passed": 22.69,
+        "attack_blocked": 77.31
+      }
+    }
+  },
+  "paired_episodes": {
+    "total": 54,
+    "improved": 40,
+    "tied": 14,
+    "network_runs": 36,
+    "normal_plan_blocks_per_protocol": 6
+  },
+  "all_30_flow_percentages_retained": true,
+  "all_chart_and_pipeline_sha256_unchanged": true,
+  "formula_source_sha256_unchanged": true,
+  "all_printed_text_min_pt": 20.000600814819336,
+  "logo_vector_paths": 92,
+  "logo_transparency_checked": true,
+  "compile_boxes_mm": {
+    "formulation": 249.963,
+    "method": 709.055,
+    "results": 1031.971
+  }
+}

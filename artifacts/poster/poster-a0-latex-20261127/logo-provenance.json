@@ -1,0 +1,27 @@
+{
+  "source_url": "https://imr.sjtu.edu.cn/upload/file/20190925/sjtu.ai.pdf",
+  "identity_reference": "https://vi.sjtu.edu.cn/index.php/articles/base/4",
+  "retrieved": "2026-12-12",
+  "source_page": 1,
+  "source_region_pt": [
+    445.0,
+    166.0,
+    601.0,
+    208.0
+  ],
+  "artwork_bounds_pt": [
+    445.9254150390625,
+    166.40512084960938,
+    600.4627075195312,
+    207.318115234375
+  ],
+  "path_count": 92,
+  "raster_images": 0,
+  "background": "transparent; no background shape",
+  "method": "Original red vector paths inside the university lockup; omit VI grid and institute-specific subtitle. No tracing or font replacement.",
+  "sha256": {
+    "official-source.pdf": "58dbdc8b0c91192baccef90ce1658c4ce5d204a20f077e6bf5cd140ea977d06d",
+    "sjtu-logo.svg": "b18c7f8e4c0a8fc283702f56a6858a136eb1dcb8b3fec91ccc72ad3a5d1ec215",
+    "sjtu-logo.pdf": "07ee94a417c096e0dba1ae8018a645a2d3d3d718293c5cb0a66f60af1b23bd90"
+  }
+}
