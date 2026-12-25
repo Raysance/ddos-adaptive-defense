@@ -2,7 +2,8 @@
 const fs = require('node:fs'),
   assert = require('node:assert/strict'),
   zlib = require('node:zlib');
-const engine = fs.readFileSync(__dirname + '/engine.js', 'utf8');
+const source = (name) => fs.readFileSync(__dirname + '/' + name, 'utf8').replaceAll('\r\n', '\n');
+const engine = source('engine.js');
 const api = Function(engine + '\nreturn {unpack,decodeEpisode,paired,fitMLP,fitQ,forward,normalize}')();
 const html = fs.readFileSync(__dirname + '/../output/demo/ddos-lab.html', 'utf8');
 assert(
@@ -10,8 +11,8 @@ assert(
   'Both HTML entry points must contain the complete standalone demo. Run python demo/build.py.',
 );
 assert.doesNotMatch(html, /@@[A-Z]+@@/);
-assert(html.includes('<style>' + fs.readFileSync(__dirname + '/style.css', 'utf8') + '</style>'));
-const app = ['app.js', 'start.js'].map((f) => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+assert(html.includes('<style>' + source('style.css') + '</style>'));
+const app = ['app.js', 'replay.js', 'results.js', 'training.js', 'start.js'].map(source).join('\n');
 assert(html.includes('<script>' + app + '</script>'));
 assert(html.includes('<script id="engine">' + engine + '</script>'));
 const D = JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);

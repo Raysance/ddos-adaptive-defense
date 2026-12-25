@@ -2,31 +2,44 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
-<title>DDoS 智能防御</title>
+<title>Adaptive DDoS Defense</title>
 <style>@@STYLE@@</style>
 </head>
 <body>
-<header>
-  <div class="top wrap">
-    <div class="brand"><svg viewBox="0 0 42 32" width="39" height="32" aria-hidden="true">
-      <path d="M3 5H13C21 5 19 27 28 27H39M3 16H39M3 27H13C21 27 19 5 28 5H39" fill="none" stroke="#4c4ab9" stroke-width="2.5"/>
-      <circle cx="4" cy="5" r="3" fill="#4c4ab9"/><circle cx="4" cy="16" r="3" fill="#018874"/><circle cx="4" cy="27" r="3" fill="#4c4ab9"/><circle cx="38" cy="5" r="3" fill="#4c4ab9"/><circle cx="38" cy="16" r="3" fill="#018874"/><circle cx="38" cy="27" r="3" fill="#4c4ab9"/>
-    </svg><b>DDoS 智能防御</b></div>
-    <nav id="nav" aria-label="实验模块"></nav>
+<main id="viewport">
+  <div id="stage" data-page="replay">
+    <section id="lesson">
+      <header>
+        <svg class="mark" viewBox="0 0 32 34" aria-hidden="true">
+          <path d="M4 4l8 13-8 13M12 17h15" fill="none" stroke="#087a7d" stroke-width="1.8"/>
+          <g fill="#08767a"><circle cx="4" cy="4" r="3.4"/><circle cx="4" cy="30" r="3.4"/></g>
+          <circle cx="12" cy="17" r="2.9" fill="#fff" stroke="#087a7d" stroke-width="1.6"/>
+          <circle cx="27" cy="17" r="3.5" fill="#df6122"/>
+        </svg>
+        <h2 id="title" lang="en"></h2>
+        <p id="context"></p>
+      </header>
+      <div id="bar"></div>
+      <div id="view"></div>
+      <div id="timeline"></div>
+    </section>
+  </div>
+</main>
+<footer><div class="dock">
+  <nav id="nav" aria-label="章节"></nav>
+  <div class="pager" role="group" aria-label="翻页与全屏">
+    <button id="prev" class="icon" aria-label="上一页" title="上一页 · ←"></button>
+    <label><input id="page" type="number" inputmode="numeric" min="1" aria-label="页码"><span>/</span><span id="total"></span></label>
+    <button id="next" class="icon" aria-label="下一页" title="下一页 · →"></button>
     <button id="full" class="icon" aria-label="切换全屏" title="全屏 · F"></button>
   </div>
-</header>
-<main class="wrap">
-  <div id="bar"></div>
-  <section id="view"></section>
-  <div id="timeline"></div>
-  <footer><span>计算机网络 · 第九题</span><span id="source"></span></footer>
-</main>
+</div></footer>
 <div id="tip" role="tooltip" hidden></div>
 <div id="error" role="alert" hidden></div>
+<noscript>请在允许 JavaScript 的浏览器中打开此文件。</noscript>
 <script id="data" type="application/json">@@DATA@@</script>
 <script id="engine">@@ENGINE@@</script>
 <script>@@APP@@</script>

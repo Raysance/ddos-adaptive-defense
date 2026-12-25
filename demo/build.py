@@ -16,6 +16,7 @@ POL = A / "qlearning/q-v4-20261123"
 OLD = A / "qlearning/q-replay-v1-20261121"
 RESULT = A / "qlearning/q180-20261126/evaluation"
 PROTOS = ["http", "syn", "udp"]
+SCRIPTS = ["app.js", "replay.js", "results.js", "training.js", "start.js"]
 
 
 def read(p):
@@ -225,9 +226,9 @@ def main():
         cache.write_text(compact(gen()))
     template = (HERE / "page.html.in").read_text(encoding="utf-8")
     for key, value in [
-        ("STYLE", (HERE / "style.css").read_text()),
-        ("ENGINE", (HERE / "engine.js").read_text()),
-        ("APP", (HERE / "app.js").read_text() + "\n" + (HERE / "start.js").read_text()),
+        ("STYLE", (HERE / "style.css").read_text(encoding="utf-8")),
+        ("ENGINE", (HERE / "engine.js").read_text(encoding="utf-8")),
+        ("APP", "\n".join((HERE / name).read_text(encoding="utf-8") for name in SCRIPTS)),
         ("DATA", cache.read_text()),
     ]:
         marker = "@@" + key + "@@"
