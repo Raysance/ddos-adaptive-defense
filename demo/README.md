@@ -1,6 +1,6 @@
 # DDoS 智能防御演示
 
-下载 [ddos-lab.html](../output/demo/ddos-lab.html) 并双击。页面内置实验记录、模型和图表，支持离线打开，无需启动服务、虚拟机或安装依赖。现场使用近期版本的 Chrome 或 Edge 即可。按 F 切换全屏，空格控制播放。
+直接打开 [index.html](index.html)，或单独下载 [ddos-lab.html](../output/demo/ddos-lab.html) 并双击。两份文件内容相同，都内置实验记录、模型和图表，支持离线打开，无需启动服务、虚拟机或安装依赖。现场使用近期版本的 Chrome 或 Edge 即可。按 F 切换全屏，空格控制播放。
 
 ## 现场操作
 
@@ -19,7 +19,7 @@
 
 ## 复现
 
-在仓库根目录，使用项目的 Python 训练依赖和 Node.js 22 或更新版本运行以下命令。
+页面模板为 `demo/page.html.in`。打包脚本会同时更新两个 HTML 入口。在仓库根目录，使用项目的 Python 训练依赖和 Node.js 22 或更新版本运行以下命令。
 
 ```sh
 python demo/build.py

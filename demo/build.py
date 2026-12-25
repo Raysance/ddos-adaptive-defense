@@ -1,4 +1,4 @@
-"""Package the recorded data, transparent identity and model parameters into one offline file."""
+"""Build identical, standalone copies of the offline demo at both entry points."""
 
 from pathlib import Path
 import json, csv, base64, gzip, hashlib, sys, math
@@ -223,18 +223,22 @@ def main():
     cache.parent.mkdir(exist_ok=True, parents=True)
     if "--reuse" not in sys.argv or not cache.exists():
         cache.write_text(compact(gen()))
-    template = (HERE / "index.html").read_text()
+    template = (HERE / "page.html.in").read_text(encoding="utf-8")
     for key, value in [
         ("STYLE", (HERE / "style.css").read_text()),
         ("ENGINE", (HERE / "engine.js").read_text()),
         ("APP", (HERE / "app.js").read_text() + "\n" + (HERE / "start.js").read_text()),
         ("DATA", cache.read_text()),
     ]:
-        template = template.replace("@@" + key + "@@", value)
-    dest = ROOT / "output/demo/ddos-lab.html"
-    dest.parent.mkdir(exist_ok=True, parents=True)
-    dest.write_text(template)
-    print(dest, round(dest.stat().st_size / 1e6, 2), "MB")
+        marker = "@@" + key + "@@"
+        if template.count(marker) != 1:
+            raise ValueError(f"Expected exactly one {marker} in the HTML template")
+        template = template.replace(marker, value)
+    page = template.encode("utf-8")
+    for dest in (HERE / "index.html", ROOT / "output/demo/ddos-lab.html"):
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        dest.write_bytes(page)
+        print(dest, round(len(page) / 1e6, 2), "MB")
 
 
 if __name__ == "__main__":

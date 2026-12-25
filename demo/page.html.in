@@ -23,7 +23,7 @@
   <div id="bar"></div>
   <section id="view"></section>
   <div id="timeline"></div>
-  <footer><span>计算机网络 · 第九题 <i></i> 李睿阳 &nbsp; 伍玄胤</span><span id="source"></span></footer>
+  <footer><span>计算机网络 · 第九题</span><span id="source"></span></footer>
 </main>
 <div id="tip" role="tooltip" hidden></div>
 <div id="error" role="alert" hidden></div>

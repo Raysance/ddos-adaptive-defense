@@ -107,7 +107,6 @@ nav,
   white-space: nowrap;
 }
 
-footer i,
 .ctrl > i {
   display: inline-block;
   width: 1px;
@@ -443,12 +442,6 @@ footer {
   font-size: 12px;
   padding: 15px 2px 20px;
   gap: 15px;
-}
-footer i {
-  height: 12px;
-  vertical-align: middle;
-  margin: 0 7px;
-  background: #cdd4e3;
 }
 .grid {
   display: grid;
