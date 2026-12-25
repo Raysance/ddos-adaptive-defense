@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>DDoS 智能防御</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="top wrap">
+    <div class="brand"><svg viewBox="0 0 42 32" width="39" height="32" aria-hidden="true">
+      <path d="M3 5H13C21 5 19 27 28 27H39M3 16H39M3 27H13C21 27 19 5 28 5H39" fill="none" stroke="#4c4ab9" stroke-width="2.5"/>
+      <circle cx="4" cy="5" r="3" fill="#4c4ab9"/><circle cx="4" cy="16" r="3" fill="#018874"/><circle cx="4" cy="27" r="3" fill="#4c4ab9"/><circle cx="38" cy="5" r="3" fill="#4c4ab9"/><circle cx="38" cy="16" r="3" fill="#018874"/><circle cx="38" cy="27" r="3" fill="#4c4ab9"/>
+    </svg><b>DDoS 智能防御</b></div>
+    <nav id="nav" aria-label="实验模块"></nav>
+    <button id="full" class="icon" aria-label="切换全屏" title="全屏 · F"></button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="bar"></div>
+  <section id="view"></section>
+  <div id="timeline"></div>
+  <footer><span>计算机网络 · 第九题 <i></i> 李睿阳 &nbsp; 伍玄胤</span><span id="source"></span></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<div id="error" role="alert" hidden></div>
+<script id="data" type="application/json">@@DATA@@</script>
+<script id="engine">@@ENGINE@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

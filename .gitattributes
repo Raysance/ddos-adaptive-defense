@@ -7,3 +7,6 @@
 
 # Archived evidence keeps exact bytes across platform checkouts.
 artifacts/** -text
+
+# The offline demo embeds compressed traces. Review its sources under demo/.
+output/demo/*.html -text -diff linguist-generated=true
