@@ -2,7 +2,21 @@
 
 更新于 2026-12-26。保留四张数据图和一张主流程图。[原图归档](../artifacts/poster/results-set-20261127/README.md)含 PNG、PDF 和 SVG。
 
-[当前 A0 海报](../output/pdf/poster-a0-latex-v13-20261226.pdf)保留[主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)、[四张印刷图](../artifacts/poster/print-figures-20261204/README.md)和既有字号。新增三处行内引文、模型选择依据、控制器对照说明与热力图读法。[LaTeX 工程](../output/latex/poster-a0-latex-v13-20261226.zip) · [核对说明](poster-content-audit-20261226.md) · [第十二版存档](../output/pdf/poster-a0-latex-v12-20261212.pdf)。
+[当前 A0 海报](../output/pdf/poster-a0-latex-v14-20261226.pdf)采用三部分结构。主流程和图 B 是可编辑的 TikZ，A、C、D 沿用原印刷版的矢量图。全页无位图。[LaTeX 工程](../output/latex/poster-a0-latex-v14-20261226.zip) · [核对说明](poster-content-audit-v14-20261226.md) · [第十三版存档](../output/pdf/poster-a0-latex-v13-20261226.pdf)。
+
+| 图 | 第十四版使用的文件 | 表达内容 |
+|---|---|---|
+| 主流程 | [训练与回放](../artifacts/poster/poster-a0-latex-20261127/figures/pipeline.pdf) | 分开显示风险评估、配额决策、限流和服务队列。 |
+| A | [攻击识别率](../artifacts/poster/poster-a0-latex-20261127/figures/mlp.pdf) | 同一误报预算下分别比较 MLP 和速率规则。 |
+| B | [正常访问结果](../artifacts/poster/poster-a0-latex-20261127/figures/flows.pdf) | 只看正常访问的完成和失败。带宽按各行的完成率范围放大，百分比按全部次数计算。 |
+| C | [配对散点](../artifacts/poster/poster-a0-latex-20261127/figures/scatter.pdf) | 同协议、同到达记录，40 组正常失败率下降，14 组持平。 |
+| D | [Q 表选档](../artifacts/poster/poster-a0-latex-20261127/figures/policy.pdf) | 固定上一档为适中，斜线表示未访问状态。旁表是[固定单一输入的检查](../artifacts/poster/input-sensitivity-20261226/README.md)。 |
+
+图 B 和 C 的 No Q 均为同一个人工风险分档策略。图 D 的输入检查单独比较冻结策略读取实际输入与常量输入时的完成率。各图的分母、适用范围和原始计数见核对说明。
+
+## 历史版式与图源
+
+下列记录保留第十三版及更早版本的原图和对照设计。旧流向图的攻击放行率仍可在此核对。
 
 中等复杂度版将上层 MLP/Q 决策与下层流量路径分开，保留输入汇合、三个协议 MLP、结果分支，以及局部限额控制和队列压力反馈。连接不交叉，训练仍单独放顶部短流程。
 
@@ -14,7 +28,7 @@ MLP 图的紧凑版正在审核：[内嵌差值曲线候选](../artifacts/mlp/ml
 
 Poster 方向已确认为 A0 竖版（841 × 1189 mm）。第二稿上部用双栏交代问题与方案，主流程旁放方法正文；MLP 和 Q 选档图各在左侧配解释，下半部仍用较宽的流向图搭配较窄的散点图。底部交代结论与范围。现有主流程原图不修改，排版时只裁去重复的大标题。
 
-| 编号 | 当前选用 | 用途 |
+| 编号 | 历史图源 | 用途 |
 |---|---|---|
 | 1 | [MLP 识别率与误报权衡](../artifacts/poster/results-set-20261127/01-mlp-tradeoff.pdf) | HTTP/SYN/UDP 各一个独立面板，每个只比较 MLP 与单速率规则两条线 |
 | 2 | [使用/不使用 Q 的流量去向](../artifacts/poster/results-set-20261127/02-traffic-outcomes.pdf) | 左列正常流量：完成、限流拒绝、容量失败；右列攻击流量：被限流、通过限流器 |

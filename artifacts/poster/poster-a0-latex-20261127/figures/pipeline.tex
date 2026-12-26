@@ -1,0 +1,147 @@
+% A schematic of the offline workflow. All shapes and labels are editable.
+\documentclass{article}
+\usepackage[paperwidth=401mm,paperheight=194mm,margin=0mm]{geometry}
+\usepackage{fontspec,tikz}
+\usetikzlibrary{arrows.meta}
+\setmainfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\pagestyle{empty}
+\definecolor{Ink}{HTML}{20243E}
+\definecolor{Indigo}{HTML}{544EB5}
+\definecolor{Violet}{HTML}{B7A1E1}
+\definecolor{Blue}{HTML}{2865AC}
+\definecolor{Teal}{HTML}{007965}
+\definecolor{Terra}{HTML}{A74630}
+\definecolor{Edge}{HTML}{CCC4E3}
+\definecolor{Mist}{HTML}{F7F5FD}
+\definecolor{Sky}{HTML}{E8F1FF}
+\definecolor{Lilac}{HTML}{EDE8FD}
+\definecolor{Mint}{HTML}{E1F6F0}
+\definecolor{Peach}{HTML}{FFF0E6}
+\definecolor{Rose}{HTML}{FDE9EC}
+\definecolor{Ochre}{HTML}{9A6013}
+\newcommand{\tagtext}[5]{\node[anchor=center,inner sep=0pt,text=#3] at (#1,#2) {\fontsize{#4bp}{#4bp}\selectfont\bfseries #5};}
+\newcommand{\tile}[6]{\path[draw=#5,fill=#6,line width=.42mm,rounded corners=3mm] (#1,#2) rectangle (#3,#4);}
+\newcommand{\neticon}[3]{%
+  \begin{scope}[shift={(#1,#2)},draw=#3]
+    \foreach \a in {-4,4}{\foreach \b in {-7,0,7}{
+      \draw[line width=.53mm] (-9,\a) -- (0,\b) -- (9,\a);}}
+    \foreach \a in {-4,4}{\foreach \b in {-9,9}{\draw[line width=.65mm,fill=white] (\b,\a) circle (1.72mm);}}
+    \foreach \b in {-7,0,7}{\draw[line width=.65mm,fill=white] (0,\b) circle (1.72mm);}
+  \end{scope}}
+\newcommand{\gridicon}[3]{%
+  \begin{scope}[shift={(#1,#2)},draw=#3,line width=.55mm]
+    \draw[fill=white,rounded corners=1.6mm] (-10,-7.5) rectangle (10,7.5);
+    \path[fill=#3!23] (-9.7,-2.3) rectangle (9.7,2.3);
+    \path[fill=#3!65] (-3.3,-2.3) rectangle (3.3,2.3);
+    \draw (-3.45,-7.5)--(-3.45,7.5) (3.45,-7.5)--(3.45,7.5)
+       (-10,-2.5)--(10,-2.5) (-10,2.5)--(10,2.5);
+  \end{scope}}
+\AddToHookNext{shipout/foreground}{\put(0,0){%
+\begin{tikzpicture}[overlay,x=1mm,y=-1mm,
+   line cap=round,line join=round,draw=Ink,text=Ink,
+   flow/.style={draw=Ink,line width=.95mm,-{Stealth[length=3.5mm,width=3.6mm]}},
+   ctl/.style={flow,draw=Teal},icon/.style={line width=.8mm}]
+% Training uses its own split. The replay below has a fixed detector and policy.
+\tile{.4}{.5}{400.6}{30.5}{Edge}{Mist}
+\tagtext{38}{15.5}{Indigo}{26}{Offline training}
+\tile{78}{4.5}{168}{26.5}{Violet}{Lilac}
+\neticon{94}{15.5}{Indigo}
+\tagtext{137}{15.5}{Ink}{26}{Train MLPs}
+\draw[flow] (171,15.5) -- (187,15.5);
+\tile{190}{4.5}{279}{26.5}{Blue!55}{Sky}
+\begin{scope}[shift={(205,15.5)},draw=Blue,icon]
+  \draw (-4.4,.4) -- (-4.4,-3.8) .. controls (-4.4,-10.7) and (4.4,-10.7) .. (4.4,-3.8) -- (4.4,.4);
+  \draw[fill=white,rounded corners=1.4mm] (-7,-1.5) rectangle (7,8);
+  \fill[Blue] (0,2.5) circle (1.3mm);
+  \draw (0,3)--(0,5);
+\end{scope}
+\tagtext{246}{15.5}{Ink}{26}{Freeze MLPs}
+\draw[flow] (282,15.5)--(298,15.5);
+\tile{301}{4.5}{396}{26.5}{Teal!55}{Mint}
+\gridicon{317}{15.5}{Teal}
+\tagtext{362}{15.5}{Ink}{26}{Learn Q tables}
+% Frozen replay. Arrows carry traffic on the bottom path and decisions above it.
+\tile{.4}{36}{400.6}{193.5}{Edge}{white}
+\tagtext{39}{50}{Indigo}{26}{Trace replay}
+\tile{84}{43}{195}{110}{Violet}{Lilac}
+\tagtext{139.5}{53}{Indigo}{29}{MLP classifiers}
+\tagtext{139.5}{66}{Ink}{25}{Estimate risk per IP}
+\foreach \x/\name in {104/HTTP,139.5/SYN,175/UDP}{
+  \neticon{\x}{83}{Indigo}
+  \tagtext{\x}{100.7}{Ink}{22}{\name}}
+\draw[flow,draw=Indigo] (195.3,80)--(235.7,80);
+\tagtext{215.5}{72.5}{Indigo}{22}{Risk}
+\tile{236}{43}{374}{110}{Teal!58}{Mint}
+\gridicon{254}{60}{Teal}
+\tagtext{318}{53}{Teal}{29}{Q policy}
+\tagtext{318}{66}{Ink}{25}{Select the next quota}
+\tagtext{305}{81.5}{Ink}{22}{One table per protocol}
+\tile{242}{90}{278}{104.5}{Teal!50}{white}
+\tile{282}{90}{328}{104.5}{Blue!50}{Sky}
+\tile{332}{90}{368}{104.5}{Terra!50}{Peach}
+\tagtext{260}{97.25}{Teal}{22}{Loose}
+\tagtext{305}{97.25}{Blue}{22}{Moderate}
+\tagtext{350}{97.25}{Terra}{22}{Strict}
+% Independent input sources, joined before scoring and admission.
+\tile{5}{69}{69}{103}{Blue!50}{Sky}
+\begin{scope}[shift={(18,86)},draw=Blue,icon]
+  \draw[rounded corners=1mm,fill=white] (-7.5,-6.5) rectangle (7.5,4);
+  \draw[rounded corners=.55mm,fill=white] (-7.5,4)--(-10,7)--(10,7)--(7.5,4)--cycle;
+  \draw[line width=.6mm] (-4.5,-1)--(-2,-1)--(0,-3.3)--(2,1.3)--(3,-1)--(5,-1);
+\end{scope}
+\tagtext{48}{81.2}{Ink}{23}{Normal}
+\tagtext{48}{91.3}{Ink}{23}{clients}
+\tile{5}{128}{69}{162}{Terra!50}{Rose}
+\begin{scope}[shift={(18,145)},draw=Terra,icon]
+  \draw[rounded corners=1mm] (-8,-6)--(1,-6)--(5,0) (-8,6)--(1,6)--(5,0);
+  \draw[-{Stealth[length=3mm,width=3.3mm]}] (-8,0)--(10,0);
+  \foreach \a in {-6,0,6}{\fill[Terra] (-8,\a) circle(1.55mm);}
+\end{scope}
+\tagtext{48}{140.2}{Ink}{23}{Attack}
+\tagtext{48}{150.3}{Ink}{23}{traffic}
+\draw[line width=.95mm,rounded corners=3mm] (69.25,86) -- (76,86) -- (76,145);
+\fill[Ink] (76,145) circle (1.3mm);
+\draw[flow] (69.25,145)--(83.7,145);
+\tile{84}{129}{152}{161}{Blue!50}{Sky}
+\begin{scope}[shift={(97,145)},draw=Blue,icon]
+  \draw[rounded corners=1.2mm,fill=white] (-8,-7.3) rectangle (8,7.3);
+  \draw (-8,-3.8)--(8,-3.8);
+  \draw[line width=1.85mm] (-4,4)--(-4,1.8) (0,4)--(0,-1) (4,4)--(4,.2);
+\end{scope}
+\tagtext{128}{140.3}{Ink}{22}{Recorded}
+\tagtext{128}{150.1}{Ink}{22}{arrivals}
+\draw[flow,draw=Indigo] (118,128.7)--(118,110.3);
+\draw[flow] (152.3,145)--(171.7,145);
+\tile{172}{129}{247}{161}{Teal!55}{Mint}
+\begin{scope}[shift={(187,145)},draw=Teal,icon]
+  \foreach \y/\x in {-5/-3,0/4,5/0}{
+    \draw (-8,\y)--(8,\y);
+    \draw[fill=white] (\x,\y) circle (1.6mm);}
+\end{scope}
+\tagtext{220}{140.3}{Ink}{23}{Per-IP}
+\tagtext{220}{150.1}{Ink}{23}{limiter}
+\draw[ctl,rounded corners=2mm] (249,110.25)--(249,119.5)--(209.5,119.5)--(209.5,128.75);
+\tagtext{186.5}{119.5}{Teal}{22}{Quota}
+\draw[flow] (247.25,145)--(265.75,145);
+\tile{266}{129}{334}{161}{Terra!55}{Peach}
+\begin{scope}[shift={(279.5,145)},draw=Terra,icon]
+  \foreach \y in {-4,4}{
+    \draw[fill=white,rounded corners=1mm] (-8,\y-2.9) rectangle (8,\y+2.9);
+    \draw (-5,\y)--(-1,\y);
+    \fill[Terra] (4.8,\y) circle (.95mm); }
+\end{scope}
+\tagtext{310}{140.3}{Ink}{23}{Service}
+\tagtext{310}{150.1}{Ink}{23}{queue}
+\draw[ctl] (300,128.75)--(300,110.3);
+\tagtext{334}{119.5}{Teal}{22}{Queue pressure}
+\draw[flow,rounded corners=2mm] (334.25,145)--(342,145)--(342,134)--(348.7,134);
+\draw[flow,rounded corners=2mm] (334.25,145)--(342,145)--(342,156)--(348.7,156);
+\tile{349}{126.5}{396}{141.5}{Teal!50}{Mint}
+\tile{349}{148.5}{396}{163.5}{Terra!50}{Rose}
+\tagtext{372.5}{134}{Teal}{22}{On time}
+\tagtext{372.5}{156}{Terra}{22}{Timeout}
+\draw[flow] (209.5,161.3)--(209.5,172.7);
+\tile{179}{173}{240}{187.5}{Ochre!60}{yellow!12}
+\tagtext{209.5}{180.25}{Ochre}{22}{Rate limited}
+\end{tikzpicture}}}
+\begin{document}\null\end{document}

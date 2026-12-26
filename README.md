@@ -8,9 +8,9 @@
 
 [打开离线演示](output/demo/ddos-lab.html) · [演示与复现说明](demo/README.md)。下载单个 HTML 即可打开。在同一段回放里，可以固定速率试改一个 MLP 输入，再给一个 IP 换档，逐包核对这一秒谁被限流。场景菜单内置三个可复现的片段，右上角可以本地重训。
 
-当前为 [A0 竖版海报第十三版](output/pdf/poster-a0-latex-v13-20261226.pdf)。在研究动机和方法中加入三篇 2025–2026 年会议论文，补充小型 TabM 验证结果。图 B 写明两组共享 MLP，图 C 解释配对数，图 D 给出 HTTP 选档条件。[整页预览](artifacts/poster/poster-a0-latex-20261127/poster-preview.png) · [LaTeX 工程](output/latex/poster-a0-latex-v13-20261226.zip) · [引文与数字核对](docs/poster-content-audit-20261226.md)。
+当前为 [A0 竖版海报第十四版](output/pdf/poster-a0-latex-v14-20261226.pdf)。目标是固定容量下提高正常业务的一秒内完成率。流程图和图 B 改用 TikZ，图 C 保留 54 组配对，图 D 补充固定风险或压力输入的回放检查。[整页预览](artifacts/poster/poster-a0-latex-20261127/poster-preview.png) · [LaTeX 工程](output/latex/poster-a0-latex-v14-20261226.zip) · [数据核对](docs/poster-content-audit-v14-20261226.md) · [输入敏感性分析](artifacts/poster/input-sensitivity-20261226/README.md)。
 
-主流程采用[中等复杂度版](artifacts/poster/pipeline-balanced-20261127/README.md)：上层 MLP/Q 决策、下层实际流量，保留输入汇合、结果分支与局部反馈，无交叉连线。此前[单线简化版](artifacts/poster/pipeline-simplified-20261127/README.md)和原始复杂版保留备查。
+[矢量流程图](artifacts/poster/poster-a0-latex-20261127/figures/pipeline.pdf)分开呈现离线训练和记录回放。MLP 评估来源风险，Q 表结合队列压力和当前限额选档。保留[第十三版](output/pdf/poster-a0-latex-v13-20261226.pdf)和[原流程图](artifacts/poster/pipeline-balanced-20261127/README.md)供回溯。
 
 已制作 [A0 竖版 poster 第二稿](output/pdf/poster-a0-v2-20261127.pdf)：补齐问题、方法、实验口径、结果解释与结论，以 25–28 pt 正文串起主流程和四张数据图。[整体预览](artifacts/poster/poster-a0-v2-20261127/poster-preview.png)与[来源/复现记录](artifacts/poster/poster-a0-v2-20261127/README.md)已归档，供人工审核。数据、模型和独立原图未改；[第一稿](output/pdf/poster-a0-v1-20261127.pdf)保留备查。
 

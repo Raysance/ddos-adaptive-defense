@@ -1,96 +1,115 @@
-% Author-venue links are printed in context. Full bibliographic entries are in references.bib.
-\newcommand{\CanopyPaper}{\Paper{https://www.usenix.org/conference/nsdi26/presentation/xiao}{Xiao et al., NSDI 2026}}
+% Short inline citations link to the published research. See references.bib.
 \newcommand{\TabMPaper}{\Paper{https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1ba41c694834aeef91ae161711d4939-Abstract-Conference.html}{Gorishniy et al., ICLR 2025}}
 \newcommand{\MonitoringPaper}{\Paper{https://www.ndss-symposium.org/ndss-paper/strategic-games-and-zero-shot-attacks-on-heavy-hitter-network-flow-monitoring/}{Da Dalt and Perrig (NDSS 2026)}}
 
 \newcommand{\ProblemBody}{%
-The Canopy study reports a legitimate traffic spike that a simple rate threshold would have flagged as an attack (\CanopyPaper, Fig.~2).
-\Gap
-\textbf{Research questions.} Can MLPs raise recall at a fixed false-positive budget? Can Q improve on-time service without admitting more attack traffic?
-\Section{From traffic statistics to quotas}
-\Display{\begin{aligned}
- r_t &= \sigma\!\left(f_\theta(\widetilde{\mathbf{x}}_t)\right),\\[2mm]
- s_t &= \bigl(b_r(r_t),\,b_\rho(\rho_t),\,a_{t-1}\bigr),\\[2mm]
- a_t &= \pi(s_t),\qquad \ell_t=L(a_t).
-\end{aligned}}
-The MLP estimates risk \(r_t\) from 5~s of per-IP features \(\widetilde{\mathbf{x}}_t\). Queue pressure \(\rho_t\) is the time to drain the queue divided by the 1~s deadline. \(L\) maps the selected tier to a quota.
-\Section{Learning objective and feedback}
-\Display{\ObjectiveEquation}
+Tight quotas can block legitimate users. Loose quotas can let attack traffic fill the queue and cause timeouts.
+\Block{Service objective}
+At fixed capacity, we aim to \textbf{maximize availability.}
+\Display{\AvailabilityEquation}
+\Block{Per-IP decision}
+\Display{\QuotaEquation}
+Queue pressure is the time needed to clear the backlog divided by the one-second deadline.
+\Block{Training reward}
 \Display{\RewardEquation}
-\(S_t\) and \(F_t\) count normal successes and failures, \(K_t\) counts tier changes and \(c_{\mathrm{train}}\) sets the scale. Client labels inform the reward and stay out of the policy state.
+Only normal traffic counts toward successes and failures. The controller receives no traffic labels.
 }
 
 \newcommand{\MethodBody}{%
-\includegraphics[width=\linewidth]{figures/pipeline.png}\par
-\Section{Protocol-specific risk estimation}
-Each protocol uses a \(3\to32\to16\to1\) MLP with ReLU hidden layers and a sigmoid output. We group observations by IP and feed only statistics to the model.
-\Gap
-{\fontsize{28bp}{35bp}\selectfont
+\includegraphics[width=\linewidth]{figures/pipeline.pdf}\par
+\Strip{2.1}{Protocol-specific risk estimation}{}
+Each protocol has its own MLP with two ReLU layers and a sigmoid output. It scores each active IP once per second.
+\MethodGap
+{\TableFont{30}{38}
 \begin{tabularx}{\linewidth}{@{}lY@{}}
 \toprule
-\textbf{Protocol} & \textbf{Input features over the last 5 s}\\
+\textbf{Protocol} & \textbf{Per-IP features over the last 5 s}\\
 \midrule
 HTTP & Request rate, burst excess, requests per connection\\
 SYN & SYN rate, handshake completion ratio, retransmission ratio\\
-UDP & Packet rate, byte rate, burst excess\\
+UDP & Packet rate, IP byte rate, burst excess\\
 \bottomrule
 \end{tabularx}\par}
-\Gap
-\textbf{Model choice.} We also trained compact TabM (\TabMPaper) on the same features. At a cutoff of 0.5, validation balanced accuracy averaged \textbf{89.91\%} for the MLP and \textbf{89.61\%} for TabM across protocols. We kept the MLP, with 673 parameters per protocol versus 16,704 for TabM.
-\Section{Learning a quota for each source}
-\MonitoringPaper{} used reinforcement learning to tune a heavy-hitter detector. We freeze our MLPs and use Q-learning to set per-IP quotas.
-\Gap
-\textbf{1. Encode.} Each protocol has one shared Q table with \textbf{48 states} (four risk bins, four pressure bins, three previous tiers) and \textbf{three quota actions}.
-\Gap
-\textbf{2. Learn.} Replay the same second from one queue snapshot, varying only one IP's quota. Update Q using each allowed tier's reward and next-state value.
-\Gap
-\textbf{3. Enforce.} Query the frozen policy every second. We limit changes to one tier and prevent higher risk or pressure from loosening quotas. Each IP's sliding 1~s counter retains usage across changes.
-\Section{Quotas per IP and capacity per protocol}
-{\fontsize{28bp}{35bp}\selectfont
-\begin{tabularx}{\linewidth}{@{}l*{4}{>{\RaggedLeft\arraybackslash}X}@{}}
+\MethodGap
+{\TableFont{29}{36}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
 \toprule
-\textbf{Protocol} & \textbf{Loose} & \textbf{Moderate} & \textbf{Strict} & \textbf{Capacity}\\
+\textbf{Model} & \textbf{Parameters} & \textbf{Balanced accuracy}\\
 \midrule
-HTTP & 60 & 30 & 15 & 98.75\\
-SYN & 22 & 11 & 5.5 & 60\\
-UDP & 12,300 & 6,150 & 3,075 & 22,715\\
+MLP \quad \(3\to32\to16\to1\) & \textbf{673} & \textbf{89.91\%}\\
+Compact TabM \ (\TabMPaper) & 16,704 & 89.61\%\\
 \bottomrule
 \end{tabularx}\par}
+\Detail{Parameters per model \hfill Mean validation score across protocols at cutoff 0.5}
+\Strip{2.2}{Learning per-IP quotas}{16 s training episodes}
+\MonitoringPaper{} used reinforcement learning to tune a heavy-hitter detector. Our Q policy sets per-IP quotas.
+\Display{4\ \text{risk bins}\times4\ \text{pressure bins}\times3\ \text{prior tiers}=\mathbf{48}\ \text{states}}
+\textbf{Training.} We vary one IP's quota and replay the same second from the same queue state for each allowed tier. Each trial updates Q using the reward and the next state's value.
+\MethodGap
+\textbf{Constraints.} Both policies move at most one tier per second. Higher risk or pressure cannot loosen a quota.
+\Strip{2.3}{Quota and capacity calibration}{}
+{\TableFont{30}{38}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Protocol and unit} & \textbf{Loose} & \textbf{Moderate} & \textbf{Strict} & \textbf{Capacity}\\
+Training reference & \(2\times\mathrm{P95}_{\mathrm{IP}}\) & \(\mathrm{P95}_{\mathrm{IP}}\) & \(0.5\times\mathrm{P95}_{\mathrm{IP}}\) & \(1.25\times\mathrm{P95}_{\mathrm{total}}\)\\
+\midrule
+HTTP (requests/s) & 60 & 30 & 15 & 98.75\\
+SYN (packets/s) & 22 & 11 & 5.5 & 60\\
+UDP (IP bytes/s) & 12,300 & 6,150 & 3,075 & 22,715\\
+\bottomrule
+\end{tabular*}\par}
+\MethodGap
+We use the 95th percentiles of normal training rates per IP (5 s averages) and across IPs (1 s totals).
 \Gap
-Rates count HTTP requests, SYN packets or UDP IP bytes per second. From normal training traffic, we set quotas at \(2,1,0.5\) times the per-IP 95th percentile and capacity at \(1.25\) times the aggregate 95th percentile.
-\Section{Controlled evaluation}
-We split synthetic traces by episode and replay each protocol in its own offline queue. Both policies use the same arrivals, scores, capacities and tiers. Manual targets depend on MLP risk alone. Q also uses queue pressure.
+Each protocol has a separate queue and a sliding 1 s quota per IP.
 }
 
 \newcommand{\ResultsBody}{%
-Compared with manual tiers, \textbf{Q improved normal completion most for UDP} (+7.88 percentage points), followed by HTTP (+2.58) and SYN (+0.31).
-\Section{A\quad Detection at equal false-positive budgets}
-\textbf{16~s held-out traces}\hfill\textcolor{Green}{\rule{11mm}{1.1mm}} MLP\quad
-\tikz[baseline=-.5mm]{\draw[Purple,line width=.8mm,dash pattern=on 3mm off 2mm] (0,0)--(11mm,0);} Rate-only rule\par
-\includegraphics[width=\linewidth]{figures/mlp.pdf}\par
-MLP recall is higher at most budgets. The UDP rule leads below about \textbf{0.75\%~FPR}. Insets show MLP recall minus rule recall in percentage points.
+\Strip{A}{Attack recall at equal false-positive budgets}{}
+{\TableFont{24}{30}\textbf{16 s test traces}\hfill
+\textcolor{Green}{\rule{10mm}{1.1mm}} MLP\qquad
+\tikz[baseline=-.5mm]{\draw[Purple,line width=.9mm,dash pattern=on 3mm off 2mm] (0,0)--(11mm,0);} Rate-only rule\hfill Gain (pp) = MLP \( - \) rule\par}
 \Gap
-{\fontsize{25bp}{30bp}\selectfont
-\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\includegraphics[width=\linewidth]{figures/mlp.pdf}\par
+\Gap
+{\TableFont{27}{32}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-\textbf{Recall at \(\leq5\%\) FPR} & \textbf{HTTP} & \textbf{SYN} & \textbf{UDP}\\
+\textbf{Best recall (FPR \(\leq 5\%\))} & \textbf{HTTP} & \textbf{SYN} & \textbf{UDP}\\
 \midrule
 Rate-only rule & 28.64\% & 69.29\% & 66.84\%\\
 MLP & \textbf{52.94\%} & \textbf{97.83\%} & \textbf{73.16\%}\\
 \bottomrule
-\end{tabularx}\par}
-\par\vspace{2mm}We swept each threshold separately and report the best recall within each budget.
-\Section{B\quad Where normal and attack traffic go}
-\textbf{180~s traces, 5~s warm-up}\hfill\textcolor{Purple}{\rule{11mm}{1.1mm}} MLP + manual tiers (No Q)\quad
-\textcolor{Green}{\rule{11mm}{1.1mm}} MLP + Q\par
+\end{tabular*}\par}
+\Detail{\hfill UDP rule leads below \(\approx 0.75\%\) FPR}
+\Strip{B}{Normal traffic outcomes}{Zoomed bands · completion range shown per row}
+\textcolor{NoQ}{\textbf{No Q}}\enspace Manual risk thresholds of 0.25 and 0.75 set the target tier.\par
+\textcolor{WithQ}{\textbf{With Q}}\enspace The learned policy also considers queue pressure.
+\Detail{Same synthetic traces, MLP scores, quota tiers and simulated capacity.}
+\Gap
 \includegraphics[width=\linewidth]{figures/flows.pdf}\par
-\textbf{Trade-off.} The share of HTTP attack requests admitted rose by 8.75 percentage points. For UDP, the share of attack bytes admitted stayed near 22.7\%. Passing the limiter does not guarantee completion.
-\Section{C\quad Matched episodes, same traffic}
-\textbf{Q reduced normal failures in 40 pairs.} The other 14 lie on the diagonal.
-\par\vspace{2mm}{\centering\includegraphics[width=270mm]{figures/scatter.pdf}\par}
-Of 36 runs, 27 covered one protocol and nine covered all three, giving \(27 + 9 \times 3 = 54\) pairs. Each protocol reused six independent normal traffic plans across three difficulty levels.
-\Section{D\quad Interpreting the learned quota policy}
-The previous tier is Moderate. Hatching marks states unseen in training.
-\par\vspace{2mm}\includegraphics[width=\linewidth]{figures/policy.pdf}\par
-\textbf{Reading the HTTP policy.} Q cuts the quota from 30 to 15 requests/s when risk is at least 0.75 and queue pressure is at least 0.60. Otherwise the quota stays at 30.
+\Strip{C}{Matched episodes, same traffic}{180 s per trace · 5 s warm-up}
+\textbf{Normal failure rate with Q}\hfill \textbf{40 lower}\quad 14 unchanged\quad 0 higher
+\par\vspace{3mm}{\centering\includegraphics[width=270mm]{figures/scatter.pdf}\par}
+\Gap
+27 single-protocol traces and 9 mixed traces yield \textbf{54 protocol pairs}. Each protocol reuses six normal traffic plans across three difficulty levels.
+\Strip{D}{How the policy selects a quota}{}
+Previous tier \(=\) \textbf{Moderate}\hfill Hatching marks states unseen in training.
+\par\vspace{3mm}\includegraphics[width=\linewidth]{figures/policy.pdf}\par
+\Gap
+\textbf{HTTP}\quad \(30 \to 15\) requests/s if risk \(\geq 0.75\) and pressure \(\geq 0.60\).
+\Gap
+\textbf{Input sensitivity}\hfill On-time completion vs. full Q (percentage points)
+\par\vspace{2mm}
+{\TableFont{26}{32}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Input held fixed} & \textbf{HTTP} & \textbf{SYN} & \textbf{UDP}\\
+\midrule
+MLP risk & \( -3.81 \) & \( -20.57 \) & \( -17.87 \)\\
+Queue pressure & \( -2.64 \) & \( -0.31 \) & \( -3.95 \)\\
+\bottomrule
+\end{tabular*}\par}
+\Detail{We held one input fixed at a time, choosing its level on the validation set.}
 }

@@ -1,161 +1,166 @@
 {
+  "version": 14,
   "date": "2026-12-26",
   "source_sha256": {
     "artifacts/mlp/dual-frontier-v4-20261121/budget-comparison.csv": "ace2dfaed09573778a947c5f751f11a3b0570847399f25582a85765222239aa5",
     "artifacts/qlearning/q180-20261126/evaluation/episode-results.json.gz": "efeb73c923544ea4c22de08ac7fd79020db5491f1e245fd527e3b8680dbaeb48",
-    "artifacts/poster/results-set-20261127/data/paired-coordinates.csv": "7a73ae96fc4f85e7656b2bcc884717c6628d57fc17f0ba967efd929426ab6bcd",
     "artifacts/qlearning/q-final-20261123/selection.json": "a809fd7641c5e4cf0a602be43583481bff99911cf1ce27fa10530ecdd48f93d6",
-    "artifacts/mlp/tabm-20261127/seed-2718/http/config.json": "64adc6a441af43ec4bfe68afdae4c1e9e40e89ce5ed98a931e2103542afdf41a",
-    "artifacts/mlp/mlp-v4-20261121/http-train-mixed_full/config.json": "3ef28800963d524cb0373bb69e0fec39a65805d06b9d1a33b345da0e905025f0",
-    "artifacts/mlp/tabm-20261127/seed-2718/syn/config.json": "c6f33fe8339a6c38fb0478dbd812302f82f4374a8ea1a12e75bf2bf94332aa54",
-    "artifacts/mlp/mlp-v4-20261121/syn-train-mixed_full/config.json": "c3308c8389ee3faf29bcccc01bfc652331cbbcdce1d79bf692e22e925b8c3728",
-    "artifacts/mlp/tabm-20261127/seed-2718/udp/config.json": "5779ebadc6de2f51700c7667cc533fbcdc14e319c5dec952d9680c605c9a268c",
-    "artifacts/mlp/mlp-v4-20261121/udp-train-mixed_full/config.json": "97b52e938894966e1f56e3ab1d75ac6202767fadbdc2e12b0e38aa6070228d5d",
+    "artifacts/poster/input-sensitivity-20261226/results.csv": "53bd37f9f91bbf26a260afcd21fb18d56f4d0533217d2d4c166f868aaba09b9a",
+    "artifacts/poster/input-sensitivity-20261226/check_frozen_inputs.py": "56c7eb24ff5fbdd46c576a9d627f37eff7a84bb707bb346b9336c1801129a4a5",
     "artifacts/mlp/tabm-20261127/completion.json": "22351ce1379ab92759565f8154a4791c19f9f5fba2caf1cacf8dc9afaa8d78fc",
     "artifacts/mlp/tabm-comparison-20261127/selection.json": "9d3bca7059fb2d1e90dcef0874a28e35060695d3ba681e381ae700e73eedb3d3",
+    "artifacts/poster/results-set-20261127/data/q-policy-states.csv": "bc7384f242af39532d7e4e60a2c384263c06579de846a2f5a546290dc4d70e34",
+    "artifacts/poster/results-set-20261127/data/traffic-outcomes-counts.csv": "1ac9df49340ec918a243875405d4af97cbc6b34de83e718e8f97fd3e6ec07ab8",
+    "artifacts/poster/results-set-20261127/data/paired-coordinates.csv": "7a73ae96fc4f85e7656b2bcc884717c6628d57fc17f0ba967efd929426ab6bcd",
+    "ddos-lab/q_policy_v2.py": "53b9ca0921436c56dffbadf893710ed25dc5d5ede5f6c97b2776aa8d9f9ca2ad",
+    "ddos-lab/q_policy_v4.py": "e990018566bc8443dbdb3cde12c351fe39c229aeb98249785f4325010d3de26a",
     "ddos-lab/q_replay.py": "32c78e47f6d766e9b6ba1b406c0143b132e9af2fd4adf87515bef3ee4d6aa3c6",
-    "artifacts/qlearning/q-final-20261123/http/qtable.csv": "0c86059b044c3803be54b512ac054fca657ae935b2cf6c3b58fd6a386d917a99"
+    "artifacts/mlp/tabm-20261127/seed-2718/http/config.json": "64adc6a441af43ec4bfe68afdae4c1e9e40e89ce5ed98a931e2103542afdf41a",
+    "artifacts/mlp/mlp-v4-20261121/http-train-mixed_full/config.json": "3ef28800963d524cb0373bb69e0fec39a65805d06b9d1a33b345da0e905025f0",
+    "artifacts/qlearning/q-final-20261123/http/policy.npy": "ba1362dc61afd1653de41760ace66ba028f961060c18ed4eeb4abc23b1098157",
+    "artifacts/qlearning/q-final-20261123/http/visits.npy": "e40a66ce27d480c6c0e9dd61ed9fa20b3bb10576cfcaa7752dacf0576b6dea91",
+    "artifacts/qlearning/q-final-20261123/http/qtable.csv": "0c86059b044c3803be54b512ac054fca657ae935b2cf6c3b58fd6a386d917a99",
+    "artifacts/mlp/tabm-20261127/seed-2718/syn/config.json": "c6f33fe8339a6c38fb0478dbd812302f82f4374a8ea1a12e75bf2bf94332aa54",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-mixed_full/config.json": "c3308c8389ee3faf29bcccc01bfc652331cbbcdce1d79bf692e22e925b8c3728",
+    "artifacts/qlearning/q-final-20261123/syn/policy.npy": "4dad51f09c75fd9d4db56762447711d2304971c1fd3d1f26feb0b350c82dff71",
+    "artifacts/qlearning/q-final-20261123/syn/visits.npy": "7fadc3405a251436dc9e3fa5d082c9da7451ea306e083cb819d603fae85c2512",
+    "artifacts/qlearning/q-final-20261123/syn/qtable.csv": "ef08d52723c49aaa5a055ee65e575011bda90cba6542fca7e113dd9e6c3fb720",
+    "artifacts/mlp/tabm-20261127/seed-2718/udp/config.json": "5779ebadc6de2f51700c7667cc533fbcdc14e319c5dec952d9680c605c9a268c",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-mixed_full/config.json": "97b52e938894966e1f56e3ab1d75ac6202767fadbdc2e12b0e38aa6070228d5d",
+    "artifacts/qlearning/q-final-20261123/udp/policy.npy": "01921971d7c358f4748fceb7c7ad289f92e3ccca8e95974e76f130e0c2cbf925",
+    "artifacts/qlearning/q-final-20261123/udp/visits.npy": "07fa160de8a4c964a3837f48464e337f0a815d07372949d25aae423f8a6d31f4",
+    "artifacts/qlearning/q-final-20261123/udp/qtable.csv": "4e11aaaf5fa0cf9d816ffecfc5f70f69448d83f9368788cd1f6e32440e914fb0"
   },
-  "recall_at_5_percent_fpr": {
+  "validation_mean_balanced_accuracy_percent": {
+    "MLP": 89.91,
+    "TabM": 89.61
+  },
+  "protocols": {
     "http": {
-      "rate_only": 28.64,
-      "mlp": 52.94
+      "recall_percent_at_5pct_fpr": {
+        "mlp": 52.94,
+        "rule": 28.64
+      },
+      "policy_totals": {
+        "manual": {
+          "attempts": 136122,
+          "on_time": 111970,
+          "failed": 24152,
+          "completion_percent": 82.26,
+          "attack_admitted_percent": 23.12
+        },
+        "q": {
+          "attempts": 136122,
+          "on_time": 115481,
+          "failed": 20641,
+          "completion_percent": 84.84,
+          "attack_admitted_percent": 31.87
+        }
+      },
+      "fewer_failures_relative_percent": 14.5,
+      "zoom_interval_percent": [
+        80,
+        90
+      ],
+      "better_tied_worse": [
+        18,
+        0,
+        0
+      ],
+      "heatmap_unvisited": 0,
+      "fixed_input_minus_full_pp": {
+        "risk": -3.81,
+        "pressure": -2.64
+      }
     },
     "syn": {
-      "rate_only": 69.29,
-      "mlp": 97.83
-    },
-    "udp": {
-      "rate_only": 66.84,
-      "mlp": 73.16
-    }
-  },
-  "flows_percent": {
-    "http": {
-      "manual": {
-        "normal_completed": 82.26,
-        "normal_limited": 17.01,
-        "normal_capacity_failed": 0.73,
-        "attack_passed": 23.12,
-        "attack_blocked": 76.88
+      "recall_percent_at_5pct_fpr": {
+        "mlp": 97.83,
+        "rule": 69.29
       },
-      "q": {
-        "normal_completed": 84.84,
-        "normal_limited": 14.12,
-        "normal_capacity_failed": 1.05,
-        "attack_passed": 31.87,
-        "attack_blocked": 68.13
-      }
-    },
-    "syn": {
-      "manual": {
-        "normal_completed": 90.3,
-        "normal_limited": 8.43,
-        "normal_capacity_failed": 1.27,
-        "attack_passed": 7.05,
-        "attack_blocked": 92.95
+      "policy_totals": {
+        "manual": {
+          "attempts": 89734,
+          "on_time": 81027,
+          "failed": 8707,
+          "completion_percent": 90.3,
+          "attack_admitted_percent": 7.05
+        },
+        "q": {
+          "attempts": 89734,
+          "on_time": 81304,
+          "failed": 8430,
+          "completion_percent": 90.61,
+          "attack_admitted_percent": 6.98
+        }
       },
-      "q": {
-        "normal_completed": 90.61,
-        "normal_limited": 8.43,
-        "normal_capacity_failed": 0.96,
-        "attack_passed": 6.98,
-        "attack_blocked": 93.02
+      "fewer_failures_relative_percent": 3.2,
+      "zoom_interval_percent": [
+        89,
+        91
+      ],
+      "better_tied_worse": [
+        4,
+        14,
+        0
+      ],
+      "heatmap_unvisited": 8,
+      "fixed_input_minus_full_pp": {
+        "risk": -20.57,
+        "pressure": -0.31
       }
     },
     "udp": {
-      "manual": {
-        "normal_completed": 75.21,
-        "normal_limited": 20.36,
-        "normal_capacity_failed": 4.43,
-        "attack_passed": 22.72,
-        "attack_blocked": 77.28
+      "recall_percent_at_5pct_fpr": {
+        "mlp": 73.16,
+        "rule": 66.84
       },
-      "q": {
-        "normal_completed": 83.09,
-        "normal_limited": 12.27,
-        "normal_capacity_failed": 4.63,
-        "attack_passed": 22.69,
-        "attack_blocked": 77.31
+      "policy_totals": {
+        "manual": {
+          "attempts": 49516,
+          "on_time": 37241,
+          "failed": 12275,
+          "completion_percent": 75.21,
+          "attack_admitted_percent": 22.72
+        },
+        "q": {
+          "attempts": 49516,
+          "on_time": 41145,
+          "failed": 8371,
+          "completion_percent": 83.09,
+          "attack_admitted_percent": 22.69
+        }
+      },
+      "fewer_failures_relative_percent": 31.8,
+      "zoom_interval_percent": [
+        70,
+        90
+      ],
+      "better_tied_worse": [
+        18,
+        0,
+        0
+      ],
+      "heatmap_unvisited": 0,
+      "fixed_input_minus_full_pp": {
+        "risk": -17.87,
+        "pressure": -3.95
       }
     }
   },
-  "paired_episodes": {
-    "total": 54,
-    "improved": 40,
-    "tied": 14,
-    "network_runs": 36,
-    "normal_plan_blocks_per_protocol": 6,
-    "single_protocol_runs": 27,
-    "mixed_runs": 9,
-    "seconds_per_run": 180,
+  "paired_test": {
+    "seconds": 180,
     "warm_up_seconds": 5,
-    "measured_seconds_per_run": 175
+    "single": 27,
+    "mixed": 9,
+    "pairs": 54,
+    "normal_failure_lower": 40,
+    "equal": 14,
+    "higher": 0
   },
-  "all_30_flow_percentages_retained": true,
-  "all_chart_and_pipeline_sha256_unchanged": true,
-  "formula_source_sha256_unchanged": true,
-  "all_printed_text_min_pt": 20.000600814819336,
-  "logo_vector_paths": 92,
-  "logo_transparency_checked": true,
-  "compile_boxes_mm": {
-    "formulation": 265.09,
-    "method": 711.765,
-    "results": 1033.971
-  },
-  "detector_validation": {
-    "architecture_parameters": {
-      "mlp": 673,
-      "compact_tabm": 16704
-    },
-    "same_inputs": true,
-    "protocols": [
-      "http",
-      "syn",
-      "udp"
-    ],
-    "cutoff": 0.5,
-    "main_seed": 2718,
-    "mean_balanced_accuracy_percent": {
-      "mlp": 89.91,
-      "compact_tabm": 89.61
-    },
-    "tabm_used_for_controller": false
-  },
-  "q_minus_manual_percentage_points": {
-    "http": {
-      "normal_completed": 2.58,
-      "attack_passed": 8.75
-    },
-    "syn": {
-      "normal_completed": 0.31,
-      "attack_passed": -0.07
-    },
-    "udp": {
-      "normal_completed": 7.88,
-      "attack_passed": -0.03
-    }
-  },
-  "http_heatmap_check": {
-    "previous_tier": "Moderate",
-    "all_cells_checked": 16,
-    "quota_if_risk_ge_075_and_pressure_ge_060": 15,
-    "quota_otherwise": 30,
-    "unit": "requests/s"
-  },
-  "inline_paper_links": [
-    {
-      "label": "Xiao et al., NSDI 2026",
-      "url": "https://www.usenix.org/conference/nsdi26/presentation/xiao"
-    },
-    {
-      "label": "Gorishniy et al., ICLR 2025",
-      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1ba41c694834aeef91ae161711d4939-Abstract-Conference.html"
-    },
-    {
-      "label": "Da Dalt and Perrig (NDSS 2026)",
-      "url": "https://www.ndss-symposium.org/ndss-paper/strategic-games-and-zero-shot-attacks-on-heavy-hitter-network-flow-monitoring/"
-    }
-  ],
-  "bibtex_sha256": "655f24a6a64383caa7c9490bab8726a178a8aa88edecae688407eb2377d12401"
+  "diagnostic": "Post hoc sensitivity. Fixed input minus full Q, in percentage points. No refitting.",
+  "references": [
+    "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1ba41c694834aeef91ae161711d4939-Abstract-Conference.html",
+    "https://www.ndss-symposium.org/ndss-paper/strategic-games-and-zero-shot-attacks-on-heavy-hitter-network-flow-monitoring/"
+  ]
 }

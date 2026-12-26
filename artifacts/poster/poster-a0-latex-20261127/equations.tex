@@ -1,8 +1,11 @@
-% Existing implementation, expressed mathematically; no new model claims.
-% Source IP and protocol indices are omitted for readability.
-\newcommand{\RiskEquation}{r_t=\sigma\!\left(f_\theta(\widetilde{\mathbf{x}}_t)\right)}
-\newcommand{\StateEquation}{s_t=\bigl(b_r(r_t),\,b_\rho(\rho_t),\,a_{t-1}\bigr)}
-\newcommand{\QuotaEquation}{a_t=\pi(s_t),\qquad\ell_t=L(a_t)}
-\newcommand{\RewardEquation}{R_t=\frac{S_t-F_t-0.02\,K_t}{c_{\mathrm{train}}}}
-% Learning target, not a claim that the replay algorithm solves it exactly.
-\newcommand{\ObjectiveEquation}{\max_{\pi\in\mathcal{C}}\;\mathbb{E}_\pi\!\left[\sum_{t\geq0}0.9^t R_t\right]}
+% All terms are readable names. Counts are per protocol and decision interval.
+\newcommand{\AvailabilityEquation}{%
+  \text{Availability} =
+  \dfrac{\text{Normal arrivals served within 1 s}}{\text{All normal arrivals}}}
+\newcommand{\QuotaEquation}{%
+  \text{Next tier} =
+  \text{Policy}\bigl(\text{IP risk},\,\text{queue pressure},\,\text{current tier}\bigr)}
+% The omitted positive factor is the reciprocal normal training reference rate.
+\newcommand{\RewardEquation}{%
+  \text{Reward}\ \propto\
+  \text{Successes}-\text{Failures}-0.02\times\text{Tier changes}}

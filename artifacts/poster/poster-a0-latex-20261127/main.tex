@@ -1,5 +1,5 @@
 % A0 portrait poster; narrow columns and typography follow the selected TURTLE reference.
-% XeLaTeX; text and data plots stay vector. Only the pipeline is raster.
+% All diagrams and text are vector. Compile the full page with XeLaTeX.
 \documentclass{article}
 \usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
 \usepackage{fontspec}
@@ -17,8 +17,13 @@
 \definecolor{Border}{HTML}{D8CEE4}
 \definecolor{Band}{HTML}{DFCCFB}
 \definecolor{SubInk}{HTML}{363076}
+\definecolor{NoQ}{HTML}{555FDD}
+\definecolor{WithQ}{HTML}{008369}
+\definecolor{Wash}{HTML}{F0EAFE}
+\definecolor{SoftInk}{HTML}{485168}
+\definecolor{RuleInk}{HTML}{A99ACA}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={DDoS Mitigation and Intelligent Defense},
+\hypersetup{pdftitle={DDoS Defense with Adaptive Rate Limits},
   pdfauthor={Ruiyang Li and Xuanyin Wu},
   pdfsubject={MLP risk scores and queue-aware rate limiting with constrained Q-learning}}
 % Author and venue remain legible on paper. The digital edition links to the proceedings.
@@ -62,22 +67,28 @@
       \PackageError{poster}{Body block #1 exceeds its height limit}{Shorten text or adjust its layout.}%
     \fi
     \usebox{\BodyBox}}}
-\newcommand{\Key}[5]{%
-  \draw[#4,line width=3bp,#5]
-    ([xshift=#1mm,yshift=-#2mm]PageOrigin) -- ++(15mm,0);
-  \node[anchor=west,inner sep=0pt,text=Ink]
-    at ([xshift=\dimexpr#1mm+20mm\relax,yshift=-#2mm]PageOrigin)
-    {\fontsize{24bp}{30bp}\selectfont #3};}
 
+\newcommand{\Block}[1]{%
+  \par\vspace{8mm}{\fontsize{37bp}{44bp}\selectfont\bfseries\color{SubInk}#1\par}
+  \vspace{2mm}}
+\newcommand{\Strip}[3]{%
+  \par\addvspace{6mm}%
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \noindent\colorbox{Wash}{\makebox[\linewidth][l]{%
+     \rule[-5mm]{0pt}{17mm}\hspace{3.2mm}%
+     {\color{SubInk}\fontsize{32bp}{37bp}\selectfont\bfseries #1}%
+     \hspace{4mm}{\color{RuleInk}\rule[-2.1mm]{.6mm}{11mm}}\hspace{4mm}%
+     {\color{SubInk}\fontsize{32bp}{37bp}\selectfont\bfseries #2}%
+     \hfill{\color{SoftInk}\fontsize{22bp}{26bp}\selectfont #3}\hspace{3.2mm}%
+   }}\par\endgroup\vspace{4mm}}
+\newcommand{\Display}[1]{\par\vspace{3mm}{\centering\fontsize{38bp}{46bp}\selectfont\(\displaystyle#1\)\par}\vspace{3mm}}
+\newcommand{\Gap}{\par\vspace{4mm}}
+\newcommand{\MethodGap}{\par\vspace{6mm}}
 
-% A-D are evidence within Part 3, without redundant enclosing frames.
-\newcommand{\Subheading}[4]{\Label{#1}{#2}{#3}{30}{37}{\PosterHeading\color{SubInk} #4}}
-
-
-\newcommand{\Section}[1]{\par\vspace{4mm}{\fontsize{32bp}{38bp}\selectfont\bfseries\color{SubInk}#1\par}\vspace{2mm}}
-\newcommand{\Display}[1]{\par\vspace{2mm}{\centering\fontsize{34bp}{40bp}\selectfont\(\displaystyle#1\)\par}\vspace{3mm}}
-\newcommand{\Gap}{\par\vspace{3mm}}
-\setlength{\tabcolsep}{4mm}
+\newcommand{\Detail}[1]{\par\vspace{2mm}{\color{SoftInk}\fontsize{24bp}{30bp}\selectfont #1\par}}
+\newcommand{\TableFont}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\setlength{\tabcolsep}{3mm}
 \renewcommand{\arraystretch}{1.16}
 \newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
 
@@ -92,17 +103,17 @@
   \Panel{18}{405}{421}{766}
   \Panel{451}{86}{372}{1085}
 
-  \Label{20}{13}{622}{76}{88}{\bfseries DDoS Mitigation and Intelligent Defense}
-  \Label{20}{46}{622}{34}{41}{MLP risk scores and queue-aware rate limiting with Q-learning}
-  \Label{20}{64}{622}{30}{36}{\textbf{Ruiyang Li · Xuanyin Wu}\quad Computer Networks · Topic 9}
+  \Label{20}{13}{622}{82}{93}{\bfseries DDoS Defense with Adaptive Rate Limits}
+  \Label{20}{46}{622}{38}{44}{Balancing attack risk and service availability with MLPs and Q-learning}
+  \Label{20}{64}{622}{32}{38}{\textbf{Ruiyang Li · Xuanyin Wu}\quad Computer Networks · Topic 9}
   \Place{657}{23}{166}{\includegraphics[width=166mm]{figures/sjtu-logo.pdf}}
 
   \Heading{28}{90}{401}{01\quad Problem formulation}
-  \Body{formulation}{28}{118}{401}{266}{29}{36}{\ProblemBody}
+  \Body{formulation}{28}{118}{401}{266}{36}{45}{\ProblemBody}
   \Heading{28}{409}{401}{02\quad Method}
-  \Body{method}{28}{437}{401}{724}{32}{40}{\MethodBody}
+  \Body{method}{28}{437}{401}{724}{35}{43}{\MethodBody}
   \Heading{461}{90}{352}{03\quad Experimental results}
-  \Body{results}{461}{118}{352}{1043}{26}{33}{\ResultsBody}
+  \Body{results}{461}{111}{352}{1050}{28}{36}{\ResultsBody}
 \end{tikzpicture}}}
 \null
 \end{document}

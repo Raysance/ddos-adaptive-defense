@@ -1,0 +1,108 @@
+
+% The two policy replays in each row have the same normal arrivals.
+% For a displayed completion interval L to H and full completion rate r,
+% the widths are (r-L)/(H-L) for completion and (H-r)/(H-L) for failure.
+% Percent labels and relative reductions use full counts, before rescaling.
+% The window centre is the two rates' midpoint rounded to the nearest 5 pp.
+% Half-span is the first of 1, 2, 5, 10, 20, 50 pp with at least 10% of the
+% displayed span between either observed rate and the nearest end.
+% Compare only within a row. No experiment counts are rescaled in the labels.
+\documentclass{article}
+\usepackage[paperwidth=352mm,paperheight=204mm,margin=0mm]{geometry}
+\usepackage{fontspec,tikz}
+\setmainfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\definecolor{Ink}{HTML}{20232F}
+\definecolor{Purple}{HTML}{555FDD}
+\definecolor{Green}{HTML}{008369}
+\definecolor{Border}{HTML}{D4D5E5}
+\definecolor{Mute}{HTML}{778098}
+\definecolor{Mid}{HTML}{495369}
+\definecolor{Left}{HTML}{636EFA}
+\definecolor{Right}{HTML}{00A982}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\txt}[6]{\node[anchor=#3,inner sep=0pt,outer sep=0pt,text=#4] at (#1,#2) {\fontsize{#5bp}{#5bp}\selectfont #6};}
+\AddToHookNext{shipout/foreground}{\put(0,0){\begin{tikzpicture}[overlay,x=1mm,y=-1mm]
+\begin{scope}[shift={(-6,-22)}]
+\draw[Border,line width=1bp] (6,22) -- (358,22);
+\txt{6}{33}{west}{Ink}{23}{\bfseries Protocol}
+\txt{78}{33}{east}{Ink}{23}{\bfseries Policy}
+\txt{157}{33}{west}{Ink}{23}{\bfseries Outcome}
+\txt{227}{33}{center}{Purple}{23}{\bfseries No Q}
+\txt{274}{33}{center}{Green}{23}{\bfseries With Q}
+\txt{330}{33}{center}{Ink}{23}{\bfseries Fewer failures}
+\draw[Border,line width=.85bp] (6,44) -- (358,44);
+\begin{scope}[shift={(0,44)}]
+\txt{6}{23}{west}{Ink}{28}{\bfseries HTTP}
+\txt{6}{36.5}{west}{Mid}{20}{80\%--90\%}
+\txt{77}{15}{east}{Purple}{23}{\bfseries No Q}
+\txt{77}{45}{east}{Green}{23}{\bfseries With Q}
+\fill[Left!42!white] (86,5.500000) .. controls +(31.5,0) and +(-31.5,0) .. (149,5.500000) -- ++(0,4.288477) .. controls +(-31.5,0) and +(31.5,0) .. (86,9.788477) -- cycle;
+\fill[Right!45!white] (86,35.500000) .. controls +(31.5,0) and +(-31.5,0) .. (149,9.788477) -- ++(0,9.189154) .. controls +(-31.5,0) and +(31.5,0) .. (86,44.689154) -- cycle;
+\fill[Left,opacity=.42] (86,9.788477) .. controls +(31.5,0) and +(-31.5,0) .. (149,29.977630) -- ++(0,14.711523) .. controls +(-31.5,0) and +(31.5,0) .. (86,24.500000) -- cycle;
+\fill[Right,opacity=.45] (86,44.689154) .. controls +(31.5,0) and +(-31.5,0) .. (149,44.689154) -- ++(0,9.810846) .. controls +(-31.5,0) and +(31.5,0) .. (86,54.500000) -- cycle;
+\fill[Left] (83.000000,5.500000) rectangle ++(3.000000,19.000000);
+\fill[Right] (83.000000,35.500000) rectangle ++(3.000000,19.000000);
+\fill[Mute!80!white] (149.000000,5.500000) rectangle ++(3.000000,13.477630);
+\fill[Mute!80!white] (149.000000,29.977630) rectangle ++(3.000000,24.522370);
+\txt{157}{15}{west}{Ink}{23}{Completed}
+\txt{227}{15}{center}{Purple}{24}{82.26\%}
+\txt{274}{15}{center}{Green}{24}{\bfseries 84.84\%}
+\draw[line width=1bp,Mute] (246.5,15) -- ++(8,0) ++(-1.5,-1.5) -- ++(1.5,1.5) -- ++(-1.5,1.5);
+\txt{157}{45}{west}{Ink}{23}{Failed}
+\txt{227}{45}{center}{Purple}{24}{17.74\%}
+\txt{274}{45}{center}{Green}{24}{\bfseries 15.16\%}
+\draw[line width=1bp,Mute] (246.5,45) -- ++(8,0) ++(-1.5,-1.5) -- ++(1.5,1.5) -- ++(-1.5,1.5);
+\txt{330}{30}{center}{Ink}{30}{\bfseries 14.5\%}
+\draw[Border,line width=.85bp] (6,60) -- (358,60);
+\end{scope}
+\begin{scope}[shift={(0,104)}]
+\txt{6}{23}{west}{Ink}{28}{\bfseries SYN}
+\txt{6}{36.5}{west}{Mid}{20}{89\%--91\%}
+\txt{77}{15}{east}{Purple}{23}{\bfseries No Q}
+\txt{77}{45}{east}{Green}{23}{\bfseries With Q}
+\fill[Left!42!white] (86,5.500000) .. controls +(31.5,0) and +(-31.5,0) .. (149,5.500000) -- ++(0,12.320336) .. controls +(-31.5,0) and +(31.5,0) .. (86,17.820336) -- cycle;
+\fill[Right!45!white] (86,35.500000) .. controls +(31.5,0) and +(-31.5,0) .. (149,17.820336) -- ++(0,15.252892) .. controls +(-31.5,0) and +(31.5,0) .. (86,50.752892) -- cycle;
+\fill[Left,opacity=.42] (86,17.820336) .. controls +(31.5,0) and +(-31.5,0) .. (149,44.073228) -- ++(0,6.679664) .. controls +(-31.5,0) and +(31.5,0) .. (86,24.500000) -- cycle;
+\fill[Right,opacity=.45] (86,50.752892) .. controls +(31.5,0) and +(-31.5,0) .. (149,50.752892) -- ++(0,3.747108) .. controls +(-31.5,0) and +(31.5,0) .. (86,54.500000) -- cycle;
+\fill[Left] (83.000000,5.500000) rectangle ++(3.000000,19.000000);
+\fill[Right] (83.000000,35.500000) rectangle ++(3.000000,19.000000);
+\fill[Mute!80!white] (149.000000,5.500000) rectangle ++(3.000000,27.573228);
+\fill[Mute!80!white] (149.000000,44.073228) rectangle ++(3.000000,10.426772);
+\txt{157}{15}{west}{Ink}{23}{Completed}
+\txt{227}{15}{center}{Purple}{24}{90.30\%}
+\txt{274}{15}{center}{Green}{24}{\bfseries 90.61\%}
+\draw[line width=1bp,Mute] (246.5,15) -- ++(8,0) ++(-1.5,-1.5) -- ++(1.5,1.5) -- ++(-1.5,1.5);
+\txt{157}{45}{west}{Ink}{23}{Failed}
+\txt{227}{45}{center}{Purple}{24}{9.70\%}
+\txt{274}{45}{center}{Green}{24}{\bfseries 9.39\%}
+\draw[line width=1bp,Mute] (246.5,45) -- ++(8,0) ++(-1.5,-1.5) -- ++(1.5,1.5) -- ++(-1.5,1.5);
+\txt{330}{30}{center}{Ink}{30}{\bfseries 3.2\%}
+\draw[Border,line width=.85bp] (6,60) -- (358,60);
+\end{scope}
+\begin{scope}[shift={(0,164)}]
+\txt{6}{23}{west}{Ink}{28}{\bfseries UDP}
+\txt{6}{36.5}{west}{Mid}{20}{70\%--90\%}
+\txt{77}{15}{east}{Purple}{23}{\bfseries No Q}
+\txt{77}{45}{east}{Green}{23}{\bfseries With Q}
+\fill[Left!42!white] (86,5.500000) .. controls +(31.5,0) and +(-31.5,0) .. (149,5.500000) -- ++(0,4.949531) .. controls +(-31.5,0) and +(31.5,0) .. (86,10.449531) -- cycle;
+\fill[Right!45!white] (86,35.500000) .. controls +(31.5,0) and +(-31.5,0) .. (149,10.449531) -- ++(0,12.439636) .. controls +(-31.5,0) and +(31.5,0) .. (86,47.939636) -- cycle;
+\fill[Left,opacity=.42] (86,10.449531) .. controls +(31.5,0) and +(-31.5,0) .. (149,33.889167) -- ++(0,14.050469) .. controls +(-31.5,0) and +(31.5,0) .. (86,24.500000) -- cycle;
+\fill[Right,opacity=.45] (86,47.939636) .. controls +(31.5,0) and +(-31.5,0) .. (149,47.939636) -- ++(0,6.560364) .. controls +(-31.5,0) and +(31.5,0) .. (86,54.500000) -- cycle;
+\fill[Left] (83.000000,5.500000) rectangle ++(3.000000,19.000000);
+\fill[Right] (83.000000,35.500000) rectangle ++(3.000000,19.000000);
+\fill[Mute!80!white] (149.000000,5.500000) rectangle ++(3.000000,17.389167);
+\fill[Mute!80!white] (149.000000,33.889167) rectangle ++(3.000000,20.610833);
+\txt{157}{15}{west}{Ink}{23}{Completed}
+\txt{227}{15}{center}{Purple}{24}{75.21\%}
+\txt{274}{15}{center}{Green}{24}{\bfseries 83.09\%}
+\draw[line width=1bp,Mute] (246.5,15) -- ++(8,0) ++(-1.5,-1.5) -- ++(1.5,1.5) -- ++(-1.5,1.5);
+\txt{157}{45}{west}{Ink}{23}{Failed}
+\txt{227}{45}{center}{Purple}{24}{24.79\%}
+\txt{274}{45}{center}{Green}{24}{\bfseries 16.91\%}
+\draw[line width=1bp,Mute] (246.5,45) -- ++(8,0) ++(-1.5,-1.5) -- ++(1.5,1.5) -- ++(-1.5,1.5);
+\txt{330}{30}{center}{Ink}{30}{\bfseries 31.8\%}
+\end{scope}
+
+\end{scope}\end{tikzpicture}}}
+\begin{document}\null\end{document}

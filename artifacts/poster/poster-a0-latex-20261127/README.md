@@ -1,31 +1,29 @@
-# DDoS Mitigation and Intelligent Defense
+# DDoS Defense with Adaptive Rate Limits
 
-A0 竖版第十三版，2026 年 12 月 26 日。按 841 × 1189 mm、100% 比例打印。双栏布局、三块正文、主流程和四张数据图沿用第十二版。作者顺序与校徽位置保持不变。
+A0 竖版第十四版，2026 年 12 月 26 日。实际尺寸 841 × 1189 mm，按 100% 打印。正文、公式、流程图、四张结果图和交大标识均为矢量内容。
 
 ![整页预览](poster-preview.png)
 
-## 修改与编译
+## 编译与编辑
 
-在工程目录运行 `make`。也可在 Overleaf 选择 `main.tex` 为主文件，编译器选 XeLaTeX。正文和文献链接在第一遍即可显示，第二遍稳定 PDF 的页面信息。使用标准 TeX Live 包，正文采用 Latin Modern Sans，数学采用 Latin Modern Math。排版参考 [TURTLE, NeurIPS 2024](https://github.com/kjanjua26/turtle-neurips-poster)。
+- 本地用 XeLaTeX，在本目录执行 `make`。它先编译两张 TikZ 图，再编译两遍主文件，生成 `poster.pdf`。临时文件放在 `.build`。
+- 在 Overleaf 选择 `main.tex` 为主文件、XeLaTeX 为编译器。工程已经附上编译好的全部图形，直接编译主文件即可。修改流程图或流向图后，先重新生成对应 PDF。
+- 正文字体为 Latin Modern Sans，数学为 Latin Modern Math。需要 TeX Live 中的 fontspec、unicode-math、pgf、ragged2e、amsmath、booktabs、tabularx、geometry 和 hyperref 等标准包。排版参考 [TURTLE, NeurIPS 2024](https://github.com/kjanjua26/turtle-neurips-poster)。
 
 | 文件 | 用途 |
 |---|---|
-| `main.tex` | 页面、字体、页眉与模块边界。编译时检查三个正文框的实际高度。 |
-| `content.tex` | 正文、原生表格和三条可点击的行内文献。 |
-| `references.bib` | 可直接用于报告的完整 BibTeX 书目。海报的短引文写在正文里，编译海报无需另跑 BibTeX。 |
-| `equations.tex`、`math-notes.md` | 公式与实际实现的对应关系。 |
-| `figures/` | 流程图、四张矢量数据图、透明校徽及其 SVG。 |
-| `content-audit.json`、`manifest.json` | 各指标复算结果、图源哈希、链接和印刷检查。 |
-| `poster.pdf`、`poster-preview.png` | 可打印文档与预览。 |
+| `main.tex` | A0 版面、字体、标题和分区。编译时检查三个正文框是否溢出。 |
+| `content.tex` | 英文正文、表格和两处行内论文链接。 |
+| `equations.tex`、`math-notes.md` | 服务可用性、查表选档和训练奖励的公式及统计口径。 |
+| `figures/pipeline.tex`、`figures/flows.tex` | 可编辑的流程图和图 B。 |
+| `figures/*.pdf` | 已编译的矢量图，另附交大标识的 SVG 源图。 |
+| `references.bib` | 两篇论文的完整书目，编译海报无需运行 BibTeX。 |
+| `content-audit.json`、`manifest.json` | 指标核算、来源哈希、PDF 预检记录。 |
 
-## 研究依据
+## 阅读顺序
 
-海报在研究动机中引用 Canopy 的真实流量案例，在风险估计处加入本组的小型 TabM 对照结果，在 Q 策略处区分大流检测器调参与逐 IP 配额决策。论文和实验的边界见打包随附的 `audit-notes.md`，仓库中的完整核对记录在 `docs/poster-content-audit-20261226.md`。
+左上介绍严格限额与排队超时的权衡，明确目标为固定容量下提高正常业务的一秒内完成率。左下依次说明 MLP 识别、Q 表选档和容量校准。右栏依次展示分类、正常流量去向、逐回合比较及策略解释。
 
-图 A 比较 16 秒留出实验中的单速率规则和 MLP。图 B 和 C 在同一批 180 秒记录上比较两套控制策略，前 5 秒用于形成特征。人工组和 Q 组共享同一套 MLP。图 D 固定上一档为 Moderate。正常完成率和攻击放行率分开统计。
+图 B 的带宽放大了各行标出的完成率区间。标签显示原始百分比，最右列是失败次数相对降幅。图 C 比较相同到达记录上的人工分档和 Q 策略。图 D 下表只固定完整策略的一项输入，基线与 B、C 不同。
 
-## 文字与印刷
-
-主标题 76 bp，副标题 34 bp，作者和课程 30 bp。模块标题 36 bp，二级标题 32 bp，三部分正文分别为 29、32、26 bp。公式 34 bp。数据图最小文字约 20 pt。流程图宽 401 mm，原始尺寸 1774 × 887，约 112 ppi，是唯一的位图。实际纸张效果仍需以打样为准。
-
-数据与模型、四张数据图、校徽、公式均未修改。仓库保留历版成品。本版的 PDF 和可编辑工程分别位于 `output/pdf/poster-a0-latex-v13-20261226.pdf` 与 `output/latex/poster-a0-latex-v13-20261226.zip`。
+交付包内有 `audit-notes.md`、`logo-source-notes.md` 和 `data/`。仓库中的核对记录为 `docs/poster-content-audit-v14-20261226.md`，离线回放检查位于 `artifacts/poster/input-sensitivity-20261226/`。
