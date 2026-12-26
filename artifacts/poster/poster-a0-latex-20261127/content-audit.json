@@ -1,10 +1,20 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-26",
   "source_sha256": {
     "artifacts/mlp/dual-frontier-v4-20261121/budget-comparison.csv": "ace2dfaed09573778a947c5f751f11a3b0570847399f25582a85765222239aa5",
     "artifacts/qlearning/q180-20261126/evaluation/episode-results.json.gz": "efeb73c923544ea4c22de08ac7fd79020db5491f1e245fd527e3b8680dbaeb48",
     "artifacts/poster/results-set-20261127/data/paired-coordinates.csv": "7a73ae96fc4f85e7656b2bcc884717c6628d57fc17f0ba967efd929426ab6bcd",
-    "artifacts/qlearning/q-final-20261123/selection.json": "a809fd7641c5e4cf0a602be43583481bff99911cf1ce27fa10530ecdd48f93d6"
+    "artifacts/qlearning/q-final-20261123/selection.json": "a809fd7641c5e4cf0a602be43583481bff99911cf1ce27fa10530ecdd48f93d6",
+    "artifacts/mlp/tabm-20261127/seed-2718/http/config.json": "64adc6a441af43ec4bfe68afdae4c1e9e40e89ce5ed98a931e2103542afdf41a",
+    "artifacts/mlp/mlp-v4-20261121/http-train-mixed_full/config.json": "3ef28800963d524cb0373bb69e0fec39a65805d06b9d1a33b345da0e905025f0",
+    "artifacts/mlp/tabm-20261127/seed-2718/syn/config.json": "c6f33fe8339a6c38fb0478dbd812302f82f4374a8ea1a12e75bf2bf94332aa54",
+    "artifacts/mlp/mlp-v4-20261121/syn-train-mixed_full/config.json": "c3308c8389ee3faf29bcccc01bfc652331cbbcdce1d79bf692e22e925b8c3728",
+    "artifacts/mlp/tabm-20261127/seed-2718/udp/config.json": "5779ebadc6de2f51700c7667cc533fbcdc14e319c5dec952d9680c605c9a268c",
+    "artifacts/mlp/mlp-v4-20261121/udp-train-mixed_full/config.json": "97b52e938894966e1f56e3ab1d75ac6202767fadbdc2e12b0e38aa6070228d5d",
+    "artifacts/mlp/tabm-20261127/completion.json": "22351ce1379ab92759565f8154a4791c19f9f5fba2caf1cacf8dc9afaa8d78fc",
+    "artifacts/mlp/tabm-comparison-20261127/selection.json": "9d3bca7059fb2d1e90dcef0874a28e35060695d3ba681e381ae700e73eedb3d3",
+    "ddos-lab/q_replay.py": "32c78e47f6d766e9b6ba1b406c0143b132e9af2fd4adf87515bef3ee4d6aa3c6",
+    "artifacts/qlearning/q-final-20261123/http/qtable.csv": "0c86059b044c3803be54b512ac054fca657ae935b2cf6c3b58fd6a386d917a99"
   },
   "recall_at_5_percent_fpr": {
     "http": {
@@ -75,7 +85,12 @@
     "improved": 40,
     "tied": 14,
     "network_runs": 36,
-    "normal_plan_blocks_per_protocol": 6
+    "normal_plan_blocks_per_protocol": 6,
+    "single_protocol_runs": 27,
+    "mixed_runs": 9,
+    "seconds_per_run": 180,
+    "warm_up_seconds": 5,
+    "measured_seconds_per_run": 175
   },
   "all_30_flow_percentages_retained": true,
   "all_chart_and_pipeline_sha256_unchanged": true,
@@ -84,8 +99,63 @@
   "logo_vector_paths": 92,
   "logo_transparency_checked": true,
   "compile_boxes_mm": {
-    "formulation": 249.963,
-    "method": 709.055,
-    "results": 1031.971
-  }
+    "formulation": 265.09,
+    "method": 711.765,
+    "results": 1033.971
+  },
+  "detector_validation": {
+    "architecture_parameters": {
+      "mlp": 673,
+      "compact_tabm": 16704
+    },
+    "same_inputs": true,
+    "protocols": [
+      "http",
+      "syn",
+      "udp"
+    ],
+    "cutoff": 0.5,
+    "main_seed": 2718,
+    "mean_balanced_accuracy_percent": {
+      "mlp": 89.91,
+      "compact_tabm": 89.61
+    },
+    "tabm_used_for_controller": false
+  },
+  "q_minus_manual_percentage_points": {
+    "http": {
+      "normal_completed": 2.58,
+      "attack_passed": 8.75
+    },
+    "syn": {
+      "normal_completed": 0.31,
+      "attack_passed": -0.07
+    },
+    "udp": {
+      "normal_completed": 7.88,
+      "attack_passed": -0.03
+    }
+  },
+  "http_heatmap_check": {
+    "previous_tier": "Moderate",
+    "all_cells_checked": 16,
+    "quota_if_risk_ge_075_and_pressure_ge_060": 15,
+    "quota_otherwise": 30,
+    "unit": "requests/s"
+  },
+  "inline_paper_links": [
+    {
+      "label": "Xiao et al., NSDI 2026",
+      "url": "https://www.usenix.org/conference/nsdi26/presentation/xiao"
+    },
+    {
+      "label": "Gorishniy et al., ICLR 2025",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1ba41c694834aeef91ae161711d4939-Abstract-Conference.html"
+    },
+    {
+      "label": "Da Dalt and Perrig (NDSS 2026)",
+      "url": "https://www.ndss-symposium.org/ndss-paper/strategic-games-and-zero-shot-attacks-on-heavy-hitter-network-flow-monitoring/"
+    }
+  ],
+  "bibtex_sha256": "655f24a6a64383caa7c9490bab8726a178a8aa88edecae688407eb2377d12401"
 }

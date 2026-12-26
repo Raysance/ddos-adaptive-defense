@@ -1,8 +1,8 @@
 # Poster 数据图选用记录
 
-更新于 2026-12-12。用户确定共四类数据 figure，主流程图单独保留，不计入数量。统一交付在 [results-set-20261127](../artifacts/poster/results-set-20261127/README.md)，每张有 PNG、PDF、SVG。
+更新于 2026-12-26。保留四张数据图和一张主流程图。[原图归档](../artifacts/poster/results-set-20261127/README.md)含 PNG、PDF 和 SVG。
 
-用户已认可[中等复杂度主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)，现已引入 [A0 LaTeX 第十二版](../output/pdf/poster-a0-latex-v12-20261212.pdf)。保留加大的 Method 和第十一版最低约 20 pt 的图内标注，配套[打印图源及字号审计](../artifacts/poster/print-figures-20261204/README.md)。本次仅核对并精简正文、整理选题与作者、加入交大透明矢量标识；四张图及其数据不变。[工程](../artifacts/poster/poster-a0-latex-20261127/README.md)和[压缩包](../output/latex/poster-a0-latex-v12-20261212.zip)可编辑；主流程仍为原位图，其余为矢量，历史交付保留。
+[当前 A0 海报](../output/pdf/poster-a0-latex-v13-20261226.pdf)保留[主流程](../artifacts/poster/pipeline-balanced-20261127/README.md)、[四张印刷图](../artifacts/poster/print-figures-20261204/README.md)和既有字号。新增三处行内引文、模型选择依据、控制器对照说明与热力图读法。[LaTeX 工程](../output/latex/poster-a0-latex-v13-20261226.zip) · [核对说明](poster-content-audit-20261226.md) · [第十二版存档](../output/pdf/poster-a0-latex-v12-20261212.pdf)。
 
 中等复杂度版将上层 MLP/Q 决策与下层流量路径分开，保留输入汇合、三个协议 MLP、结果分支，以及局部限额控制和队列压力反馈。连接不交叉，训练仍单独放顶部短流程。
 

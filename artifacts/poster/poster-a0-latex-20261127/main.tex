@@ -17,6 +17,12 @@
 \definecolor{Border}{HTML}{D8CEE4}
 \definecolor{Band}{HTML}{DFCCFB}
 \definecolor{SubInk}{HTML}{363076}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={DDoS Mitigation and Intelligent Defense},
+  pdfauthor={Ruiyang Li and Xuanyin Wu},
+  pdfsubject={MLP risk scores and queue-aware rate limiting with constrained Q-learning}}
+% Author and venue remain legible on paper. The digital edition links to the proceedings.
+\newcommand{\Paper}[2]{\href{#1}{\textcolor{SubInk}{#2}}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \hyphenpenalty=10000
@@ -27,20 +33,20 @@
 % Coordinates are millimetres from the upper-left of the page.
 \newcommand{\Place}[4]{%
   \node[anchor=north west,inner sep=0pt,outer sep=0pt,text width=#3mm,align=left]
-    at ([xshift=#1mm,yshift=-#2mm]current page.north west) {#4};}
+    at ([xshift=#1mm,yshift=-#2mm]PageOrigin) {#4};}
 \newcommand{\Label}[6]{%
   \Place{#1}{#2}{#3}{\fontsize{#4bp}{#5bp}\selectfont\RaggedRight #6\par}}
 \newcommand{\Heading}[4]{\Label{#1}{#2}{#3}{36}{43}{\PosterHeading #4}}
 \newcommand{\Panel}[4]{%
-  \fill[white] ([xshift=#1mm,yshift=-#2mm]current page.north west)
+  \fill[white] ([xshift=#1mm,yshift=-#2mm]PageOrigin)
     rectangle ++(#3mm,-#4mm);
   \draw[Border,line width=1bp]
-    ([xshift=#1mm,yshift=-#2mm]current page.north west)
+    ([xshift=#1mm,yshift=-#2mm]PageOrigin)
     -- ++(\dimexpr#3mm-8mm\relax,0)
     arc[start angle=90,end angle=0,radius=8mm]
     -- ++(0,\dimexpr8mm-#4mm\relax) -- ++(-#3mm,0) -- cycle;
   % Rounded upper-right title corner, as in the selected reference.
-  \fill[Band] ([xshift=#1mm,yshift=-#2mm]current page.north west)
+  \fill[Band] ([xshift=#1mm,yshift=-#2mm]PageOrigin)
     -- ++(\dimexpr#3mm-8mm\relax,0)
     arc[start angle=90,end angle=0,radius=8mm] -- ++(0,-16mm)
     -- ++(-#3mm,0) -- cycle;}
@@ -58,9 +64,9 @@
     \usebox{\BodyBox}}}
 \newcommand{\Key}[5]{%
   \draw[#4,line width=3bp,#5]
-    ([xshift=#1mm,yshift=-#2mm]current page.north west) -- ++(15mm,0);
+    ([xshift=#1mm,yshift=-#2mm]PageOrigin) -- ++(15mm,0);
   \node[anchor=west,inner sep=0pt,text=Ink]
-    at ([xshift=\dimexpr#1mm+20mm\relax,yshift=-#2mm]current page.north west)
+    at ([xshift=\dimexpr#1mm+20mm\relax,yshift=-#2mm]PageOrigin)
     {\fontsize{24bp}{30bp}\selectfont #3};}
 
 
@@ -77,14 +83,17 @@
 
 \begin{document}
 \color{Ink}
-\begin{tikzpicture}[remember picture,overlay]
+% The shipout origin is fixed even on the first XeLaTeX run with no .aux file.
+\AddToHookNext{shipout/foreground}{%
+\put(0,0){\begin{tikzpicture}[overlay,baseline=0pt]
+  \coordinate (PageOrigin) at (0,0);
   % Reference-style vertical columns: formulation above method, evidence alongside.
   \Panel{18}{86}{421}{307}
   \Panel{18}{405}{421}{766}
   \Panel{451}{86}{372}{1085}
 
   \Label{20}{13}{622}{76}{88}{\bfseries DDoS Mitigation and Intelligent Defense}
-  \Label{20}{46}{622}{34}{41}{Deep-learning detection + constrained Q-learning control}
+  \Label{20}{46}{622}{34}{41}{MLP risk scores and queue-aware rate limiting with Q-learning}
   \Label{20}{64}{622}{30}{36}{\textbf{Ruiyang Li · Xuanyin Wu}\quad Computer Networks · Topic 9}
   \Place{657}{23}{166}{\includegraphics[width=166mm]{figures/sjtu-logo.pdf}}
 
@@ -94,6 +103,6 @@
   \Body{method}{28}{437}{401}{724}{32}{40}{\MethodBody}
   \Heading{461}{90}{352}{03\quad Experimental results}
   \Body{results}{461}{118}{352}{1043}{26}{33}{\ResultsBody}
-\end{tikzpicture}
+\end{tikzpicture}}}
 \null
 \end{document}

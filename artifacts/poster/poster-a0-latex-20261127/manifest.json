@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX v12: content audit and official SJTU identity",
+  "version": "A0 LaTeX v13, recent research and validation evidence",
   "sources": {
     "pipeline.png": {
       "path": "artifacts/poster/pipeline-balanced-20261127/pipeline-balanced.png",
@@ -57,17 +57,17 @@
     {
       "name": "WQQUVY+LMSans10-Bold-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 8005
+      "embedded_bytes": 8078
     },
     {
       "name": "AIOTHJ+LMSans10-Regular-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 6097
+      "embedded_bytes": 6367
     },
     {
       "name": "WRNAUW+LatinModernMath-Regular-Identity-H",
       "type": "Type0",
-      "embedded_bytes": 6384
+      "embedded_bytes": 6695
     },
     {
       "name": "ITMOVX+DejaVuSans-Bold",
@@ -105,11 +105,11 @@
       "embedded_bytes": 16452
     }
   ],
-  "pdf_sha256": "c0d7bed01d1d5c1a6ed9dc73aa65e8c6747879b7b22215fadf5fe57ce4c7f8c0",
-  "preview_sha256": "5b10c82c96714922b2da72c84304f3b7f204629aa84958bdb257c96c1d960a9e",
-  "compiler": "XeLaTeX; desktop compiler also passed",
+  "pdf_sha256": "0aa92278f51a2f2509e7c482ad313a54eb4ab66551473f3cf4ee2c03bfb045d9",
+  "preview_sha256": "d68482916264f61f2a074f2c270a531a7152bec1e37d43b2facc4816b9caf819",
+  "compiler": "XeLaTeX, TeX Live 2026",
   "qa": {
-    "source_hashes": "pass; all existing chart, pipeline, formula code and model provenance hashes unchanged",
+    "source_hashes": "All four chart PDFs, pipeline PNG, mathematical source, logo and experiment inputs retained.",
     "all_30_flow_percentages_retained": true,
     "no_overfull_or_missing_glyph_warnings": true,
     "native_body_text": true,
@@ -117,18 +117,19 @@
     "only_pipeline_is_raster": true,
     "three_parts_four_subfigures": true,
     "formula_code_review": "pass; definitions and learning target correspond to implementation",
-    "desktop_compiler": "XeLaTeX make succeeded (two passes)",
-    "visual_review": "Full page rendered with Poppler; header and detail crops inspected. No overlap, clipping or missing glyphs.",
+    "desktop_compiler": "XeLaTeX make succeeded with two passes",
+    "visual_review": "Poppler full-page preview and detail renders checked for clipping, collisions and glyphs.",
     "typography": "Body 26–32 bp; all vector data-chart text at least 20 pt at A0 original size",
     "vertically_stacked_parts": "Parts 1 and 2 stacked in left column; Part 3 fills right column",
     "underfull_notes": "Benign ragged-right line-width warnings; visually inspected. No overfull boxes or missing glyphs.",
     "physical_print_test": "Not performed; digital A0-size audit only",
     "pipeline_note": "Original raster artwork remains at about 112 ppi; its internal text is excluded from vector font-size checks",
-    "content_review": "Code and raw results checked; corrected model-freezing wording, distinguished test durations, removed repeated conditions."
+    "content_review": "Recomputed compact TabM/MLP validation balanced accuracy, detector recall, paired outcomes, six plan blocks, all 30 traffic percentages, controller deltas and HTTP heatmap decision region from archived results.",
+    "hyperlinks": "All three URI annotations match printed citations and BibTeX URLs."
   },
   "no_data_or_model_changes": true,
-  "previous_pdf": "output/pdf/poster-a0-latex-v11-20261204.pdf",
-  "final_pdf": "output/pdf/poster-a0-latex-v12-20261212.pdf",
+  "previous_pdf": "output/pdf/poster-a0-latex-v12-20261212.pdf",
+  "final_pdf": "output/pdf/poster-a0-latex-v13-20261226.pdf",
   "panel_count": 3,
   "formula_groups": 2,
   "equation_count": 5,
@@ -195,9 +196,9 @@
     "flows_plot_width_mm": 352,
     "scatter_plot_width_mm": 270,
     "policy_plot_width_mm": 352,
-    "plot_content_unchanged": "All four plot PDFs and pipeline PNG byte-identical to v11.",
+    "plot_content_unchanged": "Four plot PDFs and pipeline PNG are byte-identical to v12.",
     "method_area_gain_vs_v9_percent": 31.02,
-    "print_revision": "Method dimensions unchanged; result prose shortened; plots are 108, 249.33, 269.07 and 90 mm tall",
+    "print_revision": "Kept all panel dimensions and font sizes. Added inline references, model selection, matched baseline and heatmap interpretation.",
     "header": "Topic title 76 bp; method subtitle 34 bp; authors/course 30 bp on left. Official university lockup on right, 166 mm wide; transparent vector SVG with PDF equivalent."
   },
   "design_reference": {
@@ -211,7 +212,9 @@
   "table_provenance": {
     "MLP recall at <=5% FPR": "artifacts/mlp/mlp-figure-20261127/README.md; artifacts/mlp/mlp-figure-20261127/data/all-budgets.csv",
     "MLP features": "ddos-lab/mlp_common.py",
-    "quota and capacity": "artifacts/qlearning/q-final-20261123/selection.json; docs/q-final-20261123.md"
+    "quota and capacity": "artifacts/qlearning/q-final-20261123/selection.json; docs/q-final-20261123.md",
+    "compact TabM model selection": "artifacts/mlp/tabm-comparison-20261127/selection.json",
+    "manual tiers and HTTP policy region": "ddos-lab/q_policy_v2.py and artifacts/qlearning/q-final-20261123/http/qtable.csv"
   },
   "previous_figure_sources": {
     "pipeline.png": {
@@ -294,5 +297,32 @@
       "sjtu-logo.svg": "b18c7f8e4c0a8fc283702f56a6858a136eb1dcb8b3fec91ccc72ad3a5d1ec215",
       "sjtu-logo.pdf": "07ee94a417c096e0dba1ae8018a645a2d3d3d718293c5cb0a66f60af1b23bd90"
     }
+  },
+  "research_citations": [
+    {
+      "label": "Xiao et al., NSDI 2026",
+      "url": "https://www.usenix.org/conference/nsdi26/presentation/xiao"
+    },
+    {
+      "label": "Gorishniy et al., ICLR 2025",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1ba41c694834aeef91ae161711d4939-Abstract-Conference.html"
+    },
+    {
+      "label": "Da Dalt and Perrig (NDSS 2026)",
+      "url": "https://www.ndss-symposium.org/ndss-paper/strategic-games-and-zero-shot-attacks-on-heavy-hitter-network-flow-monitoring/"
+    }
+  ],
+  "bibliography": "references.bib",
+  "bibtex_sha256": "655f24a6a64383caa7c9490bab8726a178a8aa88edecae688407eb2377d12401",
+  "formulation_and_results": [
+    "At a fixed false-positive budget, how much attack recall does the MLP recover?",
+    "For the same detector, how does queue-aware control affect normal completion and attack admission?"
+  ],
+  "source_sha256": {
+    "main.tex": "32c22b95c8bed230748f4ac7e238208b371a220c22dcf46b521e1ea47fa23074",
+    "content.tex": "b25227bc73290cb38f197515ca42a6d1aefc599e8f0482ebdc95badf8ca3fdeb",
+    "equations.tex": "450cd8d49cb48622f9ee3a233f063405decf92f83ae046636f503539bff584af",
+    "references.bib": "655f24a6a64383caa7c9490bab8726a178a8aa88edecae688407eb2377d12401",
+    "content-audit.json": "389d6631da47a36180e8f66f940e026033743c91fb6b6d5cdb2a0b36eaf49493"
   }
 }
