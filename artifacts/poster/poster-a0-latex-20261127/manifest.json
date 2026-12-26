@@ -1,5 +1,5 @@
 {
-  "version": "A0 LaTeX v14",
+  "version": "A0 LaTeX v15",
   "date": "2026-12-26",
   "title": "DDoS Defense with Adaptive Rate Limits",
   "page_mm": [
@@ -13,13 +13,15 @@
   "fonts": [
     "DejaVuSans",
     "DejaVuSans-Bold",
+    "LMRoman10-BoldItalic-Identity-H",
+    "LMRoman10-Regular-Identity-H",
     "LMSans10-Bold-Identity-H",
     "LMSans10-Regular-Identity-H",
     "LatinModernMath-Regular-Identity-H"
   ],
   "compile_boxes_mm": {
     "formulation": {
-      "height": 255.933,
+      "height": 261.71,
       "limit": 266
     },
     "method": {
@@ -32,6 +34,14 @@
     }
   },
   "data_figures": 4,
+  "part_1_style": {
+    "display_bp": 41,
+    "body_bp": 36,
+    "equation_font": "Latin Modern Roman",
+    "emphasis": "bold italic",
+    "tint_hex": "F5F3FB",
+    "old_and_new_header_method_results_render_identical": true
+  },
   "figure_details": {
     "flows.pdf": {
       "raster_images": 0,
@@ -69,16 +79,16 @@
     "https://www.ndss-symposium.org/ndss-paper/strategic-games-and-zero-shot-attacks-on-heavy-hitter-network-flow-monitoring/"
   ],
   "source_sha256": {
-    "main.tex": "ee0d254db1eb99ec832b263982bfa33e132c88ff81e96058a39c6d761ecbe445",
-    "content.tex": "30b190155b7b39c04d40a5e165ac7359c01bb1ab4ae1cb14e33fb8ffb4f57419",
-    "equations.tex": "f91a00ae7b980221371a8be5e4e3a2e7b571bc656888a790dbd376857c22eb92",
+    "main.tex": "908070ccadb5dfcaedf318f32a66764dc4b975fb2b86a660416aff795f5df767",
+    "content.tex": "7f7752a92624caf14ed4df2cedb7ddfa9b861141a644ad27f565077e17d00628",
+    "equations.tex": "e18a11e7071784817861d497e4d477bb43efe61eaaaa18fc1beb38eaee3dc423",
     "Makefile": "aff591e583b78d6660cae6b497c7cb83e4159acbc45305f7c2ca5d631dbfb0fb",
     "references.bib": "d532d209c30fe555dbd4f2b504df65a143f8c27cf98a58d298ba4916581c042e",
-    "poster.pdf": "711acb79f90f30d2ac2679bea89d64fa9c7a6a2996c5edc8526d396b6b1da3ca",
-    "poster-preview.png": "bd9cf2271e4c076989dadf0abfd9b7ff7603defabf4a858928558d1baec49b64",
-    "content-audit.json": "3410e29ffe2721e04e5f6936c8611036f186d28d0bedec272f4b0763ce668222",
+    "poster.pdf": "dfc9c69981a003338268bf388acd95211554d42d71af746e01fe57689a3bf931",
+    "poster-preview.png": "d1b9e2154077aa51b7d876be69f1c7421c06a83e75cd278b5b7caed879e8dda8",
+    "content-audit.json": "f096261ea58001ff359b99edae07a483aa7736b61673ae040c0cd29c85f647b5",
     "math-notes.md": "08a6e7166d892c14b451676e97330f486d94de63ae91e91b1b2b4543e8f0cf3b",
-    "README.md": "77262f64c2a66fb52d4d6b6b383cef28655f4dbf6eb5e25c0dd5e72ef0120a13",
+    "README.md": "ca33168567b54d4f046ca5ffc32d565b5e540293a85410247c2debf7710e0350",
     "logo-provenance.json": "ed714a067881026319ba433c832cf8a838a039805328ab46460b4e91dcfa34c0",
     "figures/pipeline.tex": "b910c12debb6d6fbe0d1592f5ef21fc109576a1dea478c6f06b10fa325d8b59a",
     "figures/flows.tex": "a217c484cd1fd533e8868d2d518d202a12c4a9767383f52ef2334ac651158dea",

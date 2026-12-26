@@ -1,11 +1,11 @@
 % All terms are readable names. Counts are per protocol and decision interval.
 \newcommand{\AvailabilityEquation}{%
-  \text{Availability} =
+  \ResultName{Availability} =
   \dfrac{\text{Normal arrivals served within 1 s}}{\text{All normal arrivals}}}
 \newcommand{\QuotaEquation}{%
-  \text{Next tier} =
+  \ResultName{Next tier} =
   \text{Policy}\bigl(\text{IP risk},\,\text{queue pressure},\,\text{current tier}\bigr)}
 % The omitted positive factor is the reciprocal normal training reference rate.
 \newcommand{\RewardEquation}{%
-  \text{Reward}\ \propto\
+  \ResultName{Reward} \propto
   \text{Successes}-\text{Failures}-0.02\times\text{Tier changes}}

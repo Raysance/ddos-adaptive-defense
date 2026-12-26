@@ -1,6 +1,8 @@
 # DDoS Defense with Adaptive Rate Limits
 
-A0 竖版第十四版，2026 年 12 月 26 日。实际尺寸 841 × 1189 mm，按 100% 打印。正文、公式、流程图、四张结果图和交大标识均为矢量内容。
+A0 竖版第十五版，2026 年 12 月 26 日。实际尺寸 841 × 1189 mm，按 100% 打印。正文、公式、流程图、四张结果图和交大标识均为矢量内容。
+
+第一部分用 41 bp 的 Latin Modern Roman 排公式，输出项采用深紫色粗斜体。说明文字使用 36 bp 的 Latin Modern Sans。三条公式和实验数据沿用第十四版。
 
 ![整页预览](poster-preview.png)
 
@@ -26,4 +28,4 @@ A0 竖版第十四版，2026 年 12 月 26 日。实际尺寸 841 × 1189 mm，�
 
 图 B 的带宽放大了各行标出的完成率区间。标签显示原始百分比，最右列是失败次数相对降幅。图 C 比较相同到达记录上的人工分档和 Q 策略。图 D 下表只固定完整策略的一项输入，基线与 B、C 不同。
 
-交付包内有 `audit-notes.md`、`logo-source-notes.md` 和 `data/`。仓库中的核对记录为 `docs/poster-content-audit-v14-20261226.md`，离线回放检查位于 `artifacts/poster/input-sensitivity-20261226/`。
+交付包内有 `audit-notes.md`、`logo-source-notes.md` 和 `data/`。仓库中的数据核对记录沿用 `docs/poster-content-audit-v14-20261226.md`，离线回放检查位于 `artifacts/poster/input-sensitivity-20261226/`。

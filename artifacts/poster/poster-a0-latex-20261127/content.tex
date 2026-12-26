@@ -5,13 +5,13 @@
 \newcommand{\ProblemBody}{%
 Tight quotas can block legitimate users. Loose quotas can let attack traffic fill the queue and cause timeouts.
 \Block{Service objective}
+\Formulation{\AvailabilityEquation}
 At fixed capacity, we aim to \textbf{maximize availability.}
-\Display{\AvailabilityEquation}
 \Block{Per-IP decision}
-\Display{\QuotaEquation}
+\Formulation{\QuotaEquation}
 Queue pressure is the time needed to clear the backlog divided by the one-second deadline.
 \Block{Training reward}
-\Display{\RewardEquation}
+\Formulation{\RewardEquation}
 Only normal traffic counts toward successes and failures. The controller receives no traffic labels.
 }
 

@@ -8,7 +8,7 @@
 
 [打开离线演示](output/demo/ddos-lab.html) · [演示与复现说明](demo/README.md)。下载单个 HTML 即可打开。在同一段回放里，可以固定速率试改一个 MLP 输入，再给一个 IP 换档，逐包核对这一秒谁被限流。场景菜单内置三个可复现的片段，右上角可以本地重训。
 
-当前为 [A0 竖版海报第十四版](output/pdf/poster-a0-latex-v14-20261226.pdf)。目标是固定容量下提高正常业务的一秒内完成率。流程图和图 B 改用 TikZ，图 C 保留 54 组配对，图 D 补充固定风险或压力输入的回放检查。[整页预览](artifacts/poster/poster-a0-latex-20261127/poster-preview.png) · [LaTeX 工程](output/latex/poster-a0-latex-v14-20261226.zip) · [数据核对](docs/poster-content-audit-v14-20261226.md) · [输入敏感性分析](artifacts/poster/input-sensitivity-20261226/README.md)。
+当前为 [A0 竖版海报第十五版](output/pdf/poster-a0-latex-v15-20261226.pdf)。目标是固定容量下提高正常业务的一秒内完成率。本版优化了第一部分的公式排版，方法与实验沿用[第十四版](output/pdf/poster-a0-latex-v14-20261226.pdf)。[整页预览](artifacts/poster/poster-a0-latex-20261127/poster-preview.png) · [LaTeX 工程](output/latex/poster-a0-latex-v15-20261226.zip) · [数据核对](docs/poster-content-audit-v14-20261226.md) · [输入敏感性分析](artifacts/poster/input-sensitivity-20261226/README.md)。
 
 [矢量流程图](artifacts/poster/poster-a0-latex-20261127/figures/pipeline.pdf)分开呈现离线训练和记录回放。MLP 评估来源风险，Q 表结合队列压力和当前限额选档。保留[第十三版](output/pdf/poster-a0-latex-v13-20261226.pdf)和[原流程图](artifacts/poster/pipeline-balanced-20261127/README.md)供回溯。
 

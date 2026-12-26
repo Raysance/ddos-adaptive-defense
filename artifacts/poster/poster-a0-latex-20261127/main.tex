@@ -68,8 +68,29 @@
     \fi
     \usebox{\BodyBox}}}
 
+% Formula styling is local to the three displays in Part 1.
+\newfontfamily\FormulaFace{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf]
+\definecolor{MathInk}{HTML}{222039}
+\definecolor{MathPaper}{HTML}{F5F3FB}
+\newcommand{\ResultName}[1]{\text{\color{SubInk}\bfseries\itshape #1\/}}
+\newcommand{\Formulation}[1]{%
+  \par\vspace{2.0mm}\nointerlineskip
+  \begingroup
+    \setlength{\fboxsep}{0pt}%
+    \FormulaFace\fontsize{41bp}{48bp}\selectfont\color{MathInk}%
+    \noindent\colorbox{MathPaper}{%
+      \vbox{\kern3.9mm%
+        \hbox to \linewidth{\hfil\(\displaystyle #1\)\hfil}%
+        \kern3.9mm}}%
+    \par
+  \endgroup
+  \vspace{4mm}\nointerlineskip}
+
 \newcommand{\Block}[1]{%
-  \par\vspace{8mm}{\fontsize{37bp}{44bp}\selectfont\bfseries\color{SubInk}#1\par}
+  \par\vspace{6mm}{\fontsize{37bp}{44bp}\selectfont\bfseries\color{SubInk}#1\par}
   \vspace{2mm}}
 \newcommand{\Strip}[3]{%
   \par\addvspace{6mm}%

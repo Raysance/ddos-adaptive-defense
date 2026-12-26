@@ -2,9 +2,9 @@
 
 更新于 2026-12-26。保留四张数据图和一张主流程图。[原图归档](../artifacts/poster/results-set-20261127/README.md)含 PNG、PDF 和 SVG。
 
-[当前 A0 海报](../output/pdf/poster-a0-latex-v14-20261226.pdf)采用三部分结构。主流程和图 B 是可编辑的 TikZ，A、C、D 沿用原印刷版的矢量图。全页无位图。[LaTeX 工程](../output/latex/poster-a0-latex-v14-20261226.zip) · [核对说明](poster-content-audit-v14-20261226.md) · [第十三版存档](../output/pdf/poster-a0-latex-v13-20261226.pdf)。
+[当前 A0 海报](../output/pdf/poster-a0-latex-v15-20261226.pdf)采用三部分结构。主流程和图 B 是可编辑的 TikZ，A、C、D 沿用原印刷版的矢量图。全页无位图。[LaTeX 工程](../output/latex/poster-a0-latex-v15-20261226.zip) · [核对说明](poster-content-audit-v14-20261226.md) · [第十四版存档](../output/pdf/poster-a0-latex-v14-20261226.pdf)。
 
-| 图 | 第十四版使用的文件 | 表达内容 |
+| 图 | 第十五版使用的文件 | 表达内容 |
 |---|---|---|
 | 主流程 | [训练与回放](../artifacts/poster/poster-a0-latex-20261127/figures/pipeline.pdf) | 分开显示风险评估、配额决策、限流和服务队列。 |
 | A | [攻击识别率](../artifacts/poster/poster-a0-latex-20261127/figures/mlp.pdf) | 同一误报预算下分别比较 MLP 和速率规则。 |
