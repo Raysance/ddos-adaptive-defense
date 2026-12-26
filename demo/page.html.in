@@ -10,33 +10,39 @@
 </head>
 <body>
 <main id="viewport">
-  <div id="stage" data-page="replay">
-    <section id="lesson">
-      <header>
-        <svg class="mark" viewBox="0 0 32 34" aria-hidden="true">
-          <path d="M4 4l8 13-8 13M12 17h15" fill="none" stroke="#087a7d" stroke-width="1.8"/>
-          <g fill="#08767a"><circle cx="4" cy="4" r="3.4"/><circle cx="4" cy="30" r="3.4"/></g>
-          <circle cx="12" cy="17" r="2.9" fill="#fff" stroke="#087a7d" stroke-width="1.6"/>
-          <circle cx="27" cy="17" r="3.5" fill="#df6122"/>
-        </svg>
-        <h2 id="title" lang="en"></h2>
-        <p id="context"></p>
-      </header>
-      <div id="bar"></div>
+  <div id="stage">
+    <header>
+      <svg class="mark" viewBox="0 0 32 34" aria-hidden="true">
+        <path d="M4 4l8 13-8 13M12 17h15" fill="none" stroke="#087a7d" stroke-width="1.8"/>
+        <g fill="#08767a"><circle cx="4" cy="4" r="3.4"/><circle cx="4" cy="30" r="3.4"/></g>
+        <circle cx="12" cy="17" r="2.9" fill="#fff" stroke="#087a7d" stroke-width="1.6"/>
+        <circle cx="27" cy="17" r="3.5" fill="#df6122"/>
+      </svg>
+      <h1 lang="en">Adaptive DDoS Defense</h1>
+      <div class="tools">
+        <button id="trainOpen" aria-haspopup="dialog"></button>
+        <button id="full" class="icon" aria-label="切换全屏" title="全屏 · F"></button>
+      </div>
+    </header>
+    <div id="bar">
+      <div id="protocol"></div>
+      <div id="experiment">
+        <button id="settings" aria-expanded="false" aria-controls="options"></button>
+        <div id="options" hidden></div>
+      </div>
+      <div id="context"></div>
+    </div>
+    <section id="scene" aria-label="流量回放">
       <div id="view"></div>
-      <div id="timeline"></div>
     </section>
+    <div id="timeline"></div>
   </div>
 </main>
-<footer><div class="dock">
-  <nav id="nav" aria-label="章节"></nav>
-  <div class="pager" role="group" aria-label="翻页与全屏">
-    <button id="prev" class="icon" aria-label="上一页" title="上一页 · ←"></button>
-    <label><input id="page" type="number" inputmode="numeric" min="1" aria-label="页码"><span>/</span><span id="total"></span></label>
-    <button id="next" class="icon" aria-label="下一页" title="下一页 · →"></button>
-    <button id="full" class="icon" aria-label="切换全屏" title="全屏 · F"></button>
-  </div>
-</div></footer>
+<dialog id="training" aria-labelledby="trainingTitle">
+  <div class="dialogBar"><h2 id="trainingTitle">本地训练</h2><button class="icon" id="closeTrain" aria-label="关闭训练"></button></div>
+  <div id="trainInfo"></div>
+  <div id="trainView"></div>
+</dialog>
 <div id="tip" role="tooltip" hidden></div>
 <div id="error" role="alert" hidden></div>
 <noscript>请在允许 JavaScript 的浏览器中打开此文件。</noscript>

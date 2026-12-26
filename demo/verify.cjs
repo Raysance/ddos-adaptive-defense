@@ -4,18 +4,28 @@ const fs = require('node:fs'),
   zlib = require('node:zlib');
 const source = (name) => fs.readFileSync(__dirname + '/' + name, 'utf8').replaceAll('\r\n', '\n');
 const engine = source('engine.js');
-const api = Function(engine + '\nreturn {unpack,decodeEpisode,paired,fitMLP,fitQ,forward,normalize}')();
+const api = Function(
+  engine +
+    '\n' +
+    source('inspect.js') +
+    '\nreturn {unpack,decodeEpisode,paired,fitMLP,fitQ,scoreAt,knobIndex,branchAt,atPoint,qAt}',
+)();
 const html = fs.readFileSync(__dirname + '/../output/demo/ddos-lab.html', 'utf8');
 assert(
   fs.readFileSync(__dirname + '/index.html', 'utf8') === html,
   'Both HTML entry points must contain the complete standalone demo. Run python demo/build.py.',
 );
 assert.doesNotMatch(html, /@@[A-Z]+@@/);
+assert.doesNotMatch(
+  html,
+  /<nav |id="pager"|<script [^>]*src=|renderDetection\(|renderResults\(|renderFlows\(/,
+);
 assert(html.includes('<style>' + source('style.css') + '</style>'));
-const app = ['app.js', 'replay.js', 'results.js', 'training.js', 'start.js'].map(source).join('\n');
+const app = ['app.js', 'replay.js', 'inspect.js', 'training.js', 'start.js'].map(source).join('\n');
 assert(html.includes('<script>' + app + '</script>'));
 assert(html.includes('<script id="engine">' + engine + '</script>'));
 const D = JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+assert.equal(D.catalog.length, 54);
 const root = __dirname + '/../artifacts/';
 const raw = JSON.parse(
   zlib.gunzipSync(fs.readFileSync(root + 'qlearning/q180-20261126/evaluation/second-results.json.gz')),
@@ -79,11 +89,48 @@ const keys = [
         .filter((r) => r.success !== undefined)
         .every((r, i) => Math.abs(r.success - model.qhist[i + 1][1]) < 1e-11),
     );
-    let total = 0;
+    let total = 0,
+      windows = 0,
+      checks = 0;
     const t3 = performance.now();
     for (const cat of D.catalog.filter((c) => c.p === p)) {
       const ep = api.decodeEpisode(await api.unpack(D.traces[cat.key]), model.net);
       const pair = api.paired(ep, model, cat);
+      for (const [k, r] of pair.q.entries()) {
+        const step = ep.steps[k],
+          j = api.knobIndex(p);
+        assert(step.active.length > 0);
+        assert(r.normalAdmitted >= 0 && r.normalAdmitted <= r.normal);
+        for (const i of step.active) {
+          const x = step.input[i],
+            pred = api.scoreAt(model.net, x, j, x[j] ?? model.net.impute[j]);
+          assert.equal(pred, step.risk[i]);
+          assert.equal(api.qAt(model, r, pred, i), r.act[i]);
+          windows++;
+        }
+        const i = step.active[k % step.active.length],
+          before = JSON.stringify(r.snapshot);
+        const trial = api.branchAt(pair, k, i, model, r.act[i] === 1 ? 0 : 1);
+        const original = api.branchAt(pair, k, i, model, r.act[i]);
+        assert.deepEqual(original.counts, r.counts);
+        assert.deepEqual(
+          original.events.map((e) => e.when),
+          trial.events.map((e) => e.when),
+        );
+        assert.equal(JSON.stringify(r.snapshot), before);
+        for (const row of [original, trial]) {
+          const history = r.snapshot.history[i];
+          const log = [];
+          for (let n = 0; n < history.length; n += 2) log.push([history[n], history[n + 1]]);
+          for (const e of row.events) {
+            const used = log.reduce((v, [t, size]) => v + (t > e.when - 1 + 1e-12 ? size : 0), 0);
+            assert.equal(e.used, used);
+            assert.equal(e.allowed, used + e.size <= model.cal.limits[row.tier] + 1e-9);
+            if (e.allowed) log.push([e.when, e.size]);
+          }
+        }
+        checks++;
+      }
       for (const [policy, arr] of [
         ['risk_prior', pair.base],
         ['q_frozen', pair.q],
@@ -104,6 +151,7 @@ const keys = [
       'one-second results. Replay time, 18 pairs (ms)',
       (performance.now() - t3).toFixed(0),
     );
+    console.log('verified', windows, 'unmodified feature inputs and', checks, 'isolated decisions');
   }
 })().catch((e) => {
   console.error(e);

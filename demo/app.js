@@ -10,10 +10,12 @@ const colors = {
   coral: '#cd521e',
   grid: '#d8e4e8',
 };
-const protoColor = { http: '#5576a4', syn: '#cd581d', udp: '#007d7c' };
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-aspect-ratio: 1/1)');
 const iconPaths = {
+  close: '<path d="M5 5l14 14M5 19 19 5"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  expand: '<path d="M7 17 17 7M7 7h10v10"/>',
   training: '<path d="M3 4v17h18M6 15l5-6 4 3 6-8M16 4h5v5"/>',
   full: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>',
@@ -28,55 +30,8 @@ const icon = (k) =>
   iconPaths[k] +
   '</svg>';
 
-// Each entry is one chapter. The same protocol, source and time carry across the three replay views.
-const pages = [
-  [
-    'replay',
-    '双路回放',
-    'Adaptive DDoS Defense',
-    '同一段流量，两种策略共用 MLP。<br>限流和超时次数只统计正常访问。',
-  ],
-  [
-    'mlp',
-    'MLP 识别',
-    'MLP · Risk Scoring',
-    '每秒统计一个 IP 过去 5 秒的行为。<br>风险分数达到 0.5 时触发告警。',
-  ],
-  [
-    'q',
-    'Q 表选档',
-    'Q-Learning · Rate Limits',
-    '同一协议的所有 IP 共用一张 Q 表。<br>每个 IP 每秒最多切换一档。',
-  ],
-  [
-    'training',
-    '模型训练',
-    'Model Training',
-    '先训练 MLP，再固定权重训练 Q 表。<br>用验证集选轮次，测试集不参与训练。',
-  ],
-  [
-    'detection',
-    '识别效果',
-    'Detection Trade-off',
-    '两种方法分别扫描阈值。<br>比较相同误报上限下的最高识别率。',
-  ],
-  [
-    'flows',
-    '流量去向',
-    'Traffic Outcomes',
-    '每个协议汇总 18 组配对结果。<br>正常访问和攻击流量分别计为 100%。',
-  ],
-  [
-    'results',
-    '配对实验',
-    'Paired Trials',
-    '每个点代表同一段流量的两次回放。<br>点在对角线下方，表示 Q 减少了失败。',
-  ],
-];
-const tracePages = ['replay', 'mlp', 'q'];
 const fmt = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const pct = (v, d = 1) => (Number.isFinite(v) ? (v * 100).toFixed(d) + '%' : '—');
-const delta = (x, d = 2) => (Number.isFinite(x) ? (x > 0 ? '+' : '') + (100 * x).toFixed(d) : '—');
 const time = (t) => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
 const text = (id, v) => {
   if ($(id)) $(id).textContent = v;
@@ -176,8 +131,8 @@ const S = {
   speed: 2,
   play: !motion.matches,
   ip: null,
-  budget: 5,
   what: null,
+  tier: null,
 };
 const current = () =>
   D.catalog.find((c) => c.p === S.p && c.d === S.d && c.mixed == S.mixed && c.rep === S.rep);
@@ -196,143 +151,6 @@ function fail(err) {
 window.addEventListener('error', (e) => fail(e.error || e));
 window.addEventListener('unhandledrejection', (e) => fail(e.reason));
 
-const pageIndex = () => pages.findIndex((p) => p[0] === S.page);
-const summary = (p) => {
-  const rows = D.catalog.filter((r) => r.p === p);
-  return ['base', 'q'].map((k) => rows.reduce((v, r) => sum(v, r[k]), blank()));
-};
-const pageTitle = 'Adaptive DDoS Defense';
-function renderBar() {
-  const index = pageIndex(),
-    entry = pages[index];
-  $('stage').dataset.page = S.page;
-  $('page').value = index + 1;
-  $('prev').disabled = index === 0;
-  $('next').disabled = index === pages.length - 1;
-  document.title = index === 0 ? pageTitle : entry[1] + ' · ' + pageTitle;
-  document.querySelectorAll('nav button').forEach((b) => {
-    const on = b.dataset.page === S.page;
-    b.classList.toggle('selected', on);
-    if (on) b.setAttribute('aria-current', 'page');
-    else b.removeAttribute('aria-current');
-    if (on && narrow.matches) $('nav').scrollLeft = b.offsetLeft - ($('nav').clientWidth - b.offsetWidth) / 2;
-  });
-  $('title').textContent = entry[2];
-  $('context').innerHTML = entry[3];
-  const tabs = segment(
-    ['http', 'syn', 'udp'].map((p) => [p, p.toUpperCase()]),
-    S.p,
-    'proto',
-  );
-  const timeView = tracePages.includes(S.page);
-  const scenarios = timeView
-    ? '<div class="settings">' +
-      dropdown(
-        'scenario',
-        [
-          [1, '混合场景'],
-          [0, '单协议'],
-        ],
-        S.mixed,
-        '流量场景',
-      ) +
-      dropdown(
-        'diff',
-        [
-          [1, '简单'],
-          [2, '中等'],
-          [3, '困难'],
-        ],
-        S.d,
-        '难度',
-      ) +
-      dropdown(
-        'rep',
-        [
-          [1, '第 1 组'],
-          [2, '第 2 组'],
-          [3, '第 3 组'],
-        ],
-        S.rep,
-        '重复组',
-      ) +
-      '</div>'
-    : '';
-  let caption = '';
-  const m = model();
-  switch (S.page) {
-    case 'replay':
-      caption = '离线回放 · 模拟容量 <b>' + fmt(m.cal.capacity) + ' ' + units[S.p] + '</b>';
-      break;
-    case 'mlp':
-    case 'q':
-      caption = '<label for="ip">来源 IP</label><div id="srcSelect"></div>';
-      break;
-    case 'training':
-      caption = '训练集 <b>' + fmt(m.n) + '</b> 个窗口 · 验证集 <b>' + fmt(m.nv) + '</b> 个窗口';
-      break;
-    case 'detection':
-      caption = '独立测试集 · 每个回合 16 秒';
-      break;
-    case 'flows':
-      caption = '<span>' + dot(colors.blue) + '人工分档</span><span>' + dot(colors.teal) + 'Q 选档</span>';
-      break;
-    case 'results':
-      caption = '36 次采集 · 54 组配对 · 每次 180 秒';
-      break;
-  }
-  $('bar').innerHTML = tabs + scenarios + '<div class="contextItem">' + caption + '</div>';
-}
-function gotoPage(page, record = true) {
-  if (!pages.some((p) => p[0] === page) || S.page === page) return;
-  if (page !== 'replay') S.play = false;
-  S.what = null;
-  S.page = page;
-  if (record) {
-    try {
-      history.replaceState(null, '', '#' + page);
-    } catch {
-      location.hash = page;
-    }
-  }
-  window.scrollTo(0, 0);
-  show();
-}
-function turn(delta) {
-  const next = pages[pageIndex() + delta];
-  if (next) gotoPage(next[0]);
-}
-async function show() {
-  const id = ++loading;
-  renderBar();
-  hideTip();
-  $('error').hidden = true;
-  $('view').classList.remove('enter');
-  $('timeline').replaceChildren();
-  $('view').replaceChildren();
-
-  if (tracePages.includes(S.page)) {
-    const cat = current();
-    if (!cache.has(cat.key)) {
-      const raw = await unpack(D.traces[cat.key]);
-      if (id !== loading) return;
-      const ep = decodeEpisode(raw, model().net);
-      cache.set(cat.key, paired(ep, model(), cat));
-      if (cache.size > 5) cache.delete(cache.keys().next().value);
-    }
-    active = cache.get(cat.key);
-    if (S.page === 'replay') renderReplay();
-    else if (S.page === 'mlp') renderMLP();
-    else renderQ();
-    renderTimeline();
-    updateFrame();
-  } else if (S.page === 'results') renderResults();
-  else if (S.page === 'flows') renderFlows();
-  else if (S.page === 'detection') renderDetection();
-  else renderTraining();
-  void $('view').offsetWidth;
-  $('view').classList.add('enter');
-}
 function fit() {
   const scale = Math.min(innerWidth / 960, innerHeight / 540);
   document.documentElement.style.setProperty('--scale', String(scale));
@@ -348,3 +166,152 @@ function tip(e, s) {
 function hideTip() {
   $('tip').hidden = true;
 }
+
+// The experiment and the clock belong to the same replay in all three views.
+const protocols = ['http', 'syn', 'udp'].map((p) => [p, p.toUpperCase()]);
+const choices = [
+  [
+    'mixed',
+    '场景',
+    [
+      [1, '混合流量'],
+      [0, '单协议'],
+    ],
+  ],
+  [
+    'd',
+    '难度',
+    [
+      [1, '简单'],
+      [2, '中等'],
+      [3, '困难'],
+    ],
+  ],
+  [
+    'rep',
+    '组别',
+    [
+      [1, '第 1 组'],
+      [2, '第 2 组'],
+      [3, '第 3 组'],
+    ],
+  ],
+];
+// Addresses only. Scores, actions and outcomes are read or computed from the
+// selected mixed, medium, first-repetition trace like any other window.
+const clips = [
+  { p: 'syn', second: 6, ip: '10.99.0.49', view: 'mlp', label: '握手完成率与误报' },
+  { p: 'udp', second: 6, ip: '10.99.0.60', view: 'q', label: '同一秒逐包对比' },
+  { p: 'http', second: 5, ip: '10.99.0.86', view: 'q', label: '放宽限额的代价' },
+];
+function openClip(index) {
+  const { p, second, ip, view } = clips[index];
+  setPlay(false);
+  clearTrial();
+  Object.assign(S, { p, ip, k: second - 5, page: view, mixed: 1, d: 2, rep: 1 });
+  show();
+}
+const labels = { replay: '双路回放', mlp: 'MLP 识别', q: 'Q 表选档' };
+function renderBar() {
+  $('protocol').innerHTML = segment(protocols, S.p, 'proto');
+  $('settings').innerHTML =
+    choices.map(([key, , items]) => items.find(([v]) => v === S[key])[1]).join(' · ') + icon('down');
+  $('options').innerHTML =
+    choices
+      .map(([key, title, items]) => `<div><span>${title}</span>${segment(items, S[key], key, true)}</div>`)
+      .join('') +
+    `<section class="clips"><h3>回放片段</h3>${clips.map(({ p, label }, i) => `<button data-clip="${i}"><b>${p.toUpperCase()}</b>${label}${icon('arrow')}</button>`).join('')}</section>`;
+}
+function settingsOpen(open) {
+  $('options').hidden = !open;
+  $('settings').setAttribute('aria-expanded', open);
+}
+function recordView() {
+  // Bookmarks for the retired poster panels open the replay.
+  const url = location.href.split('#')[0] + (S.page === 'replay' ? '' : '#' + S.page);
+  if (url !== location.href) {
+    try {
+      history.replaceState(null, '', url);
+    } catch {
+      location.hash = S.page === 'replay' ? '' : S.page;
+    }
+  }
+}
+async function show() {
+  const id = ++loading,
+    cat = current();
+  settingsOpen(false);
+  hideTip();
+  active = null;
+  $('error').hidden = true;
+  $('timeline').replaceChildren();
+  $('view').replaceChildren();
+  $('context').replaceChildren();
+  $('scene').setAttribute('aria-busy', 'true');
+  $('trainOpen').disabled = true;
+  renderBar();
+  if (!cache.has(cat.key)) {
+    const raw = await unpack(D.traces[cat.key]);
+    if (id !== loading) return;
+    cache.set(cat.key, paired(decodeEpisode(raw, model().net), model(), cat));
+    if (cache.size > 4) cache.delete(cache.keys().next().value);
+  }
+  active = cache.get(cat.key);
+  $('scene').setAttribute('aria-busy', 'false');
+  $('trainOpen').disabled = false;
+  renderTimeline();
+  renderScene();
+}
+function renderScene() {
+  if (!active) return;
+  const main = S.page === 'replay';
+  $('stage').dataset.mode = S.page;
+  $('scene').setAttribute('aria-label', labels[S.page]);
+  $('context').innerHTML = main
+    ? `离线回放 <i></i> 模拟容量 <b>${fmt(model().cal.capacity)} ${units[S.p]}</b>`
+    : `<span id="sourceLabel"></span><span id="srcSelect"></span><button class="minor" id="back" data-view="replay">${icon('back')} 返回回放</button>`;
+  const view = $('view');
+  view.classList.remove('enter');
+  if (main) renderReplay();
+  else renderExperiment();
+  updateFrame();
+  setPlay(S.play);
+  void view.offsetWidth;
+  view.classList.add('enter');
+  recordView();
+}
+function openView(mode) {
+  if (!Object.hasOwn(labels, mode) || mode === S.page || !active) return;
+  setPlay(false);
+  settingsOpen(false);
+  hideTip();
+  if (mode === 'replay') S.what = null;
+  S.tier = null;
+  S.page = mode;
+  renderScene();
+  if (narrow.matches) window.scrollTo(0, 0);
+}
+function clearTrial() {
+  S.what = null;
+  S.tier = null;
+}
+function chooseExperiment(key, value) {
+  if (S[key] === value) return;
+  S[key] = value;
+  S.ip = null;
+  clearTrial();
+  show();
+}
+function openTraining() {
+  if (!active || $('training').open) return;
+  resumeAfterTraining = S.play;
+  setPlay(false);
+  settingsOpen(false);
+  hideTip();
+  const m = model();
+  $('trainingTitle').textContent = S.p.toUpperCase() + ' · 本地训练';
+  $('trainInfo').innerHTML = `训练集 <b>${fmt(m.n)}</b> 个窗口　验证集 <b>${fmt(m.nv)}</b> 个窗口`;
+  renderTraining();
+  $('training').showModal();
+}
+let resumeAfterTraining = false;

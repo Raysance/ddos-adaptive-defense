@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-[打开离线演示](output/demo/ddos-lab.html) · [演示与复现说明](demo/README.md)。下载单个 HTML 即可打开。页面可逐秒回放同一流量下的两种策略，检查 MLP 风险和 Q 表动作，重训三个协议各自的模型，并从配对结果回到具体回合。
+[打开离线演示](output/demo/ddos-lab.html) · [演示与复现说明](demo/README.md)。下载单个 HTML 即可打开。在同一段回放里，可以固定速率试改一个 MLP 输入，再给一个 IP 换档，逐包核对这一秒谁被限流。场景菜单内置三个可复现的片段，右上角可以本地重训。
 
 已完成 [A0 LaTeX poster 第十二版](output/pdf/poster-a0-latex-v12-20261212.pdf)（2026-12-12）：保留现有布局和打印字号，整理选题、作者与右上角交大透明矢量标识，核对内容并精简重复表述。明确区分 MLP 的 16 秒测试和 Q 的 180 秒回放；数据、模型和四张图保持不变。[工程与预览](artifacts/poster/poster-a0-latex-20261127/README.md)、[源文件压缩包](output/latex/poster-a0-latex-v12-20261212.zip)、[内容核对记录](docs/poster-content-audit-20261212.md)已归档。按 A0、100% 打印；只有既有主流程仍为位图，历史版本保留。
 

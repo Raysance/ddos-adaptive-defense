@@ -39,7 +39,7 @@ function plotSeries(points, options) {
 
 function renderTraining() {
   const run = trainRuns[S.p];
-  $('view').innerHTML =
+  $('trainView').innerHTML =
     '<div class="trainGrid">' +
     '<section><div class="hrow"><h3>MLP 验证损失</h3><b class="blue" id="lossNow"></b></div>' +
     '<div class="hrow trainMeta"><span id="epochNow"></span><span id="selectionM" class="blue"></span></div>' +
@@ -98,7 +98,7 @@ function trainingScrubber(run) {
         'trainLabel',
         pass ? 'Q 表 · 第 ' + pass + ' / 80 轮' : 'MLP · 第 ' + k + ' / ' + run.ml.length + ' 轮',
       );
-    text('trainNote', '拖动进度条，逐轮回看训练过程。');
+    text('trainNote', '逐轮回看 · 不改变回放模型');
   }
   track.style.setProperty('--at', '100%');
   track.oninput = () => {
@@ -122,7 +122,7 @@ function trainingScrubber(run) {
       if (+track.value === total) stop();
     }, 70);
   };
-  text('trainNote', '拖动进度条，逐轮回看训练过程。');
+  text('trainNote', '逐轮回看 · 不改变回放模型');
 }
 function paintTrain(run) {
   const m = model(),
@@ -179,7 +179,7 @@ function paintTrain(run) {
           : '已归档的训练记录',
   );
   text('duration', run?.ms ? '本次计算 ' + (run.ms / 1000).toFixed(2) + ' 秒' : S.p.toUpperCase());
-  text('trainNote', run?.error || '三档难度混合训练，随机种子固定。');
+  text('trainNote', run?.error || '三档混合训练 · 固定随机种子');
 }
 async function startTraining(p) {
   if (trainRuns[p]?.running) return;
@@ -211,7 +211,7 @@ async function startTraining(p) {
     URL.revokeObjectURL(url);
   }
   const refresh = () => {
-    if (S.page === 'training' && S.p === p && (run.running || run.error)) paintTrain(run);
+    if ($('training').open && S.p === p && (run.running || run.error)) paintTrain(run);
   };
   let pending = false;
   const draw = () => {
@@ -246,7 +246,7 @@ async function startTraining(p) {
       run.policy = r.policy;
       run.match = r.match;
       worker.terminate();
-      if (S.page === 'training' && S.p === p) renderTraining();
+      if ($('training').open && S.p === p) renderTraining();
       return;
     }
     draw();

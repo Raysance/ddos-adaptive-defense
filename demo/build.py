@@ -16,7 +16,7 @@ POL = A / "qlearning/q-v4-20261123"
 OLD = A / "qlearning/q-replay-v1-20261121"
 RESULT = A / "qlearning/q180-20261126/evaluation"
 PROTOS = ["http", "syn", "udp"]
-SCRIPTS = ["app.js", "replay.js", "results.js", "training.js", "start.js"]
+SCRIPTS = ["app.js", "replay.js", "inspect.js", "training.js", "start.js"]
 
 
 def read(p):
@@ -70,11 +70,6 @@ def gen():
     draws = read(HERE / "draws.json.gz")
     assert sha(OLD / "replay-inputs.json.gz") == meta["source_cache_sha256"]
     old = read(OLD / "replay-inputs.json.gz")
-    curves = defaultdict(list)
-    for r in rows(A / "mlp/dual-frontier-v4-20261121/budget-comparison.csv"):
-        curves[r["protocol"]].append(
-            [float(r[k]) for k in ["fpr_budget", "rule_recall", "mlp_recall"]]
-        )
     for p in PROTOS:
         d = M / (p + "-train-mixed_full")
         config = read(d / "config.json")
@@ -93,7 +88,6 @@ def gen():
             policy=policy,
             visits=visits,
             cal=meta["calibration"][p],
-            roc=curves[p],
             epoch=config["selected_epoch"],
             best=q["selected_pass"],
             n=config["training_samples"],

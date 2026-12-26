@@ -38,11 +38,17 @@ function decodeEpisode(raw, net) {
     return { time: k + 5, input, risk, events, active: Array.from(risk.keys()).filter((i) => risk[i] >= 0) };
   });
   let ticks = 0;
-  for (let j = 0; j < events.length;) {
+  for (let j = 0; j < events.length; ) {
     ticks += events[j++];
     const code = events[j++],
       t = ticks / 4194304;
-    steps[Math.floor(t) - 5].events.push([t, code & 63, udp ? events[j++] : 1, !!(code & 64), !!(code & 128)]);
+    steps[Math.floor(t) - 5].events.push([
+      t,
+      code & 63,
+      udp ? events[j++] : 1,
+      !!(code & 64),
+      !!(code & 128),
+    ]);
   }
   return { ips, n, steps, split, truth: raw.truth };
 }
@@ -61,7 +67,7 @@ function decide(step, env, policy) {
   return actions;
 }
 // Each snapshot holds only admitted events still in the one-second rolling window.
-function advance(env, step, actions, cal, inspect = false) {
+function advance(env, step, actions, cal, inspect = false, observe = null) {
   const counts = blank(),
     history = env.history.map((x) => x.slice()),
     n = history.length;
@@ -71,6 +77,7 @@ function advance(env, step, actions, cal, inspect = false) {
   let free = env.free,
     switches = 0,
     normal = 0,
+    normalAdmitted = 0,
     attack = 0;
   for (const i of step.active) switches += +(actions[i] !== env.prev[i]);
   for (let i = 0; i < n; i++) for (let j = 1; j < history[i].length; j += 2) used[i] += history[i][j];
@@ -84,6 +91,7 @@ function advance(env, step, actions, cal, inspect = false) {
     }
     head[i] = j;
     const allowed = used[i] + units <= cal.limits[actions[i]] + 1e-9;
+    const before = used[i];
     let served = false;
     if (allowed) {
       used[i] += units;
@@ -94,10 +102,12 @@ function advance(env, step, actions, cal, inspect = false) {
         served = true;
       }
     }
+    if (observe) observe(i, when, units, before, allowed, served);
     if (probe) {
       counts[0]++;
       counts[served ? 1 : allowed ? 3 : 2]++;
       normal += units;
+      if (allowed) normalAdmitted += units;
     }
     if (bad) {
       counts[4] += units;
@@ -119,6 +129,7 @@ function advance(env, step, actions, cal, inspect = false) {
   return {
     counts,
     normal,
+    normalAdmitted,
     attack,
     switches,
     lane,
@@ -136,7 +147,10 @@ function replay(ep, model, policy) {
     const act = decide(step, env, policy);
     const next = advance(env, step, act, model.cal, true);
     total = sum(total, next.counts);
+    // advance clones the rolling counters. Retain the immutable pre-decision
+    // state so the inspector can change exactly one action for one second.
     series.push({
+      snapshot: { free: env.free, prev: env.prev, history: env.history, load: env.load },
       act,
       prev: env.prev,
       load: env.load,
@@ -145,6 +159,7 @@ function replay(ep, model, policy) {
       total,
       lane: next.lane,
       normal: next.normal,
+      normalAdmitted: next.normalAdmitted,
       attack: next.attack,
     });
     env = next;
@@ -267,7 +282,8 @@ function lattice() {
       slices.push(x);
       return;
     }
-    for (const t of triples) if (!x.length || t.every((u, j) => u >= x[x.length - 3 + j])) extend(x.concat(t));
+    for (const t of triples)
+      if (!x.length || t.every((u, j) => u >= x[x.length - 3 + j])) extend(x.concat(t));
   }
   extend([]);
   const pred = slices.map((x) =>
@@ -393,7 +409,14 @@ function fitQ(data, model, report, weights) {
     ) {
       best = { ...metrics, pass, policy, q: q.slice() };
     }
-    report({ stage: 'q', pass, reward: rewards / steps, policy, success: metrics?.success, best: best?.pass });
+    report({
+      stage: 'q',
+      pass,
+      reward: rewards / steps,
+      policy,
+      success: metrics?.success,
+      best: best?.pass,
+    });
   }
   return best;
 }
