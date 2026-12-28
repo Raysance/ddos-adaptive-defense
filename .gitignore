@@ -23,4 +23,8 @@ __pycache__/
 
 # Reproducible LaTeX figure build intermediates.
 /artifacts/qlearning/q-paper-*/.build/
-/ddos-lab/figure-renderer/node_modules/
+/ddos-lab/figures/figure-renderer/node_modules/
+
+# Generated packages and local tooling caches.
+/output/demo/
+.ruff_cache/

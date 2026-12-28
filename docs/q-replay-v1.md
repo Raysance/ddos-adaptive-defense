@@ -49,7 +49,7 @@
 
 ```bash
 cd /home/ubuntu/ddos-lab
-.venv/bin/python train_q_replay.py results/mlp-v4-20261121 \
+.venv/bin/python -m qlearning.train_q_replay results/mlp-v4-20261121 \
   --models results/models-v4-20261121 \
   --output results/q-replay-v1-20261121 --passes 100 --seed 314159
 ```

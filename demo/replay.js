@@ -117,7 +117,7 @@ function setPlay(v) {
   $('play').innerHTML = icon(v ? 'pause' : 'play');
   $('play').setAttribute('aria-label', v ? '暂停' : '播放');
   $('play').title = v ? '暂停 · 空格' : '播放 · 空格';
-  if ($('circuit')) {
+  if ($('circuit')?.getCurrentTime) {
     if ($('circuit').getCurrentTime() === 0) $('circuit').setCurrentTime(0.001);
     if (v) $('circuit').unpauseAnimations();
     else $('circuit').pauseAnimations();

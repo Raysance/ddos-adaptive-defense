@@ -20,7 +20,7 @@
 
 ```bash
 cd /home/ubuntu/ddos-lab
-.venv/bin/python compare_mlp_rules.py results/mlp-v4-20261121 \
+.venv/bin/python -m mlp.compare_mlp_rules results/mlp-v4-20261121 \
   --models results/models-v4-20261121 \
   --output results/naive-baseline-v4-20261121
 ```
@@ -37,7 +37,7 @@ cd /home/ubuntu/ddos-lab
 
 ```bash
 cd /home/ubuntu/ddos-lab
-.venv/bin/python sweep_rule_thresholds.py results/mlp-v4-20261121 \
+.venv/bin/python -m mlp.sweep_rule_thresholds results/mlp-v4-20261121 \
   --reference results/naive-baseline-v4-20261121/results.json \
   --output results/threshold-frontier-v4-20261121
 ```
@@ -52,7 +52,7 @@ cd /home/ubuntu/ddos-lab
 
 ```bash
 cd /home/ubuntu/ddos-lab
-.venv/bin/python sweep_mlp_thresholds.py results/mlp-v4-20261121 \
+.venv/bin/python -m mlp.sweep_mlp_thresholds results/mlp-v4-20261121 \
   --models results/models-v4-20261121 \
   --rule-reference results/threshold-frontier-v4-20261121/results.json \
   --output results/dual-frontier-v4-20261121

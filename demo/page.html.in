@@ -10,7 +10,7 @@
 </head>
 <body>
 <main id="viewport">
-  <div id="stage">
+  <div id="stage" data-mode="story">
     <header>
       <svg class="mark" viewBox="0 0 32 34" aria-hidden="true">
         <path d="M4 4l8 13-8 13M12 17h15" fill="none" stroke="#087a7d" stroke-width="1.8"/>
@@ -20,10 +20,24 @@
       </svg>
       <h1 lang="en">Adaptive DDoS Defense</h1>
       <div class="tools">
+        <button id="storyBack" hidden>返回演示</button>
+        <span class="storyTag">UDP 离线回放</span><button id="explore" disabled>实验详情</button>
+        <button id="labOpen" aria-haspopup="dialog" aria-label="实验观测"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>实验观测</span></button>
         <button id="trainOpen" aria-haspopup="dialog"></button>
         <button id="full" class="icon" aria-label="切换全屏" title="全屏 · F"></button>
       </div>
     </header>
+    <section id="story" aria-label="同一个正常数据包在两种限流策略下的回放">
+      <div class="storyHead" aria-live="polite">
+        <h2>正常数据包<span id="storyResult">正在发送</span></h2>
+        <p id="storyReason"></p>
+      </div>
+      <div id="packetScene" role="img"></div>
+      <div id="policySwitch" role="group" aria-label="限流策略">
+        <button id="manualPolicy" aria-pressed="true" disabled>人工分档</button>
+        <button id="learnedPolicy" aria-pressed="false" disabled>Q-learning</button>
+      </div>
+    </section>
     <div id="bar">
       <div id="protocol"></div>
       <div id="experiment">
@@ -38,6 +52,10 @@
     <div id="timeline"></div>
   </div>
 </main>
+<dialog id="labPanel" aria-label="实验观测">
+<div class="dialogBar"><h2>实验观测</h2><button id="labClose" class="icon" aria-label="关闭观测"></button></div>
+<div id="labTabs"><button>抓包对照</button><button>封禁记录</button><button>实时监测</button></div>
+<div id="labContent"></div></dialog>
 <dialog id="training" aria-labelledby="trainingTitle">
   <div class="dialogBar"><h2 id="trainingTitle">本地训练</h2><button class="icon" id="closeTrain" aria-label="关闭训练"></button></div>
   <div id="trainInfo"></div>

@@ -67,7 +67,15 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  if ($('training').open) return;
+  if ($('training').open || $('labPanel').open) return;
+  if ($('stage').dataset.mode === 'story') {
+    if (e.key.toLowerCase() === 'f') $('full').click();
+    if (e.key === ' ' && !e.target.closest('button')) {
+      e.preventDefault();
+      story.toggle();
+    }
+    return;
+  }
   if (e.key === 'Escape') {
     if (!$('options').hidden) {
       settingsOpen(false);
@@ -96,10 +104,19 @@ document.addEventListener('keydown', (e) => {
   }
 });
 const savedView = () => (Object.hasOwn(labels, location.hash.slice(1)) ? location.hash.slice(1) : 'replay');
-window.addEventListener('hashchange', () => openView(savedView()));
+window.addEventListener('hashchange', () => {
+  if (story.visible()) {
+    if (savedView() !== 'replay') story.explore(savedView());
+  } else openView(savedView());
+});
 window.addEventListener('resize', fit);
 fit();
 S.page = savedView();
-if (S.page !== 'replay') S.play = false;
-show();
+S.play = false;
+if (S.page === 'replay' && location.hash !== '#replay') story.open();
+else {
+  $('stage').dataset.mode = S.page;
+  $('storyBack').hidden = false;
+  show();
+}
 requestAnimationFrame(animate);

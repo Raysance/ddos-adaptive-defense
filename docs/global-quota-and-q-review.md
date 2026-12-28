@@ -18,7 +18,7 @@
 
 新的基础对照只按总量放行，不使用 MLP 风险分数。原 MLP 固定每IP限额保留为补充对照。基础对照与 Q 组的差异同时包含“是否按 IP 分配”和“是否用 Q 决策”，不能把全部收益都归给强化学习；Q 学习自身的价值仍需要与相同 MLP、相同每IP执行器的固定策略比较。
 
-实现入口为 `ddos-lab/compare_global_quota.py`，复用原回放缓存和服务器模型；旧 Q 表和 MLP 固定策略重新回放时必须逐回合、逐动作精确复现原结果。新增测试覆盖跨 IP 抢占共享额度、轮换 IP 不增加额度、滑动窗口不过整秒清零、风险分数与攻击标签不控制放行、UDP包不拆分放行。
+实现入口为 `ddos-lab/qlearning/compare_global_quota.py`，复用原回放缓存和服务器模型；旧 Q 表和 MLP 固定策略重新回放时必须逐回合、逐动作精确复现原结果。新增测试覆盖跨 IP 抢占共享额度、轮换 IP 不增加额度、滑动窗口不过整秒清零、风险分数与攻击标签不控制放行、UDP包不拆分放行。
 
 ## 待讨论：Q 表如何变得可解释
 
@@ -38,7 +38,7 @@
 
 ```bash
 cd /home/ubuntu/ddos-lab
-.venv/bin/python -m pytest -q test_global_quota.py test_q_replay.py
-.venv/bin/python compare_global_quota.py results/q-replay-v1-20261121 \
+.venv/bin/python -m pytest -q tests/test_global_quota.py tests/test_q_replay.py
+.venv/bin/python -m qlearning.compare_global_quota results/q-replay-v1-20261121 \
   --output results/global-quota-v1-20261121
 ```

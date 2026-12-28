@@ -1,8 +1,16 @@
 # DDoS 智能防御演示
 
-直接打开 [index.html](index.html)，或只下载 [ddos-lab.html](../output/demo/ddos-lab.html) 并双击。两份文件相同，可在近期版本的 Chrome 或 Edge 中离线使用。无需启动服务，无需发送网络流量。
+macOS 双击 `启动演示.command`（需要 Python 3），进入右上角「实验详情」→「实验观测」。抓包对照可下载 27 帧 PCAP，用 Wireshark 打开。封禁记录为另一次低阈值健康检查。实时监测通过 Multipass 读取 ubuntu 虚拟机的 CPU、内存及 d9-server 防火墙累计计数。服务仅绑定本机，按 Ctrl+C 停止。实时内存按 MemAvailable 计算，封禁记录为 top 的 used 值。模型推理和限额调整使用留存数据，与实时监测独立。
+
+下载或直接打开 [index.html](index.html)，即可在近期版本的 Chrome 或 Edge 中离线使用。无需启动服务，无需发送网络流量。
 
 ## 现场演示
+
+首页只展示一个正常 UDP 包。默认每 6 秒切换一次人工分档与 Q-learning。点击任一策略可重放这次决策并停留，空格键切换策略。刷新即可恢复循环。开启系统减少动态效果时，默认静止。右上角「实验详情」进入原回合，可以查看各协议的完整统计、模型训练和实验观测。
+
+示例取 UDP 混合流量、中等难度、第 1 组。第 6.443 秒的一个 600 B 正常包在两条路径中共享同一 MLP 评分。人工分档只按风险选目标档，Q 表还读取各自的模拟队列压力和上一档。两条路径从回合开始独立计算额度与队列。开关决定展示哪条路径，未修改历史或权重。画面中的可用额度为该包到达前的限额减去前一秒滑动窗口内已放行的字节数。该例只说明一次决策，跨回合结果见海报。
+
+## 实验详情
 
 顶部场景菜单可选回放片段。三个片段都取自混合流量、中等难度、第 1 组。菜单只保存协议、时刻、IP 和查看方式。所有数字都由原始记录和冻结模型算出。
 
@@ -41,8 +49,8 @@ python demo/build.py
 node demo/verify.cjs
 ```
 
-- 页面模板为 `demo/page.html.in`。打包同时更新两个 HTML 入口。只改界面时可用 `python demo/build.py --reuse` 复用本机缓存。
+- 页面模板为 `demo/page.html.in`。仓库只保存 `demo/index.html`。打包还会输出本地副本与 Mac 压缩包到 `output/demo/`。只改界面时可用 `python demo/build.py --reuse` 复用本机缓存。
 - 输入来自 `artifacts/datasets/mlp-v4-20261121`、`artifacts/mlp/mlp-v4-20261121`、`artifacts/qlearning/q-replay-v1-20261121`、`artifacts/qlearning/q-v4-20261123`、`artifacts/qlearning/q-final-20261123`、`artifacts/datasets/q-holdout180-20261126` 和 `artifacts/qlearning/q180-20261126`。
 - 浏览器重新拟合 3→32→16→1 网络和 48×3 的 Q 表。训练包括类别平衡、Adam、验证集选轮、同一起点的动作比较及受约束的策略提取。使用训练集预处理统计量、固定随机初值、批次排列和 NumPy 随机抽样序列。训练输入没有测试回合。
 - `draws.json.gz` 仅记录训练回合排列、随机索引和探索随机数，可用 `python demo/random_draws.py` 重新生成。
-- `verify.cjs` 核对两个入口、训练损失、选中权重、80 轮奖励、验证指标、原始 Q 值和全部动作。逐秒与 Python 归档的 18,900 条记录核对，同时检查所有观测窗口的原值推理、试算后队列状态不变以及滑动窗口内用量。
+- `verify.cjs` 核对 HTML 与源码、训练损失、选中权重、80 轮奖励、验证指标、原始 Q 值和全部动作。逐秒与 Python 归档的 18,900 条记录核对，同时检查所有观测窗口的原值推理、试算后队列状态不变以及滑动窗口内用量。

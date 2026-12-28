@@ -8,20 +8,20 @@ const api = Function(
   engine +
     '\n' +
     source('inspect.js') +
-    '\nreturn {unpack,decodeEpisode,paired,fitMLP,fitQ,scoreAt,knobIndex,branchAt,atPoint,qAt}',
+    '\nconst tiers = ["宽松","适中","严格"], colors = {};' +
+    source('story.js').split('const story =')[0] +
+    '\nreturn {storyData,unpack,decodeEpisode,paired,fitMLP,fitQ,scoreAt,knobIndex,branchAt,atPoint,qAt}',
 )();
-const html = fs.readFileSync(__dirname + '/../output/demo/ddos-lab.html', 'utf8');
-assert(
-  fs.readFileSync(__dirname + '/index.html', 'utf8') === html,
-  'Both HTML entry points must contain the complete standalone demo. Run python demo/build.py.',
-);
+const html = source('index.html');
 assert.doesNotMatch(html, /@@[A-Z]+@@/);
 assert.doesNotMatch(
   html,
   /<nav |id="pager"|<script [^>]*src=|renderDetection\(|renderResults\(|renderFlows\(/,
 );
 assert(html.includes('<style>' + source('style.css') + '</style>'));
-const app = ['app.js', 'replay.js', 'inspect.js', 'training.js', 'start.js'].map(source).join('\n');
+const app = ['app.js', 'replay.js', 'inspect.js', 'training.js', 'monitor.js', 'story.js', 'start.js']
+  .map(source)
+  .join('\n');
 assert(html.includes('<script>' + app + '</script>'));
 assert(html.includes('<script id="engine">' + engine + '</script>'));
 const D = JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
@@ -96,6 +96,26 @@ const keys = [
     for (const cat of D.catalog.filter((c) => c.p === p)) {
       const ep = api.decodeEpisode(await api.unpack(D.traces[cat.key]), model.net);
       const pair = api.paired(ep, model, cat);
+      if (cat.key === 'udp/mixed-switching-d2-r00') {
+        const shot = api.storyData(pair, model, '10.99.0.60');
+        assert.equal(shot.size, 600);
+        assert.equal(shot.when.toFixed(3), '6.443');
+        assert.equal(shot.score.toFixed(3), '0.344');
+        assert.deepEqual(
+          shot.lanes.map((l) => [l.hit.used, l.limit, l.hit.served, l.done, l.events.length]),
+          [
+            [5663, 6150, false, 12, 15],
+            [5663, 12300, true, 15, 15],
+          ],
+        );
+        assert.deepEqual(
+          shot.lanes.map((l) => l.totals.at(-1).slice(0, 2)),
+          [
+            [3309, 2798],
+            [3309, 3034],
+          ],
+        );
+      }
       for (const [k, r] of pair.q.entries()) {
         const step = ep.steps[k],
           j = api.knobIndex(p);

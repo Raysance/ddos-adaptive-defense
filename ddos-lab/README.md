@@ -1,27 +1,35 @@
-# 第九题实验环境
+# 实验代码
 
-对应方案：基于 Q-learning 的自适应防御策略优化。
+| 工作 | 负责的文件 |
+| --- | --- |
+| Ubuntu 基础环境 | 根目录 `lab`、`labctl.py`、`profiles.json`。环境自检仍用 `traffic.py` 和 `qtable.py`。 |
+| 数据与特征 | 根目录保留两套环境的原始文件路径。`d9m-*` 是独立采集环境。[数据索引](../artifacts/datasets/) |
+| 风险识别 | [mlp/train_mlp.py](mlp/train_mlp.py) 按协议训练。主模型用三档混合训练集 `mixed_full`。[TabM](tabm_trial/) 只用于对照。 |
+| 限额决策 | [训练](qlearning/train_q_v4.py) → [导出](qlearning/finalize_q_v4.py)。V4 复用 `q_policy_v2.py` 的状态定义与训练逻辑。最终动作表是每个协议的 `policy.npy`。 |
+| 离线评估 | [evaluate_q_long.py](evaluation/evaluate_q_long.py) 对应海报的 180 秒回合。`evaluate_q_duration.py` 负责 32 秒对照。 |
 
-最新离线训练入口是 `train_q_v4.py`，检查点导出为 `finalize_q_v4.py`，测试为 `evaluate_q_final.py`。每协议48×3原始Q值与带显式单调约束的动作表分开保存；部署查 `policy.npy`。见[2026-11-23方法](../docs/q-final-20261123.md)和[冻结后新流量结果](../artifacts/qlearning/q-final-20261123/report.md)。Windows入口 `train-q-v4-windows.ps1` 尚未在Windows实测；它仅做CPU回放训练，不发流量。
+## 离线复现
 
-最新分类实验为 2026-11-21 的 v4 正式批次，见 [配置与重现](../docs/generator-v4.md)和[结果与结论](../artifacts/mlp/mlp-v4-20261121/README.md)。当前规则基线使用[正常训练 P95 单阈值](../docs/naive-baseline.md)，见[补充比较结果](../artifacts/mlp/naive-baseline-v4-20261121/report.md)；原[调优规则对照](../artifacts/mlp/mlp-v4-20261121/rule-comparison/report.md)保留作历史记录。
+在仓库根目录开始。使用 Python 3.11–3.13，无需 Ubuntu 或网络流量。输出目录须为新目录。
 
-`plot_mlp_diagnostics.py` 可直接重绘现有预测的风险分布与跨难度热力图，结果见[图表归档](../artifacts/mlp/mlp-diagnostics-v4-20261121/report.md)。使用 `dataset --models 模型目录 --output 新输出目录 --font 中文字体路径`，无需启动网络或重新训练。
+```bash
+cd ddos-lab
+python -m pip install -r requirements-mlp.txt
+python -m evaluation.evaluate_q_long \
+  --cache ../artifacts/datasets/q-holdout180-20261126/replay-inputs.json.gz \
+  --dataset ../artifacts/datasets/q-holdout180-20261126 \
+  --q ../artifacts/qlearning/q-final-20261123 \
+  --output results/replay-180
+```
 
-2026-11-19 已完成独立正常流量与三档攻击的首批采集和 MLP 训练。新的分类实验入口、重现步骤见 [MLP 实验说明](../docs/mlp-experiment.md)，结果见 [实验报告](../artifacts/mlp/mlp-v1-20261119/report.md)。以下命令是原有防御环境的入口。
+[原始报告](../artifacts/qlearning/q180-20261126/evaluation/report.md)中，人工分档是 `risk_prior`，Q 表是 `q_frozen`。两者共用冻结的 MLP，各自维护限额和队列。训练输入沿用了 `q-replay-v1` 的缓存，最终模型是 [q-final](../artifacts/qlearning/q-final-20261123/)。
 
-这套环境可以运行内部测试流量、切换三档防御、抓包和提取特征。新版 `train_q_replay.py` 已另行提供[固定流量的 Q 表回放训练](../docs/q-replay-v1.md)，它使用队列模拟，尚未接入下文旧网络骨架。下文三档阈值仍是待实机校准的起点；环境检查或回放训练不代表已经证明强化学习优于真实固定规则防御。
-
-Windows 可运行 `./train-q-windows.ps1`，复用归档回放缓存和冻结 MLP，不需要发网络流量或使用 GPU。该入口随代码提供，当前实测环境是 Ubuntu ARM64，尚未在 Windows 机器上执行验证。
-
-基础回放对照现使用 `compare_global_quota.py`：HTTP、SYN、UDP 各一个由所有来源共享的1秒滑动总额度，不按 IP 分配。该命令只评估已有流量与冻结策略，不训练 Q；原 MLP 固定每IP限额仍保留为补充对照。[设置与 Q 改进讨论](../docs/global-quota-and-q-review.md)。
-
-新版分类数据采集采用独立的 `d9m-*` 网络与 `build_mlp_dataset.py`，详见 [v3 生成器说明](../docs/generator-v3.md)。下文 `d9-*`、`traffic.py` 和三档防御是最初的环境骨架，不代表新版生成器或已训练的 Q-learning 闭环。
+需要重训时，在本目录运行 `python -m mlp.train_mlp ../artifacts/datasets/mlp-v4-20261121 --output results/mlp-new`。[Q 表训练](../docs/q-final-20261123.md#复现)单独执行。[Windows 入口](windows/)使用同一套离线代码。
 
 ## 从 Mac 使用
 
 ```bash
-cd '/Users/raysance/Documents/ChatGPT/计算机网络/ddos-lab'
+cd ddos-lab
 ./lab status            # 查看网络、当前档位和 HTTP 健康状态
 ./lab check             # 约 15 秒的有限流量检查，会短暂切换档位并恢复
 ./lab profile strict    # loose / medium / strict
@@ -112,16 +120,6 @@ tshark -r - -c 10 < results/sample.pcap
 Ubuntu 26.04 的 TShark 安全配置限制直接读取 home 下的文件，示例通过标准输入读取，保持原安全配置。PCAP 也可用 `./lab collect` 取回后在 Wireshark 中打开。
 
 特征只统计目的地址为 `10.99.0.30` 的 IPv4 入站包，每个自然秒统计 PPS、协议数量、平均帧长、源 IP 熵和 SYN/ACK 比。无 ACK 时比值留空；第一秒和最后一秒可能不是完整采样窗口，正式统计应处理边界。tcpdump 能看到防火墙丢弃前的包，因此这些特征描述到达流量，不等于业务成功流量。
-
-## 接下来项目要做什么
-
-1. 校准 `/work` 开销、正常流量和三个防御档位，让服务器承受可控压力。
-2. 补齐每 5 秒的状态采样和奖励计算。服务器进程 CPU 要与流量生成端分开统计，不能用整个 VM 的 CPU 直接代替源站 CPU。
-3. 用 `qtable.py` 接入状态与动作。状态为 PPS、服务器 CPU、正常探测成功率各三档，加当前防御档位，共 81 状态、3 动作。`results/qtable-untrained.npy` 是零初始化表。
-4. 训练后冻结 Q 表，和校准过的固定策略、人工自适应规则做同条件对照；保留训练/测试流量划分、重复实验和完整原始记录。
-5. 补齐自动黑名单、实验调度、统计图和最终报告。
-
-2 vCPU / 3 GB 可做课程规模的功能与策略对照；发包、服务、抓包仍共享同一台机器。实验结论只覆盖这套有限资源环境。
 
 ## 重装与文件说明
 

@@ -1,4 +1,6 @@
-"""Build identical, standalone copies of the offline demo at both entry points."""
+"""Build the standalone demo and local export bundle."""
+
+import zipfile
 
 from pathlib import Path
 import json, csv, base64, gzip, hashlib, sys, math
@@ -16,7 +18,7 @@ POL = A / "qlearning/q-v4-20261123"
 OLD = A / "qlearning/q-replay-v1-20261121"
 RESULT = A / "qlearning/q180-20261126/evaluation"
 PROTOS = ["http", "syn", "udp"]
-SCRIPTS = ["app.js", "replay.js", "inspect.js", "training.js", "start.js"]
+SCRIPTS = ["app.js", "replay.js", "inspect.js", "training.js", "monitor.js", "story.js", "start.js"]
 
 
 def read(p):
@@ -234,6 +236,9 @@ def main():
         dest.parent.mkdir(exist_ok=True, parents=True)
         dest.write_bytes(page)
         print(dest, round(len(page) / 1e6, 2), "MB")
+    with zipfile.ZipFile(ROOT / "output/demo/DDoS-Demo-mac.zip", "w", zipfile.ZIP_DEFLATED) as bundle:
+        for item in ("index.html", "server.py", "启动演示.command"):
+            bundle.write(HERE / item, item)
 
 
 if __name__ == "__main__":

@@ -29,11 +29,12 @@
 在项目根目录运行，需要 uv 和 Python 3.12。示例目录使用新名字，已有归档不会覆盖。
 
 ```bash
-uv run --python 3.12 --with-requirements ddos-lab/requirements-tabm.txt python ddos-lab/train_tabm.py artifacts/datasets/mlp-v4-20261121 --baseline artifacts/mlp/mlp-v4-20261121 --output artifacts/mlp/tabm-reproduce-compact
-uv run --python 3.12 --with-requirements ddos-lab/requirements-tabm.txt python ddos-lab/train_tabm.py artifacts/datasets/mlp-v4-20261121 --baseline artifacts/mlp/mlp-v4-20261121 --output artifacts/mlp/tabm-reproduce-default --architecture official-default
-uv run --python 3.12 --with-requirements ddos-lab/requirements-tabm.txt python ddos-lab/select_tabm.py --candidate artifacts/mlp/tabm-reproduce-compact --candidate artifacts/mlp/tabm-reproduce-default --output artifacts/mlp/tabm-reproduce-comparison/selection.json
+cd ddos-lab
+uv run --python 3.12 --with-requirements requirements-tabm.txt python -m tabm_trial.train_tabm ../artifacts/datasets/mlp-v4-20261121 --baseline ../artifacts/mlp/mlp-v4-20261121 --output ../artifacts/mlp/tabm-reproduce-compact
+uv run --python 3.12 --with-requirements requirements-tabm.txt python -m tabm_trial.train_tabm ../artifacts/datasets/mlp-v4-20261121 --baseline ../artifacts/mlp/mlp-v4-20261121 --output ../artifacts/mlp/tabm-reproduce-default --architecture official-default
+uv run --python 3.12 --with-requirements requirements-tabm.txt python -m tabm_trial.select_tabm --candidate ../artifacts/mlp/tabm-reproduce-compact --candidate ../artifacts/mlp/tabm-reproduce-default --output ../artifacts/mlp/tabm-reproduce-comparison/selection.json
 # 将 --models 指向 selection.json 的 selected 路径
-uv run --python 3.12 --with-requirements ddos-lab/requirements-tabm.txt python ddos-lab/evaluate_tabm.py --models artifacts/mlp/tabm-reproduce-compact --long-dataset artifacts/datasets/q-holdout180-20261126 --output artifacts/mlp/tabm-reproduce-comparison/evaluation
+uv run --python 3.12 --with-requirements requirements-tabm.txt python -m tabm_trial.evaluate_tabm --models ../artifacts/mlp/tabm-reproduce-compact --long-dataset ../artifacts/datasets/q-holdout180-20261126 --output ../artifacts/mlp/tabm-reproduce-comparison/evaluation
 ```
 
-Windows 可执行 `powershell -File ddos-lab/train-tabm-windows.ps1 -Architecture compact -Output artifacts/mlp/tabm-windows-compact`。这是同一套 CPU 训练逻辑的入口，脚本未在 Windows 实机运行验证，不宣称本轮使用了 RTX 4060。
+Windows 可执行 `powershell -File ddos-lab/windows/train-tabm.ps1 -Architecture compact -Output artifacts/mlp/tabm-windows-compact`。这是同一套 CPU 训练逻辑的入口，脚本未在 Windows 实机运行验证，不宣称本轮使用了 RTX 4060。

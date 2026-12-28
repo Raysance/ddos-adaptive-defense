@@ -9,8 +9,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ddos-lab"))
-from q_policy_v4 import extract_policy, prior_table, train_pass
-from train_q_v4 import digest
+from qlearning.q_policy_v4 import extract_policy, prior_table, train_pass
+from qlearning.train_q_v4 import digest
 
 
 class Draws:
