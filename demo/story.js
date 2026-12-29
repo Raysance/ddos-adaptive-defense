@@ -122,7 +122,7 @@ const story = (() => {
         3,
       );
     // Nobody needs to operate the screen. A manual choice stays put.
-    const start = performance.now();
+    let start = performance.now();
     const clamp = (x) => Math.min(1, Math.max(0, x));
     const ease = (x) => {
       const u = clamp(x);
@@ -130,6 +130,14 @@ const story = (() => {
     };
     function paint(now) {
       if (!visible()) return;
+      if ($('balancePanel').open) {
+        $('balancePanel').addEventListener('close', () => {
+          if (!visible()) return;
+          start += performance.now() - now;
+          frame = requestAnimationFrame(paint);
+        }, { once: true });
+        return;
+      }
       const t = motion.matches ? 3 : (now - start) / 1000;
       const x = 204 + 152 * ease((t - 0.3) / 1.05) + (allowed ? 323 * ease((t - 1.5) / 1.15) : 0);
       $('arm').setAttribute(
@@ -159,7 +167,7 @@ const story = (() => {
     active = null;
     $('view').replaceChildren();
     $('timeline').replaceChildren();
-    if (location.hash) {
+    if (location.hash && location.hash !== '#balance') {
       try {
         history.replaceState(null, '', location.href.split('#')[0]);
       } catch {

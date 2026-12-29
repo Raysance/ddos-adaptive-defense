@@ -17,8 +17,9 @@ Q = A / "qlearning/q-final-20261123"
 POL = A / "qlearning/q-v4-20261123"
 OLD = A / "qlearning/q-replay-v1-20261121"
 RESULT = A / "qlearning/q180-20261126/evaluation"
+BALANCE = A / "qlearning/q-balance-20261229/by-second.json.gz"
 PROTOS = ["http", "syn", "udp"]
-SCRIPTS = ["app.js", "replay.js", "inspect.js", "training.js", "monitor.js", "story.js", "start.js"]
+SCRIPTS = ["app.js", "replay.js", "inspect.js", "training.js", "monitor.js", "story.js", "balance.js", "start.js"]
 
 
 def read(p):
@@ -215,17 +216,36 @@ def pack(e, features):
     )
 
 
+def balance_data(catalog):
+    result = read(BALANCE)
+    assert result["selection"] == sha(Q / "selection.json")
+    assert result["source"] == sha(LONG / "replay-inputs.json.gz")
+    for p in PROTOS:
+        sample = [c["q"] for c in catalog if c["p"] == p]
+        assert len(sample) == 18
+        methods = result["counts"][p]
+        ref = methods["scale_1.0"]
+        assert ref[-1] == [sum(row[k] for row in sample) for k in range(4)]
+        for series in methods.values():
+            assert len(series) == len(ref) == result["end"] - result["start"]
+            assert all(n == ref[i][0] == ok + limited + late
+                       for i, (n, ok, limited, late) in enumerate(series))
+    return result
+
+
 def main():
     cache = ROOT / "tmp/demo/data.json"
     cache.parent.mkdir(exist_ok=True, parents=True)
     if "--reuse" not in sys.argv or not cache.exists():
         cache.write_text(compact(gen()))
+    data = read(cache)
+    data["balance"] = balance_data(data["catalog"])
     template = (HERE / "page.html.in").read_text(encoding="utf-8")
     for key, value in [
         ("STYLE", (HERE / "style.css").read_text(encoding="utf-8")),
         ("ENGINE", (HERE / "engine.js").read_text(encoding="utf-8")),
         ("APP", "\n".join((HERE / name).read_text(encoding="utf-8") for name in SCRIPTS)),
-        ("DATA", cache.read_text()),
+        ("DATA", compact(data)),
     ]:
         marker = "@@" + key + "@@"
         if template.count(marker) != 1:

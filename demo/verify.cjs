@@ -10,7 +10,7 @@ const api = Function(
     source('inspect.js') +
     '\nconst tiers = ["宽松","适中","严格"], colors = {};' +
     source('story.js').split('const story =')[0] +
-    '\nreturn {storyData,unpack,decodeEpisode,paired,fitMLP,fitQ,scoreAt,knobIndex,branchAt,atPoint,qAt}',
+    '\nreturn {storyData,unpack,decodeEpisode,paired,fitMLP,fitQ,scoreAt,knobIndex,branchAt,atPoint,qAt,initial,advance,decide}',
 )();
 const html = source('index.html');
 assert.doesNotMatch(html, /@@[A-Z]+@@/);
@@ -19,7 +19,16 @@ assert.doesNotMatch(
   /<nav |id="pager"|<script [^>]*src=|renderDetection\(|renderResults\(|renderFlows\(/,
 );
 assert(html.includes('<style>' + source('style.css') + '</style>'));
-const app = ['app.js', 'replay.js', 'inspect.js', 'training.js', 'monitor.js', 'story.js', 'start.js']
+const app = [
+  'app.js',
+  'replay.js',
+  'inspect.js',
+  'training.js',
+  'monitor.js',
+  'story.js',
+  'balance.js',
+  'start.js',
+]
   .map(source)
   .join('\n');
 assert(html.includes('<script>' + app + '</script>'));
@@ -27,6 +36,52 @@ assert(html.includes('<script id="engine">' + engine + '</script>'));
 const D = JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 assert.equal(D.catalog.length, 54);
 const root = __dirname + '/../artifacts/';
+const balanceDir = root + 'qlearning/q-balance-20261229/';
+const balanceArchive = JSON.parse(zlib.gunzipSync(fs.readFileSync(balanceDir + 'by-second.json.gz')));
+assert.deepEqual(D.balance, balanceArchive);
+const balanceCases = new Map(
+  fs
+    .readFileSync(balanceDir + 'per-episode.csv', 'utf8')
+    .trim()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => {
+      const [p, scenario, episode, ...totals] = line.split(',');
+      return [[p, scenario, episode].join('/'), totals.map(Number)];
+    }),
+);
+assert.equal(balanceCases.size, 540);
+
+// Replay each branch independently with the browser engine, then check all
+// cumulative statistics used by the timeline against Python's per-second data.
+function checkBalance(ep, model, cat, totals) {
+  const [p, name] = cat.key.split('/');
+  for (const [scenario, rows] of Object.entries(totals)) {
+    const shift = scenario === 'one_stricter' ? 1 : scenario === 'one_looser' ? -1 : 0;
+    const factor = shift ? 1 : Number(scenario.slice('scale_'.length));
+    const cal = { ...model.cal, limits: model.cal.limits.map((v) => v * factor) };
+    let env = api.initial(ep.n);
+    const local = [0, 0, 0, 0];
+    assert.equal(ep.steps.length - 1, rows.length);
+    for (let k = 0; k < rows.length; k++) {
+      const step = ep.steps[k];
+      const action = api.decide(step, env, model.policy);
+      if (shift) {
+        for (const i of step.active) {
+          const target = Math.min(2, Math.max(0, action[i] + shift));
+          action[i] = env.prev[i] + Math.sign(target - env.prev[i]);
+        }
+      }
+      env = api.advance(env, step, action, cal);
+      for (let j = 0; j < local.length; j++) {
+        local[j] += env.counts[j];
+        rows[k][j] += local[j];
+      }
+    }
+    assert.deepEqual(local, balanceCases.get([p, scenario, name].join('/')));
+    assert.equal(local[0], cat.q[0]);
+  }
+}
 const raw = JSON.parse(
   zlib.gunzipSync(fs.readFileSync(root + 'qlearning/q180-20261126/evaluation/second-results.json.gz')),
 );
@@ -93,8 +148,14 @@ const keys = [
       windows = 0,
       checks = 0;
     const t3 = performance.now();
+    const reference = D.balance.counts[p];
+    const pool = Object.fromEntries(
+      Object.keys(reference).map((key) => [key, Array.from({ length: 175 }, () => [0, 0, 0, 0])]),
+    );
+    assert.equal(Object.keys(pool).length, 10);
     for (const cat of D.catalog.filter((c) => c.p === p)) {
       const ep = api.decodeEpisode(await api.unpack(D.traces[cat.key]), model.net);
+      checkBalance(ep, model, cat, pool);
       const pair = api.paired(ep, model, cat);
       if (cat.key === 'udp/mixed-switching-d2-r00') {
         const shot = api.storyData(pair, model, '10.99.0.60');
@@ -165,6 +226,8 @@ const keys = [
           total++;
         });
     }
+    assert.deepEqual(pool, reference);
+    console.log('verified', p, '10 policy variants × 175 cumulative time points');
     console.log(
       'verified',
       total,

@@ -1559,3 +1559,204 @@ button.minor .ico {
   #packetScene svg text{font-size:25px}
   #packetScene #packet text{font-size:19px}
 }
+
+/* Paired normal outcomes. Match the original stage proportions on a projector. */
+#balanceOpen {color:var(--teal)}
+#balancePanel {
+  border:0;
+  margin:auto;
+  padding:0;
+  width:min(94vw, 166dvh);
+  max-width:96vw;
+  max-height:94dvh;
+  overflow:auto;
+  container-type:inline-size;
+  color:var(--ink);
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 16px 76px #17354233;
+}
+#balancePanel::backdrop {background:#12313f47; backdrop-filter:blur(5px)}
+.balanceSheet {
+  --limited:#8993f0;
+  --completed:#cceee5;
+  --capacity:#f1ad66;
+  font-size:1.75cqw;
+  padding:1.45em 1.95em 1.18em;
+}
+.balanceSheet .ico {width:1.4em; height:1.4em}
+.balanceHead,.balanceMeta,#balanceLegend,.balanceTime,#factorControls {
+  display:flex;
+  align-items:center;
+  gap:1em;
+}
+.balanceHead h2 {font-size:1.65em;letter-spacing:-.02em;white-space:nowrap;flex:none}
+#balanceModes {margin-left:auto; font-size:.93em}
+#balanceModes button {padding:.32em .95em}
+#balanceClose {padding:.3em;flex:none;width:2em;height:2em}
+.balanceMeta {
+  justify-content:space-between;
+  font-size:.91em;
+  color:var(--sub);
+  margin:.68em 0 .92em;
+}
+#balanceLegend {width:21em;justify-content:space-between;gap:0;flex:none}
+#balanceLegend span {display:inline-flex; align-items:center; gap:.4em; white-space:nowrap}
+#balanceLegend span::before {
+  content:"";
+  width:1em;
+  height:.77em;
+  border-radius:.12em;
+  background:var(--tone);
+}
+#balanceLegend span:nth-child(1) {--tone:var(--limited)}
+#balanceLegend span:nth-child(2) {--tone:var(--completed)}
+#balanceLegend span:nth-child(3) {--tone:var(--capacity)}
+#biasView,#factorView {
+  height:19.8em;
+  border-block:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-evenly;
+}
+#balanceGrid {
+  display:grid;
+  grid-template-columns:6em repeat(3,minmax(0,1fr));
+  gap:.86em 1.03em;
+  align-items:center;
+}
+#balanceGrid > b {font-size:1.22em;line-height:1.2;text-align:center}
+#balanceGrid > strong {font-size:1.04em;font-weight:550}
+#balanceGrid > strong.teal {font-weight:700}
+#balanceGrid .outcomeBar {
+  padding:0;
+  gap:0;
+  justify-content:space-between;
+  height:2.85em;
+  border:0;
+  border-radius:.16em;
+  background:var(--completed);
+  color:var(--ink);
+  overflow:hidden;
+  position:relative;
+}
+#balanceGrid .outcomeBar:hover {
+  outline:1px solid #89aeb0;
+  outline-offset:2px;
+}
+#balanceGrid .outcomeBar[aria-pressed=true] {
+  outline:1.8px solid var(--ink);
+  outline-offset:3px;
+}
+#balanceGrid .outcomeBar:focus-visible {
+  outline:3px solid #007477;
+  outline-offset:3px;
+}
+.outcomeBar i {display:block; height:100%;flex:none; background:var(--limited)}
+.outcomeBar i:first-child {margin-right:auto}
+.outcomeBar i:last-child {margin-left:auto}
+.outcomeBar i:last-child {background:var(--capacity)}
+.outcomeBar b {flex:1;font-size:1.3em;font-weight:550;letter-spacing:-.02em}
+.outcomeBar.original b {color:#006c5c;font-weight:720;font-size:1.43em}
+#balanceDetail {
+  display:grid;
+  grid-template-columns:1.28fr 1fr 1.1fr 1fr;
+  border-top:1px solid var(--line);
+  padding-top:.9em;
+  gap:.55em;
+  align-items:center;
+}
+#balanceDetail div {padding-left:1.2em;border-left:1px solid var(--line)}
+#balanceDetail div:first-child {padding:0;border:0}
+#balanceDetail span {display:block;font-size:.87em;color:var(--sub)}
+#balanceDetail strong {display:block; font-size:1.22em; font-weight:650;white-space:nowrap}
+#balanceDetail div:first-child strong {font-size:1.05em; margin-bottom:.18em}
+#balanceDetail div:nth-child(2) strong {color:#4c53a3}
+#balanceDetail div:nth-child(3) strong {color:#006c5c}
+#balanceDetail div:nth-child(4) strong {color:#ae501e}
+#balanceDetail small {margin-left:.53em; font-size:.78em;font-weight:550}
+.balanceTime {padding-top:1.05em; font-size:.94em;}
+.balanceTime button.icon {padding:.28em;color:var(--teal)}
+#balanceClock {min-width:6.9em;font-weight:620}
+#balanceSeek {flex:1; min-width:0; height:.54em}
+#balanceSeek::-webkit-slider-thumb {width:1.12em;height:1.12em}
+#balanceSeek::-moz-range-thumb {width:1.12em;height:1.12em}
+#balanceSpeed {padding:.18em 1.52em .18em .53em;background-size:.7em auto; background-position:right .4em center}
+#balanceEnd:disabled{opacity: .65}
+#factorPlots {display:grid; grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35em}
+#factorPlots .hrow {font-size:1.16em}
+#factorPlots .hrow strong {color:var(--teal);font-size:1.16em}
+#factorPlots > div > span {display:block;text-align:center;color:var(--sub);font-size:.88em}
+#factorPlots svg {width:100%;margin:.24em 0}
+#factorPlots rect[data-factor] {cursor:pointer}
+#factorControls {gap:.58em;justify-content:center}
+#factorControls button {font-weight:600; font-size:.94em; padding:.33em .72em;min-width:4.15em}
+#factorControls button[aria-pressed=true] {color:white;background:var(--ink);border-color:var(--ink)}
+/* Keep the primary entry visible alongside the demo title. */
+@media(max-aspect-ratio:1/1){
+ #stage:not([data-mode="story"]) #balanceOpen span {display:none}
+ #stage[data-mode="story"] #balanceOpen {font-size:13px}
+ #stage[data-mode="story"] #balanceOpen .ico {display:none}
+ #stage:not([data-mode="story"]) #trainOpen span {display:none}
+ #balancePanel {width:95vw}
+}
+@media(max-aspect-ratio:1/1) and (max-width:490px){
+ #stage header h1 {font-size:clamp(14px,4.05vw,19px)}
+ #stage .tools {gap:2px}
+ #stage .tools button {padding-inline:3px}
+ #stage:not([data-mode="story"]) #storyBack {font-size:11px}
+}
+@media(max-aspect-ratio:1/1) and (max-width:360px){
+ #stage header h1 {font-size:13px}
+ #stage .tools #balanceOpen,#stage .tools #explore {font-size:12px}
+ #stage .tools button {padding-inline:2px}
+}
+@media(max-width:720px) and (max-aspect-ratio:1/1) {
+ .balanceSheet {font-size:clamp(12px,3.3cqw,16px);padding:1.25em 1.1em}
+ .balanceHead {gap:.35em;flex-wrap:wrap}
+ .balanceHead h2 {font-size:1.44em}
+ #balanceClose {margin-left:auto}
+ #balanceModes {order:3;width:100%;font-size:1.08em;margin-top:.6em}
+ #balanceModes button {flex:1}
+ .balanceMeta {font-size:.96em;display:block;margin:1em 0}
+ #balanceLegend {width:100%;margin-top:.7em;gap:.25em}
+ #factorNote {margin-top:.25em}
+ #biasView,#factorView {height:auto;padding:1.2em 0;gap:1.2em}
+ #balanceGrid {grid-template-columns:4.5em repeat(3,minmax(0,1fr));gap:1em .63em}
+ #balanceGrid > strong {font-size:.96em}
+ #balanceGrid > b {font-size:1.06em}
+ #balanceGrid .outcomeBar {height:3.1em}
+ #balanceGrid .outcomeBar[aria-pressed=true] {outline-offset:2px}
+ .outcomeBar b,.outcomeBar.original b {
+   position:absolute;
+   inset:0;
+   background:#ffffff45;
+   display:flex;
+   align-items:center;
+   justify-content:center;
+   color:#112d34;
+   font-size:clamp(11px,3.6cqw,17px);
+ }
+ #balanceDetail {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:.7em .3em}
+ #balanceDetail div {padding-left:1em}
+ #balanceDetail div:first-child {grid-row:1;grid-column:1/4;display:flex;align-items:center;justify-content:space-between;gap:.35em;flex-wrap:wrap}
+ #balanceDetail div:not(:first-child) {grid-row:2}
+ #balanceDetail div:nth-child(2) {grid-column:1}
+ #balanceDetail div:nth-child(3) {grid-column:2}
+ #balanceDetail div:nth-child(4) {grid-column:3}
+ #balanceDetail div:nth-child(2) {border:0;padding:0}
+ #balanceDetail small {display:block;margin:0}
+ #balanceDetail span {font-size:.94em}
+ #balanceDetail div:first-child strong {font-size:1.04em;margin:0}
+ .balanceTime {font-size:1em;display:grid;grid-template-columns:auto 1fr auto auto;gap:.88em .6em}
+ .balanceTime > :not(#balanceSeek) {grid-row:2}
+ #balanceSeek {grid-column:1/5;grid-row:1;width:100%;height:.8em;margin:.5em 0}
+ #balanceSeek::-webkit-slider-thumb {width:1.55em;height:1.55em}
+ #factorPlots {display:flex;flex-direction:column;gap:.85em}
+ #factorPlots > div {display:grid;grid-template-columns: 1fr 55%;align-items:center}
+ #factorPlots .hrow {flex-direction:column;align-items:flex-start;align-self:end}
+ #factorPlots svg {grid-column:2;grid-row:1/3}
+ #factorPlots > div > span {align-self:start;text-align:left;margin-top:.35em}
+ #factorControls {display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}
+ #factorControls button {font-size:1em;padding:.47em .2em}
+}

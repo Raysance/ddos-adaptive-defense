@@ -21,7 +21,13 @@
       <h1 lang="en">Adaptive DDoS Defense</h1>
       <div class="tools">
         <button id="storyBack" hidden>返回演示</button>
-        <span class="storyTag">UDP 离线回放</span><button id="explore" disabled>实验详情</button>
+        <span class="storyTag">UDP 离线回放</span>
+        <button id="balanceOpen" aria-haspopup="dialog" aria-label="限流对照" aria-controls="balancePanel">
+          <svg class="ico" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M2 4h5m4 0h9M2 11h13m4 0h1M2 18h8m4 0h6M9 2v4m8 3v4m-5 3v4"/>
+          </svg><span>限流对照</span>
+        </button>
+        <button id="explore" disabled>实验详情</button>
         <button id="labOpen" aria-haspopup="dialog" aria-label="实验观测"><svg class="ico" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5" stroke="currentColor" stroke-width="2" fill="none"/></svg><span>实验观测</span></button>
         <button id="trainOpen" aria-haspopup="dialog"></button>
         <button id="full" class="icon" aria-label="切换全屏" title="全屏 · F"></button>
@@ -52,6 +58,42 @@
     <div id="timeline"></div>
   </div>
 </main>
+<dialog id="balancePanel" aria-labelledby="balanceTitle" aria-describedby="balanceContext">
+  <div class="balanceSheet">
+    <div class="balanceHead">
+      <h2 id="balanceTitle">正常访问完成率</h2>
+      <div class="seg" role="group" aria-label="限流对照方式" id="balanceModes">
+        <button id="biasMode" class="on" aria-pressed="true">选档对照</button>
+        <button id="factorMode" aria-pressed="false">限额倍数</button>
+      </div>
+      <button id="balanceClose" class="icon" aria-label="关闭限流对照"></button>
+    </div>
+    <div class="balanceMeta">
+      <p id="balanceContext">各协议回放 18 回合 · 流量与模拟容量固定</p>
+      <div id="balanceLegend">
+        <span>被限流</span><span>1 秒内完成</span><span>容量不足</span>
+      </div>
+      <p id="factorNote" hidden>1× 为 Q 表原限额</p>
+    </div>
+    <div id="biasView">
+      <div id="balanceGrid" role="group" aria-label="各协议调严一档、当前 Q 和调松一档的累计完成率"></div>
+      <div id="balanceDetail" aria-label="所选策略的正常访问去向"></div>
+    </div>
+    <div id="factorView" hidden>
+      <div id="factorPlots"></div>
+      <div id="factorControls" role="group" aria-label="所有档位的单 IP 限额倍数"></div>
+    </div>
+    <div class="balanceTime">
+      <button class="icon" id="balancePlay" autofocus></button>
+      <span id="balanceClock"></span>
+      <input id="balanceSeek" type="range" aria-label="各回合累计到第几秒">
+      <select id="balanceSpeed" aria-label="回放速度">
+        <option value="1">1×</option><option value="4">4×</option><option value="12" selected>12×</option>
+      </select>
+      <button class="link" id="balanceEnd">完整回合</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="labPanel" aria-label="实验观测">
 <div class="dialogBar"><h2>实验观测</h2><button id="labClose" class="icon" aria-label="关闭观测"></button></div>
 <div id="labTabs"><button>抓包对照</button><button>封禁记录</button><button>实时监测</button></div>

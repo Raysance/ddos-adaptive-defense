@@ -67,7 +67,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-  if ($('training').open || $('labPanel').open) return;
+  if ($('training').open || $('labPanel').open || $('balancePanel').open) return;
   if ($('stage').dataset.mode === 'story') {
     if (e.key.toLowerCase() === 'f') $('full').click();
     if (e.key === ' ' && !e.target.closest('button')) {
@@ -104,7 +104,13 @@ document.addEventListener('keydown', (e) => {
   }
 });
 const savedView = () => (Object.hasOwn(labels, location.hash.slice(1)) ? location.hash.slice(1) : 'replay');
-window.addEventListener('hashchange', () => {
+window.addEventListener('hashchange', (event) => {
+  if (location.hash === '#balance') return balance.open();
+  // A local file may clear #replay asynchronously while the panel is opening.
+  if ($('balancePanel').open) {
+    if (!event.oldURL.endsWith('#balance')) return;
+    $('balancePanel').close();
+  }
   if (story.visible()) {
     if (savedView() !== 'replay') story.explore(savedView());
   } else openView(savedView());
@@ -119,4 +125,5 @@ else {
   $('storyBack').hidden = false;
   show();
 }
+if (location.hash === '#balance') balance.open();
 requestAnimationFrame(animate);
