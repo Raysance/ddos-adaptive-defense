@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path=='/':
             mime='text/html; charset=utf-8'
-            body=Path(__file__).with_name('index.html').read_bytes().replace(
+            body=Path(__file__).with_name('lab.html').read_bytes().replace(
                 b"connect-src 'none'",b"connect-src 'self'",1)
         elif self.path=='/status':
             mime='application/json'

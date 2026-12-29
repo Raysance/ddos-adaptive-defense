@@ -1,4 +1,3 @@
 #!/bin/zsh
 cd "$(dirname "$0")" || exit 1
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-exec python3 -B server.py
+exec /usr/bin/open "$PWD/index.html"

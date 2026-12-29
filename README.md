@@ -4,7 +4,7 @@
 
 [离线演示](demo/index.html) · [A0 海报](output/pdf/poster-a0-latex-v15-20261226.pdf) · [海报源文件](output/latex/poster-a0-latex-v15-20261226.zip) · [完整实验结果](artifacts/qlearning/q180-20261126/evaluation/report.md)
 
-下载后双击 `demo/index.html`。首页演示一个 UDP 包。点「限流对照」查看收紧或放宽限额后，多少正常访问能在一秒内完成。点「实验详情」可切换协议、查看训练和实验记录。
+双击 `demo/index.html`，切换三个限流选项，查看同一个正常 UDP 包能否在一秒内完成。按钮上的完成率来自 18 轮回放。多协议回放、训练和详细对照保留在[实验版](demo/lab.html)。
 
 ## 从哪里开始
 

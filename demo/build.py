@@ -233,6 +233,50 @@ def balance_data(catalog):
     return result
 
 
+def presentation(data):
+    """Only the UDP prefix needed to replay one observed normal arrival."""
+    key = "udp/udp-switching-d2-r01"
+    tick = 32679777  # 7.791465997695923 s on the source capture clock.
+    raw = json.loads(gzip.decompress(base64.b64decode(data["traces"][key])))
+    assert raw["udp"] and raw["split"] == "test"
+    events = raw["events"]
+    at = 0
+    for i in range(0, len(events), 3):
+        at += events[i]
+        if at >= tick:
+            break
+    assert at == tick and events[i + 1] >> 6 == 1 and events[i + 2] == 959
+    # The per-IP histories use opaque indices. Do not include IP addresses.
+    steps = tick // 4194304 - data["balance"]["start"] + 1
+    clip = dict(ips=list(range(len(raw["ips"]))), events=events[:i + 3],
+                windows=raw["windows"][:steps], udp=True)
+    model = {k: data["models"]["udp"][k] for k in ("net", "cal", "policy")}
+    counts = data["balance"]["counts"]["udp"]
+    totals = [counts[k][-1][:2] for k in ("one_stricter", "scale_1.0", "one_looser")]
+    manual = [c["base"] for c in data["catalog"] if c["p"] == "udp"]
+    reference = [sum(row[i] for row in manual) for i in (0, 1)]
+    assert len(manual) == 18 and all(row[0] == reference[0] for row in totals)
+    engine = (HERE / "engine.js").read_text(encoding="utf-8")
+    # Share the feature scorer, decisions and queue code with the full lab.
+    engine = engine[engine.index("const zeros ="):engine.index("function replay(")]
+    return render("present.html.in", {
+        "STYLE": (HERE / "present.css").read_text(encoding="utf-8"),
+        "ENGINE": engine,
+        "APP": (HERE / "present.js").read_text(encoding="utf-8"),
+        "DATA": compact(dict(key=key, clip=clip, model=model, totals=totals, manual=reference)),
+    })
+
+
+def render(filename, values):
+    template = (HERE / filename).read_text(encoding="utf-8")
+    for key, value in values.items():
+        marker = "@@" + key + "@@"
+        if template.count(marker) != 1:
+            raise ValueError(f"Expected exactly one {marker} in {filename}")
+        template = template.replace(marker, value)
+    return template.encode("utf-8")
+
+
 def main():
     cache = ROOT / "tmp/demo/data.json"
     cache.parent.mkdir(exist_ok=True, parents=True)
@@ -240,24 +284,20 @@ def main():
         cache.write_text(compact(gen()))
     data = read(cache)
     data["balance"] = balance_data(data["catalog"])
-    template = (HERE / "page.html.in").read_text(encoding="utf-8")
-    for key, value in [
-        ("STYLE", (HERE / "style.css").read_text(encoding="utf-8")),
-        ("ENGINE", (HERE / "engine.js").read_text(encoding="utf-8")),
-        ("APP", "\n".join((HERE / name).read_text(encoding="utf-8") for name in SCRIPTS)),
-        ("DATA", compact(data)),
-    ]:
-        marker = "@@" + key + "@@"
-        if template.count(marker) != 1:
-            raise ValueError(f"Expected exactly one {marker} in the HTML template")
-        template = template.replace(marker, value)
-    page = template.encode("utf-8")
-    for dest in (HERE / "index.html", ROOT / "output/demo/ddos-lab.html"):
+    lab = render("page.html.in", {
+        "STYLE": (HERE / "style.css").read_text(encoding="utf-8"),
+        "ENGINE": (HERE / "engine.js").read_text(encoding="utf-8"),
+        "APP": "\n".join((HERE / name).read_text(encoding="utf-8") for name in SCRIPTS),
+        "DATA": compact(data),
+    })
+    show = presentation(data)
+    for dest, page in [(HERE / "index.html", show), (HERE / "lab.html", lab),
+                       (ROOT / "output/demo/ddos-lab.html", show)]:
         dest.parent.mkdir(exist_ok=True, parents=True)
         dest.write_bytes(page)
         print(dest, round(len(page) / 1e6, 2), "MB")
     with zipfile.ZipFile(ROOT / "output/demo/DDoS-Demo-mac.zip", "w", zipfile.ZIP_DEFLATED) as bundle:
-        for item in ("index.html", "server.py", "启动演示.command"):
+        for item in ("index.html", "lab.html", "server.py", "启动演示.command"):
             bundle.write(HERE / item, item)
 
 

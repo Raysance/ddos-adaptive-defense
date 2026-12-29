@@ -12,7 +12,7 @@ const api = Function(
     source('story.js').split('const story =')[0] +
     '\nreturn {storyData,unpack,decodeEpisode,paired,fitMLP,fitQ,scoreAt,knobIndex,branchAt,atPoint,qAt,initial,advance,decide}',
 )();
-const html = source('index.html');
+const html = source('lab.html');
 assert.doesNotMatch(html, /@@[A-Z]+@@/);
 assert.doesNotMatch(
   html,
@@ -39,6 +39,77 @@ const root = __dirname + '/../artifacts/';
 const balanceDir = root + 'qlearning/q-balance-20261229/';
 const balanceArchive = JSON.parse(zlib.gunzipSync(fs.readFileSync(balanceDir + 'by-second.json.gz')));
 assert.deepEqual(D.balance, balanceArchive);
+// The presentation contains one short UDP prefix, with the same weights and
+// shared controller as the lab. Its three percentages describe ALL UDP rounds.
+function checkPresentation() {
+  const page = source('index.html');
+  assert.doesNotMatch(page, /@@[A-Z]+@@|<dialog|<nav |<a |<script [^>]*src=|new Worker|fetch\(/);
+  assert.equal(page.match(/<button /g).length, 3);
+  assert(page.includes('<style>' + source('present.css') + '</style>'));
+  assert(page.includes('<script>' + source('present.js') + '</script>'));
+  const core = page.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
+  assert(engine.includes(core));
+  const input = JSON.parse(page.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(input.key, 'udp/udp-switching-d2-r01');
+  for (const name of ['net', 'cal', 'policy']) assert.deepEqual(input.model[name], D.models.udp[name]);
+  const raw = JSON.parse(zlib.gunzipSync(Buffer.from(D.traces[input.key], 'base64')));
+  assert.deepEqual(input.clip.windows, raw.windows.slice(0, 3));
+  assert.deepEqual(input.clip.events, raw.events.slice(0, 243 * 3));
+  const episode = api.decodeEpisode(raw, input.model.net);
+  const last = episode.steps[2].events[69];
+  assert.deepEqual(last, [32679777 / 4194304, 5, 959, true, false]);
+  const manual = D.catalog.filter((c) => c.p === 'udp').map((c) => c.base);
+  assert.equal(manual.length, 18);
+  assert.deepEqual(
+    input.manual,
+    [0, 1].map((i) => manual.reduce((total, r) => total + r[i], 0)),
+  );
+  assert.equal(((100 * input.manual[1]) / input.manual[0]).toFixed(2), '75.21');
+  const pair = api.paired(
+    episode,
+    input.model,
+    D.catalog.find((c) => c.key === input.key),
+  );
+  const manualRow = pair.base[2];
+  let denied = false;
+  api.advance(
+    manualRow.snapshot,
+    episode.steps[2],
+    manualRow.act,
+    input.model.cal,
+    false,
+    (i, when, bytes, used, allowed) => {
+      if (when === last[0] && i === last[1] && bytes === last[2]) denied = !allowed;
+    },
+  );
+  assert(denied, 'The manual risk-only baseline must reject this exact normal packet');
+  const keys = ['one_stricter', 'scale_1.0', 'one_looser'];
+  assert.deepEqual(
+    input.totals,
+    keys.map((k) => D.balance.counts.udp[k].at(-1).slice(0, 2)),
+  );
+  const run = Function(
+    core + '\n' + source('present.js').split('const data = JSON.parse')[0] + '\nreturn packetComparison;',
+  )();
+  const rows = run(input);
+  assert.deepEqual(
+    rows.map((r) => [r.tier, r.remaining, r.allowed, r.served]),
+    [
+      [2, 99, false, false],
+      [1, 1805, true, true],
+      [0, 5343, true, false],
+    ],
+  );
+  assert(rows.every((r) => r.size === 959 && r.risk === rows[0].risk && r.risk >= 0.75));
+  assert.equal(Math.round(rows[1].duration * 1000), 467);
+  assert.equal(Math.round(rows[2].duration * 1000), 1041);
+  assert.deepEqual(
+    rows.map((r) => (r.rate * 100).toFixed(2)),
+    ['62.62', '83.09', '67.44'],
+  );
+  console.log('verified one-screen replay against the complete UDP trace and all 18 episode totals');
+}
+checkPresentation();
 const balanceCases = new Map(
   fs
     .readFileSync(balanceDir + 'per-episode.csv', 'utf8')

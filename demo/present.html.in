@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Adaptive DDoS Defense · UDP</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="mark" viewBox="0 0 32 34" aria-hidden="true">
+      <path d="M4 4l8 13-8 13M12 17h15" fill="none" stroke="#087a7d" stroke-width="1.8"/>
+      <g fill="#08767a"><circle cx="4" cy="4" r="3.4"/><circle cx="4" cy="30" r="3.4"/></g>
+      <circle cx="12" cy="17" r="2.9" fill="#fff" stroke="#087a7d" stroke-width="1.6"/>
+      <circle cx="27" cy="17" r="3.5" fill="#df6122"/>
+    </svg>
+    <h1 lang="en">Adaptive DDoS Defense</h1>
+    <span>UDP 离线回放</span>
+  </header>
+  <section aria-label="同一个正常 UDP 包的三种处理结果">
+    <div class="outcome" aria-live="polite" aria-atomic="true">
+      <h2>正常包<span id="result"></span></h2>
+      <p id="reason"></p>
+    </div>
+    <svg id="scene" viewBox="0 -26 800 196" role="img" aria-label="MLP 评估来源风险，Q 表结合队列压力选择限额">
+      <defs>
+        <pattern id="teeth" patternUnits="userSpaceOnUse" x="437" width="10" height="42">
+          <rect width="2" height="42" fill="white"/>
+        </pattern>
+      </defs>
+      <g class="inputs" text-anchor="middle">
+        <text id="risk" x="128" y="6"></text>
+        <text id="policy" x="307" y="6">Q 表选档</text>
+        <text x="497" y="6">队列压力</text>
+        <path d="M201 0H247m-6-5 6 5-6 5M432 0H367m6-5-6 5 6 5" fill="none"
+          stroke="#6b929c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M307 15V28M497 15V45" fill="none" stroke="#9db5bd" stroke-width="1.6" stroke-dasharray="3 4"/>
+      </g>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M109 76H688" stroke="#d5e4e8" stroke-width="4"/>
+        <path id="route" d="M109 76H109" stroke="#157f80" stroke-width="4"/>
+        <g stroke="#16343e" stroke-width="3">
+          <rect x="33" y="45" width="72" height="52" rx="5" fill="#f2f7f7"/>
+          <circle cx="69" cy="64" r="8"/>
+          <path d="M54 86a15 14 0 0 1 30 0M25 98h88l-7 7H32z" fill="#e2edef"/>
+          <g fill="#f2f7f7">
+            <rect x="700" y="40" width="66" height="20" rx="4"/>
+            <rect x="700" y="66" width="66" height="20" rx="4"/>
+            <rect x="700" y="92" width="66" height="20" rx="4"/>
+          </g>
+          <g id="lights" stroke="none" fill="#79959e">
+            <circle cx="712" cy="50" r="3.5"/><circle cx="712" cy="76" r="3.5"/><circle cx="712" cy="102" r="3.5"/>
+          </g>
+          <path d="M741 50h14 M741 76h14 M741 102h14"/>
+        </g>
+        <g id="gate">
+          <g id="arm"><rect x="300" y="36" width="14" height="78" rx="6" fill="currentColor"/>
+            <path d="M302 53l10-6m-10 24 10-6m-10 24 10-6" stroke="white" stroke-width="3.5"/>
+          </g>
+          <circle cx="307" cy="113" r="9" fill="#16343e"/><circle cx="307" cy="113" r="3" fill="#fff"/>
+        </g>
+        <rect x="431" y="54" width="132" height="44" rx="6" fill="white" stroke="#50707d" stroke-width="2"/>
+        <rect x="437" y="60" width="120" height="32" rx="1" fill="#e2ecef"/>
+        <rect id="queue" x="557" y="60" width="0" height="32" fill="#73929d"/>
+        <rect x="437" y="60" width="120" height="32" fill="url(#teeth)"/>
+        <g id="packet" transform="translate(170,76)">
+          <rect x="-54" y="-21" width="108" height="42" rx="10" fill="#16343e"/>
+          <path d="M-42 -8h23V8h-23z M-42 -8l11.5 9 11.5-9" stroke="#fff" stroke-width="1.7"/>
+          <text id="bytes" x="15" y="6" fill="white" text-anchor="middle"></text>
+        </g>
+        <g id="receipt" opacity="0">
+          <circle r="16" fill="currentColor" stroke="white" stroke-width="3"/>
+          <path id="glyph" stroke="white" stroke-width="3"/>
+        </g>
+      </g>
+      <g class="labels" text-anchor="middle">
+        <text x="69" y="150">正常用户</text>
+        <text id="remaining" x="307" y="150"></text>
+        <text x="497" y="150">服务队列</text>
+        <text x="733" y="150">服务器</text>
+      </g>
+    </svg>
+  </section>
+  <footer>
+    <h3 id="rateLabel">18 轮回放的正常访问按时完成率<span id="manual"></span></h3>
+    <div id="choices" role="group" aria-labelledby="rateLabel">
+      <button type="button" aria-pressed="true">调严一档<strong></strong></button>
+      <button type="button" aria-pressed="false">Q 表选档<strong></strong></button>
+      <button type="button" aria-pressed="false">调松一档<strong></strong></button>
+    </div>
+  </footer>
+  <noscript>请允许 JavaScript 运行本地回放。</noscript>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script id="engine">@@ENGINE@@</script>
+<script>@@APP@@</script>
+</body>
+</html>
