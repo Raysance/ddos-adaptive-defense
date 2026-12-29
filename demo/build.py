@@ -252,10 +252,11 @@ def presentation(data):
                 windows=raw["windows"][:steps], udp=True)
     model = {k: data["models"]["udp"][k] for k in ("net", "cal", "policy")}
     counts = data["balance"]["counts"]["udp"]
-    totals = [counts[k][-1][:2] for k in ("one_stricter", "scale_1.0", "one_looser")]
+    totals = [counts[k][-1] for k in ("one_stricter", "scale_1.0", "one_looser")]
     manual = [c["base"] for c in data["catalog"] if c["p"] == "udp"]
-    reference = [sum(row[i] for row in manual) for i in (0, 1)]
+    reference = [sum(row[i] for row in manual) for i in range(4)]
     assert len(manual) == 18 and all(row[0] == reference[0] for row in totals)
+    assert reference[0] == sum(reference[1:])
     engine = (HERE / "engine.js").read_text(encoding="utf-8")
     # Share the feature scorer, decisions and queue code with the full lab.
     engine = engine[engine.index("const zeros ="):engine.index("function replay(")]
@@ -263,7 +264,8 @@ def presentation(data):
         "STYLE": (HERE / "present.css").read_text(encoding="utf-8"),
         "ENGINE": engine,
         "APP": (HERE / "present.js").read_text(encoding="utf-8"),
-        "DATA": compact(dict(key=key, clip=clip, model=model, totals=totals, manual=reference)),
+        "DATA": compact(dict(key=key, clip=clip, model=model, totals=totals,
+                             manual=reference, rounds=len(manual))),
     })
 
 

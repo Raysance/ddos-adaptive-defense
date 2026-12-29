@@ -18,7 +18,7 @@
       <circle cx="27" cy="17" r="3.5" fill="#df6122"/>
     </svg>
     <h1 lang="en">Adaptive DDoS Defense</h1>
-    <span>UDP 离线回放</span>
+    <span>UDP 离线回放<small id="capacity"></small></span>
   </header>
   <section aria-label="同一个正常 UDP 包的三种处理结果">
     <div class="outcome" aria-live="polite" aria-atomic="true">
@@ -34,8 +34,8 @@
       <g class="inputs" text-anchor="middle">
         <text id="risk" x="128" y="6"></text>
         <text id="policy" x="307" y="6">Q 表选档</text>
-        <text x="497" y="6">队列压力</text>
-        <path d="M201 0H247m-6-5 6 5-6 5M432 0H367m6-5-6 5 6 5" fill="none"
+        <text id="pressure" x="497" y="6"></text>
+        <path d="M201 0H247m-6-5 6 5-6 5M423 0H367m6-5-6 5 6 5" fill="none"
           stroke="#6b929c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M307 15V28M497 15V45" fill="none" stroke="#9db5bd" stroke-width="1.6" stroke-dasharray="3 4"/>
       </g>
@@ -79,19 +79,24 @@
       <g class="labels" text-anchor="middle">
         <text x="69" y="150">正常用户</text>
         <text id="remaining" x="307" y="150"></text>
-        <text x="497" y="150">服务队列</text>
+        <text id="wait" x="497" y="150">服务队列</text>
         <text x="733" y="150">服务器</text>
       </g>
     </svg>
   </section>
   <footer>
-    <h3 id="rateLabel">18 轮回放的正常访问按时完成率<span id="manual"></span></h3>
+    <h3 id="rateLabel">正常包在 1 秒内的完成率<span id="sample"></span></h3>
     <div id="choices" role="group" aria-labelledby="rateLabel">
-      <button type="button" aria-pressed="true">调严一档<strong></strong></button>
-      <button type="button" aria-pressed="false">Q 表选档<strong></strong></button>
-      <button type="button" aria-pressed="false">调松一档<strong></strong></button>
+      <button type="button" aria-pressed="true"><span class="score">调严一档<strong></strong></span></button>
+      <button type="button" aria-pressed="false"><span class="score">Q 表选档<strong></strong></span></button>
+      <button type="button" aria-pressed="false"><span class="score">调松一档<strong></strong></span></button>
     </div>
+    <p id="comparison"><span id="manual"></span><span id="cost"></span><strong id="gain"></strong></p>
   </footer>
+  <template id="breakdown">
+    <span class="track" aria-hidden="true"><i></i><i></i></span>
+    <span class="loss"><span class="limited"></span><span class="late"></span></span>
+  </template>
   <noscript>请允许 JavaScript 运行本地回放。</noscript>
 </main>
 <script id="data" type="application/json">@@DATA@@</script>

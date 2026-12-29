@@ -39,6 +39,8 @@ function packetComparison({ clip, model, totals }) {
         wait,
         duration,
         risk: step.risk[source],
+        pressure: env.load,
+        previous: env.prev[source],
         tier: actions[source],
         rate: completed / attempts,
       };
@@ -46,8 +48,24 @@ function packetComparison({ clip, model, totals }) {
   });
 }
 
+// Count outcomes on the same set of normal packets. A packet belongs to
+// exactly one group: quota rejection, on-time completion, or capacity failure.
+function compareOutcomes({ totals, manual }) {
+  const [total, completed, blocked, late] = totals[1];
+  for (const [n, ok, limited, timeout] of [...totals, manual]) {
+    if (n !== total || n !== ok + limited + timeout || n <= 0) throw Error('正常包统计口径不一致');
+  }
+  return {
+    total,
+    saved: manual[2] - blocked,
+    extraLate: late - manual[3],
+    gain: completed - manual[1],
+  };
+}
+
 const data = JSON.parse(document.getElementById('data').textContent);
 const rows = packetComparison(data);
+const comparison = compareOutcomes(data);
 const el = (id) => document.getElementById(id);
 const buttons = [...document.querySelectorAll('#choices button')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,10 +74,16 @@ const ease = (t) => {
   return u * u * (3 - 2 * u);
 };
 const number = (n) => n.toLocaleString('en-US');
+const percent = (n) => ((100 * n) / comparison.total).toFixed(2) + '%';
+const tiers = ['宽松', '适中', '严格'];
 let current = 0,
   frame = 0,
   cycle = 0;
-el('manual').textContent = '人工分档 ' + ((100 * data.manual[1]) / data.manual[0]).toFixed(2) + '%';
+el('capacity').textContent = '模拟容量 ' + number(data.model.cal.capacity) + ' B/s';
+el('sample').textContent = data.rounds + ' 轮回放，' + number(comparison.total) + ' 个正常包';
+el('manual').textContent = '人工按风险分档的完成率为 ' + percent(data.manual[1]) + '。';
+el('cost').textContent = 'Q 表少拦 ' + number(comparison.saved) + ' 个，多超时 ' + number(comparison.extraLate) + ' 个，';
+el('gain').textContent = '净多完成 ' + number(comparison.gain) + ' 个。';
 el('risk').textContent = 'MLP 风险 ' + rows[0].risk.toFixed(2);
 
 function show(index, automatic = false) {
@@ -68,22 +92,24 @@ function show(index, automatic = false) {
   current = index;
   const row = rows[index];
   const { size, remaining, allowed, served, duration, wait } = row;
-  const status = served ? '按时送达' : allowed ? '排队超时' : '被拦下';
+  const status = served ? '按时处理' : allowed ? '排队超时' : '被拦下';
   const reason = served
-    ? '同样的风险评分，人工分档会拦下它。Q 表选了适中档，' + Math.round(duration * 1000) + ' 毫秒后送达。'
+    ? '人工分档会拦下它。Q 表从' + tiers[row.previous] + '调到' + tiers[row.tier] + '，这个包在 ' + Math.round(duration * 1000) + ' 毫秒内处理完。'
     : allowed
-      ? '放宽限额后，更多流量进入队列。预计耗时 ' + duration.toFixed(2) + ' 秒，超过 1 秒期限。'
-      : '这个正常用户被评为高风险。调严后，剩余额度不够放行。';
-  document.querySelector('main').style.setProperty('--accent', served ? 'var(--teal)' : 'var(--rust)');
+      ? '放宽限额后，队列接近满载。排队加处理预计需要 ' + duration.toFixed(2) + ' 秒。'
+      : 'MLP 把这个正常来源判为高风险。调严后，服务器还有余力，剩余额度却不够放行。';
+  document.querySelector('main').style.setProperty('--accent', served ? 'var(--teal)' : allowed ? 'var(--late)' : 'var(--rust)');
   buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
   el('result').textContent = status;
   el('reason').textContent = reason;
   el('bytes').textContent = size + ' B';
-  el('remaining').textContent = '可用 ' + number(remaining) + ' B';
+  el('pressure').textContent = '队列压力 ' + Math.round(row.pressure * 100) + '%';
+  el('remaining').textContent = tiers[row.tier] + ' · 余 ' + number(remaining) + ' B';
+  el('wait').textContent = allowed ? (served ? '排队 ' : '预计排队 ') + Math.round(wait * 1000) + ' ms' : '未入队';
   el('scene').setAttribute(
     'aria-label',
     el('risk').textContent +
-      '，Q 表结合队列压力选档。' +
+      '，' + el('pressure').textContent + '，上一档' + tiers[row.previous] + '，实际' + tiers[row.tier] + '档。' +
       size +
       ' 字节的正常包，剩余额度 ' +
       remaining +
@@ -97,7 +123,7 @@ function show(index, automatic = false) {
   );
   el('gate').style.color = allowed ? '#007477' : '#be4c1c';
   el('route').setAttribute('stroke', allowed ? '#007477' : '#557180');
-  el('queue').setAttribute('fill', allowed && !served ? '#d96c38' : '#7797a4');
+  el('queue').setAttribute('fill', allowed && !served ? '#6b65be' : '#7797a4');
 
   // Distances are illustrative. Queue fill shows the fraction of the one-second
   // deadline already needed for work ahead of this packet.
@@ -126,7 +152,16 @@ function show(index, automatic = false) {
 }
 
 buttons.forEach((button, i) => {
-  button.querySelector('strong').textContent = (rows[i].rate * 100).toFixed(2) + '%';
+  const [total, completed, limited, late] = data.totals[i];
+  button.querySelector('strong').textContent = percent(completed);
+  button.append(el('breakdown').content.cloneNode(true));
+  const [left, right] = button.querySelectorAll('.track i');
+  left.style.width = (limited * 100) / total + '%';
+  right.style.width = (late * 100) / total + '%';
+  button.querySelector('.limited').textContent = '限流 ' + percent(limited);
+  button.querySelector('.late').textContent = '超时 ' + percent(late);
+  button.setAttribute('aria-label', button.querySelector('.score').firstChild.textContent +
+    '，按时完成 ' + percent(completed) + '，限流 ' + percent(limited) + '，超时 ' + percent(late));
   button.onclick = () => show(i);
 });
 document.addEventListener('keydown', (e) => {

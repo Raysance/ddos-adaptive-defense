@@ -60,9 +60,10 @@ function checkPresentation() {
   assert.deepEqual(last, [32679777 / 4194304, 5, 959, true, false]);
   const manual = D.catalog.filter((c) => c.p === 'udp').map((c) => c.base);
   assert.equal(manual.length, 18);
+  assert.equal(input.rounds, manual.length);
   assert.deepEqual(
     input.manual,
-    [0, 1].map((i) => manual.reduce((total, r) => total + r[i], 0)),
+    [0, 1, 2, 3].map((i) => manual.reduce((total, r) => total + r[i], 0)),
   );
   assert.equal(((100 * input.manual[1]) / input.manual[0]).toFixed(2), '75.21');
   const pair = api.paired(
@@ -86,12 +87,23 @@ function checkPresentation() {
   const keys = ['one_stricter', 'scale_1.0', 'one_looser'];
   assert.deepEqual(
     input.totals,
-    keys.map((k) => D.balance.counts.udp[k].at(-1).slice(0, 2)),
+    keys.map((k) => D.balance.counts.udp[k].at(-1)),
   );
-  const run = Function(
-    core + '\n' + source('present.js').split('const data = JSON.parse')[0] + '\nreturn packetComparison;',
+  const { packetComparison, compareOutcomes } = Function(
+    core + '\n' + source('present.js').split('const data = JSON.parse')[0] +
+      '\nreturn {packetComparison, compareOutcomes};',
   )();
-  const rows = run(input);
+  const comparison = compareOutcomes(input);
+  assert.deepEqual(comparison, { total: 49516, saved: 4001, extraLate: 97, gain: 3904 });
+  assert.equal(comparison.saved - comparison.extraLate, comparison.gain);
+  assert.deepEqual(
+    input.totals.map((r) => r.slice(2).map((x) => (100 * x / r[0]).toFixed(2))),
+    [['37.05', '0.32'], ['12.27', '4.63'], ['3.72', '28.84']],
+  );
+  const rows = packetComparison(input);
+  assert.deepEqual(rows.map((r) => [r.previous, Math.round(100 * r.pressure)]), [[1, 21], [0, 42], [0, 88]]);
+  assert.equal(rows[1].pressure, pair.q[2].load);
+  assert.equal(rows[1].previous, pair.q[2].prev[last[1]]);
   assert.deepEqual(
     rows.map((r) => [r.tier, r.remaining, r.allowed, r.served]),
     [
