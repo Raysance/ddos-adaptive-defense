@@ -38,6 +38,9 @@ def assemble(folder, paper):
     copy(HERE / 'tools/generate_attack_samples.py',
          folder / '02_基础防御/generate_attack_samples.py')
     copy(HERE / 'tools/observe.rules', folder / '02_基础防御/config/observe.rules')
+    copy_files(ROOT / 'ddos-lab', folder / '02_基础防御/attack_lab',
+               'build_mlp_dataset.py attack_generator.py normal_client.py '
+               'mlp_common.py mlp_services.py traffic_profiles.py')
     model = folder / '03_模型与评估'
     model_files(model)
     evidence = folder / '04_实验证据'
