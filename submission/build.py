@@ -1,6 +1,7 @@
 """Assemble the course hand-in from a fixed list of project assets."""
 import argparse
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -34,11 +35,32 @@ def assemble(folder, paper):
     copy(paper, folder / '01_项目报告.pdf')
     export(folder / '02_基础防御')
     copy(HERE / 'tools/verify_captures.py', folder / '02_基础防御/verify_captures.py')
+    copy(HERE / 'tools/generate_attack_samples.py',
+         folder / '02_基础防御/generate_attack_samples.py')
     copy(HERE / 'tools/observe.rules', folder / '02_基础防御/config/observe.rules')
     model = folder / '03_模型与评估'
     model_files(model)
     evidence = folder / '04_实验证据'
     sample_files(model, evidence)
+    derived = RECORD / 'derived'
+    manifest = json.loads((derived / 'manifest.json').read_text(encoding='utf8'))
+    expected = {(protocol, level) for protocol in ('http', 'syn', 'udp')
+                for level in ('easy', 'medium', 'hard')}
+    actual = [(item['protocol'], item['level']) for item in manifest['samples']]
+    if (manifest['format'] != 'derived_offline_pcap' or
+            manifest['network_packets_sent'] != 0 or
+            len(actual) != 9 or set(actual) != expected):
+        raise ValueError('Derived sample manifest is incomplete')
+    for item in manifest['samples']:
+        if item['source'] != item['protocol'] + '.pcap' or item['output'] != (
+                item['protocol'] + '-' + item['level'] + '.pcap'):
+            raise ValueError('Unexpected derived sample path')
+        if sha256((evidence / item['source']).read_bytes()).hexdigest() != item['source_sha256']:
+            raise ValueError('Source capture changed for derived sample')
+        if sha256((derived / item['output']).read_bytes()).hexdigest() != item['output_sha256']:
+            raise ValueError('Derived sample changed')
+        copy(derived / item['output'], evidence / 'derived' / item['output'])
+    copy(derived / 'manifest.json', evidence / 'derived/manifest.json')
     # Keep the dated, original network preflight distinct from the final training run.
     copy_files(BASE, evidence / 'preflight-20261112',
                'report.json traffic.pcap features.csv tcpdump.log syn.json udp.json')

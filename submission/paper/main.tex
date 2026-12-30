@@ -82,6 +82,8 @@ UDP 流量 & 1,104 & 30 & 1,074 & 127 & 3.141\\
 
 HTTP 请求占用连接和处理时间，混合日志记录了 1,041 次 GET 和 280 次 POST。未完成握手的 SYN 占用半连接状态。UDP 反射放大消耗入站带宽，接收端看到的源 IP 是响应节点。11 月 12 日的四节点预检记录了 8 个模拟源地址的 SYN 和 8 个来自本地 DNS 节点的反射响应，响应帧平均长 852 字节。
 
+附带的离线脚本从三类原始抓包筛选攻击来源，改变来源数量和时间尺度，派生简单、中等、困难各三份 PCAP。派生样本用于检查攻击特征，不进入模型训练或测试。
+
 \subsection{限速与流量清洗}
 服务器用 iptables 的 \texttt{hashlimit} 按源地址限制 SYN，速率为每秒 50 包，突发额度为 100 包。nftables 另行限制 SYN 总量与 UDP 字节速率，丢弃连接状态无效的包和发往 HTTP 端口的 UDP 包。预检中，发往 80 端口的 UDP 包命中了清洗规则。Snort 3 离线核对了这 1 个包和 8 个 DNS 响应。
 
@@ -362,6 +364,7 @@ sudo apt install python3-scapy python3-numpy python3-sklearn python3-joblib
 sudo apt install redis-server redis-tools
 cd 02_*
 python3 -B verify_captures.py
+python3 -B generate_attack_samples.py derived-check
 python3 -B check_monitor.py
 sudo python3 -B check_blacklist.py
 \end{terminal}

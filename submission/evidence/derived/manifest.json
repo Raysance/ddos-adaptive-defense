@@ -1,0 +1,115 @@
+{
+  "format": "derived_offline_pcap",
+  "seed": 20261230,
+  "network_packets_sent": 0,
+  "samples": [
+    {
+      "protocol": "http",
+      "level": "easy",
+      "source": "http.pcap",
+      "source_sha256": "d84ff566d8ca7eab01c731f08b80f6835282a79b87c1b4a7e8f827b6749191bc",
+      "output": "http-easy.pcap",
+      "output_sha256": "3e18dab373a0de3d55143ebdf3542c310349ce2e4faf2b85bc10c5204bd7e1e2",
+      "frames": 1750,
+      "source_ip_count": 1,
+      "time_scale": 1.4,
+      "duration_seconds": 22.374
+    },
+    {
+      "protocol": "http",
+      "level": "medium",
+      "source": "http.pcap",
+      "source_sha256": "d84ff566d8ca7eab01c731f08b80f6835282a79b87c1b4a7e8f827b6749191bc",
+      "output": "http-medium.pcap",
+      "output_sha256": "3701ef697df4e4db8e6cd23eb5d17bbdd37c65867886c14949eaa335825d265b",
+      "frames": 3901,
+      "source_ip_count": 3,
+      "time_scale": 1.0,
+      "duration_seconds": 15.982
+    },
+    {
+      "protocol": "http",
+      "level": "hard",
+      "source": "http.pcap",
+      "source_sha256": "d84ff566d8ca7eab01c731f08b80f6835282a79b87c1b4a7e8f827b6749191bc",
+      "output": "http-hard.pcap",
+      "output_sha256": "087de36cdc2653585d6fd2d9d80b141f1d31d1907862d1491b97842874bda3d7",
+      "frames": 4241,
+      "source_ip_count": 4,
+      "time_scale": 0.7,
+      "duration_seconds": 11.188
+    },
+    {
+      "protocol": "syn",
+      "level": "easy",
+      "source": "syn.pcap",
+      "source_sha256": "537898e6fa612d5874a797840220a786abfa95fed69796e4e6d4317f5dafdf8b",
+      "output": "syn-easy.pcap",
+      "output_sha256": "2bdf2d17289f5cf0486bea1725a0721b4762ca8f2fef69f5e53dc8b72dd627cd",
+      "frames": 1661,
+      "source_ip_count": 1,
+      "time_scale": 1.4,
+      "duration_seconds": 22.272
+    },
+    {
+      "protocol": "syn",
+      "level": "medium",
+      "source": "syn.pcap",
+      "source_sha256": "537898e6fa612d5874a797840220a786abfa95fed69796e4e6d4317f5dafdf8b",
+      "output": "syn-medium.pcap",
+      "output_sha256": "86cdf0cae3b049a5bf07438d059ebc6ef4d2268f2fe93b807aaebfa7ac080c8c",
+      "frames": 3828,
+      "source_ip_count": 3,
+      "time_scale": 1.0,
+      "duration_seconds": 15.926
+    },
+    {
+      "protocol": "syn",
+      "level": "hard",
+      "source": "syn.pcap",
+      "source_sha256": "537898e6fa612d5874a797840220a786abfa95fed69796e4e6d4317f5dafdf8b",
+      "output": "syn-hard.pcap",
+      "output_sha256": "2688fa13cc6dd4b1744284ced8eeee9c757e0d54816fa52c33ce176061c7f85c",
+      "frames": 4605,
+      "source_ip_count": 9,
+      "time_scale": 0.7,
+      "duration_seconds": 12.427
+    },
+    {
+      "protocol": "udp",
+      "level": "easy",
+      "source": "udp.pcap",
+      "source_sha256": "890ad2eaf149a9f6984209c325f8794b1d1a1bb20c50005ecf8565c20533ec07",
+      "output": "udp-easy.pcap",
+      "output_sha256": "1dffe3028822422f7ef3de004520754fc287939b38a8b2e5241983c436fc91a5",
+      "frames": 214,
+      "source_ip_count": 1,
+      "time_scale": 1.4,
+      "duration_seconds": 22.162
+    },
+    {
+      "protocol": "udp",
+      "level": "medium",
+      "source": "udp.pcap",
+      "source_sha256": "890ad2eaf149a9f6984209c325f8794b1d1a1bb20c50005ecf8565c20533ec07",
+      "output": "udp-medium.pcap",
+      "output_sha256": "26dbab18717a7414845bb816bedde3b969670251960a2201f953da5b6f0ec3fd",
+      "frames": 601,
+      "source_ip_count": 3,
+      "time_scale": 1.0,
+      "duration_seconds": 15.925
+    },
+    {
+      "protocol": "udp",
+      "level": "hard",
+      "source": "udp.pcap",
+      "source_sha256": "890ad2eaf149a9f6984209c325f8794b1d1a1bb20c50005ecf8565c20533ec07",
+      "output": "udp-hard.pcap",
+      "output_sha256": "d364db896403b55fce1175071e8f64a054f0017c774ce83ee572853175cec68b",
+      "frames": 786,
+      "source_ip_count": 4,
+      "time_scale": 0.7,
+      "duration_seconds": 11.147
+    }
+  ]
+}
