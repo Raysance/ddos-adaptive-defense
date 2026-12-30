@@ -8,6 +8,8 @@
 
 ## 从哪里开始
 
+参阅[项目报告与操作手册](submission/docs/项目报告.pdf)和[实验复核说明](submission/README.md)。[自动黑名单记录](submission/evidence/blacklist/run.txt)来自隔离的 Linux 网络命名空间，[七组对照结果](submission/results/policies.csv)来自同一批记录的离线回放。
+
 | 任务 | 入口 |
 | --- | --- |
 | 基础防火墙、黑名单与实机检查 | [实验环境](ddos-lab/README.md) · [labctl.py](ddos-lab/labctl.py) |

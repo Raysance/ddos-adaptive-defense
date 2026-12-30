@@ -1,0 +1,7 @@
+table inet d9 {
+	set blacklist {
+		type ipv4_addr
+		timeout 1m
+	}
+}
+HTTP=200 curl_exit=0 drops=2

@@ -1,0 +1,65 @@
+"""Build the offline course hand-in from listed project assets only."""
+import argparse
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import zipfile
+
+from defense import export
+from prepare import HERE, ROOT, copy, copy_files, model_files, sample_files
+
+TITLE = '第九题_DDoS智能防御系统'
+BASE = ROOT / 'evidence/2026-11-12-environment-check'
+RECORD = HERE / 'evidence'
+
+
+def assemble(folder, paper):
+    folder.mkdir(parents=True)
+    copy(paper, folder / '01_项目报告.pdf')
+    export(folder / '02_基础防御')
+    model = folder / '03_模型与评估'
+    model_files(model)
+    evidence = folder / '04_实验证据'
+    sample_files(model, evidence)
+    copy_files(BASE, evidence / 'environment',
+               'report.json traffic.pcap features.csv tcpdump.log syn.json udp.json')
+    copy_files(RECORD, evidence, 'mixed-link.txt process.jsonl retrained.json')
+    fixed = ('access.jsonl auto-block.log iptables-save.txt nftables-live.txt '
+             'run.txt versions.tsv top.png')
+    for stage in ('before', 'blocked', 'restored'):
+        fixed += ' ' + stage + '.pcap'
+    copy_files(RECORD / 'blacklist', evidence / 'blacklist', fixed)
+    for path in folder.rglob('*.py'):
+        compile(path.read_text(encoding='utf8'), str(path.relative_to(folder)), 'exec')
+
+
+def package(target, paper):
+    target = Path(target).resolve()
+    target.parent.mkdir(exist_ok=True, parents=True)
+    if target.exists():
+        raise FileExistsError(f'Choose a new ZIP filename: {target}')
+    with tempfile.TemporaryDirectory(dir=target.parent) as work:
+        folder = Path(work) / TITLE
+        assemble(folder, paper)
+        tmp = Path(work) / 'bundle.zip'
+        with zipfile.ZipFile(tmp, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+            for path in sorted(folder.rglob('*')):
+                if path.is_file():
+                    z.write(path, path.relative_to(folder.parent).as_posix())
+        with zipfile.ZipFile(tmp) as z:
+            if z.testzip() is not None:
+                raise ValueError('ZIP CRC failed')
+            print(len(z.namelist()), 'files')
+        shutil.move(tmp, target)
+    print(target, target.stat().st_size, 'bytes')
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        sys.exit('Please run without -O')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', type=Path, default=HERE / 'docs/项目报告.pdf')
+    parser.add_argument('--output', type=Path, default=ROOT / 'output/submission' / (TITLE + '.zip'))
+    args = parser.parse_args()
+    package(args.output, args.report)

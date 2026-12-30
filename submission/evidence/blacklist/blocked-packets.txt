@@ -1,0 +1,2 @@
+1798594762.358575 IP 10.99.0.10.54194 > 10.99.0.30.80: Flags [S], seq 2372272835, win 64240, options [mss 1460,sackOK,TS val 1132560142 ecr 0,nop,wscale 9], length 0
+1798594763.407494 IP 10.99.0.10.54194 > 10.99.0.30.80: Flags [S], seq 2372272835, win 64240, options [mss 1460,sackOK,TS val 1132561191 ecr 0,nop,wscale 9], length 0

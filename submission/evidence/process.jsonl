@@ -1,0 +1,6 @@
+{"policy": "no_limit", "cpu_s": 4.685, "elapsed_s": 4.689, "max_rss_mib": 561.7, "completed": {"http": 69156, "syn": 30145, "udp": 20790}}
+{"policy": "q_frozen", "cpu_s": 8.432, "elapsed_s": 8.441, "max_rss_mib": 665.9, "completed": {"http": 115481, "syn": 81304, "udp": 41145}}
+{"policy": "q_frozen", "cpu_s": 8.3, "elapsed_s": 8.323, "max_rss_mib": 664.7, "completed": {"http": 115481, "syn": 81304, "udp": 41145}}
+{"policy": "no_limit", "cpu_s": 5.676, "elapsed_s": 5.681, "max_rss_mib": 561.8, "completed": {"http": 69156, "syn": 30145, "udp": 20790}}
+{"policy": "no_limit", "cpu_s": 6.595, "elapsed_s": 6.602, "max_rss_mib": 561.9, "completed": {"http": 69156, "syn": 30145, "udp": 20790}}
+{"policy": "q_frozen", "cpu_s": 10.762, "elapsed_s": 10.772, "max_rss_mib": 665.2, "completed": {"http": 115481, "syn": 81304, "udp": 41145}}

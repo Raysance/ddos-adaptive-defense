@@ -7,6 +7,9 @@
 
 # Archived evidence keeps exact bytes across platform checkouts.
 artifacts/** -text
+submission/evidence/** -text
+submission/evidence/blacklist/*.txt -whitespace
+submission/results/** -text
 
 # The offline demo embeds compressed traces. Review its sources under demo/.
 demo/index.html -text -diff linguist-generated=true

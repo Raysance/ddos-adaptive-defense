@@ -27,4 +27,12 @@ __pycache__/
 
 # Generated packages and local tooling caches.
 /output/demo/
+/output/submission/
 .ruff_cache/
+
+# Local LaTeX build and student details.
+/submission/paper/authors.tex
+/submission/paper/main.aux
+/submission/paper/main.log
+/submission/paper/main.out
+/submission/paper/main.pdf

@@ -1,0 +1,10 @@
+1798594759.348928 IP 10.99.0.10.54176 > 10.99.0.30.80: Flags [S], seq 124622694, win 64240, options [mss 1460,sackOK,TS val 1978233974 ecr 0,nop,wscale 9], length 0
+1798594759.348985 IP 10.99.0.30.80 > 10.99.0.10.54176: Flags [S.], seq 2589477306, ack 124622695, win 65160, options [mss 1460,sackOK,TS val 417412455 ecr 1978233974,nop,wscale 9], length 0
+1798594759.348996 IP 10.99.0.10.54176 > 10.99.0.30.80: Flags [.], ack 1, win 126, options [nop,nop,TS val 1978233974 ecr 417412455], length 0
+1798594759.349068 IP 10.99.0.10.54176 > 10.99.0.30.80: Flags [P.], seq 1:81, ack 1, win 126, options [nop,nop,TS val 1978233975 ecr 417412455], length 80: HTTP: GET /health HTTP/1.1
+1798594759.349080 IP 10.99.0.30.80 > 10.99.0.10.54176: Flags [.], ack 81, win 128, options [nop,nop,TS val 417412456 ecr 1978233975], length 0
+1798594759.349866 IP 10.99.0.30.80 > 10.99.0.10.54176: Flags [P.], seq 1:190, ack 81, win 128, options [nop,nop,TS val 417412456 ecr 1978233975], length 189: HTTP: HTTP/1.1 200 OK
+1798594759.349883 IP 10.99.0.10.54176 > 10.99.0.30.80: Flags [.], ack 190, win 126, options [nop,nop,TS val 1978233975 ecr 417412456], length 0
+1798594759.349954 IP 10.99.0.10.54176 > 10.99.0.30.80: Flags [F.], seq 81, ack 190, win 126, options [nop,nop,TS val 1978233975 ecr 417412456], length 0
+1798594759.349988 IP 10.99.0.30.80 > 10.99.0.10.54176: Flags [F.], seq 190, ack 82, win 128, options [nop,nop,TS val 417412456 ecr 1978233975], length 0
+1798594759.349996 IP 10.99.0.10.54176 > 10.99.0.30.80: Flags [.], ack 191, win 126, options [nop,nop,TS val 1978233975 ecr 417412456], length 0

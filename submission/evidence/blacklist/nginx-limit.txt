@@ -1,0 +1,1 @@
+limit_req zone=d9_medium burst=40 nodelay;

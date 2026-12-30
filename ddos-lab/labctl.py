@@ -112,6 +112,7 @@ add rule inet d9 udp_limit limit rate over {p['udp_kbytes_s']} kbytes/second bur
 
 
 def up():
+    from auto_block import LIMIT
     if set(NAMES) & existing():
         require_up()
         status()
@@ -167,6 +168,10 @@ table inet d9 {
         background('backend', 'd9-server', [PYTHON, BASE / 'services.py', 'http'])
         background('udp-sink', 'd9-server', [PYTHON, BASE / 'services.py', 'sink'])
         background('reflector', 'd9-reflector', [PYTHON, BASE / 'services.py', 'dns'])
+        log = RUN / 'access.jsonl'
+        log.touch(exist_ok=True)
+        background('auto-block', 'd9-server',
+                   [PYTHON, BASE / 'auto_block.py', log.stat().st_size, LIMIT])
         background('nginx-launcher', 'd9-server', ['nginx', '-p', str(RUN) + '/', '-c', RUN / 'nginx.conf', '-g', 'daemon off;'])
         status()
     except Exception:

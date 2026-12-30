@@ -1,0 +1,39 @@
+{
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "sklearn": "1.7.2",
+  "joblib": "1.5.2",
+  "http": {
+    "mlp_arrays": 9,
+    "mlp_exact": true,
+    "mlp_max_abs_diff": 0.0,
+    "policy_exact": true,
+    "policy_max_abs_diff": 0.0,
+    "qtable_exact": true,
+    "qtable_max_abs_diff": 0.0,
+    "visits_exact": true,
+    "visits_max_abs_diff": 0.0
+  },
+  "syn": {
+    "mlp_arrays": 9,
+    "mlp_exact": true,
+    "mlp_max_abs_diff": 0.0,
+    "policy_exact": true,
+    "policy_max_abs_diff": 0.0,
+    "qtable_exact": true,
+    "qtable_max_abs_diff": 0.0,
+    "visits_exact": true,
+    "visits_max_abs_diff": 0.0
+  },
+  "udp": {
+    "mlp_arrays": 9,
+    "mlp_exact": true,
+    "mlp_max_abs_diff": 0.0,
+    "policy_exact": true,
+    "policy_max_abs_diff": 0.0,
+    "qtable_exact": true,
+    "qtable_max_abs_diff": 0.0,
+    "visits_exact": true,
+    "visits_max_abs_diff": 0.0
+  }
+}

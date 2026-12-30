@@ -1,0 +1,14 @@
+{"episode": "mixed-switching-d2-r04", "captured_packets": 17256, "http_requests": 1321, "syn_packets": 2824, "udp_packets": 1243, "rows": 412}
+Time  HTTP (L/M/S)   SYN (L/M/S)    UDP (L/M/S)    nft entries verified
+  5s   0/ 9/ 0       15/ 0/ 4        4/ 0/ 5       9
+  6s   0/ 9/ 0       13/ 0/ 4        4/ 1/ 4       8
+  7s   0/ 9/ 0       13/ 0/ 4        4/ 0/ 5       9
+  8s   0/ 8/ 0       11/ 0/ 4        4/ 0/ 5       9
+  9s   0/ 8/ 0       11/ 0/ 4        3/ 0/ 5       9
+ 10s   0/ 8/ 0        9/ 0/ 4        2/ 0/ 5       9
+ 11s   0/ 9/ 0       13/ 0/ 4        4/ 0/ 5       9
+ 12s   0/ 9/ 0       13/ 0/ 4        4/ 0/ 5       9
+ 13s   0/ 9/ 0       12/ 0/ 4        4/ 0/ 5       9
+ 14s   0/10/ 0       13/ 0/ 4        4/ 0/ 6       10
+ 15s   0/10/ 0       13/ 0/ 4        4/ 1/ 5       9
+OK. Recorded input only. No packets sent.

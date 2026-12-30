@@ -1,0 +1,65 @@
+/tmp/d9-audit.4sqVmd/test.JTkCjE/base/results/blacklist-1798594758661541715
+{"profile": "medium", "syn_pps": 400, "syn_burst": 100, "udp_kbytes_s": 256, "http_rps": 80, "http_burst": 40}
+{
+  "namespaces": [
+    "d9-switch",
+    "d9-client",
+    "d9-server"
+  ],
+  "hosts": {
+    "client": "10.99.0.10",
+    "server": "10.99.0.30"
+  },
+  "profile": "medium",
+  "http_ok": true,
+  "default_routes": {
+    "d9-switch": "",
+    "d9-client": "",
+    "d9-server": ""
+  }
+}
+before HTTP 200 curl exit 0 drops 0 table inet d9 {
+	set blacklist {
+		type ipv4_addr
+		timeout 1m
+	}
+}
+
+before top - 09:39:21 up 9 min,  2 users,  load average: 0.51, 0.44, 0.22
+Tasks: 119 total,   1 running, 118 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.4 us,  0.9 sy,  0.0 ni, 97.8 id,  0.9 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   2947.3 total,   1906.5 free,    383.5 used,    782.5 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2563.7 avail Mem 
+
+  
+blocked HTTP 000 curl exit 28 drops 2 table inet d9 {
+	set blacklist {
+		type ipv4_addr
+		timeout 1m
+		elements = { 10.99.0.10 expires 56s199ms }
+	}
+}
+
+blocked top - 09:39:26 up 9 min,  2 users,  load average: 0.47, 0.43, 0.22
+Tasks: 119 total,   1 running, 118 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.4 sy,  0.0 ni, 99.6 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   2947.3 total,   1904.1 free,    386.0 used,    782.6 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2561.3 avail Mem 
+
+  
+Waiting for the actual 60 s nftables expiry
+restored HTTP 200 curl exit 0 drops 2 table inet d9 {
+	set blacklist {
+		type ipv4_addr
+		timeout 1m
+	}
+}
+
+restored top - 09:40:30 up 10 min,  2 users,  load average: 0.17, 0.35, 0.20
+Tasks: 119 total,   1 running, 118 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.9 sy,  0.0 ni, 98.6 id,  0.5 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   2947.3 total,   1892.5 free,    397.5 used,    782.6 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   2549.7 avail Mem 
+
+  
+实验网络已停止，结果和日志保留。

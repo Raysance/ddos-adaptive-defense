@@ -1,0 +1,4 @@
+protocol,windows,true_positive,attack_windows,false_positive,normal_windows,recall_pct,false_positive_pct,rule_recall_at_5pct,mlp_recall_at_5pct
+http,766,318,391,92,375,81.33,24.53,28.64,52.94
+syn,1057,360,368,0,689,97.83,0.0,69.29,97.83
+udp,779,335,380,50,399,88.16,12.53,66.84,73.16

@@ -1,0 +1,11 @@
+curl	8.18.0-1ubuntu2.8
+iproute2	6.19.0-1ubuntu1.1
+iptables	1.8.11-2ubuntu3
+nftables	1.1.6-1
+nginx	1.28.3-2ubuntu1.12
+python3	3.14.3-0ubuntu2
+python3-numpy	1:2.3.5+ds-3ubuntu1
+python3-scapy	2.7.0+dfsg1-1
+python3-sklearn	1.7.2+dfsg-4build1
+tcpdump	4.99.6-1
+tshark	4.6.4-1

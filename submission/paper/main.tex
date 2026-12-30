@@ -1,0 +1,352 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,scheme=chinese]{ctexart}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=16pt,headsep=9mm]{geometry}
+\usepackage{graphicx,amsmath,amssymb,booktabs,array,tabularx,ragged2e,fancyhdr,caption,multirow,fancyvrb}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={DDoS 攻击对抗与基于深度学习的智能防御系统设计},pdfsubject={计算机网络课程设计，第九题},pdfauthor={计算机网络项目组},bookmarksnumbered=true}
+\IfFileExists{figures/pipeline.pdf}{\graphicspath{{figures/}}}{\graphicspath{{../../artifacts/poster/poster-a0-latex-20261127/figures/}}}
+\newcommand{\authors}{计算机网络课程设计\qquad 第九题}
+\InputIfFileExists{authors.tex}{}{}
+\ctexset{section={format=\heiti\raggedright\zihao{4},number=\arabic{section},aftername=\quad,beforeskip=11pt,afterskip=5pt},
+subsection={format=\heiti\raggedright\zihao{-4},number=\thesection.\arabic{subsection},aftername=\quad,beforeskip=8pt,afterskip=4pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 计算机网络课程设计}
+\fancyhead[R]{\small DDoS 攻击对抗与智能防御}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.4pt}
+\captionsetup{hypcap=false,font=small,labelsep=quad,skip=5pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{1.4em}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\starttable}[1]{\par\medskip\begingroup\centering\small\captionof{table}{#1}}
+\newcommand{\stoptable}{\par\endgroup\smallskip}
+\newcommand{\notes}[1]{\par{\small\noindent #1\par}}
+\newcommand{\pfig}[3]{\par\medskip\begingroup\centering\includegraphics[width=#1\linewidth]{#2.pdf}\par\captionof{figure}{#3}\endgroup\smallskip}
+
+\newcommand{\fname}[1]{\texttt{\detokenize{#1}}}
+\newenvironment{terminal}{\VerbatimEnvironment\begin{Verbatim}[fontsize=\small,xleftmargin=1.1em,baselinestretch=1.00]}{\end{Verbatim}}
+\linespread{1.00}\raggedbottom
+\begin{document}
+\fontsize{11.5pt}{17.5pt}\selectfont
+\thispagestyle{plain}
+\begin{center}
+{\heiti\fontsize{18.4pt}{26pt}\selectfont \textbf{DDoS} 攻击对抗与基于深度学习的智能防御系统设计\par}
+\vspace{7pt}
+{\large \authors\par}
+\end{center}
+\begin{quotation}
+\small
+\noindent\textbf{摘\quad 要}\quad
+我们在隔离网络中采集 HTTP、TCP SYN 和 UDP 流量，训练三个多层感知机（MLP）估计源地址的风险，再用 Q-learning 按秒调整各源的限额。在 36 个独立于训练集的长回合上，我们固定服务容量，比较不同策略能让多少正常访问在 1 秒内完成。与使用同一分类器的人工分档相比，Q 策略在 UDP 上多完成 3,904 次正常访问，在 HTTP 上多完成 3,511 次，在 SYN 上的差距较小。
+\par\smallskip\noindent\textbf{关键词}\quad DDoS 防御\quad 流量分类\quad 速率控制\quad Q-learning
+\end{quotation}
+
+\section{正常业务的可用性}
+正常客户端的一次访问可能在两个地方失败。首先，限流器可能因来源风险较高而拒绝请求。即使通过了限流器，前面等候的任务过多也会让这次访问超时。前一种失败可以靠放宽限额减少，后一种却可能随之增多。
+
+我们把服务容量固定，令 $N$ 表示到达的正常请求数，$B$ 表示限流器拒绝的正常请求数，$T$ 表示通过限流器却无法按时完成的正常请求数。策略的目标是提高正常访问完成率
+\begin{equation}
+ A=\frac{N-B-T}{N}=1-\frac{B}{N}-\frac{T}{N}.
+ \label{eq:avail}
+\end{equation}
+这个定义保留了限流器挡下的正常访问。只统计到达后端的请求，会漏掉第一类失败。
+
+\pfig{.91}{pipeline}{模型训练和限流回放。每个协议使用独立队列，同一协议的各源共用模型与策略表。}
+
+图~1 给出了训练和测试过程。我们先训练分类器，再固定其权重，让控制器在相同的到达记录上尝试不同限额。测试时每个 IP 的风险分数和队列压力随时间变化，模型参数保持不变。
+
+实验分两步。在 Linux 网络命名空间中，我们用抓包和防火墙计数器验证规则是否生效。比较选档策略时，我们把采集的到达记录送入容量固定的模拟队列，逐个核对正常请求的去向。
+\clearpage
+
+\section{隔离网络与基础防御}
+\subsection{流量记录与协议统计}
+Ubuntu 虚拟机内的各节点通过虚拟网桥连接。每个节点使用单独的 Linux 网络命名空间，内部网络没有默认路由。我们在服务器 \texttt{10.99.0.30} 的接口用 \mbox{tcpdump} 抓包，同时记录 HTTP 请求到达时间和连接编号。三组单协议抓包分别见 \fname{http.pcap}、\fname{syn.pcap} 和 \fname{udp.pcap}，混合回合的抓包与日志保存在 \fname{mixed} 目录。
+
+\starttable{三类流量在接收端的观测记录}
+\begin{tabularx}{\linewidth}{@{}lP{36mm}Y@{}}
+\toprule
+流量类型 & 主要资源 & 抓包及日志记录 \\
+\midrule
+SYN Flood & TCP 半连接状态 & 基础检查记录了 8 个使用模拟源地址的 SYN。混合回合按初始序列号匹配重传和握手响应。\\
+HTTP Flood & 连接与请求处理时间 & 混合回合记录到 1,041 次 GET 和 280 次 POST。一条连接可承载多次请求。\\
+UDP 反射放大 & 接收带宽与数据报处理能力 & 基础检查收到 8 个来自本地 DNS 节点的响应，平均帧长 852 字节。此处源 IP 指响应节点。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+
+按整秒统计发往服务器的 IPv4 包，得到包速率（PPS）和各协议包数。设源 $i$ 在本秒占全部入站包的比例为 $p_i$，源地址熵为 $H=-\sum_i p_i\log_2 p_i$。基础抓包共 12 个时间格，400 个入站包中 TCP 有 391 个，UDP 有 9 个。第 9 秒达到 355 PPS。第 5 秒的 6 个来源各占一个包，此时 $H=\log_2 6\approx 2.585$ bit。熵描述汇总流量的来源分布。
+
+\subsection{限速与流量清洗}
+服务器用 iptables 的 \texttt{hashlimit} 按源地址限制 SYN，速率为每秒 50 包，突发额度为 100 包。nftables 另行限制 SYN 总量与 UDP 字节速率，丢弃连接状态无效的包和发往 HTTP 端口的 UDP 包。基础检查中，发往 80 端口的 UDP 测试包命中了清洗规则。
+
+Nginx 监听 80 端口，按站点限速并将通过的 HTTP 请求转发至本机 8080 端口。严格档下，60 次请求中 14 次返回 200，46 次返回 429。宽松、适中、严格三档的站点限额依次为每秒 200、80、20 次请求，配置见 \fname{profiles.json}，切换限额时保留黑名单。
+
+\subsection{自动封禁与恢复}
+监控进程读取 Nginx 访问日志。某个源在过去 60 秒内达到 1,000 次请求时，进程将它加入 nftables 黑名单，60 秒后由内核移除。我们用日志单元测试核对第 999 和 1,000 次请求的边界，再将自检进程的触发值临时设为 3 次，用同一客户端实测封禁与到期恢复。
+
+\starttable{同一客户端访问 \texttt{/health} 时的抓包和虚拟机资源采样}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+阶段 & 客户端结果 & 抓包帧数 & 累计丢包 & CPU 非空闲 & 已用内存（MiB） \\
+\midrule
+封禁前 & HTTP 200 & 10 & 0 & 2.2\% & 383.5\\
+封禁中 & 超时 & 2 & 2 & 0.4\% & 386.0\\
+到期后 & HTTP 200 & 10 & 2 & 1.4\% & 397.5\\
+\bottomrule
+\end{tabular*}
+\stoptable
+
+封禁期间只抓到两次 SYN，均无 SYN+ACK。写入黑名单约 66 秒后的首次复测收到 HTTP 200。表中资源数据来自虚拟机三个时刻的 \texttt{top} 采样，终端记录与对应抓包见实验证据目录下的 \fname{blacklist}。
+\clearpage
+
+\section{按协议识别攻击流量}
+\subsection{从抓包到分类样本}
+HTTP 连接建立时也会出现 SYN。若把同一来源的所有包都归成 HTTP，便看不到建连阶段的异常。我们按观测对象分开统计。HTTP 在入口日志中按请求计数，SYN 和 UDP 在抓包中按报文计数。一个 IP 可以同时出现在不同协议的特征表中。
+
+每秒回看过去 5 秒，为窗口内有记录的每个源计算三个特征。源地址用来关联报文和查询限额。分类器只读取表~3 的统计量，训练标签取正常 0 或攻击 1。
+
+\starttable{每个活跃源的五秒窗口特征}
+\begin{tabularx}{\linewidth}{@{}lP{47mm}Y@{}}
+\toprule
+协议 & 输入 & 统计方式\\
+\midrule
+HTTP & 请求率、突发程度、每条连接的请求数 & 请求数除以 5 秒。连接复用程度用请求数除以不同连接数衡量。\\
+SYN & SYN 速率、握手完成率、重传比 & SYN 计数包含重传。收到 SYN+ACK 后可观察满 1 秒的连接中，统计 1 秒内完成握手的比例。重传比为重复 SYN 占全部初始 SYN 报文的比例。\\
+UDP & 包速率、IP 字节速率、突发程度 & 分别计算每秒收到的数据报数和 IP 层总字节数。后者同时反映包大小和到达频率。\\
+\bottomrule
+\end{tabularx}
+\stoptable
+
+为刻画突发程度，将窗口等分为 50 个 100 毫秒的小段，记各段计数的均值为 $\bar x$，样本方差为 $s^2$。定义 $D=\max(0,s^2/\bar x-1)$，窗口内不足两个事件时取 0。短时集中到达会增大 $D$，正常用户集中访问也会产生这种现象。
+
+\subsection{训练与测试}
+60 个 16 秒回合中，36 个用于训练，验证与测试各 12 个，共产生 13,193 个窗口。同一回合的重叠窗口始终放在同一组，正常流量的随机种子也不跨组复用。
+
+各协议在三档难度的混合数据上训练。缺失值用训练集的中位数填补，经 $\log(1+x)$ 变换和标准化后输入 $3\!\to\!32\!\to\!16\!\to\!1$ 的全连接网络。两个隐藏层使用 ReLU，输出层用 Sigmoid 给出风险分数。采用 Adam 优化，学习率为 0.003。按类别频数的倒数给样本加权，以验证集平衡准确率选择轮次。三个协议分别选中第 11、102 和 6 轮。
+
+\starttable{风险阈值为 0.5 时的独立测试结果。括号内为判为攻击的窗口数与相应类别总数。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+协议 & 测试窗口数 & 攻击识别率 & 正常窗口误报率\\
+\midrule
+HTTP & 766 & 81.33\%（318/391）& 24.53\%（92/375）\\
+SYN  & 1,057 & 97.83\%（360/368）& 0.00\%（0/689）\\
+UDP  & 779 & 88.16\%（335/380）& 12.53\%（50/399）\\
+\bottomrule
+\end{tabular*}
+\stoptable
+
+以 HTTP 为例，如果把所有分数超过阈值的来源直接封禁，375 个正常窗口中有 92 个会受影响。我们因此保留连续风险分数，交给下一步的限额策略使用。
+
+在同一验证集上，我们也试验了小型 TabM\cite{tabm}。其跨协议平均平衡准确率为 89.61\%，MLP 为 89.91\%。两者分数接近，单个模型的参数量分别为 16,704 和 673。后续实验使用 MLP。
+\clearpage
+
+\section{基于强化学习的自适应限额}
+已有研究将强化学习用于按来源控制 DDoS 流量\cite{simpson}。在本实验中，分类器估计来源风险，控制器决定接下来一秒给这个来源多少额度。不同协议使用不同的 Q 表。同一协议的所有 IP 共用一张表，各自保留上次的档位和过去一秒的用量。
+
+\subsection{状态与动作}
+每个决策时刻，控制器读取风险分数 $r$、队列压力 $u$ 和上一档限额 $a_{t-1}$。压力指按当前处理能力清空已有积压所需的时间除以 1 秒。风险的分界点为 0.25、0.50、0.75，压力的分界点为 0.30、0.60、0.90。每张表有 $4\times4\times3=48$ 行，三列对应宽松、适中和严格三个动作。
+
+限额从正常训练流量标定。适中档取单个 IP 在 5 秒窗口内平均速率的第 95 百分位，宽松档加倍，严格档减半。各协议的服务容量取所有正常来源每秒总量第 95 百分位的 1.25 倍。新出现的源在首次评分前使用适中档。限额每秒重选一次，过去 1 秒已用的额度随时间滑动，不在切档时清零。
+
+\starttable{单个 IP 的限额与各协议的服务容量}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+协议及计量单位 & 宽松 & 适中 & 严格 & 服务容量\\
+\midrule
+HTTP（请求/秒）& 60 & 30 & 15 & 98.75\\
+SYN（包/秒）& 22 & 11 & 5.5 & 60\\
+UDP（IP 字节/秒）& 12,300 & 6,150 & 3,075 & 22,715\\
+\bottomrule
+\end{tabular*}
+\stoptable
+
+\subsection{训练与策略导出}
+每秒随机选一个活跃 IP，复制此刻的队列、档位和限额记录。各副本中其他 IP 的动作相同，只有选中的 IP 尝试不同档位。让这些副本处理同一秒的到达记录，限额选择造成的差别就能在同一批请求上比较。
+
+正常探测客户端与其他来源共用防御规则。记本秒到达的正常请求中按时完成和失败的数量为 $S_t$ 和 $F_t$，切档次数为 $C_t$，训练期正常参考速率为 $\bar n$。即时奖励为
+\begin{equation}
+ R_t=\frac{S_t-F_t-0.02 C_t}{\bar n}.
+\end{equation}
+每个候选动作的更新目标还包含下一状态的最大可选动作值，折扣因子为 0.9。训练期间每 5 轮在验证集上比较完成率，最多训练 80 轮。HTTP、SYN、UDP 分别采用第 5、5、80 轮的结果。
+
+导出动作表时，我们限定风险或压力升高时限额不能放宽，每秒最多切换一档。动态规划在满足约束的动作表中选择 Q 值总和最高的一张。运行时按当前状态直接查表。
+
+\pfig{.94}{policy}{上一档为适中时的动作表。横轴为队列压力，纵轴为风险，斜线表示训练中未访问的状态。}
+\clearpage
+
+\section{对照实验}
+\subsection{相同误报预算下的识别率}
+三个单变量规则分别使用 HTTP 请求率、SYN 包速率和 UDP 字节速率。在同一测试集上，分别扫描规则阈值和 MLP 风险阈值。对每个允许的误报率，取满足该上限的最高攻击识别率。
+
+\pfig{.95}{mlp}{实线为 MLP，虚线为单速率规则。内图为识别率差值，单位为百分点。}
+
+误报率不超过 5\% 时，HTTP 的最高识别率从 28.64\% 提高到 52.94\%，SYN 从 69.29\% 提高到 97.83\%，UDP 从 66.84\% 提高到 73.16\%。在误报预算低于约 0.75\% 的 UDP 测试区间，字节速率规则的识别率更高。
+
+\subsection{相同服务容量下的正常完成率}
+测试使用 27 个单协议回合和 9 个混合回合。每种场景覆盖三档难度，每档重复三次。每回合 180 秒，前 5 秒建立观测窗口，之后连续控制 175 秒。混合回合按协议分别计数，每个协议得到 18 组配对记录。各组使用相同的到达时间、服务容量和 1 秒期限。
+
+\starttable{正常访问按时完成率。各协议先汇总正常完成数和尝试数，再计算比例。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+策略 & HTTP & SYN & UDP\\
+\midrule
+不限流 & 50.80\% & 33.59\% & 41.99\%\\
+各协议共享固定限额 & 46.85\% & 31.35\% & 39.39\%\\
+MLP 固定分档 & 79.67\% & 90.34\% & 75.28\%\\
+MLP 人工风险分档 & 82.26\% & 90.30\% & 75.21\%\\
+MLP 与 Q-learning & \textbf{84.84\%} & \textbf{90.61\%} & \textbf{83.09\%}\\
+\midrule
+将 Q 策略收紧一档 & 65.80\% & 69.43\% & 62.62\%\\
+将 Q 策略放宽一档 & 69.34\% & 85.18\% & 67.44\%\\
+\bottomrule
+\end{tabular*}
+\stoptable
+
+共享限额取协议容量的整数部分。固定分档将风险区间三等分。人工分档与 Q 共用 MLP 和切档限制，风险低于 0.25 时选宽松，达到 0.75 时选严格，其余选适中。
+
+UDP 的差别主要来自限流拒绝。人工分档下，49,516 次正常访问中有 10,079 次被拒绝，2,196 次排队超时。使用 Q 后，这两项变为 6,078 次和 2,293 次。按式（\ref{eq:avail}）计算，少拒绝的 4,001 次抵消了新增的 97 次超时，完成率提高了 7.88 个百分点。
+
+在允许范围内再收紧一档，有 18,347 次正常 UDP 访问被拒绝。放宽一档则有 14,280 次排队超时。两组的完成率都低于原策略。
+\clearpage
+
+\section{服务质量与资源开销}
+\subsection{防御前后的服务结果}
+队列按到达顺序处理任务。限流器先判断一个请求能否通过，再由队列判断它能否在 1 秒内完成。我们记录攻击流量中实际获得服务的比例，同时以攻击期间的正常访问失败率 $1-A$ 作为攻击成功率的业务指标。HTTP 的攻击量以请求计，SYN 以包计，UDP 以 IP 字节计。
+
+\starttable{不限流与启用 MLP 和 Q 策略的对照。每格左侧为不限流，右侧为启用防御。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+协议 & 攻击流量获处理比例 & 正常访问失败率 & 正常访问完成数\\
+\midrule
+HTTP & $41.92\%\to31.22\%$ & $49.20\%\to15.16\%$ & $69{,}156\to115{,}481$\\
+SYN & $25.85\%\to6.85\%$ & $66.41\%\to9.39\%$ & $30{,}145\to81{,}304$\\
+UDP & $36.00\%\to20.30\%$ & $58.01\%\to16.91\%$ & $20{,}790\to41{,}145$\\
+\bottomrule
+\end{tabular*}
+\stoptable
+
+\subsection{正常流量突增时的表现}
+从连续回放中选出正常总量超过训练集对应协议第 95 百分位的秒段，单独计算其中的正常完成率。该划分只用于事后统计。回放时保留先前的队列状态，策略也看不到流量标签。
+
+\starttable{正常流量突增时的完成率与全程服务质量}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+协议 & 策略 & 突增时完成率 & P95 时延（ms） & 有效吞吐量\\
+\midrule
+\multirow{3}{*}{HTTP} & 不限流 & 39.09\% & 999.58 & 21.95\\
+ & 人工分档 & 52.74\% & 877.04 & 35.55\\
+ & Q 选档 & 55.52\% & 935.18 & 36.66\\
+\midrule
+\multirow{3}{*}{SYN} & 不限流 & 28.49\% & 999.64 & 9.57\\
+ & 人工分档 & 65.14\% & 916.81 & 25.72\\
+ & Q 选档 & 65.71\% & 901.40 & 25.81\\
+\midrule
+\multirow{3}{*}{UDP} & 不限流 & 34.35\% & 998.47 & 3,790.09\\
+ & 人工分档 & 50.70\% & 978.57 & 7,644.04\\
+ & Q 选档 & 63.32\% & 977.14 & 8,567.00\\
+\bottomrule
+\end{tabular*}
+\stoptable
+\notes{P95 统计全部按时完成的正常访问从到达到完成的模拟时延。有效吞吐量为正常完成量除以控制时长，三个协议的单位依次为请求/秒、包/秒和 IP 字节/秒。}
+
+以 HTTP 为例，Q 策略允许更多请求进入队列，正常完成数增加，完成请求的 P95 时延也从 877 毫秒升至 935 毫秒。对需要严格控制尾时延的业务，完成率和时延应当一起看。
+
+\subsection{运行开销}
+在 2 核、3 GiB 内存的 Ubuntu 虚拟机上，两组回放各运行三次。不限流时，进程 CPU 时间的中位数为 5.68 秒，峰值常驻内存的中位数为 561.8 MiB。加入特征读取、MLP 推理和 Q 选档后分别为 8.43 秒和 665.2 MiB。两组都包括载入到达记录和计算服务队列的开销。
+\clearpage
+
+\section{策略分析与混合流量验证}
+\subsection{配对结果与输入敏感性}
+\noindent\begin{minipage}[c]{.486\linewidth}
+\centering
+\includegraphics[width=.99\linewidth]{scatter.pdf}
+\captionof{figure}{人工分档与 Q 策略的正常失败率}
+\end{minipage}\hfill
+\begin{minipage}[c]{.468\linewidth}
+\setlength{\parindent}{2em}
+图~4 中的每个点对应同一协议、同一回合的两次回放。横轴为人工风险分档的正常失败率，纵轴为 Q 策略的正常失败率。落在对角线下方的点表示 Q 策略降低了失败率。
+
+54 组中有 40 组改善，14 组持平。各协议分别复用 6 组正常流量计划，每组对应三档难度。
+
+为了区分两个输入的作用，我们每次只固定一个输入，另一个照常变化。固定档位在验证集上选定，队列仍然正常更新。
+\end{minipage}
+
+\starttable{固定输入后，正常访问完成率相对完整策略的变化，单位为百分点}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+固定的输入 & HTTP & SYN & UDP\\
+\midrule
+MLP 风险 & $-3.81$ & $-20.57$ & $-17.87$\\
+队列压力 & $-2.64$ & $-0.31$ & $-3.95$\\
+\bottomrule
+\end{tabular*}
+\stoptable
+SYN 的结果解释了为什么它的两种分档策略表现接近。保留来源风险、固定压力时，完成率仅下降 0.31 个百分点。反过来，保留压力、固定来源风险时，完成率下降 20.57 个百分点。对于这批 SYN 记录，区分来源比追踪队列变化更重要。
+
+\subsection{从抓包到规则写入}
+在一段同时含 SYN、HTTP 与 UDP 的 16 秒记录中，TShark 共解码 17,256 帧。匹配 HTTP 日志后重算 412 个窗口，所得输入逐项吻合原始特征表。前 5 秒建立窗口，第 5 至第 15 秒共执行 11 次决策。
+
+联动测试将处于最高风险档且选中严格限额的来源按协议写入隔离网络的 \mbox{nftables} 集合。每一秒读回的 8 至 10 条记录均与模型输出吻合。该测试检查规则下发，前述完成率实验采用三档限额。
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{tabm} Y. Gorishniy, A. Kotelnikov, A. Babenko.
+\href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1ba41c694834aeef91ae161711d4939-Abstract-Conference.html}{TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling}. \textit{ICLR}, 2025.
+\bibitem{simpson} K. A. Simpson, S. Rogers, D. P. Pezaros.
+\href{https://doi.org/10.1109/TNSM.2019.2960202}{Per-Host DDoS Mitigation by Direct-Control Reinforcement Learning}. \textit{IEEE Transactions on Network and Service Management}, 17(1), 103--117, 2020.
+\end{thebibliography}
+\clearpage
+
+\appendix
+\section*{附录\quad 操作手册}
+\pdfbookmark[1]{操作手册}{manual}
+以下命令从解压后的项目根目录开始，适用于 Ubuntu 26.04。已训练的模型与 Q 表保存在模型目录的 \fname{models} 中，直接运行评估即可得到测试结果。
+
+\subsection*{A.1\quad 环境准备与基础防御}
+\begin{terminal}
+sudo apt update
+sudo apt install iproute2 iptables nftables nginx curl tcpdump tshark
+sudo apt install python3-scapy python3-numpy python3-sklearn python3-joblib
+cd 02_*
+python3 -B pcap_features.py ../04_*/environment/traffic.pcap
+python3 -B check_monitor.py
+sudo python3 -B check_blacklist.py
+\end{terminal}
+抓包统计应得到 12 个时间格、400 个入站包。黑名单自检需在实验网络停止时执行，约 70 秒后自动清理。用 Wireshark 依次打开 \fname{results} 新目录下的 \fname{before.pcap}、\fname{blocked.pcap} 和 \fname{restored.pcap}，过滤 \texttt{tcp.port == 80}。
+
+\begin{terminal}
+sudo python3 -B labctl.py up
+sudo python3 -B labctl.py profile strict
+sudo python3 -B labctl.py status
+sudo python3 -B labctl.py down
+\end{terminal}
+启动时为适中档。切换到严格档后，状态输出应含 \texttt{strict} 和成功的健康检查。基础规则保存在 \fname{config} 目录，运行时只加载到项目网络命名空间。
+
+\subsection*{A.2\quad 复核模型与测试结果}
+\begin{terminal}
+cd ../03_*
+python3 -B extract_sample.py
+python3 -B evaluate.py
+python3 -B sensitivity.py | diff -u results/sensitivity.csv -
+sudo -v
+python3 -B mixed_replay.py --nft-check
+\end{terminal}
+特征核对应得到 412 个窗口。评估程序核对短回合分类与 111,768 个长回合窗口，复算 7 种策略共 378 条结果。敏感性表相同时 \texttt{diff} 无输出。混合回放显示各档来源数。最后一项用 \texttt{unshare} 建立临时隔离网络，结束后自动销毁。
+
+\subsection*{A.3\quad 训练与资源测量（可选）}
+\begin{terminal}
+python3 -B -m mlp.train_mlp data/mlp --output train-mlp
+python3 -B -m qlearning.train_q_v4 data/train --output q1
+python3 -B -m qlearning.finalize_q_v4 q1 --source data/train --output q2
+python3 -B check_training.py train-mlp q2
+OPENBLAS_NUM_THREADS=1 python3 -B measure.py no_limit
+OPENBLAS_NUM_THREADS=1 python3 -B measure.py q_frozen
+\end{terminal}
+训练输出目录需为新目录。Q 训练读取已保存的 MLP 分数和到达记录。核对脚本比较预处理参数、网络权重、Q 值、访问次数与选档结果。资源测量在相同机器上交替执行，各取三次的中位数。
+\end{document}

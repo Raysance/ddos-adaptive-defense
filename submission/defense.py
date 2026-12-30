@@ -1,0 +1,54 @@
+"""Export a self-contained two-node HTTP health check and server defenses."""
+import json
+from pathlib import Path
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+LAB = ROOT / "ddos-lab"
+
+
+def export(out):
+    out = Path(out)
+    out.mkdir(exist_ok=True, parents=True)
+    for name in ("auto_block.py", "profiles.json", "check_blacklist.py", "check_monitor.py",
+                 "pcap_features.py"):
+        shutil.copyfile(LAB / name, out / name)
+    source = (LAB / "labctl.py").read_text(encoding="utf-8")
+    a, b = source.index("PYTHON = "), source.index("NAMES = ")
+    source = source[:a] + (
+        "PYTHON = sys.executable\n"
+        "HOSTS = {'client': '10.99.0.10', 'server': '10.99.0.30'}\n"
+    ) + source[b:]
+    source = re.sub(r"^ +background\('(udp-sink|reflector)'.*\n", "", source, flags=re.M)
+    source = source.replace("；Mac 上使用 ./lab。", "。")
+    assert "reflector" not in source and "d9-attack" not in source
+    (out / "labctl.py").write_text(source, encoding="utf-8")
+    backend = (LAB / "services.py").read_text(encoding="utf-8")
+    backend = '"""Loopback HTTP backend for the isolated health check."""\n' + backend[
+        backend.index("import hashlib"):backend.index("def sink()")
+    ].rstrip() + "\n\n\nif __name__ == '__main__':\n    http()\n"
+    (out / "services.py").write_text(backend, encoding="utf-8")
+    config = out / "config"
+    config.mkdir(exist_ok=True)
+    evidence = Path(__file__).resolve().parent / "evidence" / "blacklist"
+    ipt = (evidence / "iptables-save.txt").read_text()
+    ipt = re.sub(r"\[\d+:\d+\]", "[0:0]", ipt)
+    ipt = "\n".join(row for row in ipt.splitlines() if not row.startswith("#")) + "\n"
+    (config / "iptables.rules").write_text(ipt)
+    nft = source[source.index("table inet d9 {"):]
+    nft = nft[:nft.index("'''")]
+    mid = json.loads((out / "profiles.json").read_text())["medium"]
+    nft += (f"add rule inet d9 syn_limit limit rate over {mid['syn_pps']}/second "
+            f"burst {mid['syn_burst']} packets counter name syn_dropped drop\n"
+            f"add rule inet d9 udp_limit limit rate over {mid['udp_kbytes_s']} kbytes/second "
+            f"burst {mid['udp_kbytes_s']} kbytes counter name udp_dropped drop\n")
+    (config / "nftables.nft").write_text(nft)
+    nginx = (evidence / "nginx-effective.txt").read_text()
+    (config / "nginx.conf").write_text(re.sub(r"/tmp/[^\s;]+/base/run/", "", nginx))
+    shutil.copyfile(evidence / "nginx-limit.txt", config / "active-limit.conf")
+
+
+if __name__ == "__main__":
+    import sys
+    export(sys.argv[1])

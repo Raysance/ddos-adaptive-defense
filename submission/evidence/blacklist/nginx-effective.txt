@@ -1,0 +1,23 @@
+worker_processes 1;
+pid /tmp/d9-audit.4sqVmd/test.JTkCjE/base/run/nginx.pid;
+error_log /tmp/d9-audit.4sqVmd/test.JTkCjE/base/run/nginx-error.log warn;
+events { worker_connections 1024; }
+http {
+    limit_req_zone $server_name zone=d9_loose:1m rate=200r/s;
+limit_req_zone $server_name zone=d9_medium:1m rate=80r/s;
+limit_req_zone $server_name zone=d9_strict:1m rate=20r/s;
+    log_format lab escape=json '{"time":$msec,"ip":"$remote_addr","status":$status,"request_time":$request_time}';
+    access_log /tmp/d9-audit.4sqVmd/test.JTkCjE/base/run/access.jsonl lab;
+    server {
+        listen 10.99.0.30:80;
+        server_name lab.test;
+        limit_req_status 429;
+        location / {
+            include /tmp/d9-audit.4sqVmd/test.JTkCjE/base/run/active-limit.conf;
+            proxy_pass http://127.0.0.1:8080;
+            proxy_http_version 1.1;
+            proxy_set_header Connection close;
+            proxy_buffering off;
+        }
+    }
+}
