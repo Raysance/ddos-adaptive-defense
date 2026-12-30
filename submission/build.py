@@ -1,5 +1,7 @@
 """Assemble the course hand-in from a fixed list of project assets."""
 import argparse
+import csv
+import json
 from pathlib import Path
 import shutil
 import sys
@@ -14,11 +16,25 @@ BASE = ROOT / 'evidence/2026-11-12-environment-check'
 RECORD = HERE / 'evidence'
 
 
+def kibana_panel(evidence):
+    """Embed the measured bins so the Vega panel needs no external index."""
+    spec = json.loads((HERE / 'tools/kibana.json').read_text(encoding='utf8'))
+    with (evidence / 'captures.csv').open(encoding='utf8') as stream:
+        rows = [dict(sample='Mixed' if r['sample']=='mixed' else r['sample'].upper(),
+                     second=int(r['second']), pps=int(r['pps']), tcp=int(r['tcp_packets']),
+                     udp=int(r['udp_packets']), entropy=float(r['src_ip_entropy_bits']))
+                for r in csv.DictReader(stream)]
+    spec['data'] = {'values': rows}
+    (evidence / 'monitor/kibana-traffic.json').write_text(
+        json.dumps(spec, indent=2) + '\n', encoding='utf8')
+
+
 def assemble(folder, paper):
     folder.mkdir(parents=True)
     copy(paper, folder / '01_项目报告.pdf')
     export(folder / '02_基础防御')
     copy(HERE / 'tools/verify_captures.py', folder / '02_基础防御/verify_captures.py')
+    copy(HERE / 'tools/observe.rules', folder / '02_基础防御/config/observe.rules')
     model = folder / '03_模型与评估'
     model_files(model)
     evidence = folder / '04_实验证据'
@@ -27,9 +43,10 @@ def assemble(folder, paper):
     copy_files(BASE, evidence / 'preflight-20261112',
                'report.json traffic.pcap features.csv tcpdump.log syn.json udp.json')
     copy_files(RECORD, evidence, 'retrained.json captures.csv')
-    copy_files(RECORD, evidence / 'resources', 'process.jsonl resources.png')
+    copy_files(RECORD, evidence / 'resources', 'process.jsonl resources.png server.json server.png')
     copy_files(RECORD / 'monitor', evidence / 'monitor',
-               'health.txt lab.txt live.jsonl capture.jsonl versions.tsv')
+               'health.txt lab.txt live.jsonl capture.jsonl versions.tsv snort-alerts.txt')
+    kibana_panel(evidence)
     copy(RECORD / 'mixed-link.txt', evidence / 'monitor/mixed-link.txt')
     fixed = ('access.jsonl auto-block.log iptables-save.txt nftables-live.txt '
              'run.txt versions.tsv')

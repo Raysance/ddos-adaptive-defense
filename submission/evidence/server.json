@@ -1,0 +1,399 @@
+[
+  {
+    "mode": "control",
+    "profile": "control",
+    "successful": 8,
+    "vm_cpu_pct": 4.565083281924738,
+    "vm_used_mib": 541.59375,
+    "server_pss_mib": 19.759765625,
+    "snapshots": [
+      {
+        "time": 1083.903939469,
+        "total": 191090,
+        "idle": 146801,
+        "used_mib": 530.296875
+      },
+      {
+        "time": 1084.943430417,
+        "total": 191295,
+        "idle": 147000,
+        "used_mib": 531.5078125
+      },
+      {
+        "time": 1085.943817951,
+        "total": 191494,
+        "idle": 147177,
+        "used_mib": 535.6640625
+      },
+      {
+        "time": 1086.95291316,
+        "total": 191681,
+        "idle": 147329,
+        "used_mib": 541.59375
+      },
+      {
+        "time": 1087.975603799,
+        "total": 191884,
+        "idle": 147529,
+        "used_mib": 541.59375
+      },
+      {
+        "time": 1089.001817651,
+        "total": 192088,
+        "idle": 147732,
+        "used_mib": 541.59375
+      },
+      {
+        "time": 1090.073845589,
+        "total": 192302,
+        "idle": 147944,
+        "used_mib": 541.59375
+      },
+      {
+        "time": 1091.140267772,
+        "total": 192515,
+        "idle": 148154,
+        "used_mib": 541.59375
+      },
+      {
+        "time": 1092.154963945,
+        "total": 192711,
+        "idle": 148348,
+        "used_mib": 541.59375
+      }
+    ],
+    "requests": [
+      {
+        "http": "200",
+        "pss_mib": 19.7568359375
+      },
+      {
+        "http": "200",
+        "pss_mib": 19.759765625
+      },
+      {
+        "http": "200",
+        "pss_mib": 19.6669921875
+      },
+      {
+        "http": "200",
+        "pss_mib": 19.759765625
+      },
+      {
+        "http": "200",
+        "pss_mib": 19.759765625
+      },
+      {
+        "http": "200",
+        "pss_mib": 19.759765625
+      },
+      {
+        "http": "200",
+        "pss_mib": 19.759765625
+      },
+      {
+        "http": "200",
+        "pss_mib": 19.759765625
+      }
+    ]
+  },
+  {
+    "mode": "protected",
+    "profile": "medium",
+    "successful": 8,
+    "vm_cpu_pct": 4.776484996938151,
+    "vm_used_mib": 648.20703125,
+    "server_pss_mib": 238.5859375,
+    "snapshots": [
+      {
+        "time": 1100.136850945,
+        "total": 194260,
+        "idle": 149707,
+        "used_mib": 646.2890625
+      },
+      {
+        "time": 1101.141637566,
+        "total": 194457,
+        "idle": 149893,
+        "used_mib": 646.2890625
+      },
+      {
+        "time": 1102.173305048,
+        "total": 194662,
+        "idle": 150087,
+        "used_mib": 646.53515625
+      },
+      {
+        "time": 1103.2257668,
+        "total": 194872,
+        "idle": 150290,
+        "used_mib": 646.53125
+      },
+      {
+        "time": 1104.282238973,
+        "total": 195080,
+        "idle": 150489,
+        "used_mib": 647.19921875
+      },
+      {
+        "time": 1105.356799913,
+        "total": 195293,
+        "idle": 150694,
+        "used_mib": 649.21484375
+      },
+      {
+        "time": 1106.391648148,
+        "total": 195496,
+        "idle": 150888,
+        "used_mib": 649.4609375
+      },
+      {
+        "time": 1107.430483304,
+        "total": 195692,
+        "idle": 151072,
+        "used_mib": 649.4609375
+      },
+      {
+        "time": 1108.444119684,
+        "total": 195893,
+        "idle": 151262,
+        "used_mib": 650.2421875
+      }
+    ],
+    "requests": [
+      {
+        "http": "200",
+        "pss_mib": 236.052734375
+      },
+      {
+        "http": "200",
+        "pss_mib": 238.115234375
+      },
+      {
+        "http": "200",
+        "pss_mib": 238.529296875
+      },
+      {
+        "http": "200",
+        "pss_mib": 238.568359375
+      },
+      {
+        "http": "200",
+        "pss_mib": 238.603515625
+      },
+      {
+        "http": "200",
+        "pss_mib": 238.634765625
+      },
+      {
+        "http": "200",
+        "pss_mib": 238.658203125
+      },
+      {
+        "http": "200",
+        "pss_mib": 238.681640625
+      }
+    ],
+    "live": [
+      {
+        "second": 5,
+        "decisions": {
+          "http": [],
+          "syn": [],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 6,
+        "decisions": {
+          "http": [],
+          "syn": [],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 7,
+        "decisions": {
+          "http": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.06560114,
+              "tier": 1,
+              "block": false
+            }
+          ],
+          "syn": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.00615573,
+              "tier": 0,
+              "block": false
+            }
+          ],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 8,
+        "decisions": {
+          "http": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.07256497,
+              "tier": 1,
+              "block": false
+            }
+          ],
+          "syn": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.00768348,
+              "tier": 0,
+              "block": false
+            }
+          ],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 9,
+        "decisions": {
+          "http": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.07914171,
+              "tier": 1,
+              "block": false
+            }
+          ],
+          "syn": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.00930734,
+              "tier": 0,
+              "block": false
+            }
+          ],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 10,
+        "decisions": {
+          "http": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.08539044,
+              "tier": 1,
+              "block": false
+            }
+          ],
+          "syn": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.01091043,
+              "tier": 0,
+              "block": false
+            }
+          ],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 11,
+        "decisions": {
+          "http": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.09135567,
+              "tier": 1,
+              "block": false
+            }
+          ],
+          "syn": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.01255901,
+              "tier": 0,
+              "block": false
+            }
+          ],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 12,
+        "decisions": {
+          "http": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.09135567,
+              "tier": 1,
+              "block": false
+            }
+          ],
+          "syn": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.01255901,
+              "tier": 0,
+              "block": false
+            }
+          ],
+          "udp": []
+        },
+        "nft_verified": 0
+      },
+      {
+        "second": 13,
+        "decisions": {
+          "http": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.09135567,
+              "tier": 1,
+              "block": false
+            }
+          ],
+          "syn": [
+            {
+              "ip": "10.99.0.10",
+              "risk": 0.01255901,
+              "tier": 0,
+              "block": false
+            }
+          ],
+          "udp": []
+        },
+        "nft_verified": 0
+      }
+    ],
+    "response_test": {
+      "source": "archived_decision",
+      "original": {
+        "ip": "10.99.0.133",
+        "risk": 1.0,
+        "tier": 2,
+        "block": true
+      },
+      "test": {
+        "ip": "10.99.0.10",
+        "risk": 1.0,
+        "tier": 2,
+        "block": true
+      },
+      "before": "200",
+      "blocked_curl_exit": 28,
+      "restored": "200",
+      "dropped": 3,
+      "expired": true
+    }
+  }
+]

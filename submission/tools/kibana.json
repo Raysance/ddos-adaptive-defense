@@ -1,0 +1,23 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Server ingress, measured in one-second capture bins. Hover for transport counts and entropy.",
+  "title": {"text": "Server ingress by capture", "anchor": "start", "fontSize": 16},
+  "width": 640,
+  "height": 260,
+  "mark": {"type": "line", "point": {"filled": true, "size": 30}, "strokeWidth": 2.4, "clip": true},
+  "encoding": {
+    "x": {"field": "second", "type": "quantitative", "title": "Capture time (s)", "axis": {"tickMinStep": 1, "grid": false}},
+    "y": {"field": "pps", "type": "quantitative", "title": "Incoming packets per second", "scale": {"zero": true}},
+    "color": {"field": "sample", "type": "nominal", "legend": {"orient": "top", "title": null},
+              "scale": {"domain": ["HTTP", "SYN", "UDP", "Mixed"], "range": ["#4453cb", "#008976", "#ce542b", "#273446"]}},
+    "tooltip": [
+      {"field":"sample", "type":"nominal", "title":"Capture"},
+      {"field":"second", "type":"quantitative", "title":"Second"},
+      {"field":"pps", "type":"quantitative", "title":"PPS"},
+      {"field":"tcp", "type":"quantitative", "title":"TCP packets"},
+      {"field":"udp", "type":"quantitative", "title":"UDP packets"},
+      {"field":"entropy", "type":"quantitative", "title":"Source entropy (bit)", "format":".3f"}
+    ]
+  },
+  "config": {"view": {"stroke": null}, "axis": {"gridColor":"#e4e8ef", "titlePadding": 12}, "background":"white"}
+}

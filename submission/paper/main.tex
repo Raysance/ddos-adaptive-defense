@@ -83,7 +83,7 @@ UDP 流量 & 1,104 & 30 & 1,074 & 127 & 3.141\\
 HTTP 请求占用连接和处理时间，混合日志记录了 1,041 次 GET 和 280 次 POST。未完成握手的 SYN 占用半连接状态。UDP 反射放大消耗入站带宽，接收端看到的源 IP 是响应节点。11 月 12 日的四节点预检记录了 8 个模拟源地址的 SYN 和 8 个来自本地 DNS 节点的反射响应，响应帧平均长 852 字节。
 
 \subsection{限速与流量清洗}
-服务器用 iptables 的 \texttt{hashlimit} 按源地址限制 SYN，速率为每秒 50 包，突发额度为 100 包。nftables 另行限制 SYN 总量与 UDP 字节速率，丢弃连接状态无效的包和发往 HTTP 端口的 UDP 包。预检中，发往 80 端口的 UDP 测试包命中了清洗规则。
+服务器用 iptables 的 \texttt{hashlimit} 按源地址限制 SYN，速率为每秒 50 包，突发额度为 100 包。nftables 另行限制 SYN 总量与 UDP 字节速率，丢弃连接状态无效的包和发往 HTTP 端口的 UDP 包。预检中，发往 80 端口的 UDP 包命中了清洗规则。Snort 3 离线核对了这 1 个包和 8 个 DNS 响应。
 
 Nginx 监听 80 端口，按站点限速并将通过的 HTTP 请求转发至本机 8080 端口。严格档下，60 次请求中 14 次返回 200，46 次返回 429。宽松、适中、严格三档的站点限额依次为每秒 200、80、20 次请求，配置见 \fname{profiles.json}，切换限额时保留黑名单。
 
@@ -219,7 +219,7 @@ UDP 的差别主要来自限流拒绝。预设人工分档下，49,516 次正常
 
 \section{服务质量与资源开销}
 \subsection{防御前后的服务结果}
-队列按到达顺序处理任务。限流器先判断一个请求能否通过，再由队列判断它能否在 1 秒内完成。我们记录攻击流量中实际获得服务的比例，同时以攻击期间的正常访问失败率 $1-A$ 作为攻击成功率的业务指标。HTTP 的攻击量以请求计，SYN 以包计，UDP 以 IP 字节计。
+以攻击期间的正常访问失败率 $1-A$ 作为攻击成功率的业务指标。另计获服务的攻击流量占比，HTTP 按请求、SYN 按包、UDP 按 IP 字节统计。
 
 \starttable{不限流与启用 MLP 和 Q 策略的对照。每格左侧为不限流，右侧为启用防御。}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -234,9 +234,9 @@ UDP & $36.00\%\to20.30\%$ & $58.01\%\to16.91\%$ & $20{,}790\to41{,}145$\\
 \stoptable
 
 \subsection{正常流量突增时的表现}
-从连续回放中选出正常总量超过训练集对应协议第 95 百分位的秒段，单独计算其中的正常完成率。该划分只用于事后统计。回放时保留先前的队列状态，策略也看不到流量标签。
+将正常总量超过训练集同协议第 95 百分位的秒段标为突增。这一划分只用于事后统计，控制器看不到流量标签。
 
-\starttable{正常流量突增时的完成率与全程服务质量}
+\starttable{正常流量突增时的完成率与全程服务质量}\renewcommand{\arraystretch}{1.08}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
 协议 & 策略 & 突增时完成率 & P95 时延（ms） & 有效吞吐量\\
@@ -255,16 +255,18 @@ UDP & $36.00\%\to20.30\%$ & $58.01\%\to16.91\%$ & $20{,}790\to41{,}145$\\
 \bottomrule
 \end{tabular*}
 \stoptable
-\notes{P95 统计全部按时完成的正常访问从到达到完成的模拟时延。有效吞吐量为正常完成量除以控制时长，三个协议的单位依次为请求/秒、包/秒和 IP 字节/秒。}
+\notes{人工分档用预设阈值。P95 只统计按时完成的正常访问。有效吞吐量为正常完成量除以控制时长，单位依次为请求/秒、包/秒和 IP 字节/秒。}
 
-\subsection{正常完成率与排队时延}
-HTTP 上，Q 策略比预设人工分档少拒绝了 3,936 次正常访问，同时多了 425 次超时。两项相抵，实际多完成了 3,511 次正常访问。已完成请求的 P95 时延从 877 毫秒升至 935 毫秒。
+\subsection{相同正常访问下的实机资源开销}
+两组使用相同后端，预热 6 秒后每秒访问一次 \fname{/health}。第二组启用基础防御和监控。两组均成功 8 次。虚拟机平均 CPU 占用从 4.57\% 变为 4.78\%，已用内存中位数从 541.6 增至 648.2 MiB。PSS 为服务端进程分摊的常驻内存。
 
-限流器也放行了更多 HTTP 攻击请求。放行比例从 23.12\% 升至 31.87\%，其中仍有一部分因排队超时未获服务。表~7 统计实际处理的攻击量，计入限流和队列两处拒绝的影响。
+\par\begingroup\centering
+\includegraphics[width=.734\linewidth]{server.png}\par
+\captionof{figure}{上半部为双节点实测，下半部为表~7 的历史流量回放结果。}\endgroup
 \clearpage
 
 \subsection{人工分档的阈值与队列恢复}
-为检验人工分档的阈值会不会影响结论，我们沿用 Q 表的三个风险分界点，任选两个划分宽松、适中和严格档。每个协议用 6 个短验证回合选出正常完成数最多的组合。固定阈值后，再用 18 个长测试回合与 Q 策略比较。
+从 Q 表的三个风险分界点中任选两个，划分宽松、适中和严格档。每个协议用 6 个短验证回合选出正常完成数最多的组合。固定阈值后，再用 18 个长测试回合与 Q 策略比较。
 
 \starttable{验证集选阈与长回合测试。最后一列为使用 Q 后新增的正常完成数。}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}
@@ -279,7 +281,7 @@ UDP & 0.50，0.75 & 38,325 & 41,145 & 2,820\\
 \stoptable
 选择阈值后，UDP 人工分档多完成了 1,084 次正常访问，与 Q 的差距从 3,904 次缩小至 2,820 次。HTTP 和 SYN 的完成数没有变化。
 
-每回合结束时停止所有新到达。最后一项任务的完成时刻减去回合结束时刻，就是队列排空时间。若当时已无积压，则记为零。
+回合结束时停止所有新到达，直到最后一项任务完成的时间为队列排空时间。若已无积压，记为零。HTTP 与 UDP 上，Q 允许更多请求通过，代价是队列排空更慢。
 
 \starttable{停止到达后，模拟队列排空时间的中位数（毫秒）}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -312,7 +314,7 @@ Q 选档 & 146.43 & 2.74 & 108.76\\
 \end{minipage}\hfill
 \begin{minipage}[c]{.468\linewidth}
 \setlength{\parindent}{2em}
-图~5 中的每个点对应同一协议、同一回合的两次回放。横轴为预设人工分档的正常失败率，纵轴为 Q 策略的正常失败率。落在对角线下方的点表示 Q 策略降低了失败率。
+图~6 中的每个点对应同一协议、同一回合的两次回放。横轴为预设人工分档的正常失败率，纵轴为 Q 策略的正常失败率。落在对角线下方的点表示 Q 策略降低了失败率。
 
 54 组中有 40 组改善，14 组持平。各协议分别复用 6 组正常流量计划，每组对应三档难度。
 
@@ -332,11 +334,11 @@ MLP 风险 & $-3.81$ & $-20.57$ & $-17.87$\\
 SYN 固定压力后仅下降 0.31 个百分点，固定风险后下降 20.57 个百分点。在这批记录中，区分来源对 SYN 完成率的影响更大。
 
 \subsection{实时监控与混合流量复核}
-\textbf{实时监控。}TShark 在双节点网络的服务器接口采集最近 5 秒的流量。每秒计算 MLP 风险，根据观测到的到达量更新模拟队列并查 Q 表。4 次健康检查均返回 HTTP 200。Redis 保存了 6 轮 HTTP 和 SYN 决策，没有触发封禁。
+\textbf{实时监控。}TShark 监听服务器接口。每秒用最近 5 秒的特征估计风险，更新模拟队列并查 Q 表。另一次监控自检的 4 次请求均返回 200。Redis 保存了 6 轮 HTTP 和 SYN 决策。
 
-\textbf{规则联动。}风险达到 0.75 且处于严格档时，将来源加入对应协议的 nftables 临时阻断集合。停止刷新 3 秒后元素过期，基础规则继续生效。该联动单独验证，完成率实验仍按三档限额执行。
+\textbf{规则联动。}风险达到 0.75 且处于严格档时，将来源加入对应协议的 nftables 临时阻断集合。停止刷新 3 秒后元素过期，基础规则继续生效。单独将一条归档 SYN 阻断决策映射给测试客户端，请求从 200 变为超时，到期后恢复 200。此项只验证执行，不计入识别率。
 
-\textbf{混合抓包。}16 秒记录共 17,256 帧，结合入口日志重算的 412 个窗口与存档一致。第 5 至 15 秒每轮写入并读回 8 至 10 条规则记录，累计核对 99 条，含跨秒重复的来源。Redis 分开保存历史决策与实时记录。
+\textbf{混合抓包。}从 17,256 帧和入口日志复算的 412 个窗口与存档一致。第 5 至 15 秒每轮写入并读回 8 至 10 条规则记录，累计 99 条，含跨秒重复来源。历史决策在 Redis 中单独存储。
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{1pt}
@@ -350,7 +352,7 @@ SYN 固定压力后仅下降 0.31 个百分点，固定风险后下降 20.57 个
 \appendix
 \section*{附录\quad 操作手册}
 \pdfbookmark[1]{操作手册}{manual}
-在 Ubuntu 26.04 中解压，从项目根目录执行。权重和策略表见模型目录下的 \fname{models}。
+在 Ubuntu 26.04 中解压，从项目根目录执行。自检前关闭本项目的实验网络。
 
 \subsection*{A.1\quad 环境准备与基础防御}
 \begin{terminal}
@@ -363,28 +365,33 @@ python3 -B verify_captures.py
 python3 -B check_monitor.py
 sudo python3 -B check_blacklist.py
 \end{terminal}
-抓包脚本核对 \fname{preflight-20261112} 预检记录和表~1 中的四个样本。黑名单自检需要约 70 秒，结束后清理实验网络。用 Wireshark 打开 \fname{results} 新目录中的 \fname{before.pcap}、\fname{blocked.pcap} 和 \fname{restored.pcap}，过滤 \texttt{tcp.port == 80}。
-
+黑名单自检约需 70 秒。用 Wireshark 对比 \fname{results} 下的三份抓包，过滤 \texttt{tcp.port == 80}。基础配置见 \fname{config}。手动切档与关闭网络的步骤如下。
 \begin{terminal}
 sudo python3 -B labctl.py up
 sudo python3 -B labctl.py profile strict
 sudo python3 -B labctl.py status
 sudo python3 -B labctl.py down
 \end{terminal}
-启动时为适中档，切换后状态应含 \texttt{strict} 和成功的健康检查。防火墙和 Nginx 配置见 \fname{config}。执行下一组自检前应停止本实验网络。
+已安装 \href{https://docs.snort.org/start/inspection}{Snort 3} 时可离线核对端口和 DNS 响应标志。仅对此存档跳过校验和检查。
+\begin{terminal}
+snort -q -k none -A alert_fast -R config/observe.rules \
+  -r ../04_*/preflight-20261112/traffic.pcap
+\end{terminal}
+在 \href{https://www.elastic.co/docs/explore-analyze/visualize/custom-visualizations-with-vega}{Kibana 的 Vega 面板}中粘贴证据目录 \fname{monitor/kibana-traffic.json} 的内容，可查看逐秒包速率、协议分布和源地址熵。
 
 \subsection*{A.2\quad 监控与结果复核}
 \begin{terminal}
 cd ../03_*
 bash check_live.sh live-check
+sudo python3 -B server_check.py server.json
 python3 -B extract_sample.py
 python3 -B evaluate.py
 python3 -B validate_baseline.py
 python3 -B sensitivity.py | diff -u results/sensitivity.csv -
 \end{terminal}
-用有 sudo 权限的普通用户执行。监控自检启动临时 Redis，仅使用本地套接字。完成后在新目录 \fname{live-check} 中分别检查实时记录 \fname{live.jsonl}、历史决策 \fname{capture.jsonl} 与规则读回结果 \fname{mixed-link.txt}。
+用有 sudo 权限的普通用户执行。临时 Redis 仅用本地套接字，实时与历史记录分别导出到 \fname{live-check} 下的 \fname{live.jsonl} 和 \fname{capture.jsonl}。实机采样见 \fname{server.json}。
 
-特征核对应得到 412 个窗口。评估程序复算 111,768 个长回合窗口和七种策略的 378 条结果。选阈脚本另行核对表~9、10。敏感性表一致时 \texttt{diff} 无输出。
+脚本依次复核 412 个窗口、七种策略共 378 条结果、表~9 和表~10。敏感性表一致时 \texttt{diff} 无输出。
 
 \subsection*{A.3\quad 训练与资源测量}
 \begin{terminal}
@@ -394,6 +401,6 @@ python3 -B -m qlearning.finalize_q_v4 q1 --source data/train --output q2
 python3 -B check_training.py train-mlp q2
 python3 -B measure.py --paired process.jsonl
 \end{terminal}
-输出路径须为新路径。Q 训练读取保存的 MLP 分数和到达记录。核对脚本比较预处理参数、模型权重、Q 值、访问次数与选档结果。资源测量交替运行两种配置。
+输出须用新路径。Q 训练读取已有的 MLP 分数和到达记录。核对脚本将复训结果与 \fname{models} 下的权重和策略表比较。
 
 \end{document}

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from textwrap import indent
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / "ddos-lab"
@@ -23,6 +24,20 @@ def export(out):
     source = re.sub(r"^ +background\('(udp-sink|reflector)'.*\n", "", source, flags=re.M)
     source = source.replace("；Mac 上使用 ./lab。", "。")
     assert "reflector" not in source and "d9-attack" not in source
+    # The paired server check constructs two fresh, disconnected networks. The
+    # control arm omits project rules from startup. It never removes a live rule.
+    source = source.replace("def up():", "def up(*, protected=True):")
+    start = source.index("        run(['nft', '-f', '-']", source.index('def up('))
+    end = source.index("        (RUN / 'nginx.conf').write_text", start)
+    source = source[:start] + "        if protected:\n" + indent(source[start:end], "    ") + source[end:]
+    source = source.replace("        profile('medium', reload=False)", """        if protected:
+            profile('medium', reload=False)
+        else:
+            (RUN / 'active-limit.conf').write_text('')
+            (RUN / 'profile').write_text('control')""")
+    start = source.index("        background('auto-block'")
+    end = source.index("        background('nginx-launcher'", start)
+    source = source[:start] + "        if protected:\n" + indent(source[start:end], "    ") + source[end:]
     (out / "labctl.py").write_text(source, encoding="utf-8")
     backend = (LAB / "services.py").read_text(encoding="utf-8")
     backend = '"""Loopback HTTP backend for the isolated health check."""\n' + backend[
@@ -38,6 +53,7 @@ def export(out):
     (config / "iptables.rules").write_text(ipt)
     nft = source[source.index("table inet d9 {"):]
     nft = nft[:nft.index("'''")]
+    nft = re.sub(r"^    ", "", nft, flags=re.M)
     mid = json.loads((out / "profiles.json").read_text())["medium"]
     nft += (f"add rule inet d9 syn_limit limit rate over {mid['syn_pps']}/second "
             f"burst {mid['syn_burst']} packets counter name syn_dropped drop\n"

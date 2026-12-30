@@ -1,0 +1,2 @@
+alert udp any any -> 10.99.0.30 80 (msg:"D9 UDP on TCP-only HTTP port"; sid:1000001; rev:1;)
+alert udp 10.99.0.0/24 53 -> 10.99.0.30 any (msg:"D9 inbound DNS response"; byte_test:1,&,128,2; sid:1000002; rev:1;)
