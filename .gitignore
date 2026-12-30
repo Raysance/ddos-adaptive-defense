@@ -36,3 +36,13 @@ __pycache__/
 /submission/paper/main.log
 /submission/paper/main.out
 /submission/paper/main.pdf
+
+# Keep raw runs and draft exports local. Tracked reference files stay versioned.
+/artifacts/datasets/*/episodes/
+/artifacts/datasets/*/queue/
+/artifacts/datasets/*/source-snapshot/
+/artifacts/datasets/*/*.log
+/artifacts/datasets/*/manifest.json
+/artifacts/mlp/tabm-*/seed-*/
+/output/latex/*.zip
+/output/pdf/*.pdf

@@ -1,7 +1,9 @@
-# 180秒持续运行测试数据
+# 180 秒持续测试
 
-36个完整回合，全部为冻结模型后的测试数据，无训练或模型选择。四场景×三难度×三个重复；每协议18回合、6个独立正常场景/重复块。
+36 个回合均用于测试，覆盖四个场景、三档难度，每组重复三次。每种协议有 18 组配对回放。
 
-计划、入口日志、特征、PCAP gzip、资源采样和发送跳过均保留。具体质量见audit.json，原PCAP哈希见pcap-uncompressed-sha256.json。source-snapshot/只放宽时长及累计事件数上限并隔离namespace，每秒速率等分布未改。
+- `features.csv` 含 111,768 个特征窗口。`replay-inputs.json.gz` 保存冻结模型的分数和到达记录。
+- `manifest.json` 保留回合划分、正常样本种子、阶段时间和预先选定的分析项目。逐事件计划、完整抓包和采集日志另存于完整归档。
+- `audit.json` 记录采集质量，`pcap-uncompressed-sha256.json` 记录原始抓包校验值，`SHA256SUMS` 校验此目录当前随库提供的文件。
 
-事前方案见docs/q-long180-plan.md；结果见artifacts/qlearning/q180-20261126/evaluation/report.md。
+[实验方案](../../../docs/q-long180-plan.md) · [运行方法](../../../ddos-lab/README.md#离线复现) · [评估结果](../../qlearning/q180-20261126/evaluation/report.md)

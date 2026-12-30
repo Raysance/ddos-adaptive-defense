@@ -1,0 +1,10 @@
+{
+  "episode": "mixed-switching-d2-r04",
+  "protocols": [
+    "http",
+    "syn",
+    "udp"
+  ],
+  "start": 1795170599.7464821,
+  "duration": 16
+}

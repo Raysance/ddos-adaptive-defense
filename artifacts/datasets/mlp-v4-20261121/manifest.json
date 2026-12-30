@@ -1,0 +1,698 @@
+{
+  "version": 5,
+  "generator_version": "v4-udp-byte-budget",
+  "duration": 16,
+  "preview_only": false,
+  "episodes": [
+    {
+      "episode": "syn-switching-d3-r04",
+      "split": "test",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026122503
+    },
+    {
+      "episode": "mixed-switching-d1-r04",
+      "split": "test",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026142503
+    },
+    {
+      "episode": "http-switching-d2-r00",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026112103
+    },
+    {
+      "episode": "mixed-switching-d2-r04",
+      "split": "test",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026142503
+    },
+    {
+      "episode": "udp-switching-d1-r01",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026132203
+    },
+    {
+      "episode": "syn-switching-d1-r02",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026122303
+    },
+    {
+      "episode": "http-switching-d3-r04",
+      "split": "test",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026112503
+    },
+    {
+      "episode": "http-switching-d2-r01",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026112203
+    },
+    {
+      "episode": "udp-switching-d2-r02",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026132303
+    },
+    {
+      "episode": "udp-switching-d3-r01",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026132203
+    },
+    {
+      "episode": "udp-switching-d2-r01",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026132203
+    },
+    {
+      "episode": "udp-switching-d3-r03",
+      "split": "validation",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026132403
+    },
+    {
+      "episode": "mixed-switching-d1-r00",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026142103
+    },
+    {
+      "episode": "mixed-switching-d2-r03",
+      "split": "validation",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026142403
+    },
+    {
+      "episode": "http-switching-d3-r03",
+      "split": "validation",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026112403
+    },
+    {
+      "episode": "http-switching-d1-r02",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026112303
+    },
+    {
+      "episode": "http-switching-d3-r02",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026112303
+    },
+    {
+      "episode": "udp-switching-d1-r04",
+      "split": "test",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026132503
+    },
+    {
+      "episode": "mixed-switching-d3-r00",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026142103
+    },
+    {
+      "episode": "udp-switching-d3-r00",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026132103
+    },
+    {
+      "episode": "syn-switching-d3-r01",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026122203
+    },
+    {
+      "episode": "udp-switching-d3-r04",
+      "split": "test",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026132503
+    },
+    {
+      "episode": "mixed-switching-d3-r03",
+      "split": "validation",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026142403
+    },
+    {
+      "episode": "syn-switching-d2-r01",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026122203
+    },
+    {
+      "episode": "syn-switching-d1-r01",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026122203
+    },
+    {
+      "episode": "syn-switching-d2-r04",
+      "split": "test",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026122503
+    },
+    {
+      "episode": "udp-switching-d2-r03",
+      "split": "validation",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026132403
+    },
+    {
+      "episode": "http-switching-d2-r02",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026112303
+    },
+    {
+      "episode": "syn-switching-d1-r04",
+      "split": "test",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026122503
+    },
+    {
+      "episode": "http-switching-d1-r04",
+      "split": "test",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026112503
+    },
+    {
+      "episode": "mixed-switching-d3-r01",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026142203
+    },
+    {
+      "episode": "udp-switching-d2-r04",
+      "split": "test",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026132503
+    },
+    {
+      "episode": "mixed-switching-d1-r01",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026142203
+    },
+    {
+      "episode": "http-switching-d3-r00",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026112103
+    },
+    {
+      "episode": "mixed-switching-d2-r01",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026142203
+    },
+    {
+      "episode": "syn-switching-d2-r00",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026122103
+    },
+    {
+      "episode": "http-switching-d1-r01",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026112203
+    },
+    {
+      "episode": "http-switching-d2-r03",
+      "split": "validation",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026112403
+    },
+    {
+      "episode": "mixed-switching-d2-r02",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026142303
+    },
+    {
+      "episode": "udp-switching-d3-r02",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026132303
+    },
+    {
+      "episode": "syn-switching-d2-r03",
+      "split": "validation",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026122403
+    },
+    {
+      "episode": "syn-switching-d1-r03",
+      "split": "validation",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026122403
+    },
+    {
+      "episode": "udp-switching-d2-r00",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026132103
+    },
+    {
+      "episode": "udp-switching-d1-r00",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026132103
+    },
+    {
+      "episode": "mixed-switching-d1-r03",
+      "split": "validation",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026142403
+    },
+    {
+      "episode": "mixed-switching-d3-r02",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026142303
+    },
+    {
+      "episode": "syn-switching-d3-r02",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026122303
+    },
+    {
+      "episode": "http-switching-d3-r01",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026112203
+    },
+    {
+      "episode": "mixed-switching-d1-r02",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026142303
+    },
+    {
+      "episode": "udp-switching-d1-r03",
+      "split": "validation",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026132403
+    },
+    {
+      "episode": "http-switching-d1-r03",
+      "split": "validation",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026112403
+    },
+    {
+      "episode": "mixed-switching-d2-r00",
+      "split": "train",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026142103
+    },
+    {
+      "episode": "http-switching-d2-r04",
+      "split": "test",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026112503
+    },
+    {
+      "episode": "mixed-switching-d3-r04",
+      "split": "test",
+      "profile": "mixed",
+      "protocols": [
+        "http",
+        "syn",
+        "udp"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026142503
+    },
+    {
+      "episode": "syn-switching-d3-r03",
+      "split": "validation",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026122403
+    },
+    {
+      "episode": "syn-switching-d1-r00",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026122103
+    },
+    {
+      "episode": "udp-switching-d1-r02",
+      "split": "train",
+      "profile": "udp",
+      "protocols": [
+        "udp"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026132303
+    },
+    {
+      "episode": "syn-switching-d2-r02",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 2,
+      "duration": 16,
+      "normal_seed": 2026122303
+    },
+    {
+      "episode": "syn-switching-d3-r00",
+      "split": "train",
+      "profile": "syn",
+      "protocols": [
+        "syn"
+      ],
+      "difficulty": 3,
+      "duration": 16,
+      "normal_seed": 2026122103
+    },
+    {
+      "episode": "http-switching-d1-r00",
+      "split": "train",
+      "profile": "http",
+      "protocols": [
+        "http"
+      ],
+      "difficulty": 1,
+      "duration": 16,
+      "normal_seed": 2026112103
+    }
+  ]
+}

@@ -43,7 +43,7 @@ sudo .venv/bin/python -m mlp.compare_tuned_rules results/mlp-v4-20261121 --model
 sudo .venv/bin/python -m mlp.report_mlp results/models-v4-20261121 --dataset results/mlp-v4-20261121
 ```
 
-上述是原 v4 全流程。原训练代码与全部结果可在提交 `70cb05f` 复现；当前 `train_mlp.py` 的附带规则结果改为正常训练 P95，MLP 训练流程不变。补充比较无需重跑采集或训练，见[朴素规则的独立命令](naive-baseline.md)。
+上述是原 v4 全流程。原训练结果见 [v4 分类报告](../artifacts/mlp/mlp-v4-20261121/report.md)，完整采集记录另行归档；当前 `train_mlp.py` 的附带规则结果改为正常训练 P95，MLP 训练流程不变。补充比较无需重跑采集或训练，见[朴素规则的独立命令](naive-baseline.md)。
 
 ## 信息边界
 

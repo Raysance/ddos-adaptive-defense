@@ -1,0 +1,757 @@
+{
+  "summary": {
+    "http": {
+      "global_quota": {
+        "normal_success": 0.5760846709189038,
+        "normal_limited": 0.42391532908109625,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.5362862695168531,
+        "normal_attempts": 14267,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.09955760685051661
+      },
+      "mlp16_fixed": {
+        "normal_success": 0.7703791967477396,
+        "normal_limited": 0.21286885820424756,
+        "normal_capacity_failed": 0.016751945048012896,
+        "attack_limited": 0.674551587035672,
+        "normal_attempts": 14267,
+        "switch_rate": 0.17069780372532667,
+        "queue_pressure": 0.2048984364879173
+      },
+      "prior16": {
+        "normal_success": 0.7946309665662017,
+        "normal_limited": 0.18104717179505153,
+        "normal_capacity_failed": 0.024321861638746757,
+        "attack_limited": 0.6621546159172642,
+        "normal_attempts": 14267,
+        "switch_rate": 0.1820961912705032,
+        "queue_pressure": 0.23662617675662526
+      },
+      "q16": {
+        "normal_success": 0.8331814677227167,
+        "normal_limited": 0.1388518959837387,
+        "normal_capacity_failed": 0.027966636293544542,
+        "attack_limited": 0.5706180616051286,
+        "normal_attempts": 14267,
+        "switch_rate": 0.06866833472338059,
+        "queue_pressure": 0.38644592423687035
+      },
+      "mlp32_fixed": {
+        "normal_success": 0.7632999228989977,
+        "normal_limited": 0.21567253101563047,
+        "normal_capacity_failed": 0.021027546085371836,
+        "attack_limited": 0.6703745895597399,
+        "normal_attempts": 14267,
+        "switch_rate": 0.1793160967472894,
+        "queue_pressure": 0.21729598128437444
+      },
+      "prior32": {
+        "normal_success": 0.7707997476694469,
+        "normal_limited": 0.20606995163664402,
+        "normal_capacity_failed": 0.02313030069390902,
+        "attack_limited": 0.6641872724429851,
+        "normal_attempts": 14267,
+        "switch_rate": 0.17570197386711148,
+        "queue_pressure": 0.23239606067826116
+      },
+      "q32": {
+        "normal_success": 0.820845307352632,
+        "normal_limited": 0.15350108642321442,
+        "normal_capacity_failed": 0.025653606224153643,
+        "attack_limited": 0.5689651321226742,
+        "normal_attempts": 14267,
+        "switch_rate": 0.0672782874617737,
+        "queue_pressure": 0.37677626165121847
+      }
+    },
+    "syn": {
+      "global_quota": {
+        "normal_success": 0.2772492836676218,
+        "normal_limited": 0.7227507163323782,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.7771810049738072,
+        "normal_attempts": 8725,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.16887316900024307
+      },
+      "mlp16_fixed": {
+        "normal_success": 0.9154154727793696,
+        "normal_limited": 0.07724928366762178,
+        "normal_capacity_failed": 0.007335243553008596,
+        "attack_limited": 0.9227830625791932,
+        "normal_attempts": 8725,
+        "switch_rate": 0.08100021372088052,
+        "queue_pressure": 0.16221025348200627
+      },
+      "prior16": {
+        "normal_success": 0.9140401146131805,
+        "normal_limited": 0.07724928366762178,
+        "normal_capacity_failed": 0.008710601719197708,
+        "attack_limited": 0.9220644136392004,
+        "normal_attempts": 8725,
+        "switch_rate": 0.08912160718102159,
+        "queue_pressure": 0.1749803948304326
+      },
+      "q16": {
+        "normal_success": 0.9144985673352436,
+        "normal_limited": 0.07724928366762178,
+        "normal_capacity_failed": 0.00825214899713467,
+        "attack_limited": 0.9220644136392004,
+        "normal_attempts": 8725,
+        "switch_rate": 0.09553323359692242,
+        "queue_pressure": 0.17472319318434207
+      },
+      "mlp32_fixed": {
+        "normal_success": 0.9154154727793696,
+        "normal_limited": 0.07724928366762178,
+        "normal_capacity_failed": 0.007335243553008596,
+        "attack_limited": 0.9228208862076139,
+        "normal_attempts": 8725,
+        "switch_rate": 0.08100021372088052,
+        "queue_pressure": 0.1628275374326236
+      },
+      "prior32": {
+        "normal_success": 0.9140401146131805,
+        "normal_limited": 0.07724928366762178,
+        "normal_capacity_failed": 0.008710601719197708,
+        "attack_limited": 0.9221022372676211,
+        "normal_attempts": 8725,
+        "switch_rate": 0.08869416541996153,
+        "queue_pressure": 0.17564911911026795
+      },
+      "q32": {
+        "normal_success": 0.9140401146131805,
+        "normal_limited": 0.07724928366762178,
+        "normal_capacity_failed": 0.008710601719197708,
+        "attack_limited": 0.9221022372676211,
+        "normal_attempts": 8725,
+        "switch_rate": 0.08869416541996153,
+        "queue_pressure": 0.17564911911026795
+      }
+    },
+    "udp": {
+      "global_quota": {
+        "normal_success": 0.5246127366609294,
+        "normal_limited": 0.47538726333907055,
+        "normal_capacity_failed": 0.0,
+        "attack_limited": 0.6867692616619252,
+        "normal_attempts": 5810,
+        "switch_rate": 0.0,
+        "queue_pressure": 0.1231933271860004
+      },
+      "mlp16_fixed": {
+        "normal_success": 0.8375215146299484,
+        "normal_limited": 0.1495697074010327,
+        "normal_capacity_failed": 0.012908777969018933,
+        "attack_limited": 0.7902430290769004,
+        "normal_attempts": 5810,
+        "switch_rate": 0.15162980209545984,
+        "queue_pressure": 0.2408761831020871
+      },
+      "prior16": {
+        "normal_success": 0.8349397590361446,
+        "normal_limited": 0.1512908777969019,
+        "normal_capacity_failed": 0.013769363166953529,
+        "attack_limited": 0.7842243509610083,
+        "normal_attempts": 5810,
+        "switch_rate": 0.1749126891734575,
+        "queue_pressure": 0.25401634929159383
+      },
+      "q16": {
+        "normal_success": 0.9058519793459553,
+        "normal_limited": 0.07487091222030981,
+        "normal_capacity_failed": 0.01927710843373494,
+        "attack_limited": 0.7830273706593867,
+        "normal_attempts": 5810,
+        "switch_rate": 0.12951105937136204,
+        "queue_pressure": 0.2714768176689681
+      },
+      "mlp32_fixed": {
+        "normal_success": 0.8137693631669535,
+        "normal_limited": 0.1512908777969019,
+        "normal_capacity_failed": 0.03493975903614458,
+        "attack_limited": 0.7343448905045946,
+        "normal_attempts": 5810,
+        "switch_rate": 0.16647264260768335,
+        "queue_pressure": 0.29430203362447344
+      },
+      "prior32": {
+        "normal_success": 0.8175559380378657,
+        "normal_limited": 0.14629948364888123,
+        "normal_capacity_failed": 0.03614457831325301,
+        "attack_limited": 0.7352338188575613,
+        "normal_attempts": 5810,
+        "switch_rate": 0.1769499417927823,
+        "queue_pressure": 0.3122600617790339
+      },
+      "q32": {
+        "normal_success": 0.8958691910499139,
+        "normal_limited": 0.0693631669535284,
+        "normal_capacity_failed": 0.03476764199655766,
+        "attack_limited": 0.7363980671887532,
+        "normal_attempts": 5810,
+        "switch_rate": 0.14144353899883585,
+        "queue_pressure": 0.32893645694000023
+      }
+    }
+  },
+  "intervals": {
+    "http": {
+      "early_5_16": {
+        "global_quota": {
+          "normal_success": 0.5585987261146497,
+          "normal_limited": 0.44140127388535033,
+          "normal_capacity_failed": 0.0,
+          "attack_limited": 0.5352524876283722,
+          "normal_attempts": 6280,
+          "switch_rate": 0.0,
+          "queue_pressure": 0.0954971888305893
+        },
+        "mlp16_fixed": {
+          "normal_success": 0.7340764331210191,
+          "normal_limited": 0.24522292993630573,
+          "normal_capacity_failed": 0.020700636942675158,
+          "attack_limited": 0.6334805512690895,
+          "normal_attempts": 6280,
+          "switch_rate": 0.20608108108108109,
+          "queue_pressure": 0.2742320287214037
+        },
+        "prior16": {
+          "normal_success": 0.7539808917197452,
+          "normal_limited": 0.21687898089171975,
+          "normal_capacity_failed": 0.029140127388535032,
+          "attack_limited": 0.6169318363220349,
+          "normal_attempts": 6280,
+          "switch_rate": 0.2114864864864865,
+          "queue_pressure": 0.324470745634672
+        },
+        "q16": {
+          "normal_success": 0.7907643312101911,
+          "normal_limited": 0.17372611464968152,
+          "normal_capacity_failed": 0.03550955414012739,
+          "attack_limited": 0.5369552492949503,
+          "normal_attempts": 6280,
+          "switch_rate": 0.08175675675675675,
+          "queue_pressure": 0.5146742713419625
+        },
+        "mlp32_fixed": {
+          "normal_success": 0.7455414012738854,
+          "normal_limited": 0.22579617834394905,
+          "normal_capacity_failed": 0.028662420382165606,
+          "attack_limited": 0.6245942638216357,
+          "normal_attempts": 6280,
+          "switch_rate": 0.22027027027027027,
+          "queue_pressure": 0.3067361230405892
+        },
+        "prior32": {
+          "normal_success": 0.7498407643312102,
+          "normal_limited": 0.22197452229299364,
+          "normal_capacity_failed": 0.02818471337579618,
+          "attack_limited": 0.6196456127281434,
+          "normal_attempts": 6280,
+          "switch_rate": 0.20337837837837838,
+          "queue_pressure": 0.32830270570405906
+        },
+        "q32": {
+          "normal_success": 0.7802547770700637,
+          "normal_limited": 0.1861464968152866,
+          "normal_capacity_failed": 0.03359872611464968,
+          "attack_limited": 0.5361038684616612,
+          "normal_attempts": 6280,
+          "switch_rate": 0.07297297297297298,
+          "queue_pressure": 0.507002618100689
+        }
+      },
+      "late_16_32": {
+        "global_quota": {
+          "normal_success": 0.5898334794040315,
+          "normal_limited": 0.4101665205959685,
+          "normal_capacity_failed": 0.0,
+          "attack_limited": 0.5370341854019094,
+          "normal_attempts": 7987,
+          "switch_rate": 0.0,
+          "queue_pressure": 0.1023491442392166
+        },
+        "mlp16_fixed": {
+          "normal_success": 0.7989232502817077,
+          "normal_limited": 0.18742957305621635,
+          "normal_capacity_failed": 0.013647176662075874,
+          "attack_limited": 0.7042654758238374,
+          "normal_attempts": 7987,
+          "switch_rate": 0.14596126594237127,
+          "queue_pressure": 0.15723159182739552
+        },
+        "prior16": {
+          "normal_success": 0.8265932139727057,
+          "normal_limited": 0.15287341930637285,
+          "normal_capacity_failed": 0.020533366720921497,
+          "attack_limited": 0.6948721897135818,
+          "normal_attempts": 7987,
+          "switch_rate": 0.1615493623051488,
+          "queue_pressure": 0.1762330356529682
+        },
+        "q16": {
+          "normal_success": 0.8665331163140103,
+          "normal_limited": 0.11143107549768373,
+          "normal_capacity_failed": 0.022035808188305996,
+          "attack_limited": 0.59497228210656,
+          "normal_attempts": 7987,
+          "switch_rate": 0.05951818611242324,
+          "queue_pressure": 0.29828893560211944
+        },
+        "mlp32_fixed": {
+          "normal_success": 0.7772630524602478,
+          "normal_limited": 0.2077125328659071,
+          "normal_capacity_failed": 0.015024414673844999,
+          "attack_limited": 0.7034955343393903,
+          "normal_attempts": 7987,
+          "switch_rate": 0.1506849315068493,
+          "queue_pressure": 0.15580588382697677
+        },
+        "prior32": {
+          "normal_success": 0.7872793289094779,
+          "normal_limited": 0.19356454238136972,
+          "normal_capacity_failed": 0.019156128709152374,
+          "attack_limited": 0.6964120726824761,
+          "normal_attempts": 7987,
+          "switch_rate": 0.15635333018422296,
+          "queue_pressure": 0.1664602422230251
+        },
+        "q32": {
+          "normal_success": 0.852760736196319,
+          "normal_limited": 0.12783272818329786,
+          "normal_capacity_failed": 0.019406535620383122,
+          "attack_limited": 0.5927394518016631,
+          "normal_attempts": 7987,
+          "switch_rate": 0.06329711856400567,
+          "queue_pressure": 0.28724564159220745
+        }
+      }
+    },
+    "syn": {
+      "early_5_16": {
+        "global_quota": {
+          "normal_success": 0.26107419712070873,
+          "normal_limited": 0.7389258028792912,
+          "normal_capacity_failed": 0.0,
+          "attack_limited": 0.7753472848637921,
+          "normal_attempts": 3612,
+          "switch_rate": 0.0,
+          "queue_pressure": 0.10067484342693586
+        },
+        "mlp16_fixed": {
+          "normal_success": 0.918327796234773,
+          "normal_limited": 0.07641196013289037,
+          "normal_capacity_failed": 0.005260243632336656,
+          "attack_limited": 0.918455709904384,
+          "normal_attempts": 3612,
+          "switch_rate": 0.13636363636363635,
+          "queue_pressure": 0.16907253686832607
+        },
+        "prior16": {
+          "normal_success": 0.9158361018826136,
+          "normal_limited": 0.07641196013289037,
+          "normal_capacity_failed": 0.007751937984496124,
+          "attack_limited": 0.9176889770882194,
+          "normal_attempts": 3612,
+          "switch_rate": 0.1414141414141414,
+          "queue_pressure": 0.18723211131919612
+        },
+        "q16": {
+          "normal_success": 0.9158361018826136,
+          "normal_limited": 0.07641196013289037,
+          "normal_capacity_failed": 0.007751937984496124,
+          "attack_limited": 0.9176889770882194,
+          "normal_attempts": 3612,
+          "switch_rate": 0.14242424242424243,
+          "queue_pressure": 0.18723211131919612
+        },
+        "mlp32_fixed": {
+          "normal_success": 0.918327796234773,
+          "normal_limited": 0.07641196013289037,
+          "normal_capacity_failed": 0.005260243632336656,
+          "attack_limited": 0.9185459137651092,
+          "normal_attempts": 3612,
+          "switch_rate": 0.13636363636363635,
+          "queue_pressure": 0.17058768838347765
+        },
+        "prior32": {
+          "normal_success": 0.9158361018826136,
+          "normal_limited": 0.07641196013289037,
+          "normal_capacity_failed": 0.007751937984496124,
+          "attack_limited": 0.9176889770882194,
+          "normal_attempts": 3612,
+          "switch_rate": 0.1414141414141414,
+          "queue_pressure": 0.18723211131919612
+        },
+        "q32": {
+          "normal_success": 0.9158361018826136,
+          "normal_limited": 0.07641196013289037,
+          "normal_capacity_failed": 0.007751937984496124,
+          "attack_limited": 0.9176889770882194,
+          "normal_attempts": 3612,
+          "switch_rate": 0.1414141414141414,
+          "queue_pressure": 0.18723211131919612
+        }
+      },
+      "late_16_32": {
+        "global_quota": {
+          "normal_success": 0.288675924115001,
+          "normal_limited": 0.711324075884999,
+          "normal_capacity_failed": 0.0,
+          "attack_limited": 0.778505129457743,
+          "normal_attempts": 5113,
+          "switch_rate": 0.0,
+          "queue_pressure": 0.21575951783189176
+        },
+        "mlp16_fixed": {
+          "normal_success": 0.9133581067866223,
+          "normal_limited": 0.0778407979659691,
+          "normal_capacity_failed": 0.008801095247408566,
+          "attack_limited": 0.9259078326005536,
+          "normal_attempts": 5113,
+          "switch_rate": 0.04038532789922193,
+          "queue_pressure": 0.1574924336539114
+        },
+        "prior16": {
+          "normal_success": 0.9127713671034617,
+          "normal_limited": 0.0778407979659691,
+          "normal_capacity_failed": 0.009387834930569137,
+          "attack_limited": 0.9252239049014819,
+          "normal_attempts": 5113,
+          "switch_rate": 0.0507595405705817,
+          "queue_pressure": 0.16655733974440765
+        },
+        "q16": {
+          "normal_success": 0.9135536866810092,
+          "normal_limited": 0.0778407979659691,
+          "normal_capacity_failed": 0.00860551535302171,
+          "attack_limited": 0.9252239049014819,
+          "normal_attempts": 5113,
+          "switch_rate": 0.06113375324194146,
+          "queue_pressure": 0.16612331196662988
+        },
+        "mlp32_fixed": {
+          "normal_success": 0.9133581067866223,
+          "normal_limited": 0.0778407979659691,
+          "normal_capacity_failed": 0.008801095247408566,
+          "attack_limited": 0.9259078326005536,
+          "normal_attempts": 5113,
+          "switch_rate": 0.04038532789922193,
+          "queue_pressure": 0.1574924336539114
+        },
+        "prior32": {
+          "normal_success": 0.9127713671034617,
+          "normal_limited": 0.0778407979659691,
+          "normal_capacity_failed": 0.009387834930569137,
+          "attack_limited": 0.925289040872822,
+          "normal_attempts": 5113,
+          "switch_rate": 0.050018525379770286,
+          "queue_pressure": 0.1676858119666298
+        },
+        "q32": {
+          "normal_success": 0.9127713671034617,
+          "normal_limited": 0.0778407979659691,
+          "normal_capacity_failed": 0.009387834930569137,
+          "attack_limited": 0.925289040872822,
+          "normal_attempts": 5113,
+          "switch_rate": 0.050018525379770286,
+          "queue_pressure": 0.1676858119666298
+        }
+      }
+    },
+    "udp": {
+      "early_5_16": {
+        "global_quota": {
+          "normal_success": 0.520665083135392,
+          "normal_limited": 0.47933491686460805,
+          "normal_capacity_failed": 0.0,
+          "attack_limited": 0.6877989623525477,
+          "normal_attempts": 2105,
+          "switch_rate": 0.0,
+          "queue_pressure": 0.1248392936382162
+        },
+        "mlp16_fixed": {
+          "normal_success": 0.9453681710213777,
+          "normal_limited": 0.04275534441805225,
+          "normal_capacity_failed": 0.011876484560570071,
+          "attack_limited": 0.7997123172523887,
+          "normal_attempts": 2105,
+          "switch_rate": 0.18076644974692696,
+          "queue_pressure": 0.2238380391885168
+        },
+        "prior16": {
+          "normal_success": 0.9387173396674584,
+          "normal_limited": 0.0494061757719715,
+          "normal_capacity_failed": 0.011876484560570071,
+          "attack_limited": 0.7933198137405227,
+          "normal_attempts": 2105,
+          "switch_rate": 0.2118582791033984,
+          "queue_pressure": 0.2272093924389636
+        },
+        "q16": {
+          "normal_success": 0.9714964370546318,
+          "normal_limited": 0.011876484560570071,
+          "normal_capacity_failed": 0.0166270783847981,
+          "attack_limited": 0.7936877993779989,
+          "normal_attempts": 2105,
+          "switch_rate": 0.16196673897324657,
+          "queue_pressure": 0.24480570208513586
+        },
+        "mlp32_fixed": {
+          "normal_success": 0.9244655581947744,
+          "normal_limited": 0.03515439429928741,
+          "normal_capacity_failed": 0.040380047505938245,
+          "attack_limited": 0.745847034078712,
+          "normal_attempts": 2105,
+          "switch_rate": 0.20824295010845986,
+          "queue_pressure": 0.3069526313535518
+        },
+        "prior32": {
+          "normal_success": 0.9244655581947744,
+          "normal_limited": 0.035629453681710214,
+          "normal_capacity_failed": 0.039904988123515436,
+          "attack_limited": 0.7447978039459533,
+          "normal_attempts": 2105,
+          "switch_rate": 0.21547360809833696,
+          "queue_pressure": 0.3199774702264402
+        },
+        "q32": {
+          "normal_success": 0.9420427553444181,
+          "normal_limited": 0.01852731591448931,
+          "normal_capacity_failed": 0.039429928741092635,
+          "attack_limited": 0.7496395306354278,
+          "normal_attempts": 2105,
+          "switch_rate": 0.19161243673174258,
+          "queue_pressure": 0.3054837907084777
+        }
+      },
+      "late_16_32": {
+        "global_quota": {
+          "normal_success": 0.5268556005398111,
+          "normal_limited": 0.47314439946018894,
+          "normal_capacity_failed": 0.0,
+          "attack_limited": 0.6860270361474323,
+          "normal_attempts": 3705,
+          "switch_rate": 0.0,
+          "queue_pressure": 0.12206172525010205
+        },
+        "mlp16_fixed": {
+          "normal_success": 0.7762483130904183,
+          "normal_limited": 0.21025641025641026,
+          "normal_capacity_failed": 0.01349527665317139,
+          "attack_limited": 0.7834174074647762,
+          "normal_attempts": 3705,
+          "switch_rate": 0.13200194836824158,
+          "queue_pressure": 0.25258990704266665
+        },
+        "prior16": {
+          "normal_success": 0.7759784075573549,
+          "normal_limited": 0.20917678812415655,
+          "normal_capacity_failed": 0.014844804318488529,
+          "attack_limited": 0.7776681889592194,
+          "normal_attempts": 3705,
+          "switch_rate": 0.15002435460301997,
+          "queue_pressure": 0.2724461321277772
+        },
+        "q16": {
+          "normal_success": 0.8685560053981106,
+          "normal_limited": 0.1106612685560054,
+          "normal_capacity_failed": 0.02078272604588394,
+          "attack_limited": 0.7753431549815258,
+          "normal_attempts": 3705,
+          "switch_rate": 0.10764734534827082,
+          "queue_pressure": 0.2898132096328527
+        },
+        "mlp32_fixed": {
+          "normal_success": 0.7508771929824561,
+          "normal_limited": 0.21727395411605938,
+          "normal_capacity_failed": 0.03184885290148448,
+          "attack_limited": 0.726053952652637,
+          "normal_attempts": 3705,
+          "switch_rate": 0.138334145153434,
+          "queue_pressure": 0.2856047476857322
+        },
+        "prior32": {
+          "normal_success": 0.7568151147098515,
+          "normal_limited": 0.20917678812415655,
+          "normal_capacity_failed": 0.0340080971659919,
+          "attack_limited": 0.7283399381235964,
+          "normal_attempts": 3705,
+          "switch_rate": 0.1509985387238188,
+          "queue_pressure": 0.3069543434714422
+        },
+        "q32": {
+          "normal_success": 0.8696356275303644,
+          "normal_limited": 0.09824561403508772,
+          "normal_capacity_failed": 0.03211875843454791,
+          "attack_limited": 0.7268533984234989,
+          "normal_attempts": 3705,
+          "switch_rate": 0.10764734534827082,
+          "queue_pressure": 0.345060164974172
+        }
+      }
+    }
+  },
+  "classification": {
+    "http": {
+      "mlp16": {
+        "samples": 3724,
+        "normal": 1961,
+        "attack": 1763,
+        "accuracy": 0.7505370569280344,
+        "balanced_accuracy": 0.7485842042344145,
+        "precision": 0.7488066825775657,
+        "attack_recall": 0.7118547929665343,
+        "normal_false_positive_rate": 0.21468638449770525,
+        "f1": 0.7298633323640593,
+        "roc_auc": 0.8227849474277624,
+        "confusion_matrix": [
+          [
+            1540,
+            421
+          ],
+          [
+            508,
+            1255
+          ]
+        ]
+      },
+      "mlp32": {
+        "samples": 3724,
+        "normal": 1961,
+        "attack": 1763,
+        "accuracy": 0.755907626208378,
+        "balanced_accuracy": 0.75142143609807,
+        "precision": 0.7850467289719626,
+        "attack_recall": 0.6670448099829835,
+        "normal_false_positive_rate": 0.16420193778684344,
+        "f1": 0.7212511499540019,
+        "roc_auc": 0.8220430267701749,
+        "confusion_matrix": [
+          [
+            1639,
+            322
+          ],
+          [
+            587,
+            1176
+          ]
+        ]
+      }
+    },
+    "syn": {
+      "mlp16": {
+        "samples": 4840,
+        "normal": 3115,
+        "attack": 1725,
+        "accuracy": 0.9931818181818182,
+        "balanced_accuracy": 0.9904347826086957,
+        "precision": 1.0,
+        "attack_recall": 0.9808695652173913,
+        "normal_false_positive_rate": 0.0,
+        "f1": 0.990342405618964,
+        "roc_auc": 0.9906010654383883,
+        "confusion_matrix": [
+          [
+            3115,
+            0
+          ],
+          [
+            33,
+            1692
+          ]
+        ]
+      },
+      "mlp32": {
+        "samples": 4840,
+        "normal": 3115,
+        "attack": 1725,
+        "accuracy": 0.9929752066115702,
+        "balanced_accuracy": 0.990144927536232,
+        "precision": 1.0,
+        "attack_recall": 0.9802898550724638,
+        "normal_false_positive_rate": 0.0,
+        "f1": 0.9900468384074942,
+        "roc_auc": 0.9913603647614393,
+        "confusion_matrix": [
+          [
+            3115,
+            0
+          ],
+          [
+            34,
+            1691
+          ]
+        ]
+      }
+    },
+    "udp": {
+      "mlp16": {
+        "samples": 3560,
+        "normal": 1831,
+        "attack": 1729,
+        "accuracy": 0.8943820224719101,
+        "balanced_accuracy": 0.8949235248352786,
+        "precision": 0.874377421140011,
+        "attack_recall": 0.913823019086177,
+        "normal_false_positive_rate": 0.12397596941561988,
+        "f1": 0.8936651583710408,
+        "roc_auc": 0.9495075334852277,
+        "confusion_matrix": [
+          [
+            1604,
+            227
+          ],
+          [
+            149,
+            1580
+          ]
+        ]
+      },
+      "mlp32": {
+        "samples": 3560,
+        "normal": 1831,
+        "attack": 1729,
+        "accuracy": 0.8120786516853933,
+        "balanced_accuracy": 0.8099669309390773,
+        "precision": 0.8566621803499327,
+        "attack_recall": 0.7362637362637363,
+        "normal_false_positive_rate": 0.11632987438558165,
+        "f1": 0.7919129082426127,
+        "roc_auc": 0.9061488110900281,
+        "confusion_matrix": [
+          [
+            1618,
+            213
+          ],
+          [
+            456,
+            1273
+          ]
+        ]
+      }
+    }
+  },
+  "simulation_only": true,
+  "training_performed_here": false,
+  "duration_seconds": 32,
+  "control_seconds": 27,
+  "queue_reset_at_16_seconds": false,
+  "model_sha256": {
+    "mlp16/http": "2bddf878681cbdf8aa82317c7dce76e1c7b84fb0b90f9ef5f929840d13aa9892",
+    "mlp32/http": "454aaa7e61e500fa6bb0c0e62c9999d04c15e9d822a60e104ea8ea2286dd8be7",
+    "mlp16/syn": "2a0ced466c12a97d0a69c5d7e428fcd125928b3e3401cd698f946e52338d29d6",
+    "mlp32/syn": "87b781f471ed96d01fe71b225b61f0a8fb2bb25d5e1ba4eaffe96ae5f3638786",
+    "mlp16/udp": "14818f4b9fcf5e787720e769c5fd8451fb556d9ef3050bc23d73713fe5c00f01",
+    "mlp32/udp": "81cfbbea0d0241036d179a3a662e0108c918aa9c02164e615af2fbd8d3fc3266"
+  },
+  "old_policy_selection_sha256": "a809fd7641c5e4cf0a602be43583481bff99911cf1ce27fa10530ecdd48f93d6",
+  "new_policy_selection_sha256": "4df55769c5547519af3eb2ee8eb7f34d9d1f946820a74afb10397d090ff42e35",
+  "cache_sha256": {
+    "old": "95aaec695748246dc84c6582194df3de2ad771ff94525b07cb518f4d027f1cff",
+    "new": "d2ed2f69dfa5777d0e2fcbc6c08483f9577299d2e541f776a549371538e1c6ca"
+  },
+  "code_sha256": "2198c738482d817f87ad3e5070051aad3efee18385db30d4921f359fa87fe145"
+}

@@ -7,6 +7,7 @@
 
 # Archived evidence keeps exact bytes across platform checkouts.
 artifacts/** -text
+evidence/2026-11-12-environment-check/features.csv -text whitespace=cr-at-eol
 submission/evidence/** -text
 submission/evidence/blacklist/*.txt -whitespace
 submission/results/** -text

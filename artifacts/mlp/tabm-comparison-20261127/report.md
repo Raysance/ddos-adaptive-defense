@@ -59,7 +59,7 @@ HTTP、UDP 的主种子在长回合中多识别出少量攻击，同时也误报
 
 ## 归档入口
 
-- [完整指标与分块结果](evaluation/summary.json)、[逐窗口四组预测](evaluation/predictions.csv.gz)、[选型记录](selection.json)。
+- [完整指标与分块结果](evaluation/summary.json)、[选型记录](selection.json)。
 - [完整坐标 ROC PNG](evaluation/roc-comparison.png)、[矢量 PDF](evaluation/roc-comparison.pdf)。方块是原 MLP 的 0.5 工作点，圆点是 TabM 的 0.5 工作点；曲线展示阈值全范围，不是新部署门槛。
-- [小型 TabM 模型与训练记录](../tabm-20261127/)、[默认规模模型与训练记录](../tabm-default-20261127/)。
+- 小型与默认规模 TabM 的逐窗口预测和完整训练记录另存于完整归档。
 - 原始数据仍位于 [v4 数据](../../datasets/mlp-v4-20261121/) 和 [180 秒数据](../../datasets/q-holdout180-20261126/)，不重复复制。每份特征文件的 SHA256 写入运行记录。

@@ -102,8 +102,7 @@ def sample_files(model, evidence):
     source = SHORT / 'episodes' / CASE
     obs = evidence / 'mixed'
     obs.mkdir(exist_ok=True, parents=True)
-    info = read(source / 'plan.json')
-    save(obs / 'capture.json', {k: info[k] for k in ('episode','protocols','start','duration')})
+    copy(source / 'capture.json', obs / 'capture.json')
     copy(source / 'resources.jsonl', obs / 'resources.jsonl')
     # Same held-out difficulty and repetition for every protocol.
     for p in PROTOCOLS:
