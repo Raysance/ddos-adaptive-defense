@@ -1,4 +1,4 @@
-"""Assemble the offline source, data and frozen weights from a clean file list."""
+"""Assemble the model source, data and frozen weights from a fixed file list."""
 import gzip
 import json
 from pathlib import Path
@@ -43,8 +43,10 @@ def model_files(out):
     copy_files(LAB / 'mlp', out / 'mlp', '__init__.py train_mlp.py naive_rules.py')
     copy_files(LAB / 'qlearning', out / 'qlearning',
                '__init__.py train_q_v4.py finalize_q_v4.py q_policy_v4.py q_policy_v2.py q_replay.py global_quota.py')
-    copy_files(HERE / 'tools', out, 'evaluate.py mixed_replay.py check_training.py measure.py')
-    copy_files(HERE / 'results', out / 'results', 'mlp.csv episodes.csv policies.csv')
+    copy_files(HERE / 'tools', out,
+               'evaluate.py extract_sample.py mixed_replay.py check_training.py measure.py '
+               'guard.py live_guard.py check_live.sh validate_baseline.py')
+    copy_files(HERE / 'results', out / 'results', 'mlp.csv episodes.csv policies.csv validation.csv')
     schema = read(SHORT / 'feature-schema.json')
     (out / 'mlp_common.py').write_text(
         '"""Observation schema used by the offline classifier."""\n'
@@ -115,23 +117,6 @@ def sample_files(model, evidence):
             print(json.dumps({k:r[k] for k in ('time','ip','connection','method')}),file=dest)
     with gzip.open(source / 'traffic.pcap.gz') as src, (obs / 'traffic.pcap').open('wb') as dst:
         shutil.copyfileobj(src, dst)
-    text = (LAB / 'extract_mlp_features.py').read_text()
-    a = text.index('    plan = json.loads(')
-    b = text.index('    http = defaultdict(list)', a)
-    text = text[:a] + """    meta = json.loads((folder / 'capture.json').read_text())
-    start, duration = meta['start'], meta['duration']
-""" + text[b:]
-    text = text.replace('t, repeated, key in raw_syn_keys','t, repeated')
-    text = text[:text.index("    with (folder / 'timeline.csv')")] + text[text.index("    rows = []\n    for end"):]
-    text = text[:text.index("                row = {'episode'")] + """                row = dict(episode=meta['episode'], protocol=protocol, ip=ip, window_end=end)
-""" + text[text.index("                if protocol == 'http':"):]
-    text = text[:text.index('                    # A completed cover')] + text[text.index('                    # Only SYNs'):]
-    text = text[:text.index('def main():')].replace("plan['protocols']", "meta['protocols']").replace(
-        "plan['episode']", "meta['episode']")
-    text = text[text.index("from collections import"):].replace('import csv\n','')
-    text = '"""Extract features without accessing labels or simulation plans."""\n' + text
-    text += (HERE / 'tools/sample_main.txt').read_text(encoding='utf8')
-    (model / 'extract_sample.py').write_text(text, encoding='utf8')
 
 
 if __name__ == '__main__':

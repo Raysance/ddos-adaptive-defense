@@ -1,0 +1,6 @@
+{"second":5,"decisions":{"http":[{"ip":"10.99.0.10","risk":0.07914171,"tier":1,"block":false}],"syn":[{"ip":"10.99.0.10","risk":0.00930734,"tier":0,"block":false}],"udp":[]}}
+{"second":6,"decisions":{"http":[{"ip":"10.99.0.10","risk":0.08539044,"tier":1,"block":false}],"syn":[{"ip":"10.99.0.10","risk":0.01091043,"tier":0,"block":false}],"udp":[]}}
+{"second":7,"decisions":{"http":[{"ip":"10.99.0.10","risk":0.08539044,"tier":1,"block":false}],"syn":[{"ip":"10.99.0.10","risk":0.01091043,"tier":0,"block":false}],"udp":[]}}
+{"second":8,"decisions":{"http":[{"ip":"10.99.0.10","risk":0.07914171,"tier":1,"block":false}],"syn":[{"ip":"10.99.0.10","risk":0.00930734,"tier":0,"block":false}],"udp":[]}}
+{"second":9,"decisions":{"http":[{"ip":"10.99.0.10","risk":0.07256497,"tier":1,"block":false}],"syn":[{"ip":"10.99.0.10","risk":0.00768348,"tier":0,"block":false}],"udp":[]}}
+{"second":10,"decisions":{"http":[{"ip":"10.99.0.10","risk":0.06560114,"tier":1,"block":false}],"syn":[{"ip":"10.99.0.10","risk":0.00615573,"tier":0,"block":false}],"udp":[]}}

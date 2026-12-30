@@ -1,6 +1,6 @@
-{"policy": "no_limit", "cpu_s": 4.685, "elapsed_s": 4.689, "max_rss_mib": 561.7, "completed": {"http": 69156, "syn": 30145, "udp": 20790}}
-{"policy": "q_frozen", "cpu_s": 8.432, "elapsed_s": 8.441, "max_rss_mib": 665.9, "completed": {"http": 115481, "syn": 81304, "udp": 41145}}
-{"policy": "q_frozen", "cpu_s": 8.3, "elapsed_s": 8.323, "max_rss_mib": 664.7, "completed": {"http": 115481, "syn": 81304, "udp": 41145}}
-{"policy": "no_limit", "cpu_s": 5.676, "elapsed_s": 5.681, "max_rss_mib": 561.8, "completed": {"http": 69156, "syn": 30145, "udp": 20790}}
-{"policy": "no_limit", "cpu_s": 6.595, "elapsed_s": 6.602, "max_rss_mib": 561.9, "completed": {"http": 69156, "syn": 30145, "udp": 20790}}
-{"policy": "q_frozen", "cpu_s": 10.762, "elapsed_s": 10.772, "max_rss_mib": 665.2, "completed": {"http": 115481, "syn": 81304, "udp": 41145}}
+{"policy": "no_limit", "cpu_s": 9.382, "elapsed_s": 9.401, "cpu_pct": 99.8, "max_rss_mib": 562.6, "completed": {"http": 69156, "syn": 30145, "udp": 20790}, "trial": 1, "input_sha256": "445b3fdc13e906786f8f49eea6d59b594a8c197d6b6df50b771672059deb8d26"}
+{"policy": "q_frozen", "cpu_s": 14.147, "elapsed_s": 14.198, "cpu_pct": 99.64, "max_rss_mib": 663.1, "completed": {"http": 115481, "syn": 81304, "udp": 41145}, "trial": 1, "input_sha256": "445b3fdc13e906786f8f49eea6d59b594a8c197d6b6df50b771672059deb8d26"}
+{"policy": "q_frozen", "cpu_s": 34.843, "elapsed_s": 36.834, "cpu_pct": 94.59, "max_rss_mib": 663.8, "completed": {"http": 115481, "syn": 81304, "udp": 41145}, "trial": 2, "input_sha256": "445b3fdc13e906786f8f49eea6d59b594a8c197d6b6df50b771672059deb8d26"}
+{"policy": "no_limit", "cpu_s": 14.495, "elapsed_s": 14.821, "cpu_pct": 97.8, "max_rss_mib": 563.6, "completed": {"http": 69156, "syn": 30145, "udp": 20790}, "trial": 2, "input_sha256": "445b3fdc13e906786f8f49eea6d59b594a8c197d6b6df50b771672059deb8d26"}
+{"policy": "no_limit", "cpu_s": 15.791, "elapsed_s": 16.19, "cpu_pct": 97.54, "max_rss_mib": 563.3, "completed": {"http": 69156, "syn": 30145, "udp": 20790}, "trial": 3, "input_sha256": "445b3fdc13e906786f8f49eea6d59b594a8c197d6b6df50b771672059deb8d26"}
+{"policy": "q_frozen", "cpu_s": 11.503, "elapsed_s": 11.514, "cpu_pct": 99.9, "max_rss_mib": 666.9, "completed": {"http": 115481, "syn": 81304, "udp": 41145}, "trial": 3, "input_sha256": "445b3fdc13e906786f8f49eea6d59b594a8c197d6b6df50b771672059deb8d26"}

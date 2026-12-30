@@ -1,4 +1,4 @@
-"""Build the offline course hand-in from listed project assets only."""
+"""Assemble the course hand-in from a fixed list of project assets."""
 import argparse
 from pathlib import Path
 import shutil
@@ -18,15 +18,21 @@ def assemble(folder, paper):
     folder.mkdir(parents=True)
     copy(paper, folder / '01_项目报告.pdf')
     export(folder / '02_基础防御')
+    copy(HERE / 'tools/verify_captures.py', folder / '02_基础防御/verify_captures.py')
     model = folder / '03_模型与评估'
     model_files(model)
     evidence = folder / '04_实验证据'
     sample_files(model, evidence)
-    copy_files(BASE, evidence / 'environment',
+    # Keep the dated, original network preflight distinct from the final training run.
+    copy_files(BASE, evidence / 'preflight-20261112',
                'report.json traffic.pcap features.csv tcpdump.log syn.json udp.json')
-    copy_files(RECORD, evidence, 'mixed-link.txt process.jsonl retrained.json')
+    copy_files(RECORD, evidence, 'retrained.json captures.csv')
+    copy_files(RECORD, evidence / 'resources', 'process.jsonl resources.png')
+    copy_files(RECORD / 'monitor', evidence / 'monitor',
+               'health.txt lab.txt live.jsonl capture.jsonl versions.tsv')
+    copy(RECORD / 'mixed-link.txt', evidence / 'monitor/mixed-link.txt')
     fixed = ('access.jsonl auto-block.log iptables-save.txt nftables-live.txt '
-             'run.txt versions.tsv top.png')
+             'run.txt versions.tsv')
     for stage in ('before', 'blocked', 'restored'):
         fixed += ' ' + stage + '.pcap'
     copy_files(RECORD / 'blacklist', evidence / 'blacklist', fixed)

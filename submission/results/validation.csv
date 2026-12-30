@@ -1,0 +1,13 @@
+protocol,policy,low,high,validation_completed,completed,attempts,completion_pct,median_drain_ms
+http,no_limit,,,,69156,136122,50.8,989.16
+http,risk_prior,0.25,0.75,,111970,136122,82.26,0.2
+http,validation_rule,0.25,0.75,2190|2110|2188,111970,136122,82.26,0.2
+http,q_frozen,,,,115481,136122,84.84,146.43
+syn,no_limit,,,,30145,89734,33.59,983.23
+syn,risk_prior,0.25,0.75,,81027,89734,90.3,2.74
+syn,validation_rule,0.25,0.5,1552|1553|1552,81027,89734,90.3,2.74
+syn,q_frozen,,,,81304,89734,90.61,2.74
+udp,no_limit,,,,20790,49516,41.99,971.16
+udp,risk_prior,0.25,0.75,,37241,49516,75.21,22.57
+udp,validation_rule,0.5,0.75,827|817|856,38325,49516,77.4,27.88
+udp,q_frozen,,,,41145,49516,83.09,108.76

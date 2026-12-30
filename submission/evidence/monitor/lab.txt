@@ -1,0 +1,19 @@
+{"profile": "medium", "syn_pps": 400, "syn_burst": 100, "udp_kbytes_s": 256, "http_rps": 80, "http_burst": 40}
+{
+  "namespaces": [
+    "d9-switch",
+    "d9-client",
+    "d9-server"
+  ],
+  "hosts": {
+    "client": "10.99.0.10",
+    "server": "10.99.0.30"
+  },
+  "profile": "medium",
+  "http_ok": true,
+  "default_routes": {
+    "d9-switch": "",
+    "d9-client": "",
+    "d9-server": ""
+  }
+}
