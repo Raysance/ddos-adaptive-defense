@@ -12,9 +12,12 @@ LAB = ROOT / "ddos-lab"
 def export(out):
     out = Path(out)
     out.mkdir(exist_ok=True, parents=True)
-    for name in ("auto_block.py", "profiles.json", "check_blacklist.py", "check_monitor.py",
-                 "pcap_features.py"):
+    for name in ("auto_block.py", "cdn.py", "profiles.json", "check_blacklist.py",
+                 "check_monitor.py", "pcap_features.py"):
         shutil.copyfile(LAB / name, out / name)
+    (out / "cdn").mkdir(exist_ok=True)
+    for name in ("nginx-edge.conf", "nginx-origin.conf"):
+        shutil.copyfile(LAB / "cdn" / name, out / "cdn" / name)
     source = (LAB / "labctl.py").read_text(encoding="utf-8")
     a, b = source.index("PYTHON = "), source.index("NAMES = ")
     source = source[:a] + (
@@ -42,7 +45,12 @@ def export(out):
     backend = (LAB / "services.py").read_text(encoding="utf-8")
     backend = '"""Loopback HTTP backend for the isolated health check."""\n' + backend[
         backend.index("import hashlib"):backend.index("def sink()")
-    ].rstrip() + "\n\n\nif __name__ == '__main__':\n    http()\n"
+    ].rstrip() + (
+        "\n\n\nif __name__ == '__main__':\n"
+        "    if sys.argv[1] == 'http':\n"
+        "        http(sys.argv[2] if len(sys.argv) > 2 else '127.0.0.1',\n"
+        "             int(sys.argv[3]) if len(sys.argv) > 3 else 8080)\n"
+    )
     (out / "services.py").write_text(backend, encoding="utf-8")
     config = out / "config"
     config.mkdir(exist_ok=True)

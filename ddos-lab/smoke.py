@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import sys
 import time
 import traceback
 
@@ -179,5 +180,30 @@ with ThreadPoolExecutor(max_workers=8) as pool:
         raise SystemExit(0 if report['passed'] else 1)
 
 
+def cdn_main():
+    """Functional check of an active CDN layer (`cdn.py up` already running)."""
+    if os.geteuid() != 0:
+        raise SystemExit('请使用 sudo .venv/bin/python smoke.py --cdn')
+    import cdn
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    output = lab.RESULTS / ('cdn-smoke-' + stamp)
+    try:
+        report = cdn.verify(output)
+    except Exception as exc:
+        output.mkdir(parents=True, exist_ok=True)
+        report = {'utc': stamp, 'passed': False,
+                  'checks': [{'check': '异常', 'passed': False, 'detail': str(exc),
+                              'traceback': traceback.format_exc()}],
+                  'scope': 'CDN 功能检查'}
+        (output / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+        print(traceback.format_exc(), flush=True)
+    print(json.dumps({'passed': report['passed'], 'report': str(output / 'report.json')},
+                     ensure_ascii=False))
+    raise SystemExit(0 if report['passed'] else 1)
+
+
 if __name__ == '__main__':
-    main()
+    if '--cdn' in sys.argv[1:]:
+        cdn_main()
+    else:
+        main()

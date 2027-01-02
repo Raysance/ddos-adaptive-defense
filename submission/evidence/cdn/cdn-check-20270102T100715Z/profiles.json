@@ -1,0 +1,5 @@
+{
+  "loose": {"syn_pps": 1000, "syn_burst": 200, "udp_kbytes_s": 512, "http_rps": 200, "http_burst": 100},
+  "medium": {"syn_pps": 400, "syn_burst": 100, "udp_kbytes_s": 256, "http_rps": 80, "http_burst": 40},
+  "strict": {"syn_pps": 100, "syn_burst": 50, "udp_kbytes_s": 64, "http_rps": 20, "http_burst": 10}
+}

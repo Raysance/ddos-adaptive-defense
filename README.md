@@ -15,6 +15,8 @@
 | 基础防火墙、黑名单与实机检查 | [实验环境](ddos-lab/README.md) · [labctl.py](ddos-lab/labctl.py) |
 | MLP 风险评分、规则对照 | [mlp/](ddos-lab/mlp/) · [分类结果](artifacts/mlp/mlp-v4-20261121/report.md) |
 | Q 表训练与策略导出 | [qlearning/](ddos-lab/qlearning/) · [训练方法](docs/q-final-20261123.md) |
+| 无监督异常检测 | [anomaly/](ddos-lab/anomaly/) · [方法](docs/anomaly-detection.md) |
+| Nginx CDN 集成 | [cdn.py](ddos-lab/cdn.py) · [说明](docs/cdn-integration.md) |
 | 复现海报结果 | [离线评估](ddos-lab/README.md#离线复现) · [评估代码](ddos-lab/evaluation/) · [测试](ddos-lab/tests/) |
 | 修改演示或海报 | [Demo 源码](demo/) · [绘图](ddos-lab/figures/) · [LaTeX](artifacts/poster/poster-a0-latex-20261127/) |
 

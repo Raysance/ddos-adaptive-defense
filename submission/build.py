@@ -78,6 +78,10 @@ def assemble(folder, paper):
     for stage in ('before', 'blocked', 'restored'):
         fixed += ' ' + stage + '.pcap'
     copy_files(RECORD / 'blacklist', evidence / 'blacklist', fixed)
+    cdn = RECORD / 'cdn'
+    for path in sorted(cdn.rglob('*')):
+        if path.is_file():
+            copy(path, evidence / 'cdn' / path.relative_to(cdn))
     for path in folder.rglob('*.py'):
         compile(path.read_text(encoding='utf8'), str(path.relative_to(folder)), 'exec')
 

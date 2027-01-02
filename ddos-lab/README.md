@@ -7,6 +7,8 @@
 | 风险识别 | [mlp/train_mlp.py](mlp/train_mlp.py) 按协议训练。主模型用三档混合训练集 `mixed_full`。[TabM](tabm_trial/) 只用于对照。 |
 | 限额决策 | [训练](qlearning/train_q_v4.py) → [导出](qlearning/finalize_q_v4.py)。V4 复用 `q_policy_v2.py` 的状态定义与训练逻辑。最终动作表是每个协议的 `policy.npy`。 |
 | 离线评估 | [evaluate_q_long.py](evaluation/evaluate_q_long.py) 对应海报的 180 秒回合。`evaluate_q_duration.py` 负责 32 秒对照。 |
+| 无监督异常检测 | [anomaly/](anomaly/)（K-Means 与 AutoEncoder，无标签拟合）。说明见 [方法](../docs/anomaly-detection.md)。 |
+| Nginx CDN 集成 | [cdn.py](cdn.py)、[cdn/](cdn/)（边缘缓存、后端分发、源站隐藏）。说明见 [方法](../docs/cdn-integration.md)。 |
 
 ## 离线复现
 
@@ -25,6 +27,36 @@ python -m evaluation.evaluate_q_long \
 [原始报告](../artifacts/qlearning/q180-20261126/evaluation/report.md)中，人工分档是 `risk_prior`，Q 表是 `q_frozen`。两者共用冻结的 MLP，各自维护限额和队列。训练输入沿用了 `q-replay-v1` 的缓存，最终模型是 [q-final](../artifacts/qlearning/q-final-20261123/)。
 
 需要重训时，在本目录运行 `python -m mlp.train_mlp ../artifacts/datasets/mlp-v4-20261121 --output results/mlp-new`。[Q 表训练](../docs/q-final-20261123.md#复现)单独执行。[Windows 入口](windows/)使用同一套离线代码。
+
+### 无监督异常检测
+
+与 MLP 使用同一份归档特征，拟合阶段不读取标签：
+
+```bash
+cd ddos-lab
+python -m anomaly.train_anomaly ../artifacts/datasets/mlp-v4-20261121 \
+  --output results/anomaly-v1
+python -m anomaly.evaluate_anomaly results/anomaly-v1 \
+  --dataset ../artifacts/datasets/mlp-v4-20261121 \
+  --holdout ../artifacts/datasets/q-holdout180-20261126 \
+  --mlp-predictions ../artifacts/mlp/mlp-v4-20261121/predictions.csv \
+  --output results/anomaly-v1-eval
+python -m anomaly.report_anomaly results/anomaly-v1-eval \
+  --output results/anomaly-v1-report
+```
+
+### Nginx CDN 集成（可选叠加模式）
+
+在基础实验网络已启动（`./lab up`）后，从 Ubuntu 内以 sudo 运行：
+
+```bash
+cd /home/ubuntu/ddos-lab
+sudo .venv/bin/python cdn.py up        # 创建 d9-edge，启动三个后端并切换源站 Nginx 配置
+sudo .venv/bin/python cdn.py check     # 缓存、分发、源站隐藏、边缘黑名单核验
+sudo .venv/bin/python cdn.py down      # 恢复基础模式（先于 labctl.py down 执行）
+```
+
+Mac 端对应 `./lab cdn-up`、`./lab cdn-status`、`./lab cdn-check`、`./lab cdn-down`。基础模式（不启用 CDN）的 `smoke.py` 流程与之前一致；CDN 模式下运行 `sudo .venv/bin/python smoke.py --cdn`。细节见 [CDN 说明](../docs/cdn-integration.md)。
 
 ## 从 Mac 使用
 
@@ -81,7 +113,7 @@ Nginx 仅由实验脚本在服务器 namespace 中启动；VM 默认 Nginx、Red
 
 这些是初始参数，带突发额度，不能直接当成测量结果。具体 burst 值在 `profiles.json`。HTTP 限速以请求为单位，超限返回 429；不是只限制 TCP 连接。三档共用 iptables 单源 SYN 限速（50 包/秒，burst 100）、nftables 非法协议过滤和黑名单。所有规则仅影响 `d9-server`。
 
-Nginx 在这里负责 HTTP 请求级限速。它不是 CDN 扩展的完成证明，也没有开启缓存。
+Nginx 在这里负责 HTTP 请求级限速。基础模式没有缓存；CDN 叠加模式（`cdn.py up`，见下文）增加边缘缓存、多后端分发和源站隐藏。
 
 ```bash
 # 在 Mac 临时封禁/解封实验 IP，默认封禁 60 秒
@@ -134,6 +166,9 @@ Ubuntu 26.04 的 TShark 安全配置限制直接读取 home 下的文件，示�
 | `smoke.py` | 集成功能检查、生成 PCAP 和 JSON 报告 |
 | `pcap_features.py` | PCAP 特征导出 |
 | `qtable.py` | Q 表状态编号与更新基础代码 |
+| `anomaly/` | 无监督异常检测（K-Means、AutoEncoder）训练、评估与报告 |
+| `cdn.py`、`cdn/` | CDN 叠加模式：边缘 Nginx 模板、源站 Nginx 模板、启停与核验 |
+| `auto_block.py` | 访问日志滑动窗口监控；默认源站模式，CDN 模式在边缘命名空间运行 |
 | `run/` | 运行日志和临时配置 |
 | `results/` | 版本清单、抓包、特征和检查报告 |
 

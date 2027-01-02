@@ -105,13 +105,31 @@ Nginx 监听 80 端口，按站点限速并将通过的 HTTP 请求转发至本�
 \stoptable
 
 封禁期间只抓到两次 SYN，均无 SYN+ACK。写入黑名单约 66 秒后的首次复测收到 HTTP 200。表中资源数据来自虚拟机三个时刻的 \texttt{top} 采样，终端记录与对应抓包见实验证据目录下的 \fname{blacklist}。
+
+\subsection{Nginx CDN 集成}
+在不改动基础模式的前提下，实验增加了可选的 CDN 叠加模式。客户端只访问边缘节点 \texttt{d9-edge}（\texttt{10.99.0.50}），边缘 Nginx 开启 \texttt{proxy\_cache} 缓存响应并覆盖 \texttt{X-Forwarded-For} 后转发到源站 \texttt{d9-server}（\texttt{10.99.0.30}）。源站 nftables 只接受来自边缘的 TCP 80 与 8081--8083 流量，其余来源丢弃并计数，客户端无法直连或绕过边缘访问源站。源站 Nginx 将请求轮询分发到 10.99.0.30 上的三个后端（8081--8083），并保留三档 \texttt{limit\_req} 限速。由于源站看到的源地址恒为边缘，按客户端地址的黑名单由边缘维护：边缘读取自身访问日志，60 秒内达到 1,000 次请求时加入边缘 nftables 黑名单 60 秒。
+
+\starttable{CDN 功能核验（隔离网络，\texttt{cdn.py check} 与 \texttt{smoke.py --cdn} 结果一致）}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+检查 & 实测结果 \\
+\midrule
+边缘缓存 & 同一 URL 首次 \texttt{X-Cache-Status} 为 MISS，再次为 HIT；响应头 \texttt{X-CDN-Edge} 为 10.99.0.50 \\
+请求分发 & 6 次绕过缓存的请求依次由 8082、8083、8081、8082、8083、8081 处理，源站日志 \texttt{upstream} 覆盖三个后端 \\
+源 IP 隐藏 & 客户端直连源站超时（curl 退出码 28），\texttt{origin\_direct} 丢弃计数增加 1；源站日志 \texttt{peer} 仅 10.99.0.50、\texttt{ip} 为真实客户端 10.99.0.10；伪造的 \texttt{X-Forwarded-For} 被边缘覆盖 \\
+边缘黑名单 & 封禁 10.99.0.10 后经边缘访问超时且 \texttt{blacklisted} 计数增加，解封后恢复 HTTP 200 \\
+\bottomrule
+\end{tabularx}
+\stoptable
+
+两次检查的抓包、访问日志、渲染后的 Nginx 配置和检查报告保存在实验证据目录的 \fname{cdn} 下。以上结果只验证缓存、请求分发、源站隐藏与边缘封禁功能，不代表 CDN 对防御效果的提升。
 \clearpage
 
 \section{按协议识别攻击流量}
 \subsection{从抓包到分类样本}
 HTTP 连接建立时也会出现 SYN。若把同一来源的所有包都归为 HTTP，便看不到建连阶段的异常。我们按观测对象分开统计。HTTP 在入口日志中按请求计数，SYN 和 UDP 在抓包中按报文计数。一个 IP 可以同时出现在不同协议的特征表中。
 
-每秒回看过去 5 秒，为窗口内有记录的每个源计算三个特征。源地址用来关联报文和查询限额。分类器只读取表~3 的统计量，训练标签取正常 0 或攻击 1。
+每秒回看过去 5 秒，为窗口内有记录的每个源计算三个特征。源地址用来关联报文和查询限额。分类器只读取表~4 的统计量，训练标签取正常 0 或攻击 1。
 
 \starttable{每个活跃源的五秒窗口特征}
 \begin{tabularx}{\linewidth}{@{}lP{47mm}Y@{}}
@@ -264,7 +282,7 @@ UDP & $36.00\%\to20.30\%$ & $58.01\%\to16.91\%$ & $20{,}790\to41{,}145$\\
 
 \par\begingroup\centering
 \includegraphics[width=.734\linewidth]{server.png}\par
-\captionof{figure}{上半部为双节点实测，下半部为表~7 的历史流量回放结果。}\endgroup
+\captionof{figure}{上半部为双节点实测，下半部为表~8 的历史流量回放结果。}\endgroup
 \clearpage
 
 \subsection{人工分档的阈值与队列恢复}
@@ -375,6 +393,12 @@ sudo python3 -B labctl.py profile strict
 sudo python3 -B labctl.py status
 sudo python3 -B labctl.py down
 \end{terminal}
+启用 CDN 叠加模式时，在 \fname{labctl.py up} 之后运行下列命令，并在关闭基础网络前先执行 \fname{cdn.py down}。
+\begin{terminal}
+sudo python3 -B cdn.py up
+sudo python3 -B cdn.py check
+sudo python3 -B cdn.py down
+\end{terminal}
 已安装 \href{https://docs.snort.org/start/inspection}{Snort 3} 时可离线核对端口和 DNS 响应标志。仅对此存档跳过校验和检查。
 \begin{terminal}
 snort -q -k none -A alert_fast -R config/observe.rules \
@@ -394,7 +418,7 @@ python3 -B sensitivity.py | diff -u results/sensitivity.csv -
 \end{terminal}
 用有 sudo 权限的普通用户执行。临时 Redis 仅用本地套接字，实时与历史记录分别导出到 \fname{live-check} 下的 \fname{live.jsonl} 和 \fname{capture.jsonl}。实机采样见 \fname{server.json}。
 
-脚本依次复核 412 个窗口、七种策略共 378 条结果、表~9 和表~10。敏感性表一致时 \texttt{diff} 无输出。
+脚本依次复核 412 个窗口、七种策略共 378 条结果、表~10 和表~11。敏感性表一致时 \texttt{diff} 无输出。
 
 \subsection*{A.3\quad 训练与资源测量}
 \begin{terminal}

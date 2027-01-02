@@ -1,6 +1,6 @@
 # 项目报告与实验结果
 
-[项目报告](docs/项目报告.pdf) 的第 2 页记录基础防御与抓包，第 3 至 4 页说明 MLP 与 Q 表，第 5 至 8 页给出对照实验和监控结果，第 9 页是操作手册。
+[项目报告](docs/项目报告.pdf) 的第 2 页记录基础防御与抓包，第 3 页记录 Nginx CDN 集成，第 4 至 5 页说明 MLP 与 Q 表，第 6 至 8 页给出对照实验和资源开销，第 9 页是策略分析与防御联动，第 10 至 11 页是操作手册。
 
 | 记录 | 文件 |
 | --- | --- |
@@ -13,6 +13,7 @@
 | 人工分档与队列恢复 | [验证集选阈和测试集排空时间](results/validation.csv) |
 | 虚拟机实测与临时阻断 | [健康请求和恢复记录](evidence/server.json)、[终端截图](evidence/server.png) |
 | 回放开销与复训 | [终端截图](evidence/resources.png)、[逐次测量](evidence/process.jsonl)、[权重核对](evidence/retrained.json) |
+| Nginx CDN 缓存、分发与源站隐藏 | [检查报告](evidence/cdn/cdn-check-20270102T100715Z/report.json)、[抓包、日志与配置](evidence/cdn/) |
 
 在仓库根目录使用 Python 3.11 以上版本和 NumPy 生成压缩包。请选择新的输出路径。
 

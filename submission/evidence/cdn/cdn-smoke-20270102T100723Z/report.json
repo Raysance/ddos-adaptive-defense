@@ -1,0 +1,78 @@
+{
+  "utc": "20270102T100726Z",
+  "passed": true,
+  "edge_ip": "10.99.0.50",
+  "origin_ip": "10.99.0.30",
+  "backends": [
+    "10.99.0.30:8081",
+    "10.99.0.30:8082",
+    "10.99.0.30:8083"
+  ],
+  "checks": [
+    {
+      "check": "CDN 边缘缓存",
+      "passed": true,
+      "detail": {
+        "first": "MISS",
+        "second": "HIT"
+      }
+    },
+    {
+      "check": "请求分发到多个后端",
+      "passed": true,
+      "detail": {
+        "x_backend_id_sequence": [
+          "10.99.0.30:8082",
+          "10.99.0.30:8083",
+          "10.99.0.30:8081",
+          "10.99.0.30:8082",
+          "10.99.0.30:8083",
+          "10.99.0.30:8081"
+        ],
+        "distinct": [
+          "10.99.0.30:8081",
+          "10.99.0.30:8082",
+          "10.99.0.30:8083"
+        ]
+      }
+    },
+    {
+      "check": "源 IP 隐藏与转发来源校验",
+      "passed": true,
+      "detail": {
+        "direct_origin_curl_exit": 28,
+        "origin_direct_drops": 1,
+        "origin_peer_values": [
+          "10.99.0.50"
+        ],
+        "origin_logged_client_ip": [
+          "10.99.0.10"
+        ],
+        "spoofed_xff_ignored": true,
+        "origin_upstreams": [
+          "10.99.0.30:8081",
+          "10.99.0.30:8082",
+          "10.99.0.30:8083"
+        ]
+      }
+    },
+    {
+      "check": "边缘黑名单及恢复",
+      "passed": true,
+      "detail": {
+        "blocked_curl_exit": 28,
+        "blacklisted_counter_before": 2
+      }
+    },
+    {
+      "check": "抓包证据",
+      "passed": true,
+      "detail": {
+        "edge_pcap": "edge.pcap",
+        "origin_pcap": "origin.pcap",
+        "note": "源站抓包可看到客户端直连 SYN（被 nftables 丢弃、无响应），所有成功连接的另一端均为边缘 10.99.0.50"
+      }
+    }
+  ],
+  "scope": "CDN 边缘缓存、请求分发、源站隐藏与边缘黑名单的功能检查；不代表防御效果对比"
+}

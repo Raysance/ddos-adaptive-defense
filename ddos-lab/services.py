@@ -13,6 +13,7 @@ RUN = Path(__file__).resolve().parent / 'run'
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
+    backend_id = '127.0.0.1:8080'
 
     def do_GET(self):
         if self.path.split('?')[0] == '/work':
@@ -22,6 +23,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(body)))
+        self.send_header('X-Backend-Id', self.backend_id)
         self.end_headers()
         self.wfile.write(body)
 
@@ -38,8 +40,9 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def http():
-    ThreadingHTTPServer(('127.0.0.1', 8080), Handler).serve_forever()
+def http(host='127.0.0.1', port=8080):
+    Handler.backend_id = f'{host}:{port}'
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
 
 
 def sink():
@@ -74,4 +77,9 @@ def dns():
 
 
 if __name__ == '__main__':
-    {'http': http, 'sink': sink, 'dns': dns}[sys.argv[1]]()
+    if sys.argv[1] == 'http':
+        # Optional host/port allow the CDN experiment to run several backends.
+        http(sys.argv[2] if len(sys.argv) > 2 else '127.0.0.1',
+             int(sys.argv[3]) if len(sys.argv) > 3 else 8080)
+    else:
+        {'sink': sink, 'dns': dns}[sys.argv[1]]()

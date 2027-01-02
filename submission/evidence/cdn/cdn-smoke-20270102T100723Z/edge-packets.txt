@@ -1,0 +1,123 @@
+1798884443.702715 IP 10.99.0.10.57370 > 10.99.0.50.80: Flags [S], seq 314774114, win 64240, options [mss 1460,sackOK,TS val 903888406 ecr 0,nop,wscale 7], length 0
+1798884443.702817 IP 10.99.0.50.80 > 10.99.0.10.57370: Flags [S.], seq 3320460670, ack 314774115, win 65160, options [mss 1460,sackOK,TS val 869850842 ecr 903888406,nop,wscale 7], length 0
+1798884443.702848 IP 10.99.0.10.57370 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888406 ecr 869850842], length 0
+1798884443.702993 IP 10.99.0.10.57370 > 10.99.0.50.80: Flags [P.], seq 1:111, ack 1, win 502, options [nop,nop,TS val 903888406 ecr 869850842], length 110: HTTP: GET /health?cdn-probe=1798884443234630882 HTTP/1.1
+1798884443.703002 IP 10.99.0.50.80 > 10.99.0.10.57370: Flags [.], ack 111, win 509, options [nop,nop,TS val 869850842 ecr 903888406], length 0
+1798884443.703268 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [S], seq 453713549, win 64240, options [mss 1460,sackOK,TS val 2591681728 ecr 0,nop,wscale 7], length 0
+1798884443.703468 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [S.], seq 627221414, ack 453713550, win 65160, options [mss 1460,sackOK,TS val 549009030 ecr 2591681728,nop,wscale 7], length 0
+1798884443.703487 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 2591681728 ecr 549009030], length 0
+1798884443.703563 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 1:163, ack 1, win 502, options [nop,nop,TS val 2591681729 ecr 549009030], length 162: HTTP: GET /health?cdn-probe=1798884443234630882 HTTP/1.1
+1798884443.703588 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [.], ack 163, win 508, options [nop,nop,TS val 549009031 ecr 2591681729], length 0
+1798884443.705580 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 1:230, ack 163, win 508, options [nop,nop,TS val 549009033 ecr 2591681729], length 229: HTTP: HTTP/1.1 200 OK
+1798884443.705623 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 230, win 501, options [nop,nop,TS val 2591681731 ecr 549009033], length 0
+1798884443.707211 IP 10.99.0.50.80 > 10.99.0.10.57370: Flags [P.], seq 1:276, ack 111, win 509, options [nop,nop,TS val 869850846 ecr 903888406], length 275: HTTP: HTTP/1.1 200 OK
+1798884443.707272 IP 10.99.0.10.57370 > 10.99.0.50.80: Flags [.], ack 276, win 501, options [nop,nop,TS val 903888410 ecr 869850846], length 0
+1798884443.707507 IP 10.99.0.10.57370 > 10.99.0.50.80: Flags [F.], seq 111, ack 276, win 501, options [nop,nop,TS val 903888410 ecr 869850846], length 0
+1798884443.707573 IP 10.99.0.50.80 > 10.99.0.10.57370: Flags [F.], seq 276, ack 112, win 509, options [nop,nop,TS val 869850847 ecr 903888410], length 0
+1798884443.707603 IP 10.99.0.10.57370 > 10.99.0.50.80: Flags [.], ack 277, win 501, options [nop,nop,TS val 903888411 ecr 869850847], length 0
+1798884443.719204 IP 10.99.0.10.57382 > 10.99.0.50.80: Flags [S], seq 3897470523, win 64240, options [mss 1460,sackOK,TS val 903888422 ecr 0,nop,wscale 7], length 0
+1798884443.719320 IP 10.99.0.50.80 > 10.99.0.10.57382: Flags [S.], seq 2436212153, ack 3897470524, win 65160, options [mss 1460,sackOK,TS val 869850858 ecr 903888422,nop,wscale 7], length 0
+1798884443.719347 IP 10.99.0.10.57382 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888422 ecr 869850858], length 0
+1798884443.719512 IP 10.99.0.10.57382 > 10.99.0.50.80: Flags [P.], seq 1:111, ack 1, win 502, options [nop,nop,TS val 903888423 ecr 869850858], length 110: HTTP: GET /health?cdn-probe=1798884443234630882 HTTP/1.1
+1798884443.719522 IP 10.99.0.50.80 > 10.99.0.10.57382: Flags [.], ack 111, win 509, options [nop,nop,TS val 869850859 ecr 903888423], length 0
+1798884443.719583 IP 10.99.0.50.80 > 10.99.0.10.57382: Flags [P.], seq 1:275, ack 111, win 509, options [nop,nop,TS val 869850859 ecr 903888423], length 274: HTTP: HTTP/1.1 200 OK
+1798884443.719652 IP 10.99.0.10.57382 > 10.99.0.50.80: Flags [.], ack 275, win 501, options [nop,nop,TS val 903888423 ecr 869850859], length 0
+1798884443.719861 IP 10.99.0.10.57382 > 10.99.0.50.80: Flags [F.], seq 111, ack 275, win 501, options [nop,nop,TS val 903888423 ecr 869850859], length 0
+1798884443.719934 IP 10.99.0.50.80 > 10.99.0.10.57382: Flags [F.], seq 275, ack 112, win 509, options [nop,nop,TS val 869850859 ecr 903888423], length 0
+1798884443.719963 IP 10.99.0.10.57382 > 10.99.0.50.80: Flags [.], ack 276, win 501, options [nop,nop,TS val 903888423 ecr 869850859], length 0
+1798884443.731301 IP 10.99.0.10.57388 > 10.99.0.50.80: Flags [S], seq 1644420320, win 64240, options [mss 1460,sackOK,TS val 903888434 ecr 0,nop,wscale 7], length 0
+1798884443.731315 IP 10.99.0.50.80 > 10.99.0.10.57388: Flags [S.], seq 4007177698, ack 1644420321, win 65160, options [mss 1460,sackOK,TS val 869850870 ecr 903888434,nop,wscale 7], length 0
+1798884443.731335 IP 10.99.0.10.57388 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888434 ecr 869850870], length 0
+1798884443.731415 IP 10.99.0.10.57388 > 10.99.0.50.80: Flags [P.], seq 1:138, ack 1, win 502, options [nop,nop,TS val 903888434 ecr 869850870], length 137: HTTP: GET /health?cdn-round=1798884443234630882-0 HTTP/1.1
+1798884443.731432 IP 10.99.0.50.80 > 10.99.0.10.57388: Flags [.], ack 138, win 508, options [nop,nop,TS val 869850870 ecr 903888434], length 0
+1798884443.731485 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 163:352, ack 230, win 501, options [nop,nop,TS val 2591681756 ecr 549009033], length 189: HTTP: GET /health?cdn-round=1798884443234630882-0 HTTP/1.1
+1798884443.732653 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 230:424, ack 352, win 507, options [nop,nop,TS val 549009060 ecr 2591681756], length 194: HTTP: HTTP/1.1 200 OK
+1798884443.732730 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 424:459, ack 352, win 507, options [nop,nop,TS val 549009060 ecr 2591681756], length 35: HTTP
+1798884443.732766 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 459, win 501, options [nop,nop,TS val 2591681758 ecr 549009060], length 0
+1798884443.732835 IP 10.99.0.50.80 > 10.99.0.10.57388: Flags [P.], seq 1:278, ack 138, win 508, options [nop,nop,TS val 869850872 ecr 903888434], length 277: HTTP: HTTP/1.1 200 OK
+1798884443.732887 IP 10.99.0.10.57388 > 10.99.0.50.80: Flags [.], ack 278, win 501, options [nop,nop,TS val 903888436 ecr 869850872], length 0
+1798884443.733070 IP 10.99.0.10.57388 > 10.99.0.50.80: Flags [F.], seq 138, ack 278, win 501, options [nop,nop,TS val 903888436 ecr 869850872], length 0
+1798884443.733170 IP 10.99.0.50.80 > 10.99.0.10.57388: Flags [F.], seq 278, ack 139, win 508, options [nop,nop,TS val 869850872 ecr 903888436], length 0
+1798884443.733201 IP 10.99.0.10.57388 > 10.99.0.50.80: Flags [.], ack 279, win 501, options [nop,nop,TS val 903888436 ecr 869850872], length 0
+1798884443.744264 IP 10.99.0.10.57402 > 10.99.0.50.80: Flags [S], seq 1875702015, win 64240, options [mss 1460,sackOK,TS val 903888447 ecr 0,nop,wscale 7], length 0
+1798884443.745972 IP 10.99.0.50.80 > 10.99.0.10.57402: Flags [S.], seq 2011762740, ack 1875702016, win 65160, options [mss 1460,sackOK,TS val 869850885 ecr 903888447,nop,wscale 7], length 0
+1798884443.746002 IP 10.99.0.10.57402 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888449 ecr 869850885], length 0
+1798884443.746219 IP 10.99.0.10.57402 > 10.99.0.50.80: Flags [P.], seq 1:138, ack 1, win 502, options [nop,nop,TS val 903888449 ecr 869850885], length 137: HTTP: GET /health?cdn-round=1798884443234630882-1 HTTP/1.1
+1798884443.746230 IP 10.99.0.50.80 > 10.99.0.10.57402: Flags [.], ack 138, win 508, options [nop,nop,TS val 869850885 ecr 903888449], length 0
+1798884443.746273 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 352:541, ack 459, win 501, options [nop,nop,TS val 2591681771 ecr 549009060], length 189: HTTP: GET /health?cdn-round=1798884443234630882-1 HTTP/1.1
+1798884443.747395 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 459:688, ack 541, win 506, options [nop,nop,TS val 549009074 ecr 2591681771], length 229: HTTP: HTTP/1.1 200 OK
+1798884443.747494 IP 10.99.0.50.80 > 10.99.0.10.57402: Flags [P.], seq 1:278, ack 138, win 508, options [nop,nop,TS val 869850886 ecr 903888449], length 277: HTTP: HTTP/1.1 200 OK
+1798884443.747551 IP 10.99.0.10.57402 > 10.99.0.50.80: Flags [.], ack 278, win 501, options [nop,nop,TS val 903888451 ecr 869850886], length 0
+1798884443.747772 IP 10.99.0.10.57402 > 10.99.0.50.80: Flags [F.], seq 138, ack 278, win 501, options [nop,nop,TS val 903888451 ecr 869850886], length 0
+1798884443.747839 IP 10.99.0.50.80 > 10.99.0.10.57402: Flags [F.], seq 278, ack 139, win 508, options [nop,nop,TS val 869850887 ecr 903888451], length 0
+1798884443.747867 IP 10.99.0.10.57402 > 10.99.0.50.80: Flags [.], ack 279, win 501, options [nop,nop,TS val 903888451 ecr 869850887], length 0
+1798884443.759457 IP 10.99.0.10.57404 > 10.99.0.50.80: Flags [S], seq 2739199070, win 64240, options [mss 1460,sackOK,TS val 903888462 ecr 0,nop,wscale 7], length 0
+1798884443.759541 IP 10.99.0.50.80 > 10.99.0.10.57404: Flags [S.], seq 3300628349, ack 2739199071, win 65160, options [mss 1460,sackOK,TS val 869850899 ecr 903888462,nop,wscale 7], length 0
+1798884443.759568 IP 10.99.0.10.57404 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888463 ecr 869850899], length 0
+1798884443.759651 IP 10.99.0.10.57404 > 10.99.0.50.80: Flags [P.], seq 1:138, ack 1, win 502, options [nop,nop,TS val 903888463 ecr 869850899], length 137: HTTP: GET /health?cdn-round=1798884443234630882-2 HTTP/1.1
+1798884443.759660 IP 10.99.0.50.80 > 10.99.0.10.57404: Flags [.], ack 138, win 508, options [nop,nop,TS val 869850899 ecr 903888463], length 0
+1798884443.759720 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 541:730, ack 688, win 501, options [nop,nop,TS val 2591681785 ecr 549009074], length 189: HTTP: GET /health?cdn-round=1798884443234630882-2 HTTP/1.1
+1798884443.760249 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 688:882, ack 730, win 505, options [nop,nop,TS val 549009087 ecr 2591681785], length 194: HTTP: HTTP/1.1 200 OK
+1798884443.760320 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 882:917, ack 730, win 505, options [nop,nop,TS val 549009087 ecr 2591681785], length 35: HTTP
+1798884443.760353 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 917, win 501, options [nop,nop,TS val 2591681785 ecr 549009087], length 0
+1798884443.760407 IP 10.99.0.50.80 > 10.99.0.10.57404: Flags [P.], seq 1:278, ack 138, win 508, options [nop,nop,TS val 869850899 ecr 903888463], length 277: HTTP: HTTP/1.1 200 OK
+1798884443.760458 IP 10.99.0.10.57404 > 10.99.0.50.80: Flags [.], ack 278, win 501, options [nop,nop,TS val 903888463 ecr 869850899], length 0
+1798884443.760640 IP 10.99.0.10.57404 > 10.99.0.50.80: Flags [F.], seq 138, ack 278, win 501, options [nop,nop,TS val 903888464 ecr 869850899], length 0
+1798884443.760751 IP 10.99.0.50.80 > 10.99.0.10.57404: Flags [F.], seq 278, ack 139, win 508, options [nop,nop,TS val 869850900 ecr 903888464], length 0
+1798884443.760781 IP 10.99.0.10.57404 > 10.99.0.50.80: Flags [.], ack 279, win 501, options [nop,nop,TS val 903888464 ecr 869850900], length 0
+1798884443.772431 IP 10.99.0.10.57410 > 10.99.0.50.80: Flags [S], seq 821583092, win 64240, options [mss 1460,sackOK,TS val 903888475 ecr 0,nop,wscale 7], length 0
+1798884443.772515 IP 10.99.0.50.80 > 10.99.0.10.57410: Flags [S.], seq 4268867273, ack 821583093, win 65160, options [mss 1460,sackOK,TS val 869850912 ecr 903888475,nop,wscale 7], length 0
+1798884443.772541 IP 10.99.0.10.57410 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888476 ecr 869850912], length 0
+1798884443.772675 IP 10.99.0.10.57410 > 10.99.0.50.80: Flags [P.], seq 1:138, ack 1, win 502, options [nop,nop,TS val 903888476 ecr 869850912], length 137: HTTP: GET /health?cdn-round=1798884443234630882-3 HTTP/1.1
+1798884443.772685 IP 10.99.0.50.80 > 10.99.0.10.57410: Flags [.], ack 138, win 508, options [nop,nop,TS val 869850912 ecr 903888476], length 0
+1798884443.772721 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 730:919, ack 917, win 501, options [nop,nop,TS val 2591681798 ecr 549009087], length 189: HTTP: GET /health?cdn-round=1798884443234630882-3 HTTP/1.1
+1798884443.773197 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 917:1111, ack 919, win 504, options [nop,nop,TS val 549009100 ecr 2591681798], length 194: HTTP: HTTP/1.1 200 OK
+1798884443.773265 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 1111:1146, ack 919, win 504, options [nop,nop,TS val 549009100 ecr 2591681798], length 35: HTTP
+1798884443.773289 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 1146, win 501, options [nop,nop,TS val 2591681798 ecr 549009100], length 0
+1798884443.773323 IP 10.99.0.50.80 > 10.99.0.10.57410: Flags [P.], seq 1:278, ack 138, win 508, options [nop,nop,TS val 869850912 ecr 903888476], length 277: HTTP: HTTP/1.1 200 OK
+1798884443.773378 IP 10.99.0.10.57410 > 10.99.0.50.80: Flags [.], ack 278, win 501, options [nop,nop,TS val 903888476 ecr 869850912], length 0
+1798884443.773657 IP 10.99.0.10.57410 > 10.99.0.50.80: Flags [F.], seq 138, ack 278, win 501, options [nop,nop,TS val 903888477 ecr 869850912], length 0
+1798884443.773755 IP 10.99.0.50.80 > 10.99.0.10.57410: Flags [F.], seq 278, ack 139, win 508, options [nop,nop,TS val 869850913 ecr 903888477], length 0
+1798884443.773788 IP 10.99.0.10.57410 > 10.99.0.50.80: Flags [.], ack 279, win 501, options [nop,nop,TS val 903888477 ecr 869850913], length 0
+1798884443.786026 IP 10.99.0.10.57424 > 10.99.0.50.80: Flags [S], seq 2212786221, win 64240, options [mss 1460,sackOK,TS val 903888489 ecr 0,nop,wscale 7], length 0
+1798884443.786040 IP 10.99.0.50.80 > 10.99.0.10.57424: Flags [S.], seq 39787747, ack 2212786222, win 65160, options [mss 1460,sackOK,TS val 869850925 ecr 903888489,nop,wscale 7], length 0
+1798884443.786059 IP 10.99.0.10.57424 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888489 ecr 869850925], length 0
+1798884443.786139 IP 10.99.0.10.57424 > 10.99.0.50.80: Flags [P.], seq 1:138, ack 1, win 502, options [nop,nop,TS val 903888489 ecr 869850925], length 137: HTTP: GET /health?cdn-round=1798884443234630882-4 HTTP/1.1
+1798884443.786152 IP 10.99.0.50.80 > 10.99.0.10.57424: Flags [.], ack 138, win 508, options [nop,nop,TS val 869850925 ecr 903888489], length 0
+1798884443.786192 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 919:1108, ack 1146, win 501, options [nop,nop,TS val 2591681811 ecr 549009100], length 189: HTTP: GET /health?cdn-round=1798884443234630882-4 HTTP/1.1
+1798884443.786703 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 1146:1340, ack 1108, win 503, options [nop,nop,TS val 549009114 ecr 2591681811], length 194: HTTP: HTTP/1.1 200 OK
+1798884443.786772 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 1340:1375, ack 1108, win 503, options [nop,nop,TS val 549009114 ecr 2591681811], length 35: HTTP
+1798884443.786790 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 1375, win 501, options [nop,nop,TS val 2591681812 ecr 549009114], length 0
+1798884443.786829 IP 10.99.0.50.80 > 10.99.0.10.57424: Flags [P.], seq 1:278, ack 138, win 508, options [nop,nop,TS val 869850926 ecr 903888489], length 277: HTTP: HTTP/1.1 200 OK
+1798884443.786877 IP 10.99.0.10.57424 > 10.99.0.50.80: Flags [.], ack 278, win 501, options [nop,nop,TS val 903888490 ecr 869850926], length 0
+1798884443.787050 IP 10.99.0.10.57424 > 10.99.0.50.80: Flags [F.], seq 138, ack 278, win 501, options [nop,nop,TS val 903888490 ecr 869850926], length 0
+1798884443.787118 IP 10.99.0.50.80 > 10.99.0.10.57424: Flags [F.], seq 278, ack 139, win 508, options [nop,nop,TS val 869850926 ecr 903888490], length 0
+1798884443.787146 IP 10.99.0.10.57424 > 10.99.0.50.80: Flags [.], ack 279, win 501, options [nop,nop,TS val 903888490 ecr 869850926], length 0
+1798884443.800503 IP 10.99.0.10.57428 > 10.99.0.50.80: Flags [S], seq 435836114, win 64240, options [mss 1460,sackOK,TS val 903888503 ecr 0,nop,wscale 7], length 0
+1798884443.800621 IP 10.99.0.50.80 > 10.99.0.10.57428: Flags [S.], seq 1243056673, ack 435836115, win 65160, options [mss 1460,sackOK,TS val 869850940 ecr 903888503,nop,wscale 7], length 0
+1798884443.800660 IP 10.99.0.10.57428 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903888504 ecr 869850940], length 0
+1798884443.801151 IP 10.99.0.10.57428 > 10.99.0.50.80: Flags [P.], seq 1:138, ack 1, win 502, options [nop,nop,TS val 903888504 ecr 869850940], length 137: HTTP: GET /health?cdn-round=1798884443234630882-5 HTTP/1.1
+1798884443.801189 IP 10.99.0.50.80 > 10.99.0.10.57428: Flags [.], ack 138, win 508, options [nop,nop,TS val 869850940 ecr 903888504], length 0
+1798884443.801233 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 1108:1297, ack 1375, win 501, options [nop,nop,TS val 2591681826 ecr 549009114], length 189: HTTP: GET /health?cdn-round=1798884443234630882-5 HTTP/1.1
+1798884443.801776 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 1375:1569, ack 1297, win 502, options [nop,nop,TS val 549009129 ecr 2591681826], length 194: HTTP: HTTP/1.1 200 OK
+1798884443.801846 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 1569:1604, ack 1297, win 502, options [nop,nop,TS val 549009129 ecr 2591681826], length 35: HTTP
+1798884443.801870 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 1604, win 501, options [nop,nop,TS val 2591681827 ecr 549009129], length 0
+1798884443.801905 IP 10.99.0.50.80 > 10.99.0.10.57428: Flags [P.], seq 1:278, ack 138, win 508, options [nop,nop,TS val 869850941 ecr 903888504], length 277: HTTP: HTTP/1.1 200 OK
+1798884443.801953 IP 10.99.0.10.57428 > 10.99.0.50.80: Flags [.], ack 278, win 501, options [nop,nop,TS val 903888505 ecr 869850941], length 0
+1798884443.802124 IP 10.99.0.10.57428 > 10.99.0.50.80: Flags [F.], seq 138, ack 278, win 501, options [nop,nop,TS val 903888505 ecr 869850941], length 0
+1798884443.802190 IP 10.99.0.50.80 > 10.99.0.10.57428: Flags [F.], seq 278, ack 139, win 508, options [nop,nop,TS val 869850941 ecr 903888505], length 0
+1798884443.802218 IP 10.99.0.10.57428 > 10.99.0.50.80: Flags [.], ack 279, win 501, options [nop,nop,TS val 903888505 ecr 869850941], length 0
+1798884444.849100 IP 10.99.0.10.57442 > 10.99.0.50.80: Flags [S], seq 1853163018, win 64240, options [mss 1460,sackOK,TS val 903889552 ecr 0,nop,wscale 7], length 0
+1798884444.849232 IP 10.99.0.50.80 > 10.99.0.10.57442: Flags [S.], seq 2892823323, ack 1853163019, win 65160, options [mss 1460,sackOK,TS val 869851988 ecr 903889552,nop,wscale 7], length 0
+1798884444.849266 IP 10.99.0.10.57442 > 10.99.0.50.80: Flags [.], ack 1, win 502, options [nop,nop,TS val 903889552 ecr 869851988], length 0
+1798884444.849457 IP 10.99.0.10.57442 > 10.99.0.50.80: Flags [P.], seq 1:139, ack 1, win 502, options [nop,nop,TS val 903889552 ecr 869851988], length 138: HTTP: GET /health?cdn-xff=1798884443234630882 HTTP/1.1
+1798884444.849470 IP 10.99.0.50.80 > 10.99.0.10.57442: Flags [.], ack 139, win 508, options [nop,nop,TS val 869851988 ecr 903889552], length 0
+1798884444.850451 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [P.], seq 1297:1457, ack 1604, win 501, options [nop,nop,TS val 2591682875 ecr 549009129], length 160: HTTP: GET /health?cdn-xff=1798884443234630882 HTTP/1.1
+1798884444.851206 IP 10.99.0.30.80 > 10.99.0.50.35616: Flags [P.], seq 1604:1833, ack 1457, win 501, options [nop,nop,TS val 549010178 ecr 2591682875], length 229: HTTP: HTTP/1.1 200 OK
+1798884444.853989 IP 10.99.0.50.80 > 10.99.0.10.57442: Flags [P.], seq 1:276, ack 139, win 508, options [nop,nop,TS val 869851993 ecr 903889552], length 275: HTTP: HTTP/1.1 200 OK
+1798884444.854040 IP 10.99.0.10.57442 > 10.99.0.50.80: Flags [.], ack 276, win 501, options [nop,nop,TS val 903889557 ecr 869851993], length 0
+1798884444.855463 IP 10.99.0.10.57442 > 10.99.0.50.80: Flags [F.], seq 139, ack 276, win 501, options [nop,nop,TS val 903889558 ecr 869851993], length 0
+1798884444.865783 IP 10.99.0.50.80 > 10.99.0.10.57442: Flags [F.], seq 276, ack 140, win 508, options [nop,nop,TS val 869852005 ecr 903889558], length 0
+1798884444.865818 IP 10.99.0.10.57442 > 10.99.0.50.80: Flags [.], ack 277, win 501, options [nop,nop,TS val 903889569 ecr 869852005], length 0
+1798884444.893757 IP 10.99.0.50.35616 > 10.99.0.30.80: Flags [.], ack 1833, win 501, options [nop,nop,TS val 2591682919 ecr 549010178], length 0
+1798884444.903196 IP 10.99.0.10.57446 > 10.99.0.50.80: Flags [S], seq 4089994572, win 64240, options [mss 1460,sackOK,TS val 903889606 ecr 0,nop,wscale 7], length 0

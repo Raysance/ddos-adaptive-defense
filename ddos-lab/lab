@@ -20,5 +20,8 @@ case "$cmd" in
   up|down|status|profile|block|unblock)
     "$MP" exec "$VM" -- sudo "$REMOTE/.venv/bin/python" "$REMOTE/labctl.py" "$cmd" "$@"
     ;;
-  *) echo "用法: ./lab {sync|up|down|status|check|profile loose/medium/strict|block IP|unblock IP|collect|shell}" >&2; exit 2 ;;
+  cdn-up|cdn-down|cdn-status|cdn-check|cdn-block|cdn-unblock)
+    "$MP" exec "$VM" -- sudo "$REMOTE/.venv/bin/python" "$REMOTE/cdn.py" "${cmd#cdn-}" "$@"
+    ;;
+  *) echo "用法: ./lab {sync|up|down|status|check|profile loose/medium/strict|block IP|unblock IP|cdn-up|cdn-down|cdn-status|cdn-check|cdn-block IP|cdn-unblock IP|collect|shell}" >&2; exit 2 ;;
 esac
