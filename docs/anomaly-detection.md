@@ -56,7 +56,7 @@ python -m anomaly.report_anomaly results/anomaly-v1-eval \
   --output results/anomaly-v1-report
 ```
 
-输出目录必须以新路径创建。正式归档建议复制到 `artifacts/anomaly/anomaly-v1-<日期>/`（含 `models/`、`evaluation/`、`report/`），再按仓库惯例补充 `SHA256SUMS` 与 README。
+输出目录必须以新路径创建。2027-01-02 的正式运行已归档到 [anomaly-v1-20270102](../artifacts/anomaly/anomaly-v1-20270102/README.md)（含 `models/`、`evaluation/`、`report/`、`SHA256SUMS`）。主测试集结果：K-Means 在 HTTP/SYN/UDP 上识别率 77.49% / 81.79% / 87.37%、正常误报率 29.33% / 0.00% / 20.30%；AutoEncoder 识别率 12.02% / 16.03% / 2.37%（详见归档报告）。
 
 `evaluate_anomaly.py` 可选参数：
 

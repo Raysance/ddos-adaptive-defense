@@ -1,0 +1,4375 @@
+{
+  "models": [
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.3907820864342603,
+      "score_mean_normal": 0.005438084510073121,
+      "score_mean_attack": 0.02866942403175358,
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.6240208877284595,
+      "balanced_accuracy": 0.6313316283034953,
+      "precision": 0.9401709401709402,
+      "attack_recall": 0.2813299232736573,
+      "normal_false_positive_rate": 0.018666666666666668,
+      "f1": 0.4330708661417323,
+      "roc_auc": 0.7740426257459506,
+      "confusion_matrix": [
+        [
+          368,
+          7
+        ],
+        [
+          281,
+          110
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 0.5034510759236703,
+      "score_mean_normal": 0.005757625287629833,
+      "score_mean_attack": 0.05477251951644907,
+      "samples": 174,
+      "normal": 126,
+      "attack": 48,
+      "accuracy": 0.8390804597701149,
+      "balanced_accuracy": 0.7341269841269842,
+      "precision": 0.8571428571428571,
+      "attack_recall": 0.5,
+      "normal_false_positive_rate": 0.031746031746031744,
+      "f1": 0.631578947368421,
+      "roc_auc": 0.808531746031746,
+      "confusion_matrix": [
+        [
+          122,
+          4
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.3562231759656652,
+      "score_mean_normal": 0.006002141386493328,
+      "score_mean_attack": 0.02045455718223647,
+      "samples": 217,
+      "normal": 121,
+      "attack": 96,
+      "accuracy": 0.6543778801843319,
+      "balanced_accuracy": 0.6115272038567493,
+      "precision": 0.92,
+      "attack_recall": 0.23958333333333334,
+      "normal_false_positive_rate": 0.01652892561983471,
+      "f1": 0.38016528925619836,
+      "roc_auc": 0.7419938016528925,
+      "confusion_matrix": [
+        [
+          119,
+          2
+        ],
+        [
+          73,
+          23
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.32205163991625957,
+      "score_mean_normal": 0.004590326541174757,
+      "score_mean_attack": 0.026789580445876086,
+      "samples": 375,
+      "normal": 128,
+      "attack": 247,
+      "accuracy": 0.5066666666666667,
+      "balanced_accuracy": 0.6236241143724697,
+      "precision": 0.984375,
+      "attack_recall": 0.2550607287449393,
+      "normal_false_positive_rate": 0.0078125,
+      "f1": 0.40514469453376206,
+      "roc_auc": 0.7876391700404859,
+      "confusion_matrix": [
+        [
+          127,
+          1
+        ],
+        [
+          184,
+          63
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.4642333174151928,
+      "score_mean_normal": 0.007224387361686892,
+      "score_mean_attack": 0.05834490649674035,
+      "samples": 33532,
+      "normal": 18072,
+      "attack": 15460,
+      "accuracy": 0.6458308481450554,
+      "balanced_accuracy": 0.6201610762641543,
+      "precision": 0.8317289892632358,
+      "attack_recall": 0.29062095730918497,
+      "normal_false_positive_rate": 0.05029880478087649,
+      "f1": 0.43073530821589495,
+      "roc_auc": 0.6789908695675827,
+      "confusion_matrix": [
+        [
+          17163,
+          909
+        ],
+        [
+          10967,
+          4493
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 0.42916251118782767,
+      "score_mean_normal": 0.007222005979523884,
+      "score_mean_attack": 0.04461621282495097,
+      "samples": 8155,
+      "normal": 6043,
+      "attack": 2112,
+      "accuracy": 0.810913549969344,
+      "balanced_accuracy": 0.6800657864220561,
+      "precision": 0.7465397923875432,
+      "attack_recall": 0.40861742424242425,
+      "normal_false_positive_rate": 0.048485851398312095,
+      "f1": 0.5281517747858017,
+      "roc_auc": 0.8016652437831902,
+      "confusion_matrix": [
+        [
+          5750,
+          293
+        ],
+        [
+          1249,
+          863
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.37264453739749853,
+      "score_mean_normal": 0.007188285722434231,
+      "score_mean_attack": 0.02986754755502616,
+      "samples": 10142,
+      "normal": 6021,
+      "attack": 4121,
+      "accuracy": 0.6640702031157563,
+      "balanced_accuracy": 0.5978858634430065,
+      "precision": 0.7741935483870968,
+      "attack_recall": 0.24460082504246541,
+      "normal_false_positive_rate": 0.048829098156452415,
+      "f1": 0.37174995390005533,
+      "roc_auc": 0.6714865680221948,
+      "confusion_matrix": [
+        [
+          5727,
+          294
+        ],
+        [
+          3113,
+          1008
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.5925229151642472,
+      "score_mean_normal": 0.007262962372064943,
+      "score_mean_attack": 0.0742059878052505,
+      "samples": 15235,
+      "normal": 6008,
+      "attack": 9227,
+      "accuracy": 0.5453232687889727,
+      "balanced_accuracy": 0.6152854140362973,
+      "precision": 0.890625,
+      "attack_recall": 0.28416603446407285,
+      "normal_false_positive_rate": 0.05359520639147803,
+      "f1": 0.43086024155780134,
+      "roc_auc": 0.654433119555776,
+      "confusion_matrix": [
+        [
+          5686,
+          322
+        ],
+        [
+          6605,
+          2622
+        ]
+      ],
+      "threshold": 0.032888872882127274,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.3052617835226531,
+      "score_mean_normal": 0.005334127687225988,
+      "score_mean_attack": 0.028196594431909153,
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.5509138381201044,
+      "balanced_accuracy": 0.5601023017902813,
+      "precision": 1.0,
+      "attack_recall": 0.12020460358056266,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.2146118721461187,
+      "roc_auc": 0.6991508951406651,
+      "confusion_matrix": [
+        [
+          375,
+          0
+        ],
+        [
+          344,
+          47
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 0.37149817295980514,
+      "score_mean_normal": 0.005835425149461721,
+      "score_mean_attack": 0.07826226482509625,
+      "samples": 174,
+      "normal": 126,
+      "attack": 48,
+      "accuracy": 0.8218390804597702,
+      "balanced_accuracy": 0.6770833333333334,
+      "precision": 1.0,
+      "attack_recall": 0.3541666666666667,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.5230769230769231,
+      "roc_auc": 0.8186177248677248,
+      "confusion_matrix": [
+        [
+          126,
+          0
+        ],
+        [
+          31,
+          17
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.48025751072961376,
+      "score_mean_normal": 0.005031189890006139,
+      "score_mean_attack": 0.0319763086973333,
+      "samples": 217,
+      "normal": 121,
+      "attack": 96,
+      "accuracy": 0.6359447004608295,
+      "balanced_accuracy": 0.5885416666666666,
+      "precision": 1.0,
+      "attack_recall": 0.17708333333333334,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.3008849557522124,
+      "roc_auc": 0.7263257575757577,
+      "confusion_matrix": [
+        [
+          121,
+          0
+        ],
+        [
+          79,
+          17
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.1060711793440335,
+      "score_mean_normal": 0.0051270338842720736,
+      "score_mean_attack": 0.016998194641003495,
+      "samples": 375,
+      "normal": 128,
+      "attack": 247,
+      "accuracy": 0.376,
+      "balanced_accuracy": 0.5263157894736842,
+      "precision": 1.0,
+      "attack_recall": 0.05263157894736842,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.1,
+      "roc_auc": 0.6676998987854251,
+      "confusion_matrix": [
+        [
+          128,
+          0
+        ],
+        [
+          234,
+          13
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.34057005332289747,
+      "score_mean_normal": 0.009689799759802472,
+      "score_mean_attack": 0.03824329320746203,
+      "samples": 33532,
+      "normal": 18072,
+      "attack": 15460,
+      "accuracy": 0.6012465704401766,
+      "balanced_accuracy": 0.569627541293787,
+      "precision": 0.8513286242852338,
+      "attack_recall": 0.16371280724450193,
+      "normal_false_positive_rate": 0.024457724656927846,
+      "f1": 0.2746161775077307,
+      "roc_auc": 0.6308788258637148,
+      "confusion_matrix": [
+        [
+          17630,
+          442
+        ],
+        [
+          12929,
+          2531
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 0.36443933000895024,
+      "score_mean_normal": 0.009753906527650218,
+      "score_mean_attack": 0.0664690142941406,
+      "samples": 8155,
+      "normal": 6043,
+      "attack": 2112,
+      "accuracy": 0.8112814224402207,
+      "balanced_accuracy": 0.6569056938531435,
+      "precision": 0.8374558303886925,
+      "attack_recall": 0.3366477272727273,
+      "normal_false_positive_rate": 0.02283633956644051,
+      "f1": 0.48024316109422494,
+      "roc_auc": 0.8168722325856613,
+      "confusion_matrix": [
+        [
+          5905,
+          138
+        ],
+        [
+          1401,
+          711
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.3108278803942682,
+      "score_mean_normal": 0.009708870311162878,
+      "score_mean_attack": 0.043895917046524825,
+      "samples": 10142,
+      "normal": 6021,
+      "attack": 4121,
+      "accuracy": 0.6543088148294222,
+      "balanced_accuracy": 0.580207726407384,
+      "precision": 0.8390297684674752,
+      "attack_recall": 0.18466391652511527,
+      "normal_false_positive_rate": 0.02424846371034712,
+      "f1": 0.3027048528241846,
+      "roc_auc": 0.6592843715603331,
+      "confusion_matrix": [
+        [
+          5875,
+          146
+        ],
+        [
+          3360,
+          761
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.34620449628445116,
+      "score_mean_normal": 0.009606207717884205,
+      "score_mean_attack": 0.029258012425426378,
+      "samples": 15235,
+      "normal": 6008,
+      "attack": 9227,
+      "accuracy": 0.453495241220873,
+      "balanced_accuracy": 0.5442367981017904,
+      "precision": 0.8701725554642563,
+      "attack_recall": 0.11477186517828113,
+      "normal_false_positive_rate": 0.0262982689747004,
+      "f1": 0.2027958636537725,
+      "roc_auc": 0.576978320297477,
+      "confusion_matrix": [
+        [
+          5850,
+          158
+        ],
+        [
+          8168,
+          1059
+        ]
+      ],
+      "threshold": 0.060760676930686756,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9230970100535318,
+      "score_mean_normal": 0.9790726530755192,
+      "score_mean_attack": 2.1315559734019205,
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.7232375979112271,
+      "balanced_accuracy": 0.7244808184143223,
+      "precision": 0.7624633431085044,
+      "attack_recall": 0.6649616368286445,
+      "normal_false_positive_rate": 0.216,
+      "f1": 0.7103825136612022,
+      "roc_auc": 0.8312634271099744,
+      "confusion_matrix": [
+        [
+          294,
+          81
+        ],
+        [
+          131,
+          260
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 0.9871819603780383,
+      "score_mean_attack": 3.361885902285112,
+      "samples": 174,
+      "normal": 126,
+      "attack": 48,
+      "accuracy": 0.8390804597701149,
+      "balanced_accuracy": 0.8888888888888888,
+      "precision": 0.631578947368421,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.2222222222222222,
+      "f1": 0.7741935483870968,
+      "roc_auc": 0.9966931216931216,
+      "confusion_matrix": [
+        [
+          98,
+          28
+        ],
+        [
+          0,
+          48
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.934763948497854,
+      "score_mean_normal": 0.991611783755083,
+      "score_mean_attack": 2.072784090011122,
+      "samples": 217,
+      "normal": 121,
+      "attack": 96,
+      "accuracy": 0.7327188940092166,
+      "balanced_accuracy": 0.7258953168044078,
+      "precision": 0.7111111111111111,
+      "attack_recall": 0.6666666666666666,
+      "normal_false_positive_rate": 0.21487603305785125,
+      "f1": 0.6881720430107527,
+      "roc_auc": 0.7759125344352616,
+      "confusion_matrix": [
+        [
+          95,
+          26
+        ],
+        [
+          32,
+          64
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.8475226796929518,
+      "score_mean_normal": 0.9592366567290772,
+      "score_mean_attack": 1.915306030969222,
+      "samples": 375,
+      "normal": 128,
+      "attack": 247,
+      "accuracy": 0.664,
+      "balanced_accuracy": 0.6941263917004048,
+      "precision": 0.8457142857142858,
+      "attack_recall": 0.5991902834008097,
+      "normal_false_positive_rate": 0.2109375,
+      "f1": 0.7014218009478673,
+      "roc_auc": 0.8209134615384617,
+      "confusion_matrix": [
+        [
+          101,
+          27
+        ],
+        [
+          99,
+          148
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9705681052183343,
+      "score_mean_normal": 1.0342065734815604,
+      "score_mean_attack": 2.373581341767788,
+      "samples": 33532,
+      "normal": 18072,
+      "attack": 15460,
+      "accuracy": 0.710604795419301,
+      "balanced_accuracy": 0.7040094258584464,
+      "precision": 0.7148723308944304,
+      "attack_recall": 0.619340232858991,
+      "normal_false_positive_rate": 0.21132138114209828,
+      "f1": 0.663686144035489,
+      "roc_auc": 0.7691046848254531,
+      "confusion_matrix": [
+        [
+          14253,
+          3819
+        ],
+        [
+          5885,
+          9575
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 1.033388043654415,
+      "score_mean_attack": 3.6410913218617837,
+      "samples": 8155,
+      "normal": 6043,
+      "attack": 2112,
+      "accuracy": 0.8448804414469651,
+      "balanced_accuracy": 0.8953334436538143,
+      "precision": 0.6254071661237784,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.20933311269237134,
+      "f1": 0.7695390781563126,
+      "roc_auc": 0.9949025356159643,
+      "confusion_matrix": [
+        [
+          4778,
+          1265
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9696585355752506,
+      "score_mean_normal": 1.032306427485323,
+      "score_mean_attack": 2.3440363243911517,
+      "samples": 10142,
+      "normal": 6021,
+      "attack": 4121,
+      "accuracy": 0.7446263064484323,
+      "balanced_accuracy": 0.7341507667433174,
+      "precision": 0.6885932495688594,
+      "attack_recall": 0.6782334384858044,
+      "normal_false_positive_rate": 0.20993190499916958,
+      "f1": 0.6833740831295844,
+      "roc_auc": 0.7828551295895089,
+      "confusion_matrix": [
+        [
+          4757,
+          1264
+        ],
+        [
+          1326,
+          2795
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.9414134763114163,
+      "score_mean_normal": 1.036934129205393,
+      "score_mean_attack": 2.096652105683535,
+      "samples": 15235,
+      "normal": 6008,
+      "attack": 9227,
+      "accuracy": 0.6160813915326551,
+      "balanced_accuracy": 0.6455964317364788,
+      "precision": 0.783484390735146,
+      "attack_recall": 0.5059065785195621,
+      "normal_false_positive_rate": 0.21471371504660453,
+      "f1": 0.6148172538689496,
+      "roc_auc": 0.7107548213956119,
+      "confusion_matrix": [
+        [
+          4718,
+          1290
+        ],
+        [
+          4559,
+          4668
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.7316712271497838,
+        1.0452446102139852
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9640945293119206,
+      "score_mean_normal": 1.152176218018398,
+      "score_mean_attack": 2.453253958114441,
+      "samples": 766,
+      "normal": 375,
+      "attack": 391,
+      "accuracy": 0.741514360313316,
+      "balanced_accuracy": 0.7408013640238704,
+      "precision": 0.7336561743341404,
+      "attack_recall": 0.7749360613810742,
+      "normal_false_positive_rate": 0.29333333333333333,
+      "f1": 0.753731343283582,
+      "roc_auc": 0.8233452685421996,
+      "confusion_matrix": [
+        [
+          265,
+          110
+        ],
+        [
+          88,
+          303
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 1.1616490188125415,
+      "score_mean_attack": 3.8690619462715574,
+      "samples": 174,
+      "normal": 126,
+      "attack": 48,
+      "accuracy": 0.7816091954022989,
+      "balanced_accuracy": 0.8492063492063492,
+      "precision": 0.5581395348837209,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.30158730158730157,
+      "f1": 0.7164179104477612,
+      "roc_auc": 0.9961970899470899,
+      "confusion_matrix": [
+        [
+          88,
+          38
+        ],
+        [
+          0,
+          48
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9579399141630901,
+      "score_mean_normal": 1.1173976933308454,
+      "score_mean_attack": 2.405284200420265,
+      "samples": 217,
+      "normal": 121,
+      "attack": 96,
+      "accuracy": 0.7419354838709677,
+      "balanced_accuracy": 0.7427685950413223,
+      "precision": 0.6923076923076923,
+      "attack_recall": 0.75,
+      "normal_false_positive_rate": 0.2644628099173554,
+      "f1": 0.72,
+      "roc_auc": 0.7910640495867768,
+      "confusion_matrix": [
+        [
+          89,
+          32
+        ],
+        [
+          24,
+          72
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.9382414515003489,
+      "score_mean_normal": 1.175728003855365,
+      "score_mean_attack": 2.1967612994387293,
+      "samples": 375,
+      "normal": 128,
+      "attack": 247,
+      "accuracy": 0.7226666666666667,
+      "balanced_accuracy": 0.7141953441295547,
+      "precision": 0.820627802690583,
+      "attack_recall": 0.7408906882591093,
+      "normal_false_positive_rate": 0.3125,
+      "f1": 0.7787234042553192,
+      "roc_auc": 0.7971596659919029,
+      "confusion_matrix": [
+        [
+          88,
+          40
+        ],
+        [
+          64,
+          183
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9809171952121452,
+      "score_mean_normal": 1.2424587974344525,
+      "score_mean_attack": 2.7151995740491564,
+      "samples": 33532,
+      "normal": 18072,
+      "attack": 15460,
+      "accuracy": 0.677144220446141,
+      "balanced_accuracy": 0.6764961141491244,
+      "precision": 0.6445775614626232,
+      "attack_recall": 0.6681759379042691,
+      "normal_false_positive_rate": 0.3151837096060204,
+      "f1": 0.656164644603951,
+      "roc_auc": 0.7564715534154884,
+      "confusion_matrix": [
+        [
+          12376,
+          5696
+        ],
+        [
+          5130,
+          10330
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 1.2440455210741221,
+      "score_mean_attack": 4.288832540738456,
+      "samples": 8155,
+      "normal": 6043,
+      "attack": 2112,
+      "accuracy": 0.7655426118945432,
+      "balanced_accuracy": 0.8418004302498758,
+      "precision": 0.5248508946322068,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.3163991395002482,
+      "f1": 0.6883963494132985,
+      "roc_auc": 0.9976998023006834,
+      "confusion_matrix": [
+        [
+          4131,
+          1912
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9856394433860681,
+      "score_mean_normal": 1.2393000775101315,
+      "score_mean_attack": 2.8019059873972907,
+      "samples": 10142,
+      "normal": 6021,
+      "attack": 4121,
+      "accuracy": 0.7129757444291067,
+      "balanced_accuracy": 0.7187121826821364,
+      "precision": 0.621828433346758,
+      "attack_recall": 0.7493326862412036,
+      "normal_false_positive_rate": 0.31190832087693077,
+      "f1": 0.6796522504677011,
+      "roc_auc": 0.7903434597851142,
+      "confusion_matrix": [
+        [
+          4143,
+          1878
+        ],
+        [
+          1033,
+          3088
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.9566519298905716,
+      "score_mean_normal": 1.2440283849360856,
+      "score_mean_attack": 2.3162801034676606,
+      "samples": 15235,
+      "normal": 6008,
+      "attack": 9227,
+      "accuracy": 0.6059730882835576,
+      "balanced_accuracy": 0.61936667442579,
+      "precision": 0.729107447413303,
+      "attack_recall": 0.5559770239514469,
+      "normal_false_positive_rate": 0.31724367509986684,
+      "f1": 0.630879911455451,
+      "roc_auc": 0.6856154963065756,
+      "confusion_matrix": [
+        [
+          4102,
+          1906
+        ],
+        [
+          4097,
+          5130
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        0.7486433680827876,
+        -0.9243812479144446
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.3145190344661943,
+      "score_mean_normal": 0.056662223904758176,
+      "score_mean_attack": 0.4577196851946436,
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.7445600756859035,
+      "balanced_accuracy": 0.6350511926547612,
+      "precision": 0.9711538461538461,
+      "attack_recall": 0.27445652173913043,
+      "normal_false_positive_rate": 0.0043541364296081275,
+      "f1": 0.4279661016949153,
+      "roc_auc": 0.9131499652931153,
+      "confusion_matrix": [
+        [
+          686,
+          3
+        ],
+        [
+          267,
+          101
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 0.5127304653204565,
+      "score_mean_normal": 0.05941483930290784,
+      "score_mean_attack": 0.4639921164875473,
+      "samples": 253,
+      "normal": 205,
+      "attack": 48,
+      "accuracy": 0.9011857707509882,
+      "balanced_accuracy": 0.7475609756097561,
+      "precision": 0.96,
+      "attack_recall": 0.5,
+      "normal_false_positive_rate": 0.004878048780487805,
+      "f1": 0.6575342465753424,
+      "roc_auc": 0.9415650406504065,
+      "confusion_matrix": [
+        [
+          204,
+          1
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.10698602794411177,
+      "score_mean_normal": 0.05375086497089519,
+      "score_mean_attack": 0.37064987387218434,
+      "samples": 315,
+      "normal": 219,
+      "attack": 96,
+      "accuracy": 0.7396825396825397,
+      "balanced_accuracy": 0.5758418949771689,
+      "precision": 0.9375,
+      "attack_recall": 0.15625,
+      "normal_false_positive_rate": 0.0045662100456621,
+      "f1": 0.26785714285714285,
+      "roc_auc": 0.9133371385083713,
+      "confusion_matrix": [
+        [
+          218,
+          1
+        ],
+        [
+          81,
+          15
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.24906444906444908,
+      "score_mean_normal": 0.05693883314964616,
+      "score_mean_attack": 0.49369122619864675,
+      "samples": 489,
+      "normal": 265,
+      "attack": 224,
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.6365060646900269,
+      "precision": 0.9841269841269841,
+      "attack_recall": 0.2767857142857143,
+      "normal_false_positive_rate": 0.0037735849056603774,
+      "f1": 0.43205574912891986,
+      "roc_auc": 0.9076650943396227,
+      "confusion_matrix": [
+        [
+          264,
+          1
+        ],
+        [
+          162,
+          62
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.30390642754117214,
+      "score_mean_normal": 0.06729330559588804,
+      "score_mean_attack": 1.311690507674817,
+      "samples": 44199,
+      "normal": 29629,
+      "attack": 14570,
+      "accuracy": 0.7937283648951333,
+      "balanced_accuracy": 0.692415935870209,
+      "precision": 0.9499917478131705,
+      "attack_recall": 0.3950583390528483,
+      "normal_false_positive_rate": 0.010226467312430388,
+      "f1": 0.5580493480052353,
+      "roc_auc": 0.8882858673238228,
+      "confusion_matrix": [
+        [
+          29326,
+          303
+        ],
+        [
+          8814,
+          5756
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 0.1819236159211353,
+      "score_mean_normal": 0.06829092830247681,
+      "score_mean_attack": 0.24544813401494517,
+      "samples": 10824,
+      "normal": 8712,
+      "attack": 2112,
+      "accuracy": 0.8290835181079084,
+      "balanced_accuracy": 0.5804995982552801,
+      "precision": 0.7799145299145299,
+      "attack_recall": 0.1728219696969697,
+      "normal_false_positive_rate": 0.01182277318640955,
+      "f1": 0.28294573643410853,
+      "roc_auc": 0.7743069686186939,
+      "confusion_matrix": [
+        [
+          8609,
+          103
+        ],
+        [
+          1747,
+          365
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.3367218405517842,
+      "score_mean_normal": 0.06564007569711919,
+      "score_mean_attack": 1.2222095448137151,
+      "samples": 13319,
+      "normal": 9415,
+      "attack": 3904,
+      "accuracy": 0.8472107515579248,
+      "balanced_accuracy": 0.7467916126167695,
+      "precision": 0.9521044992743106,
+      "attack_recall": 0.5040983606557377,
+      "normal_false_positive_rate": 0.01051513542219862,
+      "f1": 0.659186065985597,
+      "roc_auc": 0.9390551134830187,
+      "confusion_matrix": [
+        [
+          9316,
+          99
+        ],
+        [
+          1936,
+          1968
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.4863135152762774,
+      "score_mean_normal": 0.06789092952886558,
+      "score_mean_attack": 1.6157865530546853,
+      "samples": 20056,
+      "normal": 11502,
+      "attack": 8554,
+      "accuracy": 0.7391304347826086,
+      "balanced_accuracy": 0.6956912922850391,
+      "precision": 0.9713393870601589,
+      "attack_recall": 0.4001636661211129,
+      "normal_false_positive_rate": 0.008781081551034603,
+      "f1": 0.5668156979632389,
+      "roc_auc": 0.8941703046063249,
+      "confusion_matrix": [
+        [
+          11401,
+          101
+        ],
+        [
+          5131,
+          3423
+        ]
+      ],
+      "threshold": 0.4421977858695044,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.22240903086345623,
+      "score_mean_normal": 0.07360795432339613,
+      "score_mean_attack": 0.49824490910139413,
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.7076631977294229,
+      "balanced_accuracy": 0.5801630434782609,
+      "precision": 1.0,
+      "attack_recall": 0.16032608695652173,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.27634660421545665,
+      "roc_auc": 0.8467809364548495,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          309,
+          59
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 0.36347673397717295,
+      "score_mean_normal": 0.07797400073538202,
+      "score_mean_attack": 0.6241848807366318,
+      "samples": 253,
+      "normal": 205,
+      "attack": 48,
+      "accuracy": 0.8853754940711462,
+      "balanced_accuracy": 0.6979166666666666,
+      "precision": 1.0,
+      "attack_recall": 0.3958333333333333,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.5671641791044776,
+      "roc_auc": 0.9270325203252032,
+      "confusion_matrix": [
+        [
+          205,
+          0
+        ],
+        [
+          29,
+          19
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.09820359281437126,
+      "score_mean_normal": 0.0691761515348924,
+      "score_mean_attack": 0.42238634937240604,
+      "samples": 315,
+      "normal": 219,
+      "attack": 96,
+      "accuracy": 0.7333333333333333,
+      "balanced_accuracy": 0.5625,
+      "precision": 1.0,
+      "attack_recall": 0.125,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.2222222222222222,
+      "roc_auc": 0.8395167427701674,
+      "confusion_matrix": [
+        [
+          219,
+          0
+        ],
+        [
+          84,
+          12
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.15135135135135136,
+      "score_mean_normal": 0.07389295544122712,
+      "score_mean_attack": 0.5037685836348381,
+      "samples": 489,
+      "normal": 265,
+      "attack": 224,
+      "accuracy": 0.5991820040899796,
+      "balanced_accuracy": 0.5625,
+      "precision": 1.0,
+      "attack_recall": 0.125,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.2222222222222222,
+      "roc_auc": 0.8348888140161724,
+      "confusion_matrix": [
+        [
+          265,
+          0
+        ],
+        [
+          196,
+          28
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.1681785927956256,
+      "score_mean_normal": 0.0894106888090372,
+      "score_mean_attack": 1.4277137016806583,
+      "samples": 44199,
+      "normal": 29629,
+      "attack": 14570,
+      "accuracy": 0.7623249394782687,
+      "balanced_accuracy": 0.6400222224265848,
+      "precision": 0.9927272727272727,
+      "attack_recall": 0.28105696636925187,
+      "normal_false_positive_rate": 0.0010125215160822168,
+      "f1": 0.43808504947847016,
+      "roc_auc": 0.8633703836831105,
+      "confusion_matrix": [
+        [
+          29599,
+          30
+        ],
+        [
+          10475,
+          4095
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 0.0722389566319271,
+      "score_mean_normal": 0.0923116166310559,
+      "score_mean_attack": 0.31202781599401647,
+      "samples": 10824,
+      "normal": 8712,
+      "attack": 2112,
+      "accuracy": 0.8184589800443459,
+      "balanced_accuracy": 0.5369533402203857,
+      "precision": 0.9298245614035088,
+      "attack_recall": 0.07528409090909091,
+      "normal_false_positive_rate": 0.0013774104683195593,
+      "f1": 0.1392904073587385,
+      "roc_auc": 0.8083121699954087,
+      "confusion_matrix": [
+        [
+          8700,
+          12
+        ],
+        [
+          1953,
+          159
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.19622929277110895,
+      "score_mean_normal": 0.08784746921614103,
+      "score_mean_attack": 1.400570257479156,
+      "samples": 13319,
+      "normal": 9415,
+      "attack": 3904,
+      "accuracy": 0.824911780163676,
+      "balanced_accuracy": 0.7018567363946615,
+      "precision": 0.9955863808322825,
+      "attack_recall": 0.40445696721311475,
+      "normal_false_positive_rate": 0.0007434944237918215,
+      "f1": 0.5752276867030965,
+      "roc_auc": 0.9018014395410183,
+      "confusion_matrix": [
+        [
+          9408,
+          7
+        ],
+        [
+          2325,
+          1579
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.30828730407842975,
+      "score_mean_normal": 0.08849300747376422,
+      "score_mean_attack": 1.715566939549825,
+      "samples": 20056,
+      "normal": 11502,
+      "attack": 8554,
+      "accuracy": 0.6904666932588751,
+      "balanced_accuracy": 0.637293624957195,
+      "precision": 0.9953547297297297,
+      "attack_recall": 0.2755436053308394,
+      "normal_false_positive_rate": 0.0009563554164493132,
+      "f1": 0.4316059329793078,
+      "roc_auc": 0.8598297316582204,
+      "confusion_matrix": [
+        [
+          11491,
+          11
+        ],
+        [
+          6197,
+          2357
+        ]
+      ],
+      "threshold": 0.7469166791256177,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9100516392458269,
+      "score_mean_normal": 0.4372489182870739,
+      "score_mean_attack": 2.5682889491292342,
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.8789025543992431,
+      "balanced_accuracy": 0.8260869565217391,
+      "precision": 1.0,
+      "attack_recall": 0.6521739130434783,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.7894736842105263,
+      "roc_auc": 0.9761232409919858,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          128,
+          240
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 0.44449218597361356,
+      "score_mean_attack": 3.593165849567423,
+      "samples": 253,
+      "normal": 205,
+      "attack": 48,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          205,
+          0
+        ],
+        [
+          0,
+          48
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9748502994011976,
+      "score_mean_normal": 0.42787774640421733,
+      "score_mean_attack": 3.052127215192275,
+      "samples": 315,
+      "normal": 219,
+      "attack": 96,
+      "accuracy": 0.9714285714285714,
+      "balanced_accuracy": 0.953125,
+      "precision": 1.0,
+      "attack_recall": 0.90625,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9508196721311475,
+      "roc_auc": 0.9988584474885845,
+      "confusion_matrix": [
+        [
+          219,
+          0
+        ],
+        [
+          9,
+          87
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.7147609147609147,
+      "score_mean_normal": 0.4393901136327531,
+      "score_mean_attack": 2.1413132135797475,
+      "samples": 489,
+      "normal": 265,
+      "attack": 224,
+      "accuracy": 0.7566462167689162,
+      "balanced_accuracy": 0.734375,
+      "precision": 1.0,
+      "attack_recall": 0.46875,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.6382978723404256,
+      "roc_auc": 0.9608490566037736,
+      "confusion_matrix": [
+        [
+          265,
+          0
+        ],
+        [
+          119,
+          105
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9199050176468678,
+      "score_mean_normal": 0.4445837415019116,
+      "score_mean_attack": 2.7572172016753345,
+      "samples": 44199,
+      "normal": 29629,
+      "attack": 14570,
+      "accuracy": 0.8377791352745537,
+      "balanced_accuracy": 0.7539639070710487,
+      "precision": 0.999864901378006,
+      "attack_recall": 0.5079615648592999,
+      "normal_false_positive_rate": 3.3750717202740556e-05,
+      "f1": 0.6736755871108684,
+      "roc_auc": 0.9614875129411531,
+      "confusion_matrix": [
+        [
+          29628,
+          1
+        ],
+        [
+          7169,
+          7401
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 0.44208835596153756,
+      "score_mean_attack": 4.09653985459356,
+      "samples": 10824,
+      "normal": 8712,
+      "attack": 2112,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          8712,
+          0
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.978368478031443,
+      "score_mean_normal": 0.4374756459681129,
+      "score_mean_attack": 3.254273089196985,
+      "samples": 13319,
+      "normal": 9415,
+      "attack": 3904,
+      "accuracy": 0.9077258052406337,
+      "balanced_accuracy": 0.8425973360655737,
+      "precision": 1.0,
+      "attack_recall": 0.6851946721311475,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.8131934944520444,
+      "roc_auc": 0.9924899663076884,
+      "confusion_matrix": [
+        [
+          9415,
+          0
+        ],
+        [
+          1229,
+          2675
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.6803803273342437,
+      "score_mean_normal": 0.4522921851011513,
+      "score_mean_attack": 2.1996820569655133,
+      "samples": 20056,
+      "normal": 11502,
+      "attack": 8554,
+      "accuracy": 0.7037794176306342,
+      "balanced_accuracy": 0.6527505437953944,
+      "precision": 0.9996175908221797,
+      "attack_recall": 0.3055880289922843,
+      "normal_false_positive_rate": 8.69414014953921e-05,
+      "f1": 0.4680812964455188,
+      "roc_auc": 0.9372565686495362,
+      "confusion_matrix": [
+        [
+          11501,
+          1
+        ],
+        [
+          5940,
+          2614
+        ]
+      ],
+      "anomaly_cluster": 0,
+      "cluster_rate_means_standardized": [
+        1.8308710982366143,
+        -0.43220563630503617
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9773027500900685,
+      "score_mean_normal": 0.5179897107371144,
+      "score_mean_attack": 2.878671862977447,
+      "samples": 1057,
+      "normal": 689,
+      "attack": 368,
+      "accuracy": 0.9366130558183539,
+      "balanced_accuracy": 0.9089673913043479,
+      "precision": 1.0,
+      "attack_recall": 0.8179347826086957,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.8998505231689088,
+      "roc_auc": 0.9751056982394144,
+      "confusion_matrix": [
+        [
+          689,
+          0
+        ],
+        [
+          67,
+          301
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 0.5243848154364767,
+      "score_mean_attack": 4.134234605429655,
+      "samples": 253,
+      "normal": 205,
+      "attack": 48,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          205,
+          0
+        ],
+        [
+          0,
+          48
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9976047904191617,
+      "score_mean_normal": 0.5090283388301783,
+      "score_mean_attack": 3.424052884901279,
+      "samples": 315,
+      "normal": 219,
+      "attack": 96,
+      "accuracy": 0.9873015873015873,
+      "balanced_accuracy": 0.9791666666666667,
+      "precision": 1.0,
+      "attack_recall": 0.9583333333333334,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9787234042553191,
+      "roc_auc": 0.9988584474885844,
+      "confusion_matrix": [
+        [
+          219,
+          0
+        ],
+        [
+          4,
+          92
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.923908523908524,
+      "score_mean_normal": 0.5204483672814532,
+      "score_mean_attack": 2.375887980198903,
+      "samples": 489,
+      "normal": 265,
+      "attack": 224,
+      "accuracy": 0.8711656441717791,
+      "balanced_accuracy": 0.859375,
+      "precision": 1.0,
+      "attack_recall": 0.71875,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.8363636363636363,
+      "roc_auc": 0.9592486522911052,
+      "confusion_matrix": [
+        [
+          265,
+          0
+        ],
+        [
+          63,
+          161
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9745917567561301,
+      "score_mean_normal": 0.5269568927739718,
+      "score_mean_attack": 3.0919346866463844,
+      "samples": 44199,
+      "normal": 29629,
+      "attack": 14570,
+      "accuracy": 0.910654087196543,
+      "balanced_accuracy": 0.8644992536736567,
+      "precision": 0.9999058646333427,
+      "attack_recall": 0.7290322580645161,
+      "normal_false_positive_rate": 3.3750717202740556e-05,
+      "f1": 0.8432501091573056,
+      "roc_auc": 0.959521388885794,
+      "confusion_matrix": [
+        [
+          29628,
+          1
+        ],
+        [
+          3948,
+          10622
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 0.5234326342742418,
+      "score_mean_attack": 4.634971515540065,
+      "samples": 10824,
+      "normal": 8712,
+      "attack": 2112,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          8712,
+          0
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9960645200825226,
+      "score_mean_normal": 0.5190809815505382,
+      "score_mean_attack": 3.65448590116423,
+      "samples": 13319,
+      "normal": 9415,
+      "attack": 3904,
+      "accuracy": 0.9647120654703807,
+      "balanced_accuracy": 0.9398053278688525,
+      "precision": 1.0,
+      "attack_recall": 0.8796106557377049,
+      "normal_false_positive_rate": 0.0,
+      "f1": 0.9359498500953939,
+      "roc_auc": 0.9925390465162848,
+      "confusion_matrix": [
+        [
+          9415,
+          0
+        ],
+        [
+          470,
+          3434
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.8942278295253042,
+      "score_mean_normal": 0.5360731372721701,
+      "score_mean_attack": 2.454210379409872,
+      "samples": 20056,
+      "normal": 11502,
+      "attack": 8554,
+      "accuracy": 0.8265357000398883,
+      "balanced_accuracy": 0.796659826002549,
+      "precision": 0.9998030332873744,
+      "attack_recall": 0.5934065934065934,
+      "normal_false_positive_rate": 8.69414014953921e-05,
+      "f1": 0.7447729440246497,
+      "roc_auc": 0.9335024259232629,
+      "confusion_matrix": [
+        [
+          11501,
+          1
+        ],
+        [
+          3478,
+          5076
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.4735814821021368,
+        1.2591253690810653
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.15482245038836168,
+      "score_mean_normal": 0.00961134450088602,
+      "score_mean_attack": 0.01721678591267377,
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.5712451861360719,
+      "balanced_accuracy": 0.562155388471178,
+      "precision": 0.7346938775510204,
+      "attack_recall": 0.18947368421052632,
+      "normal_false_positive_rate": 0.06516290726817042,
+      "f1": 0.301255230125523,
+      "roc_auc": 0.5949182165941169,
+      "confusion_matrix": [
+        [
+          373,
+          26
+        ],
+        [
+          308,
+          72
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 0.2551146686326654,
+      "score_mean_normal": 0.009765348487025247,
+      "score_mean_attack": 0.019584846693371922,
+      "samples": 179,
+      "normal": 131,
+      "attack": 48,
+      "accuracy": 0.7150837988826816,
+      "balanced_accuracy": 0.5545483460559796,
+      "precision": 0.43478260869565216,
+      "attack_recall": 0.20833333333333334,
+      "normal_false_positive_rate": 0.09923664122137404,
+      "f1": 0.28169014084507044,
+      "roc_auc": 0.5365776081424937,
+      "confusion_matrix": [
+        [
+          118,
+          13
+        ],
+        [
+          38,
+          10
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.03604561073911717,
+      "score_mean_normal": 0.010433355573517294,
+      "score_mean_attack": 0.008696699556677692,
+      "samples": 228,
+      "normal": 132,
+      "attack": 96,
+      "accuracy": 0.5701754385964912,
+      "balanced_accuracy": 0.5009469696969697,
+      "precision": 0.42857142857142855,
+      "attack_recall": 0.0625,
+      "normal_false_positive_rate": 0.06060606060606061,
+      "f1": 0.10909090909090909,
+      "roc_auc": 0.4534406565656566,
+      "confusion_matrix": [
+        [
+          124,
+          8
+        ],
+        [
+          90,
+          6
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.17561742714413647,
+      "score_mean_normal": 0.008665168149624496,
+      "score_mean_attack": 0.020200944271581027,
+      "samples": 372,
+      "normal": 136,
+      "attack": 236,
+      "accuracy": 0.5026881720430108,
+      "balanced_accuracy": 0.6002617148554337,
+      "precision": 0.9180327868852459,
+      "attack_recall": 0.23728813559322035,
+      "normal_false_positive_rate": 0.03676470588235294,
+      "f1": 0.3771043771043771,
+      "roc_auc": 0.6696161515453639,
+      "confusion_matrix": [
+        [
+          131,
+          5
+        ],
+        [
+          180,
+          56
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.36103021447606226,
+      "score_mean_normal": 0.009317585062463555,
+      "score_mean_attack": 0.027222288054271758,
+      "samples": 34037,
+      "normal": 17407,
+      "attack": 16630,
+      "accuracy": 0.61218673796163,
+      "balanced_accuracy": 0.604918541248033,
+      "precision": 0.7811475409836065,
+      "attack_recall": 0.28653036680697536,
+      "normal_false_positive_rate": 0.07669328431090941,
+      "f1": 0.4192696876374835,
+      "roc_auc": 0.6563147766356738,
+      "confusion_matrix": [
+        [
+          16072,
+          1335
+        ],
+        [
+          11865,
+          4765
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 0.46302106313930463,
+      "score_mean_normal": 0.009190058715313351,
+      "score_mean_attack": 0.057789451516702124,
+      "samples": 7906,
+      "normal": 5794,
+      "attack": 2112,
+      "accuracy": 0.8031874525676701,
+      "balanced_accuracy": 0.6934621990094245,
+      "precision": 0.7017416545718432,
+      "attack_recall": 0.4578598484848485,
+      "normal_false_positive_rate": 0.0709354504659993,
+      "f1": 0.5541547277936962,
+      "roc_auc": 0.7570099292894426,
+      "confusion_matrix": [
+        [
+          5383,
+          411
+        ],
+        [
+          1145,
+          967
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.37252903502834767,
+      "score_mean_normal": 0.009357541811387045,
+      "score_mean_attack": 0.031888747946310685,
+      "samples": 10034,
+      "normal": 5810,
+      "attack": 4224,
+      "accuracy": 0.6882599162846322,
+      "balanced_accuracy": 0.6441139965706983,
+      "precision": 0.7759315206445115,
+      "attack_recall": 0.36482007575757575,
+      "normal_false_positive_rate": 0.076592082616179,
+      "f1": 0.4962962962962963,
+      "roc_auc": 0.6798102719318834,
+      "confusion_matrix": [
+        [
+          5365,
+          445
+        ],
+        [
+          2683,
+          1541
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.2477241280977769,
+      "score_mean_normal": 0.009404908678548825,
+      "score_mean_attack": 0.019036065418112313,
+      "samples": 16097,
+      "normal": 5803,
+      "attack": 10294,
+      "accuracy": 0.47095732123998263,
+      "balanced_accuracy": 0.5683552111770571,
+      "precision": 0.8249269005847953,
+      "attack_recall": 0.21925393433067805,
+      "normal_false_positive_rate": 0.08254351197656384,
+      "f1": 0.3464313123561013,
+      "roc_auc": 0.6274540904775108,
+      "confusion_matrix": [
+        [
+          5324,
+          479
+        ],
+        [
+          8037,
+          2257
+        ]
+      ],
+      "threshold": 0.028960864762312077,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.053683934125174984,
+      "score_mean_normal": 0.012704321103145254,
+      "score_mean_attack": 0.01393189449873934,
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.46084724005134786,
+      "balanced_accuracy": 0.450438596491228,
+      "precision": 0.15517241379310345,
+      "attack_recall": 0.02368421052631579,
+      "normal_false_positive_rate": 0.12280701754385964,
+      "f1": 0.0410958904109589,
+      "roc_auc": 0.6712867695554676,
+      "confusion_matrix": [
+        [
+          350,
+          49
+        ],
+        [
+          371,
+          9
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 0.16072145132836568,
+      "score_mean_normal": 0.013017084754096171,
+      "score_mean_attack": 0.016705759362386535,
+      "samples": 179,
+      "normal": 131,
+      "attack": 48,
+      "accuracy": 0.6871508379888268,
+      "balanced_accuracy": 0.5090648854961832,
+      "precision": 0.3,
+      "attack_recall": 0.125,
+      "normal_false_positive_rate": 0.10687022900763359,
+      "f1": 0.17647058823529413,
+      "roc_auc": 0.6908396946564885,
+      "confusion_matrix": [
+        [
+          117,
+          14
+        ],
+        [
+          42,
+          6
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.0,
+      "score_mean_normal": 0.012807732389205928,
+      "score_mean_attack": 0.011147338723109143,
+      "samples": 228,
+      "normal": 132,
+      "attack": 96,
+      "accuracy": 0.5175438596491229,
+      "balanced_accuracy": 0.44696969696969696,
+      "precision": 0.0,
+      "attack_recall": 0.0,
+      "normal_false_positive_rate": 0.10606060606060606,
+      "f1": 0.0,
+      "roc_auc": 0.6415719696969697,
+      "confusion_matrix": [
+        [
+          118,
+          14
+        ],
+        [
+          96,
+          0
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.010402842664422459,
+      "score_mean_normal": 0.012302686338185109,
+      "score_mean_attack": 0.014500419248762365,
+      "samples": 372,
+      "normal": 136,
+      "attack": 236,
+      "accuracy": 0.3172043010752688,
+      "balanced_accuracy": 0.42915004985044863,
+      "precision": 0.125,
+      "attack_recall": 0.012711864406779662,
+      "normal_false_positive_rate": 0.15441176470588236,
+      "f1": 0.023076923076923078,
+      "roc_auc": 0.689556331006979,
+      "confusion_matrix": [
+        [
+          115,
+          21
+        ],
+        [
+          233,
+          3
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.43037901251182403,
+      "score_mean_normal": 0.00991553629265861,
+      "score_mean_attack": 0.03005845776866709,
+      "samples": 34037,
+      "normal": 17407,
+      "attack": 16630,
+      "accuracy": 0.6841084701942004,
+      "balanced_accuracy": 0.6776910668398379,
+      "precision": 0.9019420131291028,
+      "attack_recall": 0.39657245941070357,
+      "normal_false_positive_rate": 0.041190325731027745,
+      "f1": 0.550914710550497,
+      "roc_auc": 0.675165381072806,
+      "confusion_matrix": [
+        [
+          16690,
+          717
+        ],
+        [
+          10035,
+          6595
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 0.43751620042095174,
+      "score_mean_normal": 0.009792374921245075,
+      "score_mean_attack": 0.036287207296906245,
+      "samples": 7906,
+      "normal": 5794,
+      "attack": 2112,
+      "accuracy": 0.8181128257019985,
+      "balanced_accuracy": 0.6946183715390006,
+      "precision": 0.7956140350877193,
+      "attack_recall": 0.42945075757575757,
+      "normal_false_positive_rate": 0.0402140144977563,
+      "f1": 0.557810578105781,
+      "roc_auc": 0.6916698373970984,
+      "confusion_matrix": [
+        [
+          5561,
+          233
+        ],
+        [
+          1205,
+          907
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.45753146699770103,
+      "score_mean_normal": 0.009905831624943849,
+      "score_mean_attack": 0.03372992067956134,
+      "samples": 10034,
+      "normal": 5810,
+      "attack": 4224,
+      "accuracy": 0.7462627067968906,
+      "balanced_accuracy": 0.7064142527903823,
+      "precision": 0.888425925925926,
+      "attack_recall": 0.4543087121212121,
+      "normal_false_positive_rate": 0.041480206540447505,
+      "f1": 0.6011904761904762,
+      "roc_auc": 0.6797727435716894,
+      "confusion_matrix": [
+        [
+          5569,
+          241
+        ],
+        [
+          2305,
+          1919
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.3960820212929032,
+      "score_mean_normal": 0.01004822302458912,
+      "score_mean_attack": 0.027273983478861532,
+      "samples": 16097,
+      "normal": 5803,
+      "attack": 10294,
+      "accuracy": 0.5795489842827856,
+      "balanced_accuracy": 0.6621303603406732,
+      "precision": 0.939431704885344,
+      "attack_recall": 0.36613561297843406,
+      "normal_false_positive_rate": 0.04187489229708771,
+      "f1": 0.5269117852649238,
+      "roc_auc": 0.669019722451834,
+      "confusion_matrix": [
+        [
+          5560,
+          243
+        ],
+        [
+          6525,
+          3769
+        ]
+      ],
+      "threshold": 0.03378089137426251,
+      "threshold_quantile": 0.95
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.7990031728820122,
+      "score_mean_normal": 0.8599079423639802,
+      "score_mean_attack": 2.2541588972805666,
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.810012836970475,
+      "balanced_accuracy": 0.806829573934837,
+      "precision": 0.9113475177304965,
+      "attack_recall": 0.6763157894736842,
+      "normal_false_positive_rate": 0.06265664160401002,
+      "f1": 0.7764350453172205,
+      "roc_auc": 0.9092171217517477,
+      "confusion_matrix": [
+        [
+          374,
+          25
+        ],
+        [
+          123,
+          257
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 0.836966996173271,
+      "score_mean_attack": 3.2113735398123686,
+      "samples": 179,
+      "normal": 131,
+      "attack": 48,
+      "accuracy": 0.9497206703910615,
+      "balanced_accuracy": 0.9656488549618321,
+      "precision": 0.8421052631578947,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.06870229007633588,
+      "f1": 0.9142857142857143,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          122,
+          9
+        ],
+        [
+          0,
+          48
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 0.8334377057340592,
+      "score_mean_normal": 0.9098214761125827,
+      "score_mean_attack": 2.6254782786213138,
+      "samples": 228,
+      "normal": 132,
+      "attack": 96,
+      "accuracy": 0.8859649122807017,
+      "balanced_accuracy": 0.8773674242424242,
+      "precision": 0.8977272727272727,
+      "attack_recall": 0.8229166666666666,
+      "normal_false_positive_rate": 0.06818181818181818,
+      "f1": 0.8586956521739131,
+      "roc_auc": 0.9669349747474747,
+      "confusion_matrix": [
+        [
+          123,
+          9
+        ],
+        [
+          17,
+          79
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.5965630158713032,
+      "score_mean_normal": 0.8335599827769755,
+      "score_mean_attack": 1.908426001304981,
+      "samples": 372,
+      "normal": 136,
+      "attack": 236,
+      "accuracy": 0.696236559139785,
+      "balanced_accuracy": 0.7496884346959123,
+      "precision": 0.948905109489051,
+      "attack_recall": 0.5508474576271186,
+      "normal_false_positive_rate": 0.051470588235294115,
+      "f1": 0.6970509383378016,
+      "roc_auc": 0.872663260219342,
+      "confusion_matrix": [
+        [
+          129,
+          7
+        ],
+        [
+          106,
+          130
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9030260379668354,
+      "score_mean_normal": 0.9061051769389372,
+      "score_mean_attack": 2.5347590466012497,
+      "samples": 34037,
+      "normal": 17407,
+      "attack": 16630,
+      "accuracy": 0.853453594617622,
+      "balanced_accuracy": 0.851229875830809,
+      "precision": 0.9334326135517498,
+      "attack_recall": 0.7538184004810583,
+      "normal_false_positive_rate": 0.05135864881944045,
+      "f1": 0.8340652029274783,
+      "roc_auc": 0.9412572150026663,
+      "confusion_matrix": [
+        [
+          16513,
+          894
+        ],
+        [
+          4094,
+          12536
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 0.9036416176424602,
+      "score_mean_attack": 3.739634661075426,
+      "samples": 7906,
+      "normal": 5794,
+      "attack": 2112,
+      "accuracy": 0.963318998229193,
+      "balanced_accuracy": 0.974974111149465,
+      "precision": 0.8792672772689425,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.050051777701070076,
+      "f1": 0.9357554275587062,
+      "roc_auc": 0.9995331344598906,
+      "confusion_matrix": [
+        [
+          5504,
+          290
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9466003693132127,
+      "score_mean_normal": 0.9073468031378127,
+      "score_mean_attack": 2.7532592092941273,
+      "samples": 10034,
+      "normal": 5810,
+      "attack": 4224,
+      "accuracy": 0.9382100857085908,
+      "balanced_accuracy": 0.936465219644813,
+      "precision": 0.9276222116753678,
+      "attack_recall": 0.9254261363636364,
+      "normal_false_positive_rate": 0.05249569707401033,
+      "f1": 0.9265228727186537,
+      "roc_auc": 0.9904969309054399,
+      "confusion_matrix": [
+        [
+          5505,
+          305
+        ],
+        [
+          315,
+          3909
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.7626272774619385,
+      "score_mean_normal": 0.907321791508698,
+      "score_mean_attack": 2.197898546797075,
+      "samples": 16097,
+      "normal": 5803,
+      "attack": 10294,
+      "accuracy": 0.7466608684848108,
+      "balanced_accuracy": 0.7906839370549946,
+      "precision": 0.956119753448782,
+      "attack_recall": 0.6328929473479696,
+      "normal_false_positive_rate": 0.051525073237980355,
+      "f1": 0.7616319850362403,
+      "roc_auc": 0.9084249449101801,
+      "confusion_matrix": [
+        [
+          5504,
+          299
+        ],
+        [
+          3779,
+          6515
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.5415125066115783,
+        1.4214703298553957
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9562961090584587,
+      "score_mean_normal": 1.0625403997383365,
+      "score_mean_attack": 2.874506871036431,
+      "samples": 779,
+      "normal": 399,
+      "attack": 380,
+      "accuracy": 0.834403080872914,
+      "balanced_accuracy": 0.8353383458646617,
+      "precision": 0.8038740920096852,
+      "attack_recall": 0.8736842105263158,
+      "normal_false_positive_rate": 0.20300751879699247,
+      "f1": 0.8373266078184111,
+      "roc_auc": 0.9209306160137185,
+      "confusion_matrix": [
+        [
+          318,
+          81
+        ],
+        [
+          48,
+          332
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 1.0304970414073327,
+      "score_mean_attack": 4.107065871853174,
+      "samples": 179,
+      "normal": 131,
+      "attack": 48,
+      "accuracy": 0.8547486033519553,
+      "balanced_accuracy": 0.9007633587786259,
+      "precision": 0.6486486486486487,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.1984732824427481,
+      "f1": 0.7868852459016393,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          105,
+          26
+        ],
+        [
+          0,
+          48
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "2",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 1.0937125160446062,
+      "score_mean_attack": 3.3446241018189986,
+      "samples": 228,
+      "normal": 132,
+      "attack": 96,
+      "accuracy": 0.8771929824561403,
+      "balanced_accuracy": 0.8939393939393939,
+      "precision": 0.7741935483870968,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.21212121212121213,
+      "f1": 0.8727272727272727,
+      "roc_auc": 0.9781407828282829,
+      "confusion_matrix": [
+        [
+          104,
+          28
+        ],
+        [
+          0,
+          96
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "test_difficulty": "3",
+      "volume_recognition": 0.8798314325892199,
+      "score_mean_normal": 1.0631504040687334,
+      "score_mean_attack": 2.4325827769926605,
+      "samples": 372,
+      "normal": 136,
+      "attack": 236,
+      "accuracy": 0.7983870967741935,
+      "balanced_accuracy": 0.7990403788634097,
+      "precision": 0.8744186046511628,
+      "attack_recall": 0.7966101694915254,
+      "normal_false_positive_rate": 0.19852941176470587,
+      "f1": 0.8337028824833703,
+      "roc_auc": 0.8815117148554338,
+      "confusion_matrix": [
+        [
+          109,
+          27
+        ],
+        [
+          48,
+          188
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "all",
+      "volume_recognition": 0.9852078055709208,
+      "score_mean_normal": 1.116470352892776,
+      "score_mean_attack": 3.244123750520246,
+      "samples": 34037,
+      "normal": 17407,
+      "attack": 16630,
+      "accuracy": 0.862561330317008,
+      "balanced_accuracy": 0.8639377630960458,
+      "precision": 0.8180753672556951,
+      "attack_recall": 0.9242333132892363,
+      "normal_false_positive_rate": 0.19635778709714483,
+      "f1": 0.8679202665311424,
+      "roc_auc": 0.9455844634492776,
+      "confusion_matrix": [
+        [
+          13989,
+          3418
+        ],
+        [
+          1260,
+          15370
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "1",
+      "volume_recognition": 1.0,
+      "score_mean_normal": 1.113560950470963,
+      "score_mean_attack": 4.778334382042266,
+      "samples": 7906,
+      "normal": 5794,
+      "attack": 2112,
+      "accuracy": 0.8571970655198583,
+      "balanced_accuracy": 0.9025716258198135,
+      "precision": 0.6516507250848503,
+      "attack_recall": 1.0,
+      "normal_false_positive_rate": 0.1948567483603728,
+      "f1": 0.7890902297776947,
+      "roc_auc": 0.9998114722910848,
+      "confusion_matrix": [
+        [
+          4665,
+          1129
+        ],
+        [
+          0,
+          2112
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "2",
+      "volume_recognition": 0.9999802340216436,
+      "score_mean_normal": 1.1175487949110958,
+      "score_mean_attack": 3.5915158207178823,
+      "samples": 10034,
+      "normal": 5810,
+      "attack": 4224,
+      "accuracy": 0.8870839146900538,
+      "balanced_accuracy": 0.9024633843816825,
+      "precision": 0.7886087768440709,
+      "attack_recall": 0.9997632575757576,
+      "normal_false_positive_rate": 0.19483648881239243,
+      "f1": 0.8817204301075269,
+      "roc_auc": 0.9925816089031452,
+      "confusion_matrix": [
+        [
+          4678,
+          1132
+        ],
+        [
+          1,
+          4223
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "holdout",
+      "test_difficulty": "3",
+      "volume_recognition": 0.9556597637173776,
+      "score_mean_normal": 1.1182955001451536,
+      "score_mean_attack": 2.7868052195032145,
+      "samples": 16097,
+      "normal": 5803,
+      "attack": 10294,
+      "accuracy": 0.8499099211033112,
+      "balanced_accuracy": 0.8391580569345007,
+      "precision": 0.8864795918367347,
+      "attack_recall": 0.8776957450942297,
+      "normal_false_positive_rate": 0.19937963122522834,
+      "f1": 0.8820658010348531,
+      "roc_auc": 0.9145327107325184,
+      "confusion_matrix": [
+        [
+          4646,
+          1157
+        ],
+        [
+          1259,
+          9035
+        ]
+      ],
+      "anomaly_cluster": 1,
+      "cluster_rate_means_standardized": [
+        -0.8241160231164958,
+        0.7672111799281282
+      ]
+    }
+  ],
+  "baselines": {
+    "rule_p95": [
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "all",
+        "volume_recognition": 0.5555555555555556,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 766,
+        "normal": 375,
+        "attack": 391,
+        "accuracy": 0.5939947780678851,
+        "balanced_accuracy": 0.6022472293265132,
+        "precision": 0.9878048780487805,
+        "attack_recall": 0.2071611253196931,
+        "normal_false_positive_rate": 0.0026666666666666666,
+        "f1": 0.34249471458773784,
+        "roc_auc": 0.7842284739982951,
+        "confusion_matrix": [
+          [
+            374,
+            1
+          ],
+          [
+            310,
+            81
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "1",
+        "volume_recognition": 0.9094600081201787,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 174,
+        "normal": 126,
+        "attack": 48,
+        "accuracy": 0.9597701149425287,
+        "balanced_accuracy": 0.9270833333333333,
+        "precision": 1.0,
+        "attack_recall": 0.8541666666666666,
+        "normal_false_positive_rate": 0.0,
+        "f1": 0.9213483146067416,
+        "roc_auc": 0.9852843915343915,
+        "confusion_matrix": [
+          [
+            126,
+            0
+          ],
+          [
+            7,
+            41
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "2",
+        "volume_recognition": 0.6781115879828327,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 217,
+        "normal": 121,
+        "attack": 96,
+        "accuracy": 0.6682027649769585,
+        "balanced_accuracy": 0.625,
+        "precision": 1.0,
+        "attack_recall": 0.25,
+        "normal_false_positive_rate": 0.0,
+        "f1": 0.4,
+        "roc_auc": 0.8419421487603306,
+        "confusion_matrix": [
+          [
+            121,
+            0
+          ],
+          [
+            72,
+            24
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "3",
+        "volume_recognition": 0.1517794836008374,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 375,
+        "normal": 128,
+        "attack": 247,
+        "accuracy": 0.38133333333333336,
+        "balanced_accuracy": 0.5284824139676113,
+        "precision": 0.9411764705882353,
+        "attack_recall": 0.06477732793522267,
+        "normal_false_positive_rate": 0.0078125,
+        "f1": 0.12121212121212122,
+        "roc_auc": 0.7030617408906882,
+        "confusion_matrix": [
+          [
+            127,
+            1
+          ],
+          [
+            231,
+            16
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "all",
+        "volume_recognition": 0.8655928530422325,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 33532,
+        "normal": 18072,
+        "attack": 15460,
+        "accuracy": 0.7020458069903376,
+        "balanced_accuracy": 0.680825691054955,
+        "precision": 0.8819667551333985,
+        "attack_recall": 0.4084087968952135,
+        "normal_false_positive_rate": 0.04675741478530323,
+        "f1": 0.5582917016667404,
+        "roc_auc": 0.7184581281027966,
+        "confusion_matrix": [
+          [
+            17227,
+            845
+          ],
+          [
+            9146,
+            6314
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "1",
+        "volume_recognition": 0.9996675616928782,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 8155,
+        "normal": 6043,
+        "attack": 2112,
+        "accuracy": 0.9646842427958308,
+        "balanced_accuracy": 0.975862771977595,
+        "precision": 0.8806343906510852,
+        "attack_recall": 0.9990530303030303,
+        "normal_false_positive_rate": 0.047327486347840474,
+        "f1": 0.9361135758651287,
+        "roc_auc": 0.9997676453221609,
+        "confusion_matrix": [
+          [
+            5757,
+            286
+          ],
+          [
+            2,
+            2110
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "2",
+        "volume_recognition": 0.8953915762445126,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 10142,
+        "normal": 6021,
+        "attack": 4121,
+        "accuracy": 0.7698678761585486,
+        "balanced_accuracy": 0.7273835436685021,
+        "precision": 0.8820008550662677,
+        "attack_recall": 0.5006066488716331,
+        "normal_false_positive_rate": 0.0458395615346288,
+        "f1": 0.6386996904024768,
+        "roc_auc": 0.8066729441374022,
+        "confusion_matrix": [
+          [
+            5745,
+            276
+          ],
+          [
+            2058,
+            2063
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "3",
+        "volume_recognition": 0.6985179610990917,
+        "threshold": 30.0,
+        "feature": "request_rate",
+        "samples": 15235,
+        "normal": 6008,
+        "attack": 9227,
+        "accuracy": 0.5163111256974073,
+        "balanced_accuracy": 0.5924662766757145,
+        "precision": 0.8832508250825083,
+        "attack_recall": 0.23203641486940502,
+        "normal_false_positive_rate": 0.047103861517976034,
+        "f1": 0.36752210110720107,
+        "roc_auc": 0.6155006539454564,
+        "confusion_matrix": [
+          [
+            5725,
+            283
+          ],
+          [
+            7086,
+            2141
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "all",
+        "volume_recognition": 0.9589287858772667,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 1057,
+        "normal": 689,
+        "attack": 368,
+        "accuracy": 0.8561967833491012,
+        "balanced_accuracy": 0.8270275919732442,
+        "precision": 0.8354037267080745,
+        "attack_recall": 0.7309782608695652,
+        "normal_false_positive_rate": 0.07692307692307693,
+        "f1": 0.7797101449275362,
+        "roc_auc": 0.94130592541175,
+        "confusion_matrix": [
+          [
+            636,
+            53
+          ],
+          [
+            99,
+            269
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "1",
+        "volume_recognition": 1.0,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 253,
+        "normal": 205,
+        "attack": 48,
+        "accuracy": 0.9288537549407114,
+        "balanced_accuracy": 0.9560975609756097,
+        "precision": 0.7272727272727273,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.08780487804878048,
+        "f1": 0.8421052631578947,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            187,
+            18
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "2",
+        "volume_recognition": 0.9660678642714571,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 315,
+        "normal": 219,
+        "attack": 96,
+        "accuracy": 0.9174603174603174,
+        "balanced_accuracy": 0.902611301369863,
+        "precision": 0.8645833333333334,
+        "attack_recall": 0.8645833333333334,
+        "normal_false_positive_rate": 0.0593607305936073,
+        "f1": 0.8645833333333334,
+        "roc_auc": 0.9767408675799086,
+        "confusion_matrix": [
+          [
+            206,
+            13
+          ],
+          [
+            13,
+            83
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "3",
+        "volume_recognition": 0.8931392931392932,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 489,
+        "normal": 265,
+        "attack": 224,
+        "accuracy": 0.7791411042944786,
+        "balanced_accuracy": 0.7665262803234502,
+        "precision": 0.8625,
+        "attack_recall": 0.6160714285714286,
+        "normal_false_positive_rate": 0.0830188679245283,
+        "f1": 0.71875,
+        "roc_auc": 0.9152375336927223,
+        "confusion_matrix": [
+          [
+            243,
+            22
+          ],
+          [
+            86,
+            138
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "all",
+        "volume_recognition": 0.970037427128407,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 44199,
+        "normal": 29629,
+        "attack": 14570,
+        "accuracy": 0.7925066177967828,
+        "balanced_accuracy": 0.7347427184217508,
+        "precision": 0.7438352452352994,
+        "attack_recall": 0.5652024708304736,
+        "normal_false_positive_rate": 0.09571703398697222,
+        "f1": 0.6423306423306423,
+        "roc_auc": 0.8166869128501582,
+        "confusion_matrix": [
+          [
+            26793,
+            2836
+          ],
+          [
+            6335,
+            8235
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "1",
+        "volume_recognition": 1.0,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 10824,
+        "normal": 8712,
+        "attack": 2112,
+        "accuracy": 0.9150960827790096,
+        "balanced_accuracy": 0.9472566574839303,
+        "precision": 0.696799736060706,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.10548668503213958,
+        "f1": 0.8213105191522457,
+        "roc_auc": 0.9999230152332554,
+        "confusion_matrix": [
+          [
+            7793,
+            919
+          ],
+          [
+            0,
+            2112
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "2",
+        "volume_recognition": 0.9727920800168858,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 13319,
+        "normal": 9415,
+        "attack": 3904,
+        "accuracy": 0.8065170057812148,
+        "balanced_accuracy": 0.7396732275624005,
+        "precision": 0.708189519924694,
+        "attack_recall": 0.578125,
+        "normal_false_positive_rate": 0.09877854487519915,
+        "f1": 0.6365815822874066,
+        "roc_auc": 0.8129998753950358,
+        "confusion_matrix": [
+          [
+            8485,
+            930
+          ],
+          [
+            1647,
+            2257
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "3",
+        "volume_recognition": 0.9090455129119703,
+        "threshold": 11.0,
+        "feature": "syn_rate",
+        "samples": 20056,
+        "normal": 11502,
+        "attack": 8554,
+        "accuracy": 0.7170422816114879,
+        "balanced_accuracy": 0.6830705698700904,
+        "precision": 0.7966206470224604,
+        "attack_recall": 0.4519523030161328,
+        "normal_false_positive_rate": 0.08581116327595201,
+        "f1": 0.5767136570448274,
+        "roc_auc": 0.7919533781460663,
+        "confusion_matrix": [
+          [
+            10515,
+            987
+          ],
+          [
+            4688,
+            3866
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "all",
+        "volume_recognition": 0.7598043623775916,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 779,
+        "normal": 399,
+        "attack": 380,
+        "accuracy": 0.7650834403080873,
+        "balanced_accuracy": 0.7593358395989975,
+        "precision": 0.9900497512437811,
+        "attack_recall": 0.5236842105263158,
+        "normal_false_positive_rate": 0.005012531328320802,
+        "f1": 0.685025817555938,
+        "roc_auc": 0.9051180583036539,
+        "confusion_matrix": [
+          [
+            397,
+            2
+          ],
+          [
+            181,
+            199
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "1",
+        "volume_recognition": 1.0,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 179,
+        "normal": 131,
+        "attack": 48,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.0,
+        "f1": 1.0,
+        "roc_auc": 0.9999999999999999,
+        "confusion_matrix": [
+          [
+            131,
+            0
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "2",
+        "volume_recognition": 0.9014875074264977,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 228,
+        "normal": 132,
+        "attack": 96,
+        "accuracy": 0.9078947368421053,
+        "balanced_accuracy": 0.890625,
+        "precision": 1.0,
+        "attack_recall": 0.78125,
+        "normal_false_positive_rate": 0.0,
+        "f1": 0.8771929824561403,
+        "roc_auc": 0.9673295454545454,
+        "confusion_matrix": [
+          [
+            132,
+            0
+          ],
+          [
+            21,
+            75
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "primary",
+        "test_difficulty": "3",
+        "volume_recognition": 0.4278148815496549,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 372,
+        "normal": 136,
+        "attack": 236,
+        "accuracy": 0.5645161290322581,
+        "balanced_accuracy": 0.6536640079760718,
+        "precision": 0.9743589743589743,
+        "attack_recall": 0.3220338983050847,
+        "normal_false_positive_rate": 0.014705882352941176,
+        "f1": 0.4840764331210191,
+        "roc_auc": 0.8388740029910271,
+        "confusion_matrix": [
+          [
+            134,
+            2
+          ],
+          [
+            160,
+            76
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "all",
+        "volume_recognition": 0.8554357768859718,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 34037,
+        "normal": 17407,
+        "attack": 16630,
+        "accuracy": 0.784117284131974,
+        "balanced_accuracy": 0.7803462441292254,
+        "precision": 0.9151905528717122,
+        "attack_recall": 0.6151533373421527,
+        "normal_false_positive_rate": 0.05446084908370196,
+        "f1": 0.7357594936708861,
+        "roc_auc": 0.8927494800043984,
+        "confusion_matrix": [
+          [
+            16459,
+            948
+          ],
+          [
+            6400,
+            10230
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "1",
+        "volume_recognition": 1.0,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 7906,
+        "normal": 5794,
+        "attack": 2112,
+        "accuracy": 0.9610422463951429,
+        "balanced_accuracy": 0.9734207801173628,
+        "precision": 0.8727272727272727,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.05315843976527442,
+        "f1": 0.9320388349514563,
+        "roc_auc": 0.999829123780086,
+        "confusion_matrix": [
+          [
+            5486,
+            308
+          ],
+          [
+            0,
+            2112
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "2",
+        "volume_recognition": 0.9943336631074082,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 10034,
+        "normal": 5810,
+        "attack": 4224,
+        "accuracy": 0.962228423360574,
+        "balanced_accuracy": 0.9652188706123195,
+        "precision": 0.9301857238755874,
+        "attack_recall": 0.9841382575757576,
+        "normal_false_positive_rate": 0.05370051635111876,
+        "f1": 0.9564017025192684,
+        "roc_auc": 0.992244200014343,
+        "confusion_matrix": [
+          [
+            5498,
+            312
+          ],
+          [
+            67,
+            4157
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "rule_p95",
+        "regime": "naive_p95",
+        "dataset": "holdout",
+        "test_difficulty": "3",
+        "volume_recognition": 0.5721399092489948,
+        "threshold": 6150.0,
+        "feature": "byte_rate",
+        "samples": 16097,
+        "normal": 5803,
+        "attack": 10294,
+        "accuracy": 0.5861961856246506,
+        "balanced_accuracy": 0.6641323831716984,
+        "precision": 0.9235252972720914,
+        "attack_recall": 0.3847872547114824,
+        "normal_false_positive_rate": 0.056522488368085474,
+        "f1": 0.5432352739491189,
+        "roc_auc": 0.8290544984185604,
+        "confusion_matrix": [
+          [
+            5475,
+            328
+          ],
+          [
+            6333,
+            3961
+          ]
+        ]
+      }
+    ],
+    "mlp_supervised": [
+      {
+        "protocol": "http",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "all",
+        "volume_recognition": 0.9528659093876485,
+        "samples": 766,
+        "normal": 375,
+        "attack": 391,
+        "accuracy": 0.7845953002610966,
+        "balanced_accuracy": 0.7839829497016197,
+        "precision": 0.775609756097561,
+        "attack_recall": 0.8132992327365729,
+        "normal_false_positive_rate": 0.24533333333333332,
+        "f1": 0.7940074906367042,
+        "roc_auc": 0.8827689684569481,
+        "confusion_matrix": [
+          [
+            283,
+            92
+          ],
+          [
+            73,
+            318
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "1",
+        "volume_recognition": 1.0,
+        "samples": 174,
+        "normal": 126,
+        "attack": 48,
+        "accuracy": 0.8390804597701149,
+        "balanced_accuracy": 0.8888888888888888,
+        "precision": 0.631578947368421,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.2222222222222222,
+        "f1": 0.7741935483870968,
+        "roc_auc": 0.9806547619047619,
+        "confusion_matrix": [
+          [
+            98,
+            28
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "2",
+        "volume_recognition": 0.9613733905579399,
+        "samples": 217,
+        "normal": 121,
+        "attack": 96,
+        "accuracy": 0.728110599078341,
+        "balanced_accuracy": 0.7336002066115703,
+        "precision": 0.6637168141592921,
+        "attack_recall": 0.78125,
+        "normal_false_positive_rate": 0.3140495867768595,
+        "f1": 0.7177033492822966,
+        "roc_auc": 0.8423725895316805,
+        "confusion_matrix": [
+          [
+            83,
+            38
+          ],
+          [
+            21,
+            75
+          ]
+        ]
+      },
+      {
+        "protocol": "http",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "3",
+        "volume_recognition": 0.9054431263084438,
+        "samples": 375,
+        "normal": 128,
+        "attack": 247,
+        "accuracy": 0.792,
+        "balanced_accuracy": 0.7931743421052632,
+        "precision": 0.8823529411764706,
+        "attack_recall": 0.7894736842105263,
+        "normal_false_positive_rate": 0.203125,
+        "f1": 0.8333333333333334,
+        "roc_auc": 0.8912575910931174,
+        "confusion_matrix": [
+          [
+            102,
+            26
+          ],
+          [
+            52,
+            195
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "all",
+        "volume_recognition": 0.9949561666866819,
+        "samples": 1057,
+        "normal": 689,
+        "attack": 368,
+        "accuracy": 0.9924314096499527,
+        "balanced_accuracy": 0.9891304347826086,
+        "precision": 1.0,
+        "attack_recall": 0.9782608695652174,
+        "normal_false_positive_rate": 0.0,
+        "f1": 0.989010989010989,
+        "roc_auc": 0.9902189688900109,
+        "confusion_matrix": [
+          [
+            689,
+            0
+          ],
+          [
+            8,
+            360
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "1",
+        "volume_recognition": 1.0,
+        "samples": 253,
+        "normal": 205,
+        "attack": 48,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            205,
+            0
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "2",
+        "volume_recognition": 1.0,
+        "samples": 315,
+        "normal": 219,
+        "attack": 96,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            219,
+            0
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      },
+      {
+        "protocol": "syn",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "3",
+        "volume_recognition": 0.9825363825363825,
+        "samples": 489,
+        "normal": 265,
+        "attack": 224,
+        "accuracy": 0.983640081799591,
+        "balanced_accuracy": 0.9821428571428572,
+        "precision": 1.0,
+        "attack_recall": 0.9642857142857143,
+        "normal_false_positive_rate": 0.0,
+        "f1": 0.9818181818181818,
+        "roc_auc": 0.9843497304582209,
+        "confusion_matrix": [
+          [
+            265,
+            0
+          ],
+          [
+            8,
+            216
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "all",
+        "volume_recognition": 0.9590605679403211,
+        "samples": 779,
+        "normal": 399,
+        "attack": 380,
+        "accuracy": 0.8780487804878049,
+        "balanced_accuracy": 0.8781328320802004,
+        "precision": 0.8701298701298701,
+        "attack_recall": 0.881578947368421,
+        "normal_false_positive_rate": 0.12531328320802004,
+        "f1": 0.8758169934640523,
+        "roc_auc": 0.9493701358659806,
+        "confusion_matrix": [
+          [
+            349,
+            50
+          ],
+          [
+            45,
+            335
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "1",
+        "volume_recognition": 1.0,
+        "samples": 179,
+        "normal": 131,
+        "attack": 48,
+        "accuracy": 0.888268156424581,
+        "balanced_accuracy": 0.9236641221374046,
+        "precision": 0.7058823529411765,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.15267175572519084,
+        "f1": 0.8275862068965517,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            111,
+            20
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "2",
+        "volume_recognition": 1.0,
+        "samples": 228,
+        "normal": 132,
+        "attack": 96,
+        "accuracy": 0.9254385964912281,
+        "balanced_accuracy": 0.9356060606060606,
+        "precision": 0.8495575221238938,
+        "attack_recall": 1.0,
+        "normal_false_positive_rate": 0.12878787878787878,
+        "f1": 0.9186602870813397,
+        "roc_auc": 0.9751420454545455,
+        "confusion_matrix": [
+          [
+            115,
+            17
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      },
+      {
+        "protocol": "udp",
+        "method": "mlp_supervised",
+        "regime": "mixed_full",
+        "dataset": "primary",
+        "test_difficulty": "3",
+        "volume_recognition": 0.8874326107988161,
+        "samples": 372,
+        "normal": 136,
+        "attack": 236,
+        "accuracy": 0.8440860215053764,
+        "balanced_accuracy": 0.8568668993020937,
+        "precision": 0.9362745098039216,
+        "attack_recall": 0.809322033898305,
+        "normal_false_positive_rate": 0.09558823529411764,
+        "f1": 0.8681818181818182,
+        "roc_auc": 0.9367833998005982,
+        "confusion_matrix": [
+          [
+            123,
+            13
+          ],
+          [
+            45,
+            191
+          ]
+        ]
+      }
+    ]
+  },
+  "unsupervised": [
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "predicted_anomaly_windows": 341,
+      "predicted_normal_windows": 425,
+      "cluster_sizes": [
+        425,
+        341
+      ],
+      "silhouette_sample_size": 766,
+      "silhouette": 0.4641350142213736
+    },
+    {
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "predicted_anomaly_windows": 413,
+      "predicted_normal_windows": 353,
+      "cluster_sizes": [
+        413,
+        353
+      ],
+      "silhouette_sample_size": 766,
+      "silhouette": 0.4841583171343101
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "predicted_anomaly_windows": 240,
+      "predicted_normal_windows": 817,
+      "cluster_sizes": [
+        240,
+        817
+      ],
+      "silhouette_sample_size": 1057,
+      "silhouette": 0.6370671997682734
+    },
+    {
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "predicted_anomaly_windows": 301,
+      "predicted_normal_windows": 756,
+      "cluster_sizes": [
+        756,
+        301
+      ],
+      "silhouette_sample_size": 1057,
+      "silhouette": 0.6644420833677078
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "dataset": "primary",
+      "predicted_anomaly_windows": 282,
+      "predicted_normal_windows": 497,
+      "cluster_sizes": [
+        497,
+        282
+      ],
+      "silhouette_sample_size": 779,
+      "silhouette": 0.4621716502119946
+    },
+    {
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "dataset": "primary",
+      "predicted_anomaly_windows": 413,
+      "predicted_normal_windows": 366,
+      "cluster_sizes": [
+        366,
+        413
+      ],
+      "silhouette_sample_size": 779,
+      "silhouette": 0.468479625291478
+    }
+  ],
+  "datasets": {
+    "primary": "../artifacts/datasets/mlp-v4-20261121",
+    "holdout": "../artifacts/datasets/q-holdout180-20261126"
+  },
+  "mlp_predictions": "../artifacts/mlp/mlp-v4-20261121/predictions.csv",
+  "sklearn": "1.7.2",
+  "seconds": 5.024
+}

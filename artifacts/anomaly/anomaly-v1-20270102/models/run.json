@@ -1,0 +1,343 @@
+{
+  "wall_seconds": 6.98,
+  "dataset": "../artifacts/datasets/mlp-v4-20261121",
+  "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d",
+  "models": [
+    {
+      "name": "http-kmeans-mixed",
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "mixed",
+      "regime_rule": "all train rows",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 2380,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "KMeans",
+        "n_clusters": 2,
+        "n_init": 20,
+        "anomaly_cluster_rule": "higher standardized mean of request_rate"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.061,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "http-autoencoder-mixed",
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "regime_rule": "all train rows",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 2380,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "MLPRegressor autoencoder",
+        "hidden_layer_sizes": [
+          8,
+          2,
+          8
+        ],
+        "alpha": 0.001,
+        "learning_rate_init": 0.003,
+        "max_iter": 300,
+        "threshold_rule": "reconstruction MSE > training score quantile 0.95"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 1.428,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "http-kmeans-easy",
+      "protocol": "http",
+      "method": "kmeans",
+      "regime": "easy",
+      "regime_rule": "train difficulty 1 only",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 561,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "KMeans",
+        "n_clusters": 2,
+        "n_init": 20,
+        "anomaly_cluster_rule": "higher standardized mean of request_rate"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.021,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "http-autoencoder-easy",
+      "protocol": "http",
+      "method": "autoencoder",
+      "regime": "easy",
+      "regime_rule": "train difficulty 1 only",
+      "features": [
+        "request_rate",
+        "burst_excess",
+        "requests_per_connection"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 561,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "MLPRegressor autoencoder",
+        "hidden_layer_sizes": [
+          8,
+          2,
+          8
+        ],
+        "alpha": 0.001,
+        "learning_rate_init": 0.003,
+        "max_iter": 300,
+        "threshold_rule": "reconstruction MSE > training score quantile 0.95"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.827,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "syn-kmeans-mixed",
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "mixed",
+      "regime_rule": "all train rows",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 3227,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "KMeans",
+        "n_clusters": 2,
+        "n_init": 20,
+        "anomaly_cluster_rule": "higher standardized mean of syn_rate"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.04,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "syn-autoencoder-mixed",
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "regime_rule": "all train rows",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 3227,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "MLPRegressor autoencoder",
+        "hidden_layer_sizes": [
+          8,
+          2,
+          8
+        ],
+        "alpha": 0.001,
+        "learning_rate_init": 0.003,
+        "max_iter": 300,
+        "threshold_rule": "reconstruction MSE > training score quantile 0.95"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 1.965,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "syn-kmeans-easy",
+      "protocol": "syn",
+      "method": "kmeans",
+      "regime": "easy",
+      "regime_rule": "train difficulty 1 only",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 754,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "KMeans",
+        "n_clusters": 2,
+        "n_init": 20,
+        "anomaly_cluster_rule": "higher standardized mean of syn_rate"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.017,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "syn-autoencoder-easy",
+      "protocol": "syn",
+      "method": "autoencoder",
+      "regime": "easy",
+      "regime_rule": "train difficulty 1 only",
+      "features": [
+        "syn_rate",
+        "handshake_completion",
+        "syn_retransmission_ratio"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 754,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "MLPRegressor autoencoder",
+        "hidden_layer_sizes": [
+          8,
+          2,
+          8
+        ],
+        "alpha": 0.001,
+        "learning_rate_init": 0.003,
+        "max_iter": 300,
+        "threshold_rule": "reconstruction MSE > training score quantile 0.95"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.894,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "udp-kmeans-mixed",
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "mixed",
+      "regime_rule": "all train rows",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 2377,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "KMeans",
+        "n_clusters": 2,
+        "n_init": 20,
+        "anomaly_cluster_rule": "higher standardized mean of packet_rate"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.03,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "udp-autoencoder-mixed",
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "mixed",
+      "regime_rule": "all train rows",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 2377,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "MLPRegressor autoencoder",
+        "hidden_layer_sizes": [
+          8,
+          2,
+          8
+        ],
+        "alpha": 0.001,
+        "learning_rate_init": 0.003,
+        "max_iter": 300,
+        "threshold_rule": "reconstruction MSE > training score quantile 0.95"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.882,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "udp-kmeans-easy",
+      "protocol": "udp",
+      "method": "kmeans",
+      "regime": "easy",
+      "regime_rule": "train difficulty 1 only",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 551,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "KMeans",
+        "n_clusters": 2,
+        "n_init": 20,
+        "anomaly_cluster_rule": "higher standardized mean of packet_rate"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.02,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    },
+    {
+      "name": "udp-autoencoder-easy",
+      "protocol": "udp",
+      "method": "autoencoder",
+      "regime": "easy",
+      "regime_rule": "train difficulty 1 only",
+      "features": [
+        "packet_rate",
+        "byte_rate",
+        "burst_excess"
+      ],
+      "feature_version": "v2-fano-excess",
+      "training_rows": 551,
+      "seed": 2718,
+      "label_used_in_fit": false,
+      "parameters": {
+        "algorithm": "MLPRegressor autoencoder",
+        "hidden_layer_sizes": [
+          8,
+          2,
+          8
+        ],
+        "alpha": 0.001,
+        "learning_rate_init": 0.003,
+        "max_iter": 300,
+        "threshold_rule": "reconstruction MSE > training score quantile 0.95"
+      },
+      "sklearn": "1.7.2",
+      "seconds": 0.764,
+      "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+    }
+  ]
+}

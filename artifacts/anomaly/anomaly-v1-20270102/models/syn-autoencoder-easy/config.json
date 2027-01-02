@@ -1,0 +1,30 @@
+{
+  "protocol": "syn",
+  "method": "autoencoder",
+  "regime": "easy",
+  "regime_rule": "train difficulty 1 only",
+  "features": [
+    "syn_rate",
+    "handshake_completion",
+    "syn_retransmission_ratio"
+  ],
+  "feature_version": "v2-fano-excess",
+  "training_rows": 754,
+  "seed": 2718,
+  "label_used_in_fit": false,
+  "parameters": {
+    "algorithm": "MLPRegressor autoencoder",
+    "hidden_layer_sizes": [
+      8,
+      2,
+      8
+    ],
+    "alpha": 0.001,
+    "learning_rate_init": 0.003,
+    "max_iter": 300,
+    "threshold_rule": "reconstruction MSE > training score quantile 0.95"
+  },
+  "sklearn": "1.7.2",
+  "seconds": 0.894,
+  "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+}

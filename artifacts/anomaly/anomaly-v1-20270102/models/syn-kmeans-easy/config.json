@@ -1,0 +1,24 @@
+{
+  "protocol": "syn",
+  "method": "kmeans",
+  "regime": "easy",
+  "regime_rule": "train difficulty 1 only",
+  "features": [
+    "syn_rate",
+    "handshake_completion",
+    "syn_retransmission_ratio"
+  ],
+  "feature_version": "v2-fano-excess",
+  "training_rows": 754,
+  "seed": 2718,
+  "label_used_in_fit": false,
+  "parameters": {
+    "algorithm": "KMeans",
+    "n_clusters": 2,
+    "n_init": 20,
+    "anomaly_cluster_rule": "higher standardized mean of syn_rate"
+  },
+  "sklearn": "1.7.2",
+  "seconds": 0.017,
+  "dataset_sha256": "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+}

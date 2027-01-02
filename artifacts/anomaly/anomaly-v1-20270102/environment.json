@@ -1,0 +1,23 @@
+{
+  "python": "3.13.13",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "sklearn": [
+    "1.7.2"
+  ],
+  "feature_version": [
+    "v2-fano-excess"
+  ],
+  "seed": [
+    2718
+  ],
+  "dataset": "../datasets/mlp-v4-20261121",
+  "dataset_sha256": [
+    "753b22850439f6bbc46edef23bab103c0870792dcbd6e061bad3f962461c851d"
+  ],
+  "holdout": "../datasets/q-holdout180-20261126",
+  "commands": [
+    "python -m anomaly.train_anomaly ../artifacts/datasets/mlp-v4-20261121 --output results/anomaly-v1",
+    "python -m anomaly.evaluate_anomaly results/anomaly-v1 --dataset ../artifacts/datasets/mlp-v4-20261121 --holdout ../artifacts/datasets/q-holdout180-20261126 --mlp-predictions ../artifacts/mlp/mlp-v4-20261121/predictions.csv --output results/anomaly-v1-eval",
+    "python -m anomaly.report_anomaly results/anomaly-v1-eval --output results/anomaly-v1-report"
+  ]
+}

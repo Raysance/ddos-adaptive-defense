@@ -45,6 +45,8 @@ python -m anomaly.report_anomaly results/anomaly-v1-eval \
   --output results/anomaly-v1-report
 ```
 
+2027-01-02 的正式运行结果、模型权重与报告已归档到 [artifacts/anomaly/anomaly-v1-20270102](../artifacts/anomaly/anomaly-v1-20270102/README.md)。
+
 ### Nginx CDN 集成（可选叠加模式）
 
 在基础实验网络已启动（`./lab up`）后，从 Ubuntu 内以 sudo 运行：
