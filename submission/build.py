@@ -43,6 +43,10 @@ def assemble(folder, paper):
                'mlp_common.py mlp_services.py traffic_profiles.py')
     model = folder / '03_模型与评估'
     model_files(model)
+    anomaly = ROOT / 'artifacts/anomaly/anomaly-v1-20270102'
+    for path in sorted(anomaly.rglob('*')):
+        if path.is_file():
+            copy(path, model / 'anomaly/anomaly-v1-20270102' / path.relative_to(anomaly))
     evidence = folder / '04_实验证据'
     sample_files(model, evidence)
     derived = RECORD / 'derived'

@@ -43,6 +43,8 @@ def model_files(out):
     copy_files(LAB / 'mlp', out / 'mlp', '__init__.py train_mlp.py naive_rules.py')
     copy_files(LAB / 'qlearning', out / 'qlearning',
                '__init__.py train_q_v4.py finalize_q_v4.py q_policy_v4.py q_policy_v2.py q_replay.py global_quota.py')
+    copy_files(LAB / 'anomaly', out / 'anomaly',
+               '__init__.py train_anomaly.py evaluate_anomaly.py report_anomaly.py')
     copy_files(HERE / 'tools', out,
                'evaluate.py extract_sample.py mixed_replay.py check_training.py measure.py '
                'guard.py live_guard.py check_live.sh validate_baseline.py server_check.py')
